@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# 도장 사진 합치기 (dojang-cut)
-Sitemap: https://kuring-a.github.io/dojang-cut/sitemap.xml
+# 자동 콜라주 (auto-collage) — 사진 여러 장 한 번에 묶기
+Sitemap: https://kuring-a.github.io/auto-collage/sitemap.xml
