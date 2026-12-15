@@ -83,6 +83,8 @@
   .framegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px}
   .framegrid button{flex:none;min-width:0;padding:9px 4px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .framegrid button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(4,35,28,.18)}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}
+  .styles .grid4 button{flex:none;min-width:0}
   .bgs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .bgbtn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 4px;border-radius:11px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
   .bgbtn[aria-pressed="true"]{border-color:var(--mint);background:rgba(55,197,164,.12)}
@@ -162,7 +164,7 @@
 <div class="panel">
   <div class="row styles">
     <div class="lbl"><span>배치 모양</span><b id="layDesc">크기 다르게</b></div>
-    <div class="seg" id="segLay">
+    <div class="seg grid4" id="segLay">
       <button data-v="bento" aria-pressed="true">다이나믹</button>
       <button data-v="scatter" aria-pressed="false">자유 흩뿌리기</button>
       <button data-v="stagger" aria-pressed="false">지그재그</button>
@@ -477,12 +479,12 @@
   function cloudPath(x2, x, y, w, h){
     const m = Math.min(w, h);
     x2.beginPath();
-    rrSub(x2, x + w * 0.06, y + h * 0.44, w * 0.88, h * 0.45, m * 0.18);
-    addCircle(x2, x + w * 0.28, y + h * 0.46, m * 0.225);
-    addCircle(x2, x + w * 0.50, y + h * 0.34, m * 0.26);
-    addCircle(x2, x + w * 0.72, y + h * 0.46, m * 0.225);
-    addCircle(x2, x + w * 0.15, y + h * 0.64, m * 0.15);
-    addCircle(x2, x + w * 0.85, y + h * 0.64, m * 0.15);
+    rrSub(x2, x + w * 0.10, y + h * 0.47, w * 0.80, h * 0.41, m * 0.20);
+    addCircle(x2, x + w * 0.30, y + h * 0.52, m * 0.210);
+    addCircle(x2, x + w * 0.50, y + h * 0.40, m * 0.245);
+    addCircle(x2, x + w * 0.70, y + h * 0.52, m * 0.210);
+    addCircle(x2, x + w * 0.16, y + h * 0.62, m * 0.140);
+    addCircle(x2, x + w * 0.84, y + h * 0.62, m * 0.140);
   }
   function scallopPath(x2, x, y, w, h){
     const m = Math.min(w, h);
@@ -505,7 +507,7 @@
   }
   function ticketPath(x2, x, y, w, h){
     const m = Math.min(w, h);
-    const r = m * 0.055, nr = m * 0.105, cy = y + h / 2;
+    const r = m * 0.055, nr = m * 0.095, cy = y + h / 2;
     x2.beginPath();
     x2.moveTo(x + r, y);
     x2.lineTo(x + w - r, y);
@@ -535,7 +537,7 @@
     x2.closePath();
   }
 
-  /* pad: 사진이 들어가는 안쪽 여백(짧은 변 대비) / gap: 자동 여백 배율 */
+  /* pad: 사진이 들어가는 안쪽 여백(짧은 변 대비) / gap: 자동 여백 배율 / inner: 사진을 자를 모양(생략하면 카드와 같은 모양) */
   const SHAPE_FRAMES = {
     heart:   {pad: 0.085, gap: 0.030, path: heartPath},
     star:    {pad: 0.075, gap: 0.030, path: starPath},
@@ -543,7 +545,8 @@
     scallop: {pad: 0.048, gap: 0.026, path: scallopPath},
     hex:     {pad: 0.042, gap: 0.025, path: hexPath},
     octagon: {pad: 0.045, gap: 0.025, path: octPath},
-    ticket:  {pad: 0.055, gap: 0.024, path: ticketPath},
+    ticket:  {pad: 0.115, gap: 0.026, path: ticketPath,
+              inner: (x2, x, y, w, h) => rr(x2, x, y, w, h, Math.min(w, h) * 0.04)},
     torn:    {pad: 0.060, gap: 0.026, path: tornPath}
   };
 
@@ -878,7 +881,7 @@
         S.path(x2, box.x, box.y, box.w, box.h, seed); x2.fill();
         x2.restore();
         x2.save();
-        S.path(x2, box.x + pad, box.y + pad, box.w - pad * 2, box.h - pad * 2, seed); x2.clip();
+        (S.inner || S.path)(x2, box.x + pad, box.y + pad, box.w - pad * 2, box.h - pad * 2, seed); x2.clip();
         drawClippedImg(x2, bmp, box.x + pad, box.y + pad, box.w - pad * 2, box.h - pad * 2);
         x2.restore();
 
