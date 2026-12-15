@@ -62,7 +62,7 @@ python3 -m http.server 8080
 ## 구조
 
 ```
-index.html      도구 본체 (인라인 CSS/JS, 외부 라이브러리 없음)
+index.html      도구 본체 (인라인 CSS/JS, 외부 라이브러리 없음 — 아래 문구 글꼴만 Google Fonts)
 guide.html      활용 가이드
 privacy.html    개인정보처리방침
 robots.txt
