@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 도장 사진 합치기 (dojang-cut)
+Sitemap: https://kuring-a.github.io/dojang-cut/sitemap.xml
