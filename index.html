@@ -81,6 +81,7 @@
   .stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px;position:relative}
   .zoombtn{position:absolute;top:9px;right:9px;display:none;padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.92);
     color:var(--ink);font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;box-shadow:var(--shadow-sm);z-index:2}
+  .zoombtn[hidden]{display:none!important}
   canvas{max-width:100%;max-height:100%;width:auto;height:auto;display:block;border-radius:10px;box-shadow:0 8px 22px rgba(25,23,19,.12)}
   canvas[hidden]{display:none}
 
@@ -1216,12 +1217,12 @@
     stripToggle.hidden = n <= 60;
 
     if(!n){
-      cv.hidden = true; empty.hidden = false; pager.hidden = true;
+      cv.hidden = true; empty.hidden = false; pager.hidden = true; zoomBtn.hidden = true;
       saveBtn.textContent = '전체 저장';
       gPhotoInfo.textContent = '—';
       return;
     }
-    empty.hidden = true; cv.hidden = false; pager.hidden = false;
+    empty.hidden = true; cv.hidden = false; pager.hidden = false; zoomBtn.hidden = false;
     const P = pages();
     page = Math.min(Math.max(0, page), P - 1);
     pos.innerHTML = (page + 1) + ' / ' + P + ' 판<small id="posSub">사진 ' + n + '장</small>';
