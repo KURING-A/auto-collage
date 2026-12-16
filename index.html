@@ -336,7 +336,7 @@
   @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 
   /* ── v3: 결과 판 탭 교체 시트 · 사진 조정 · 다음 판 미리보기 · 실패 표시 ── */
-  #cv{touch-action:none;cursor:pointer}
+  #cv{touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
   .peek{display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 4px 0 8px;border-left:1px solid var(--line);flex:0 0 auto}
   .peek[hidden]{display:none}
   .peek canvas{width:54px;height:54px;object-fit:contain;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.16);background:#fff}
@@ -2055,6 +2055,111 @@
             allowOverlap: false, mode: 'none', extra: null, count, index};
   }
 
+  /* ══════════════════════════════════════════════════════════════════
+     모바일 60fps 준비물 — 판 캐시 · 미리보기 사진 캐시 · 배경 캐시
+     · 판 계획(computePagePlan)은 조작 중에도 값이 바뀌지 않으므로 한 번만 계산해 둔다.
+     · 사진은 화면 미리보기용 저용량(긴 변 900px) 캐시를 따로 만들어 쓰고,
+       저장(이 판 PNG · 전체 ZIP)은 원본 고해상도로 그린다(화질 그대로).
+     · 배경+종이 그레인은 미리보기 해상도로 한 번 그려 두고 통째로 붙인다.
+     ══════════════════════════════════════════════════════════════════ */
+  const PREVIEW_EDGE = 900;      /* 미리보기 사진 캐시 긴 변(px) */
+  const PREVIEW_MAX = 30;        /* 미리보기 캐시 보관 수(현재 판 + 다음 판이 항상 남게) */
+  const previewLRU = new Map();
+  function previewTouch(item){
+    if(!item) return;
+    previewLRU.delete(item);
+    previewLRU.set(item, 1);
+    const max = Math.max(PREVIEW_MAX, cfg.per * 2 + 2);
+    while(previewLRU.size > max){
+      const old = previewLRU.keys().next().value;
+      previewLRU.delete(old);
+      if(old && old !== item) old._prev = null;
+    }
+  }
+  function previewOf(item){ return (item && item._prev) || null; }
+  function dropPreview(item){
+    if(!item) return;
+    previewLRU.delete(item);
+    item._prev = null;
+  }
+  /* 이미 디코드해 둔 비트맵에서 미리보기 캔버스를 만든다(같은 사진을 두 번 디코드하지 않게) */
+  function setPreviewFrom(item, bmp){
+    if(!item || !bmp || !bmp.width || !bmp.height) return null;
+    try{
+      const s = Math.min(1, PREVIEW_EDGE / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(bmp.width * s));
+      c.height = Math.max(1, Math.round(bmp.height * s));
+      const g = c.getContext('2d');
+      g.imageSmoothingEnabled = true;
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(bmp, 0, 0, c.width, c.height);
+      item._prev = c;
+      previewTouch(item);
+      return c;
+    }catch(e){ return null; }
+  }
+  function ensurePreview(item){
+    if(!item) return Promise.resolve(null);
+    if(item._prev){ previewTouch(item); return Promise.resolve(item._prev); }
+    if(item._prevP) return item._prevP;
+    item._prevP = (async () => {
+      try{
+        const full = await bitmap(item);
+        setPreviewFrom(item, full);
+        if(full && full.close) full.close();
+        return item._prev || null;
+      }catch(e){ return null; }
+      finally{ item._prevP = null; }
+    })();
+    return item._prevP;
+  }
+
+  /* 판 계획 캐시 — 설정·사진이 그대로면 다시 계산하지 않는다 */
+  const planCache = new Map();
+  function planFor(index){
+    const s = photos.slice(index * cfg.per, index * cfg.per + cfg.per);
+    const key = [index, cfg.per, cfg.ratio, cfg.cw, cfg.ch, cfg.lay, cfg.style, cfg.gap,
+                 cfg.autoGap, cfg.caption, cfg.dynamic, cfg.faceCrop, dynSeed, photos.length,
+                 s.map(p => (p.rot || 0) + (p.ok === false ? 'x' : '.') +
+                   (p.face ? (p.face.n + ':' + p.face.x.toFixed(3) + ':' + p.face.y.toFixed(3)) : '')).join(',')].join('|');
+    let hit = null;
+    for(const [k, v] of planCache) if(k === key){ hit = v; break; }
+    if(hit){ planCache.delete(key); planCache.set(key, hit); return hit; }
+    const plan = computePagePlan(index);
+    planCache.set(key, plan);
+    if(planCache.size > 12) planCache.delete(planCache.keys().next().value);
+    return plan;
+  }
+
+  /* 배경 + 종이 그레인 캐시(미리보기 해상도) — 판 크기·배경이 같으면 다시 그리지 않는다 */
+  const bgLayerCache = new Map();
+  function bgLayer(W, H, k){
+    const key = W + 'x' + H + '|' + k.toFixed(4) + '|' + cfg.bg;
+    const hit = bgLayerCache.get(key);
+    if(hit) return hit;
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(W * k));
+    c.height = Math.max(1, Math.round(H * k));
+    const g = c.getContext('2d');
+    g.setTransform(k, 0, 0, k, 0, 0);
+    drawBackground(g, W, H);
+    drawGrain(g, W, H);
+    bgLayerCache.set(key, c);
+    if(bgLayerCache.size > 3) bgLayerCache.delete(bgLayerCache.keys().next().value);
+    return c;
+  }
+
+  /* 조작 중에는 그림자(무거운 shadowBlur)를 생략한다 */
+  let LITE = false;
+
+  /* 조작 프레임 계측 — debug.perf()로 확인 */
+  const perfLog = [];
+  function perfMark(kind, ms, extra){
+    perfLog.push(Object.assign({kind, ms: Math.round(ms * 10) / 10}, extra || {}));
+    if(perfLog.length > 600) perfLog.splice(0, 300);
+  }
+
   /* ── 사진 자르기: 사진별 위치(ox,oy)·확대(zoom 1~3)·회전(rot)을 반영 ──
      ox,oy는 원본 사진 안의 중심 좌표(0~1). zoom=1이면 칸을 꽉 채우는 최소 확대. */
   function clampCrop(item, iw, ih, bw, bh){
@@ -2085,7 +2190,8 @@
   function drawTape(x2, cx, cy, w, h, angle, color){
     x2.save();
     x2.translate(cx, cy); x2.rotate(angle);
-    x2.shadowColor = 'rgba(0,0,0,.13)'; x2.shadowBlur = 5; x2.shadowOffsetY = 2;
+    if(LITE){ x2.shadowColor = 'transparent'; x2.shadowBlur = 0; x2.shadowOffsetY = 0; }
+    else { x2.shadowColor = 'rgba(0,0,0,.13)'; x2.shadowBlur = 5; x2.shadowOffsetY = 2; }
     x2.fillStyle = color; x2.globalAlpha = 0.76;
     x2.fillRect(-w / 2, -h / 2, w, h);
     /* 마스킹 테이프의 가로 결 */
@@ -2099,19 +2205,23 @@
 
   /* ══ 고급 비주얼 — 다층 그림자 · 종이 질감 · 필름 줄 · 에디토리얼 타이포 ══════ */
   function shadowSoft(x2, w){
+    if(LITE){ x2.shadowColor = 'transparent'; x2.shadowBlur = 0; x2.shadowOffsetY = 0; return; }
     x2.shadowColor = 'rgba(46,38,28,.20)';
     x2.shadowBlur = Math.max(14, w * 0.055);
     x2.shadowOffsetY = Math.max(5, w * 0.018);
   }
   function shadowTight(x2, w){
+    if(LITE){ x2.shadowColor = 'transparent'; x2.shadowBlur = 0; x2.shadowOffsetY = 0; return; }
     x2.shadowColor = 'rgba(46,38,28,.15)';
     x2.shadowBlur = Math.max(5, w * 0.018);
     x2.shadowOffsetY = Math.max(2, w * 0.005);
   }
-  /* 카드를 2번(넓은 그림자 → 좁은 그림자) 칠해 종이처럼 도톰한 깊이를 준다 */
+  /* 카드를 2번(넓은 그림자 → 좁은 그림자) 칠해 종이처럼 도톰한 깊이를 준다.
+     조작 중(LITE)에는 그림자 없이 한 번만 칠해 프레임을 살린다. */
   function cardWithShadow(x2, box, path, tone){
     const w = Math.min(box.w, box.h);
     const col = tone || (isDarkBg() ? '#23211c' : '#fffefb');
+    if(LITE){ x2.save(); x2.fillStyle = col; path(x2); x2.fill(); x2.restore(); return; }
     x2.save(); shadowSoft(x2, w); x2.fillStyle = col; path(x2); x2.fill(); x2.restore();
     x2.save(); shadowTight(x2, w); x2.fillStyle = col; path(x2); x2.fill(); x2.restore();
   }
@@ -2355,18 +2465,30 @@
 
   const TAPES = ['#ffd166', '#a8dadc', '#ffafcc', '#cdb4db', '#b5e48c'];
 
-  async function drawPage(c, index, opt){
+  /* 판 한 장을 그리는 핵심(동기). bmps[i] = 그 칸에 그릴 사진 비트맵(미리보기 캐시 또는 원본) */
+  function drawPlan(c, plan, bmps, opt){
     const o = opt || {};
-    const plan = computePagePlan(index);
+    const index = plan.index;
     const W = plan.W, H = plan.H, CH = plan.CH, g = plan.g, boxes = plan.boxes, capH = plan.capH;
     const k = o.k || 1;
-    c.width = Math.max(1, Math.round(W * k));
-    c.height = Math.max(1, Math.round(H * k));
+    const tw = Math.max(1, Math.round(W * k)), th = Math.max(1, Math.round(H * k));
+    if(c.width !== tw) c.width = tw;
+    if(c.height !== th) c.height = th;
     const x2 = c.getContext('2d');
+    LITE = !!o.lite;
+    if(o.live || o.peek){
+      /* 배경 + 종이 그레인은 캐시한 판을 통째로 붙인다 */
+      x2.setTransform(1, 0, 0, 1, 0, 0);
+      x2.globalAlpha = 1;
+      x2.drawImage(bgLayer(W, H, k), 0, 0);
+    } else {
+      x2.setTransform(k, 0, 0, k, 0, 0);
+      x2.globalAlpha = 1;
+      drawBackground(x2, W, H);
+      drawGrain(x2, W, H);
+    }
     x2.setTransform(k, 0, 0, k, 0, 0);
     x2.globalAlpha = 1;
-    drawBackground(x2, W, H);
-    drawGrain(x2, W, H);
 
     const dyn = !!cfg.dynamic;
     const rng = dyn ? rngOf((dynSeed ^ Math.imul(index + 1, 2654435761)) >>> 0) : null;
@@ -2382,14 +2504,13 @@
       const item = slice[i];
       const box = boxes[i];
       const style = box.fr || cfg.style;
-      let bmp;
-      try{ bmp = await bitmap(item); }
-      catch(e){
-        item.ok = false; item.err = 'open';
-        drawBrokenCell(x2, box, item.name, i);
+      const bmp = bmps ? bmps[i] : null;
+      if(!bmp){
+        /* 미리보기 캐시가 아직 없거나 열 수 없는 사진 — 조작 프레임이 멈추지 않게 그 칸만 건넌다 */
+        if(item && item.ok === false) drawBrokenCell(x2, box, item.name, i);
         continue;
       }
-      item._iw = bmp.width; item._ih = bmp.height;
+      if(!o.live && !o.peek){ item._iw = bmp.width; item._ih = bmp.height; }
 
       const cxp = box.x + box.w / 2, cyp = box.y + box.h / 2;
       const rotR = dyn ? rng.f(-1, 1) : ((i * 37) % 7 - 3) / 3;
@@ -2533,7 +2654,7 @@
       }
 
       x2.restore();
-      if(bmp.close) bmp.close();
+      if(!o.live && !o.peek && bmp.close) bmp.close();
     }
     if(!o.peek){
       /* 미리보기에서만: 지금 조정 중인 칸에 초록 점선 테두리 (저장 이미지에는 들어가지 않는다) */
@@ -2556,8 +2677,32 @@
       drawEditorialType(x2, W, H, plan.extra && plan.extra.type);
       drawCaption(x2, W, H, capH);
     }
+    LITE = false;
     return {index, boxes, g, W, H, CH, capH, count: slice.length,
             tplId: plan.tpl.id, tplName: plan.tpl.name, fam: plan.tpl.fam, valid: true};
+  }
+
+  /* 판 하나를 그린다. opt.live/peek = 화면 미리보기(캐시 사진 + 캐시 배경) · 없음 = 저장용 풀해상도 */
+  async function drawPage(c, index, opt){
+    const o = opt || {};
+    const t0 = performance.now();
+    const plan = planFor(index);
+    const slice = photos.slice(index * cfg.per, index * cfg.per + cfg.per);
+    const bmps = [];
+    for(let i = 0; i < slice.length; i++){
+      const item = slice[i];
+      if(!item){ bmps[i] = null; continue; }
+      if(o.live || o.peek){
+        bmps[i] = previewOf(item);
+        if(!bmps[i]) bmps[i] = await ensurePreview(item);
+      } else {
+        try{ bmps[i] = await bitmap(item); }
+        catch(e){ item.ok = false; item.err = 'open'; bmps[i] = null; }
+      }
+    }
+    const info = drawPlan(c, plan, bmps, o);
+    perfMark(o.peek ? 'peek' : o.live ? 'page-live' : 'page-save', performance.now() - t0, {w: c.width});
+    return info;
   }
 
   let renderToken = 0;
@@ -2591,7 +2736,7 @@
     gPhotoInfo.textContent = (a + 1) + '–' + b + '번 · ' + (b - a) + '장';
 
     const my = ++renderToken;
-    const info = await drawPage(cv, page, {ui: true});
+    const info = await drawPage(cv, page, {ui: true, live: true, k: liveScale(planFor(page))});
     if(my !== renderToken) return;
     curPageInfo = info;
     const sub = document.getElementById('posSub');
@@ -2617,6 +2762,61 @@
   }
   let rafPending = false;
   function scheduleRender(){ if(rafPending) return; rafPending = true; requestAnimationFrame(() => { rafPending = false; requestRender(); }); }
+
+  /* ── 조작 중 초경량 패스트 패스 ─────────────────────────────
+     드래그·핀치·슬라이더를 만지는 동안에는 ①화면 크기만큼만(긴 변 ≤ 900px) 그리는 캔버스
+     ②캐시한 미리보기 사진 ③캐시 배경 ④그림자 생략 으로 rAF 1틱에 현재 판만 동기로 다시 그린다.
+     손을 떼면(pointerup · 슬라이더 change · 150ms idle) 그림자·그레인·다음 판까지 넣은
+     정식 미리보기를 한 번 그린다. */
+  let interacting = false, interactTimer = 0, liveRaf = 0;
+  const liveScaleCache = {key: '', k: 0.3};
+  function liveScale(plan){
+    const long = Math.max(plan.W, plan.H);
+    const el = stage;
+    const sw = el ? el.clientWidth : 360, sh = el ? el.clientHeight : 300;
+    const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    const key = plan.W + 'x' + plan.H + '|' + sw + 'x' + sh + '|' + dpr;
+    if(liveScaleCache.key === key) return liveScaleCache.k;
+    const cs = el ? getComputedStyle(el) : null;
+    const padX = cs ? (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) : 16;
+    const padY = cs ? (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) : 16;
+    const availW = Math.max(80, sw - padX), availH = Math.max(80, sh - padY);
+    const ar = plan.W / plan.H;
+    let cw = availW, chh = cw / ar;
+    if(chh > availH){ chh = availH; cw = chh * ar; }
+    const target = Math.min(PREVIEW_EDGE, Math.max(320, Math.max(cw, chh) * dpr));
+    liveScaleCache.key = key;
+    liveScaleCache.k = target / long;
+    return liveScaleCache.k;
+  }
+  function paintLive(){
+    if(liveRaf) return;
+    liveRaf = requestAnimationFrame(() => {
+      liveRaf = 0;
+      if(!photos.length || !cv || cv.hidden) return;
+      const plan = planFor(page);
+      const slice = photos.slice(page * cfg.per, page * cfg.per + cfg.per);
+      const bmps = slice.map(p => previewOf(p));
+      if(bmps.length && bmps.some(b => !b)){ scheduleRender(); return; }
+      const t0 = performance.now();
+      curPageInfo = drawPlan(cv, plan, bmps, {ui: true, live: true, lite: true, k: liveScale(plan)});
+      perfMark('live', performance.now() - t0, {w: cv.width});
+    });
+  }
+  function bumpInteract(){
+    interacting = true;
+    clearTimeout(interactTimer);
+    interactTimer = setTimeout(finishInteract, 150);
+    paintLive();
+  }
+  function finishInteract(){
+    clearTimeout(interactTimer);
+    if(!interacting) return;
+    interacting = false;
+    if(adjSoonTimer){ clearTimeout(adjSoonTimer); adjSoonTimer = 0; }
+    paintAdjust();
+    scheduleRender();
+  }
 
   /* 렌더 요청 합치기: 슬라이더를 빠르게 움직여도 마지막 한 번만 그린다 */
   let renderBusy = false, renderDirty = false;
@@ -2655,14 +2855,15 @@
     const p = photos[i];
     try{
       if(p){
-        const b = await bitmap(p);
+        /* 썸네일도 미리보기 캐시에서 뽑는다 — 원본 12MP를 다시 디코드하지 않는다 */
+        const b = previewOf(p) || await ensurePreview(p);
+        if(!b) throw new Error('no bitmap');
         const s = Math.min(1, 180 / Math.max(b.width, b.height));
         const c = document.createElement('canvas');
         c.width = Math.max(1, Math.round(b.width * s));
         c.height = Math.max(1, Math.round(b.height * s));
         c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
         p.thumb = c.toDataURL('image/jpeg', 0.72);
-        if(b.close) b.close();
         document.querySelectorAll('img[data-i="' + i + '"]').forEach(el => { el.src = p.thumb; });
       }
     }catch(e){ /* 썸네일 실패해도 원본으로 표시된다 */ }
@@ -2863,6 +3064,7 @@
   function deletePhoto(i){
     const p = photos[i]; if(!p) return;
     URL.revokeObjectURL(p.url);
+    dropPreview(p);
     photos.splice(i, 1);
     if(sel >= photos.length) sel = -1;
     swapFrom = -1;
@@ -3002,13 +3204,13 @@
         const p = faceQueue.shift();
         if(!p || p.ok !== true || p.faceChecked) continue;
         try{
-          const b = await bitmap(p);
-          const k = Math.min(1, 640 / Math.max(b.width, b.height));
+          const src = previewOf(p) || await ensurePreview(p) || await bitmap(p);
+          const k = Math.min(1, 640 / Math.max(src.width, src.height));
           const c = document.createElement('canvas');
-          c.width = Math.max(1, Math.round(b.width * k));
-          c.height = Math.max(1, Math.round(b.height * k));
-          c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
-          if(b.close) b.close();
+          c.width = Math.max(1, Math.round(src.width * k));
+          c.height = Math.max(1, Math.round(src.height * k));
+          c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+          if(src !== previewOf(p) && src.close) src.close();
           const res = await faceapi.detectAllFaces(c, opts);
           if(res && res.length){
             let best = null, bestScore = -1;
@@ -3072,6 +3274,7 @@
       p.ox = nx; p.oy = ny;
     }
     p.rot = nw;
+    dropPreview(p);                 /* 회전하면 미리보기 캐시를 버리고 다시 만든다 */
     if(p.face || p.faceChecked) p.faceChecked = true;
     sel = i;
     renderStrip(); renderPlist(); paintAdjust(); requestRender();
@@ -3209,19 +3412,20 @@
     if(cell < 0 || cell >= curPageInfo.count) return null;
     return curPageInfo.boxes[cell];
   }
-  function paintAdjust(){
+  function paintAdjust(quick){
     const zoomEl = document.getElementById('adjZoom'), xEl = document.getElementById('adjX'), yEl = document.getElementById('adjY');
     const infoEl = document.getElementById('adjInfo'), row = document.getElementById('adjRow');
     if(!zoomEl || !infoEl) return;
     const p = photos[sel];
     const box = adjustBox();
     if(!p || !box || p.ok === false){
+      if(quick) return;
       infoEl.textContent = '판에서 사진을 눌러 고르세요';
       zoomEl.disabled = xEl.disabled = yEl.disabled = true;
       if(row) row.classList.add('dim');
       return;
     }
-    if(row) row.classList.remove('dim');
+    if(row && !quick) row.classList.remove('dim');
     zoomEl.disabled = xEl.disabled = yEl.disabled = false;
     const iw = p._iw || 1, ih = p._ih || 1;
     const c = clampCrop(p, iw, ih, box.w, box.h);
@@ -3230,13 +3434,15 @@
     const ry = (c.minOy + c.maxOy) / 2, hy = (c.maxOy - c.minOy) / 2;
     xEl.value = String(hx > 1e-6 ? Math.round((c.ox - rx) / hx * 100) : 0);
     yEl.value = String(hy > 1e-6 ? Math.round((c.oy - ry) / hy * 100) : 0);
+    /* 조작 중(quick)에는 글자를 바꾸지 않는다 — 레이아웃 재계산을 줄이기 위해 */
+    if(quick) return;
     infoEl.textContent = (sel + 1) + '번 · ' + (Number(p.zoom) || 1).toFixed(2) + '배' +
       (p.adjUser ? ' · 직접 조정' : ((p.face && cfg.faceCrop) ? ' · 인물 중심' : ' · 자동 맞춤'));
   }
   function applyZoom(z){
     const p = photos[sel]; if(!p) return;
     p.zoom = Math.max(1, Math.min(3, z)); p.adjUser = true;
-    paintAdjust(); scheduleRender();
+    paintAdjustSoon(); bumpInteract();
   }
   function applyPanLogical(dx, dy){
     const p = photos[sel]; if(!p) return;
@@ -3247,7 +3453,7 @@
     p.ox = nx; p.oy = ny; p.adjUser = true;
     const c2 = clampCrop(p, iw, ih, box.w, box.h);
     p.ox = c2.ox; p.oy = c2.oy;
-    paintAdjust(); scheduleRender();
+    paintAdjustSoon(); bumpInteract();
   }
   function setAdjustSlider(axis, val){
     const p = photos[sel]; if(!p) return;
@@ -3262,7 +3468,13 @@
       if(hy > 1e-6) p.oy = ry + (val / 100) * hy;
     }
     p.adjUser = true;
-    paintAdjust(); scheduleRender();
+    paintAdjustSoon(); bumpInteract();
+  }
+  /* 조정 슬라이더·안내문은 조작 중 100ms에 한 번만 갱신한다(레이아웃 연산을 몰아서 한 번에) */
+  let adjSoonTimer = 0;
+  function paintAdjustSoon(){
+    if(adjSoonTimer) return;
+    adjSoonTimer = setTimeout(() => { adjSoonTimer = 0; paintAdjust(true); }, 90);
   }
   (function wireAdjust(){
     const z = document.getElementById('adjZoom'), x = document.getElementById('adjX'), y = document.getElementById('adjY');
@@ -3306,10 +3518,12 @@
     try{ cv.setPointerCapture(e.pointerId); }catch(_){}
     const pt = cvPoint(e);
     activePts.set(e.pointerId, {x: e.clientX, y: e.clientY, pt});
+    bumpInteract();
     if(activePts.size === 1){
       const cell = hitCellAt(pt);
       dragState = {id: e.pointerId, cell, gi: cell >= 0 ? page * cfg.per + cell : -1,
-                   sx: e.clientX, sy: e.clientY, lastX: e.clientX, lastY: e.clientY, moved: false};
+                   sx: e.clientX, sy: e.clientY, lastX: e.clientX, lastY: e.clientY, moved: false,
+                   rect: cv.getBoundingClientRect()};
       pinchState = null;
     } else if(activePts.size === 2){
       const arr = Array.from(activePts.values());
@@ -3336,15 +3550,15 @@
       applyZoom(pinchState.z0 * d / pinchState.d0);
       e.preventDefault();
       return;
-    }
-    if(dragState && dragState.id === e.pointerId){
+    }    if(dragState && dragState.id === e.pointerId){
       const dx = e.clientX - dragState.sx, dy = e.clientY - dragState.sy;
       if(!dragState.moved && Math.hypot(dx, dy) > 6){
         dragState.moved = true;
         if(dragState.gi >= 0){ sel = dragState.gi; renderStrip(); renderPlist(); paintAdjust(); }
       }
       if(dragState.moved && dragState.gi >= 0 && photos[dragState.gi] && photos[dragState.gi].ok !== false){
-        const rect = cv.getBoundingClientRect();
+        /* 캔버스 위치·크기는 pointerdown에서 한 번만 재고 쓴다(매 이동마다 레이아웃을 다시 계산하지 않게) */
+        const rect = dragState.rect || cv.getBoundingClientRect();
         const kx = curPageInfo.W / rect.width, ky = curPageInfo.H / rect.height;
         applyPanLogical((e.clientX - dragState.lastX) * kx, (e.clientY - dragState.lastY) * ky);
       }
@@ -3356,13 +3570,16 @@
     if(!activePts.has(e.pointerId)) return;
     activePts.delete(e.pointerId);
     if(activePts.size < 2) pinchState = null;
-    if(activePts.size === 0 && dragState){
-      const ds = dragState; dragState = null;
-      if(e.type === 'pointerup' && !ds.moved){
-        const pt = cvPoint(e);
-        const cell = hitCellAt(pt);
-        if(cell >= 0) openReplaceSheet(cell);
-        else closeReplaceSheet();
+    if(activePts.size === 0){
+      finishInteract();
+      if(dragState){
+        const ds = dragState; dragState = null;
+        if(e.type === 'pointerup' && !ds.moved){
+          const pt = cvPoint(e);
+          const cell = hitCellAt(pt);
+          if(cell >= 0) openReplaceSheet(cell);
+          else closeReplaceSheet();
+        }
       }
     }
   }
@@ -3396,10 +3613,11 @@
     for(const p of list){
       if(p.ok !== null && p.ok !== undefined) continue;
       try{
-        const b = await bitmap(p);
+        /* 미리보기 캐시(긴 변 900px)를 만들면서 동시에 열 수 있는 사진인지 확인한다 */
+        const b = await ensurePreview(p);
+        if(!b) throw new Error('open');
         p.ok = true;
-        if(b && b.width){ p._iw = b.width; p._ih = b.height; }
-        if(b && b.close) b.close();
+        if(b.width){ p._iw = b.width; p._ih = b.height; }
         if(cfg.faceCrop && !p.faceChecked) faceQueue.push(p);
       }catch(e){ p.ok = false; p.err = 'open'; bad.push(p.name || '사진'); }
     }
@@ -3542,7 +3760,7 @@
   $('#clearAll').addEventListener('click', () => {
     if(!photos.length) return;
     if(!confirm('넣은 사진 ' + photos.length + '장을 모두 지울까요? (기기에 있는 원본은 그대로입니다)')) return;
-    photos.forEach(p => URL.revokeObjectURL(p.url));
+    photos.forEach(p => { URL.revokeObjectURL(p.url); dropPreview(p); });
     photos = []; sel = -1; page = 0;
     renderStrip(); renderPlist(); requestRender();
     showToast('사진을 모두 비웠어요');
@@ -3681,6 +3899,15 @@
     zoomBtn.textContent = on ? '⤡ 접기' : '⤢ 크게';
     if(on && window.scrollTo) window.scrollTo(0, 0);
     const pn = document.querySelector('.panels'); if(pn) pn.scrollTop = 0;
+    /* 스테이지 크기가 바뀌었으니 미리보기 해상도도 다시 맞춘다 */
+    liveScaleCache.key = '';
+    requestAnimationFrame(() => requestRender());
+  });
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    liveScaleCache.key = '';
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => scheduleRender(), 180);
   });
 
   /* ── 모바일 배치: 사진 관리 바를 '사진' 탭 안으로 옮기고, 세부 조정은 접어 둔다 ── */
@@ -3746,6 +3973,20 @@
       },
       pageInfo(){ return curPageInfo; },
       busy(){ return !!(typeof renderBusy !== 'undefined' && (renderBusy || renderDirty)); },
+      /* 조작 프레임 계측: kind별 페이지 수·평균·p50·최대(ms) */
+      perf(reset){
+        const g = {};
+        perfLog.forEach(r => { (g[r.kind] = g[r.kind] || []).push(r.ms); });
+        const out = {};
+        Object.keys(g).forEach(k => {
+          const d = g[k].slice().sort((a, b) => a - b);
+          out[k] = {n: d.length, mean: +(d.reduce((s, v) => s + v, 0) / d.length).toFixed(1),
+                    p50: +d[d.length >> 1].toFixed(1), max: +d[d.length - 1].toFixed(1)};
+        });
+        out.canvas = {w: cv.width, h: cv.height, css: Math.round(cv.getBoundingClientRect().width)};
+        if(reset) perfLog.length = 0;
+        return out;
+      },
       cellClientRect(i){
         if(!curPageInfo) return null;
         const b = curPageInfo.boxes[i]; if(!b) return null;
