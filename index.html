@@ -96,7 +96,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   "inLanguage": "ko",
   "description": "여러 장의 사진을 4컷·5컷 콜라주로 자동으로 묶어 주는 무료 웹 도구. 여행·모임·학원·도장·어린이집 사진 수백 장을 한 판씩 정리해 공유·공지에 바로 올릴 수 있고, 사진은 브라우저 안에서만 처리됩니다.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-  "featureList": ["여러 장 한 번에 불러오기", "원클릭 스타일 프리셋 12종", "3·4·5·6·9·12컷 자동 배치", "판마다 배치가 달라지는 다이나믹 틀", "1:1 / 4:5 / 3:4 / 9:16 / 16:9 / A4 및 직접 입력", "프레임 15종·배경 12종", "사진 회전·순서 변경·자리 맞바꾸기", "중복·흐린 사진 정리(완전 동일만 자동 제외, 후보는 추천)", "폰에서 카톡·밴드로 바로 공유", "사진으로 저장·개별 저장·ZIP 저장", "오프라인(PWA) 지원"]
+  "featureList": ["여러 장 한 번에 불러오기", "얼굴 자동 모자이크·얼굴별 끄기·손 모자이크", "3·4·5·6·9·12컷 자동 배치", "판마다 배치가 달라지는 다이나믹 틀", "1:1 / 4:5 / 3:4 / 9:16 / 16:9 / A4 및 직접 입력", "심플 화면(장수·비율·모자이크·저장)", "사진 회전·순서 변경·자리 맞바꾸기", "중복·흐린 사진 정리(완전 동일만 자동 제외, 후보는 추천)", "폰에서 카톡·밴드로 바로 공유", "사진으로 저장·개별 저장·ZIP 저장", "오프라인(PWA) 지원"]
 }
 </script>
 <style>
@@ -692,6 +692,75 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     .privacy-box{margin:8px 0 0}
     .cl-chip{font-size:10px}
   }
+  /* ══ 2026-12-16 심플 개편: 판 · 컨트롤 바 · 요약 한 줄 · 저장 ══ */
+  body.simple .lede,body.simple .topnav{display:none}
+  body.simple .app{max-width:900px;display:block;padding:0 14px 24px}
+  body.simple .work{gap:10px}
+  body.simple .stage-card{border-radius:18px}
+  body.simple .pager .pg-label{display:none}
+  body.simple .actions{margin-top:0}
+  body.simple.is-empty .ctrlbar,body.simple.is-empty .actions,body.simple.is-empty .links{display:none!important}
+  .ctrlbar{margin-top:0;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);
+    padding:10px 12px 11px;display:flex;flex-direction:column;gap:8px}
+  .ctrlbar[hidden]{display:none}
+  .ctlrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .ctllbl{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+  .ctrlbar .seg{flex:1 1 auto;min-width:0;gap:4px}
+  .ctrlbar .seg button{min-width:36px;padding:9px 4px;font-size:12.5px;border-radius:10px}
+  .ctlrow.mosrow{gap:7px}
+  .mchip{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:10px 6px;
+    border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;
+    font-size:12px;font-weight:800;cursor:pointer;line-height:1.15;word-break:keep-all}
+  .mchip:hover{border-color:#cfc7b8}
+  .mchip[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--mint-ink);box-shadow:0 3px 10px rgba(55,197,164,.24)}
+  .sumline{display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px dashed var(--line);
+    font-size:11.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.35}
+  .sumline #sumShort b{color:var(--ink)}
+  .sumline .linkbtn{margin-left:auto;color:#0d6b55;text-decoration:none;border:1.5px solid rgba(55,197,164,.45);
+    background:rgba(55,197,164,.10);border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .linkbtn{border:0;background:none;padding:5px 3px;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--muted);
+    cursor:pointer;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(25,23,19,.16);line-height:1.3}
+  .linkbtn:hover{color:var(--ink)}
+  .linkbtn b{color:var(--ink)}
+  .links{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap;padding:1px 0 2px;color:var(--muted)}
+  .links .dot{opacity:.45;font-size:11px}
+  .moshud{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:6;max-width:calc(100% - 20px);
+    background:rgba(24,22,19,.78);color:#fff;padding:5px 11px;border-radius:999px;font-size:10.5px;font-weight:700;
+    line-height:1.3;text-align:center;word-break:keep-all;box-shadow:0 4px 12px rgba(0,0,0,.18);white-space:nowrap}
+  body.mosmode #cv{cursor:crosshair;touch-action:none}
+  body.mosmode .stage-card{box-shadow:0 0 0 3px rgba(55,197,164,.45),var(--shadow)}
+  #mosBox{position:fixed;z-index:45;border:2px dashed #2fbf9f;background:rgba(55,197,164,.20);border-radius:4px;pointer-events:none}
+  .sheet.wide{width:min(96vw,700px);max-height:86vh;overflow:auto;overscroll-behavior:contain}
+  .sheet.wide .row{background:var(--soft)}
+  .sheet .mgr-slot:empty{display:none}
+  .sheet .photobar{padding:0}
+  @media (min-width:900px){
+    body.simple{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+    body.simple .app{flex:1 1 auto;min-height:0;max-width:1200px;width:100%;display:block;padding:0 20px 14px}
+    body.simple .work{display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:14px;height:100%;align-items:stretch}
+    body.simple .stage-col{display:flex;min-height:0}
+    body.simple .stage-card{flex:1 1 auto;height:auto;min-height:0;border-radius:18px}
+    body.simple .side-col{display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;padding-right:2px}
+    body.simple .actions{position:static;margin-top:2px}
+    body.simple.is-empty .work{grid-template-columns:minmax(0,1fr);max-width:820px;margin:0 auto;align-content:center}
+    body.simple.is-empty .stage-col{display:block}
+    body.simple.is-empty .stage-card{flex:0 0 auto;height:min(70vh,600px)}
+    body.simple .links{justify-content:flex-start;padding-left:2px}
+    body.simple .mchip{font-size:12.5px}
+  }
+  @media (max-width:899px){
+    body.simple .stage-col,body.simple .side-col{display:contents}
+    body.simple .app{padding:0 10px calc(86px + env(safe-area-inset-bottom,0px))}
+    body.simple .stage-card{height:min(46dvh,420px);min-height:170px}
+    body.simple .actions{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+    body.simple .actions .btn{min-height:48px}
+    body.simple .mchip{font-size:11.5px;min-height:46px}
+    .ctrlbar{padding:9px 10px 10px;gap:7px}
+    body.simple .links{gap:2px}
+    .sheet.wide{width:calc(100vw - 12px);max-height:88vh}
+  }
+  body.is-empty .ctrlbar,body.is-empty .links{display:none}
+
 </style>
 <script>
 /* __AC_SEO_DYNAMIC__ 도메인 이전 대비: 현재 페이지 주소 기준으로 canonical·hreflang·OG·JSON-LD를 절대 URL로 맞춘다 */
@@ -721,7 +790,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
 })();
 </script>
 </head>
-<body class="is-empty">
+<body class="is-empty simple">
 
 <header class="top">
   <div class="brand">
@@ -729,18 +798,12 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     <h1>자동 콜라주</h1>
     <span class="badge">무료</span>
   </div>
-  <nav class="topnav" aria-label="주요 메뉴">
-    <a class="on" href="index.html" aria-current="page">자동 콜라주</a>
-    <a href="guide.html">활용 가이드</a>
-    <a href="privacy.html">개인정보처리방침</a>
-  </nav>
-  <div class="meta"><span id="count"><b>0</b>장</span><span class="saved" id="savedTag">자동 저장</span></div>
+  <div class="meta"><span id="count"><b>0</b>장</span></div>
 </header>
-<p class="lede"><b>사진 300장, 한 번에 75장으로.</b> (4컷 기준 예시) · 수백 장의 사진을 자동으로 정리하고 밴드에 올리기 좋은 콜라주로 만들어 드려요. 무료 · 회원가입 없음 · 워터마크 없음 · 사진은 내 기기에서만 처리됩니다.</p>
 
 <main class="app">
-  <!-- ═══ 왼쪽: 미리보기 + 사진 + 저장 ═══ -->
-  <section class="work" aria-label="미리보기">
+  <section class="work" aria-label="콜라주 작업">
+    <div class="stage-col">
     <div class="card stage-card">
       <div class="stage" id="stage">
         <div class="empty" id="empty" role="button" tabindex="0" aria-label="사진 한 번에 선택하기">
@@ -750,407 +813,293 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
           <span class="emptytrust">무료 · 회원가입 없음 · 워터마크 없음 · 사진은 내 기기에서만 처리됩니다.</span>
           <span class="emptycta">📷 사진 한 번에 선택하기</span>
           <button class="emptyalt" id="sampleBtn" type="button">✨ 샘플로 체험하기</button>
-          <ol class="flow" id="flowSteps" aria-label="사용 순서 4단계">
-            <li data-step="1" class="on"><i>1</i><span>사진 선택</span></li>
-            <li data-step="2"><i>2</i><span>자동 정리</span></li>
-            <li data-step="3"><i>3</i><span>결과 확인</span></li>
-            <li data-step="4"><i>4</i><span>저장·공유</span></li>
-          </ol>
-          <span class="dzchips"><span>한 번에 수백 장 선택</span><span>파일 끌어다 놓기</span><span>Ctrl + V 붙여넣기</span></span>
         </div>
         <canvas id="cv" hidden></canvas>
         <button class="zoombtn" id="zoomBtn" aria-label="미리보기 크게 보기">⤢ 크게</button>
+        <div class="moshud" id="mosHud" hidden></div>
       </div>
       <div class="pager" id="pager">
-        <button id="prev" aria-label="이전 판">‹<span class="pg-label"> 이전</span></button>
-        <span class="pos" id="pos">1 / 1 판<small id="posSub">사진 0장</small></span>
-        <div class="peek" id="peekWrap" hidden aria-label="다음 판 미리보기">
-          <canvas id="peek" width="64" height="64"></canvas>
-          <span id="peekName">다음 판</span>
+        <button id="prev" aria-label="이전 판">‹</button>
+        <span class="pos" id="pos">1 / 1 판</span>
+        <button id="next" aria-label="다음 판">›</button>
+      </div>
+    </div>
+    </div>
+
+    <div class="side-col">
+    <div class="ctrlbar" id="ctrlbar" aria-label="빠른 설정">
+      <div class="ctlrow">
+        <span class="ctllbl">장수</span>
+        <div class="seg" id="segPerC" role="group" aria-label="한 판에 몇 장">
+          <button data-k="per" data-v="2" aria-pressed="false">2</button>
+          <button data-k="per" data-v="3" aria-pressed="false">3</button>
+          <button data-k="per" data-v="4" aria-pressed="true">4</button>
+          <button data-k="per" data-v="6" aria-pressed="false">6</button>
+          <button data-k="per" data-v="9" aria-pressed="false">9</button>
         </div>
-        <button id="next" aria-label="다음 판"><span class="pg-label">다음 </span>›</button>
+      </div>
+      <div class="ctlrow">
+        <span class="ctllbl">비율</span>
+        <div class="seg" id="segRatioC" role="group" aria-label="판 비율">
+          <button data-k="ratio" data-v="1:1" aria-pressed="true">1:1</button>
+          <button data-k="ratio" data-v="4:5" aria-pressed="false">4:5</button>
+          <button data-k="ratio" data-v="9:16" aria-pressed="false">9:16</button>
+        </div>
+      </div>
+      <div class="ctlrow mosrow">
+        <button class="mchip" id="faceMosToggle" type="button" aria-pressed="false"><span aria-hidden="true">😶</span> 얼굴 자동 모자이크</button>
+        <button class="mchip" id="mosModeBtn" type="button" aria-pressed="false"><span aria-hidden="true">🖌</span> 직접 모자이크</button>
+      </div>
+      <div class="sumline">
+        <span id="sumShort">사진 0장</span>
+        <button class="linkbtn" id="sumReview" type="button" hidden>검토 ›</button>
       </div>
     </div>
 
-    <div class="card photobar" id="photobar">
-      <div class="pbhead">
-        <span>사진 <b id="pcount">0</b>장</span>
-        <button class="chip" id="stripToggle" hidden>전체 보기</button>
-        <button class="chip" id="swapBtn" aria-pressed="false" title="켜 두고 사진 두 장을 차례로 누르면 두 칸의 자리만 맞바뀝니다">🔁 교체 모드</button>
-        <button class="chip" id="undoBtn" hidden title="방금 바꾼 사진을 한 번에 되돌립니다">↩ 되돌리기</button>
-        <div class="ptacts">
-          <button data-act="left" title="앞으로 이동" aria-label="앞으로 이동">◀</button>
-          <button data-act="right" title="뒤로 이동" aria-label="뒤로 이동">▶</button>
-          <button data-act="rot" title="90도 회전" aria-label="90도 회전">↻</button>
-          <button data-act="del" class="del" title="이 사진 빼기" aria-label="이 사진 빼기">✕</button>
-        </div>
-      </div>
-      <div class="strip" id="strip"></div>
-      <div class="ptname" id="ptname">사진을 누르면 고르기 · 끌어서 자리 맞바꾸기</div>
+    <div class="actions" id="acts">
+      <button class="btn primary grow" id="saveShare" disabled><span aria-hidden="true">📥</span> 저장·공유</button>
+      <button class="btn ghost" id="saveAll" disabled>전체 저장</button>
+      <button id="saveOne" type="button" hidden></button>
     </div>
 
-    <div class="actions">
-      <button class="btn soft grow" id="addBtn"><span class="lf">＋ 사진 추가</span><span class="sf">＋ 사진</span></button>
-      <button class="btn ghost grow" id="saveOne" disabled><span class="lf">이 판 저장</span><span class="sf">이 판</span></button>
-      <button class="btn primary grow" id="saveAll" disabled>전체 저장</button>
-      <button class="btn ghost grow" id="saveShare" disabled title="폰으로 저장하거나 카톡·밴드로 바로 보내기"><span class="lf">📤 저장·공유</span><span class="sf">📤 공유</span></button>
+    <div class="links" id="linkRow">
+      <button class="linkbtn" id="addBtn" type="button">＋ 사진 추가</button>
+      <span class="dot">·</span>
+      <button class="linkbtn" id="openPhotoSheet" type="button">사진 관리 <b id="pcount">0</b>장</button>
+      <span class="dot">·</span>
+      <button class="linkbtn" id="openAdvSheet" type="button">고급 설정</button>
+      <span class="dot">·</span>
+      <button class="linkbtn" id="clearAll3" type="button">🗑 사진 전체 삭제</button>
+    </div>
     </div>
   </section>
-
-  <!-- ═══ 오른쪽: 프리셋 + 설정 탭 ═══ -->
-  <aside class="side" aria-label="꾸미기 설정">
-    <div class="presets">
-      <div class="lbl"><span>원클릭 스타일</span><b>누르면 1초 완성</b></div>
-      <div class="presetgrid" id="presetGrid">
-        <button class="preset" data-p="dynamic" aria-pressed="true"><span class="sw" style="background:linear-gradient(135deg,#fbf8f2,#e9f4ef)"><i></i><i></i><i></i><i></i></span>기본 다이나믹</button>
-        <button class="preset" data-p="travel" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#cce7ff,#d7f7ee)"><i></i><i></i><i></i><i></i></span>여행 감성</button>
-        <button class="preset" data-p="lovely" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#ffe3ea,#ffd9e6)"><i></i><i></i><i></i><i></i></span>러블리 하트</button>
-        <button class="preset" data-p="academy" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#ffffff,#f2f6ff)"><i></i><i></i><i></i><i></i></span>도장·학원 안내</button>
-        <button class="preset" data-p="vintage" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#f3eadc,#e3d5c0)"><i></i><i></i><i></i><i></i></span>빈티지 필름</button>
-        <button class="preset" data-p="clean" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#f6f7f8,#e8eef0)"><i></i><i></i><i></i><i></i></span>깔끔한 모음</button>
-        <button class="preset" data-p="print" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#ffffff,#f1f1ee)"><i></i><i></i><i></i><i></i></span>인쇄용 A4</button>
-        <button class="preset" data-p="gallery" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#ffffff,#e8f1ee)"><i></i><i></i><i></i><i></i></span>갤러리 믹스</button>
-        <button class="preset" data-p="editorial" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#f7f1e7,#e7dbc9)"><i></i><i></i><i></i><i></i></span>에디토리얼</button>
-        <button class="preset" data-p="filmstrip" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#3a352c,#17150f)"><i></i><i></i><i></i><i></i></span>필름 스트립</button>
-        <button class="preset" data-p="scrapbook" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#f3eadc,#e6d6bd)"><i></i><i></i><i></i><i></i></span>스크랩북</button>
-        <button class="preset" data-p="school" aria-pressed="false" title="교육기관 기본 — 사진 크게, 장식·기울기 최소"><span class="sw" style="background:linear-gradient(135deg,#ffffff,#f1f5f4)"><i></i><i></i><i></i><i></i></span>교육기관 추천</button>
-      </div>
-    </div>
-
-    <!-- 빠른 설정 바 (모바일): 장수·비율·배치 섞기를 탭 안 뒤져도 바로 닿게 -->
-    <div class="quickbar" id="quickbar" aria-label="빠른 설정">
-      <div class="qsec">
-        <div class="qhead"><span>한 판에 몇 장</span><b class="js-perinfo">4장씩</b></div>
-        <div class="seg qseg" id="segPerQuick" role="group" aria-label="한 판에 몇 장">
-          <button data-k="per" data-v="1">1</button>
-          <button data-k="per" data-v="2">2</button>
-          <button data-k="per" data-v="3">3</button>
-          <button data-k="per" data-v="4">4</button>
-          <button data-k="per" data-v="5">5</button>
-          <button data-k="per" data-v="6">6</button>
-          <button data-k="per" data-v="9">9</button>
-          <button data-k="per" data-v="12">12</button>
-        </div>
-      </div>
-      <div class="qsec">
-        <div class="qhead"><span>판 비율</span><b class="js-diminfo">2000 × 2000 px</b></div>
-        <div class="seg qseg" id="segRatioQuick" role="group" aria-label="판 비율">
-          <button data-k="ratio" data-v="1:1">1:1</button>
-          <button data-k="ratio" data-v="4:5">4:5</button>
-          <button data-k="ratio" data-v="3:4">3:4</button>
-          <button data-k="ratio" data-v="9:16">9:16</button>
-          <button data-k="ratio" data-v="16:9">16:9</button>
-          <button data-k="ratio" data-v="a4">A4</button>
-          <button type="button" id="qCustomRatio">직접</button>
-        </div>
-      </div>
-      <div class="qsec qrow">
-        <button class="switch dynSw" id="qDyn" role="switch" aria-checked="true" aria-label="다이나믹 배치 켜기/끄기"><i></i><em>켜짐</em></button>
-        <button class="dynbtn qshuffle js-shuffle" id="qShuffle" title="지금까지 나온 틀을 버리고 새로 섞습니다">🎲 배치 다시 섞기</button>
-      </div>
-    </div>
-
-    <nav class="tabs" id="tabs" role="tablist" aria-label="설정 탭">
-      <button role="tab" data-tab="frame" aria-selected="true">🖼 틀·배치</button>
-      <button role="tab" data-tab="bg" aria-selected="false">🎨 배경·꾸밈</button>
-      <button role="tab" data-tab="text" aria-selected="false">✏️ 글씨·크기</button>
-      <button role="tab" data-tab="photo" aria-selected="false">📷 사진</button>
-    </nav>
-
-    <div class="panels" id="panels">
-      <!-- 틀·배치 -->
-      <section class="group on" data-group="frame">
-        <div class="row dynrow">
-          <div class="lbl"><span>다이나믹 배치</span><b id="dynName">판마다 틀 바뀜</b></div>
-          <div class="dynbar">
-            <button class="switch dynSw" id="dynToggle" role="switch" aria-checked="true" aria-label="다이나믹 배치 켜기/끄기"><i></i><em>켜짐</em></button>
-            <button class="dynbtn js-shuffle" id="dynShuffle" title="지금까지 나온 틀을 버리고 새로 섞습니다">🎲 배치 다시 섞기</button>
-          </div>
-          <span class="dynhint" id="dynHint">판마다 틀·칸 비율·여백·기울기가 조금씩 달라집니다</span>
-        </div>
-
-        <div class="row">
-          <div class="lbl"><span>틀 고르기</span><b id="layDesc">자동 (판마다 섞임)</b></div>
-          <div class="seg" id="segLay">
-            <button data-k="lay" data-v="auto" aria-pressed="true">자동</button>
-            <button data-k="lay" data-v="grid" aria-pressed="false">균등 격자</button>
-            <button data-k="lay" data-v="magazine" aria-pressed="false">매거진</button>
-            <button data-k="lay" data-v="hero" aria-pressed="false">히어로</button>
-            <button data-k="lay" data-v="free" aria-pressed="false">자유</button>
-            <button data-k="lay" data-v="stagger" aria-pressed="false">지그재그</button>
-            <button data-k="lay" data-v="scatter" aria-pressed="false">흩뿌리기(겹침)</button>
-            <button data-k="lay" data-v="mixed" aria-pressed="false">혼합 프레임</button>
-            <button data-k="lay" data-v="editorial" aria-pressed="false">에디토리얼</button>
-            <button data-k="lay" data-v="scrapbook" aria-pressed="false">스크랩북</button>
-            <button data-k="lay" data-v="filmstrip" aria-pressed="false">필름 스트립</button>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="lbl"><span>사진 프레임</span><b id="frameName">둥근 액자</b></div>
-          <div class="seg" id="segStyle">
-            <button data-k="style" data-v="sharp" aria-pressed="false" title="군더더기 없는 각진 인쇄 프레임">인쇄</button>
-            <button data-k="style" data-v="round" aria-pressed="true">둥근 액자</button>
-            <button data-k="style" data-v="polaroid" aria-pressed="false">폴라로이드</button>
-            <button data-k="style" data-v="arch" aria-pressed="false">아치 창문</button>
-            <button data-k="style" data-v="circle" aria-pressed="false">동그라미</button>
-            <button data-k="style" data-v="stamp" aria-pressed="false">우표</button>
-            <button data-k="style" data-v="film" aria-pressed="false">필름</button>
-            <button data-k="style" data-v="heart" aria-pressed="false" title="하트 모양으로 오려 담기">하트</button>
-            <button data-k="style" data-v="star" aria-pressed="false" title="별 모양으로 오려 담기">별</button>
-            <button data-k="style" data-v="cloud" aria-pressed="false" title="구름 모양으로 오려 담기">구름</button>
-            <button data-k="style" data-v="scallop" aria-pressed="false" title="꽃잎 물결 테두리">꽃잎</button>
-            <button data-k="style" data-v="hex" aria-pressed="false" title="육각형 액자">육각형</button>
-            <button data-k="style" data-v="octagon" aria-pressed="false" title="모서리를 자른 팔각형 액자">팔각형</button>
-            <button data-k="style" data-v="ticket" aria-pressed="false" title="양옆이 오려진 티켓 모양">티켓</button>
-            <button data-k="style" data-v="torn" aria-pressed="false" title="손으로 찢은 종이 모양">찢긴 종이</button>
-          </div>
-        </div>
-
-        <div class="row perrow">
-          <div class="lbl"><span>한 판에 몇 장</span><b id="perInfo" class="js-perinfo">4장씩</b></div>
-          <div class="seg" id="segPer">
-            <button data-k="per" data-v="1" aria-pressed="false">1</button>
-            <button data-k="per" data-v="2" aria-pressed="false">2</button>
-            <button data-k="per" data-v="3" aria-pressed="false">3</button>
-            <button data-k="per" data-v="4" aria-pressed="true">4</button>
-            <button data-k="per" data-v="5" aria-pressed="false">5</button>
-            <button data-k="per" data-v="6" aria-pressed="false">6</button>
-            <button data-k="per" data-v="9" aria-pressed="false">9</button>
-            <button data-k="per" data-v="12" aria-pressed="false">12</button>
-          </div>
-        </div>
-
-        <div class="row smartrow">
-          <div class="lbl"><span>스마트 장수</span><b id="smartName">마지막 판 1장 방지</b></div>
-          <div class="dynbar">
-            <button class="switch" id="smartToggle" role="switch" aria-checked="true" aria-label="스마트 장수 재분배 켜기/끄기"><i></i><em>켜짐</em></button>
-            <span class="dynhint" id="smartHint">4장씩일 때 21장 → 4·4·4·4·5처럼 고르게 나눕니다</span>
-          </div>
-        </div>
-
-        <!-- 자주 쓰지 않는 세부 수치는 접어 둔다 (데스크톱은 펼친 상태) -->
-        <details class="adv" id="advDetails" open>
-          <summary><span>세부 조정 <b>기울기 · 여백</b></span></summary>
-          <div class="advbody">
-            <div class="row duo">
-              <div class="half">
-                <div class="lbl"><span>사진 기울기</span><b id="tiltVal">50%</b></div>
-                <input id="tilt" type="range" min="0" max="100" step="5" value="50" aria-label="기울기">
-              </div>
-              <div class="half">
-                <div class="lbl"><span>여백</span><b id="gapVal">자동</b></div>
-                <div class="seg" id="segGapAuto" style="margin-bottom:2px">
-                  <button data-k="autoGap" data-v="1" aria-pressed="true">자동</button>
-                  <button data-k="autoGap" data-v="0" aria-pressed="false">직접</button>
-                </div>
-                <input id="gap" type="range" min="0" max="30" step="1" value="10" class="rng" aria-label="여백 직접 조절">
-              </div>
-            </div>
-          </div>
-        </details>
-      </section>
-
-      <!-- 배경·꾸밈 -->
-      <section class="group" data-group="bg">
-        <div class="row">
-          <div class="lbl"><span>배경</span><b id="bgName">모눈노트</b></div>
-          <div class="bgs" id="bgGrid">
-            <button class="bgbtn" data-k="bg" data-v="grid" aria-pressed="true"><span class="bgdot" style="background:linear-gradient(90deg,rgba(140,125,105,.18) 1px,transparent 1px),linear-gradient(rgba(140,125,105,.18) 1px,transparent 1px),#fbf8f2;background-size:8px 8px"></span>모눈</button>
-            <button class="bgbtn" data-k="bg" data-v="gingham" aria-pressed="false"><span class="bgdot" style="background:repeating-linear-gradient(90deg,rgba(232,165,175,.32) 0 7px,transparent 7px 14px),repeating-linear-gradient(rgba(232,165,175,.32) 0 7px,transparent 7px 14px),#fff9fa"></span>체크</button>
-            <button class="bgbtn" data-k="bg" data-v="dot" aria-pressed="false"><span class="bgdot" style="background:radial-gradient(#37c5a4 1.6px,transparent 1.6px),#f4fbf9;background-size:9px 9px"></span>도트</button>
-            <button class="bgbtn" data-k="bg" data-v="terrazzo" aria-pressed="false"><span class="bgdot" style="background:radial-gradient(circle at 30% 35%,#e8998d 2.5px,transparent 2.6px),radial-gradient(circle at 72% 65%,#74b49b 2.8px,transparent 2.9px),radial-gradient(circle at 60% 25%,#f2cc8f 2.2px,transparent 2.3px),#f5f0e8"></span>테라조</button>
-            <button class="bgbtn" data-k="bg" data-v="sunset" aria-pressed="false"><span class="bgdot" style="background:linear-gradient(135deg,#ffd6c9,#ff9e9e,#ffc3a0)"></span>노을</button>
-            <button class="bgbtn" data-k="bg" data-v="sky" aria-pressed="false"><span class="bgdot" style="background:linear-gradient(135deg,#cce7ff,#d7f7ee)"></span>하늘</button>
-            <button class="bgbtn" data-k="bg" data-v="lavender" aria-pressed="false"><span class="bgdot" style="background:linear-gradient(135deg,#e2d6ff,#fbd8e8)"></span>라벤더</button>
-            <button class="bgbtn" data-k="bg" data-v="night" aria-pressed="false"><span class="bgdot" style="background:linear-gradient(135deg,#181c2e,#2d2240)"></span>밤하늘</button>
-            <button class="bgbtn" data-k="bg" data-v="white" aria-pressed="false"><span class="bgdot" style="background:#ffffff"></span>흰색</button>
-            <button class="bgbtn" data-k="bg" data-v="cream" aria-pressed="false"><span class="bgdot" style="background:#f3eadc"></span>크림</button>
-            <button class="bgbtn" data-k="bg" data-v="pink" aria-pressed="false"><span class="bgdot" style="background:#f7e1e6"></span>핑크</button>
-            <button class="bgbtn" data-k="bg" data-v="black" aria-pressed="false"><span class="bgdot" style="background:#14130f"></span>블랙</button>
-          </div>
-        </div>
-        <div class="row">
-          <div class="lbl"><span>스티커 장식</span><b id="decoName">은은하게</b></div>
-          <div class="seg" id="segDeco">
-            <button data-k="deco" data-v="soft" aria-pressed="true">은은하게</button>
-            <button data-k="deco" data-v="cute" aria-pressed="false">가득</button>
-            <button data-k="deco" data-v="none" aria-pressed="false">없음</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 글씨·크기 -->
-      <section class="group" data-group="text">
-        <div class="row">
-          <div class="lbl"><span>판 크기</span><b id="dimInfo" class="js-diminfo">1440 × 1440 px</b></div>
-          <div class="seg" id="segRatio">
-            <button data-k="ratio" data-v="1:1" aria-pressed="true">1:1</button>
-            <button data-k="ratio" data-v="4:5" aria-pressed="false">4:5</button>
-            <button data-k="ratio" data-v="3:4" aria-pressed="false">3:4</button>
-            <button data-k="ratio" data-v="9:16" aria-pressed="false">9:16</button>
-            <button data-k="ratio" data-v="16:9" aria-pressed="false">16:9</button>
-            <button data-k="ratio" data-v="a4" aria-pressed="false">A4 인쇄</button>
-            <button data-k="ratio" data-v="custom" aria-pressed="false">직접</button>
-          </div>
-          <div class="dims" id="customDims" hidden>
-            <input id="cwInput" type="number" min="400" max="3000" step="10" value="1440" aria-label="가로 픽셀">
-            <span>×</span>
-            <input id="chInput" type="number" min="400" max="3000" step="10" value="1440" aria-label="세로 픽셀">
-            <span>px</span>
-          </div>
-        </div>
-        <div class="row">
-          <div class="lbl"><span>저장 형식</span><b id="outInfo">JPG · 화질 92</b></div>
-          <div class="seg" id="segOut">
-            <button data-k="outType" data-v="jpeg" aria-pressed="true">JPG 고화질 (기본)</button>
-            <button data-k="outType" data-v="png" aria-pressed="false">PNG 무손실</button>
-          </div>
-          <div id="qWrap">
-            <div class="lbl" style="margin-top:8px"><span>JPG 화질 (0.92 이상)</span><b id="qVal">92</b></div>
-            <input id="qRange" type="range" min="92" max="100" step="1" value="92" aria-label="JPG 화질">
-          </div>
-          <span class="dynhint">기본 JPG(화질 92) — 학부모가 확대해도 글씨가 선명하고 PNG보다 용량이 작아요. 긴 변 2000px · 인쇄는 '인쇄용 A4' 또는 A4 비율(1414×2000)을 쓰세요</span>
-        </div>
-        <div class="row">
-          <div class="lbl"><span>아래 문구</span><b id="capVal">켜짐</b></div>
-          <div class="seg" id="segCap" style="margin-bottom:8px">
-            <button data-k="caption" data-v="1" aria-pressed="true">켜기</button>
-            <button data-k="caption" data-v="0" aria-pressed="false">끄기</button>
-          </div>
-          <div class="seg" id="segFont" style="margin-bottom:8px">
-            <button data-k="font" data-v="sans" aria-pressed="true">고딕</button>
-            <button data-k="font" data-v="pen" aria-pressed="false">손글씨</button>
-            <button data-k="font" data-v="serif" aria-pressed="false">명조</button>
-          </div>
-          <input id="capText" type="text" placeholder="예: 2026 여름 여행 · 제주" maxlength="28" aria-label="아래 문구">
-        </div>
-      </section>
-
-      <!-- 사진(모바일 관리 탭) -->
-      <section class="group" data-group="photo">
-        <div id="photoMgrSlot" class="mgr-slot"></div>
-
-        <!-- 사진 정리: 중복·흐림·불량을 추천 제외하고 언제든 복구 -->
-        <section class="cleanup" id="cleanupBox" aria-label="사진 정리">
-          <div class="cl-head"><b>🧹 사진 정리</b><span id="anState">사진을 넣으면 중복·흐림을 자동으로 살펴봅니다</span></div>
-          <div class="cl-sum" id="cleanSummary">원본 0장 / 완전 중복 0장 / 유사 후보 0장 / 흐림 후보 0장 / 현재 사용 0장 / 예상 결과물 0장</div>
-          <div class="cl-bar" id="anBar" hidden><i id="anBarFill"></i></div>
-          <div class="cl-actions">
-            <button class="cl-primary" id="clReview">추천 사진 검토</button>
-            <button id="clApply" disabled>추천 제외 적용</button>
-            <button id="clRestore">전체 복구</button>
-            <button id="clReapply">추천 다시 적용</button>
-            <button id="clSort">촬영시간순 정렬</button>
-            <button id="anCancel" hidden>분석 멈추기</button>
-            <button id="retryFailedFiles" hidden>실패 파일 다시 처리</button>
-            <button id="retryFailed" hidden>실패 판 다시 저장</button>
-          </div>
-          <div class="cl-verify" id="verifyLine"></div>
-        </section>
-        <!-- 모바일에서는 사진 관리 바(photobar)가 이 자리로 옮겨진다 -->
-        <div class="row" id="adjRow">
-          <div class="lbl"><span>사진 위치·확대</span><b id="adjInfo">판에서 사진을 눌러 고르세요</b></div>
-          <div class="adjgrid">
-            <label>확대<input id="adjZoom" type="range" min="1" max="3" step="0.05" value="1" aria-label="확대 1~3배"></label>
-            <label>좌우<input id="adjX" type="range" min="-100" max="100" step="1" value="0" aria-label="좌우 위치"></label>
-            <label>상하<input id="adjY" type="range" min="-100" max="100" step="1" value="0" aria-label="상하 위치"></label>
-          </div>
-          <div class="adjbtns">
-            <button class="dynbtn" id="adjReset">↺ 자동 맞춤으로 되돌리기</button>
-          </div>
-          <span class="dynhint">결과 판에서 사진을 끌어 위치를 옮기고, 두 손가락(핀치)이나 위 슬라이더로 1~3배 확대합니다. 값은 사진마다 저장됩니다.</span>
-        </div>
-        <div class="row">
-          <div class="lbl"><span>인물 중심 자동 크롭</span><b id="faceState">켜짐</b></div>
-          <div class="seg" id="segFace">
-            <button data-k="faceCrop" data-v="1" aria-pressed="true">켜기</button>
-            <button data-k="faceCrop" data-v="0" aria-pressed="false">끄기</button>
-          </div>
-          <span class="dynhint" id="faceStatus">사진을 넣으면 얼굴을 찾아 그 중심으로 자동 크롭합니다</span>
-        </div>
-        <div class="row">
-          <div class="lbl"><span>이 판 사진</span><b id="gPhotoInfo">—</b></div>
-          <div class="plist" id="plist"></div>
-          <button class="clear-btn" id="clearAll" type="button">🗑 사진 전체 삭제 (작업 끝났으면 누르세요)</button>
-        </div>
-        <div class="privacy-box" id="privacyBox">
-          <b>🔒 개인정보 보호 — 사진은 내 기기에서만</b>
-          <ul>
-            <li>사진 원본·썸네일·얼굴·위치 정보는 어디에도 전송되지 않습니다. 결과물 이미지에는 원본 GPS·EXIF 메타데이터가 들어가지 않습니다.</li>
-            <li>자동 저장되는 범위: <b>설정값만</b>(localStorage). 사진은 자동 저장(IndexedDB 없음)하지 않으며, 이 탭을 닫으면 메모리에서 사라집니다.</li>
-            <li>공용 PC에서는 작업 후 위 <b>사진 전체 삭제</b> 버튼을 눌러 주세요.</li>
-          </ul>
-        </div>
-        <div class="row swaprow">
-          <div class="lbl"><span>자리 맞바꾸기</span><b id="swapInfo">꺼짐</b></div>
-          <button class="dynbtn" id="swapBtn2">🔁 교체 모드 켜기</button>
-          <span class="dynhint">켜 두고 사진 두 장을 차례로 누르면 그 두 칸의 자리만 바뀝니다. PC에서는 드래그해 겹쳐 놓아도 같습니다.</span>
-        </div>
-      </section>
-
-      <!-- 광고 자리 -->
-      <section class="ad-slot" id="adSlotBottom" aria-label="광고 영역">
-        <!-- ══════════════════════════════════════════════════════════════════
-             광고 코드를 붙이는 자리 (설정 패널 맨 아래, 편집 화면과 버튼을 가리지 않음)
-             ─ Google AdSense : .ad-box 안에 <ins class="adsbygoogle" ...></ins> 와
-               <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> 를 붙여넣기
-             ─ Kakao AdFit   : .ad-box 안에 <ins class="kakao_ad_area" ...></ins> 와
-               <script src="//t1.daumcdn.net/kas/static/ba.min.js" async></script> 를 붙여넣기
-             광고 코드를 붙인 뒤 이 section 의 class 를 "ad-slot is-filled" 로 바꾸면 자리가 나타납니다.
-             ══════════════════════════════════════════════════════════════════ -->
-        <div class="ad-box" id="adBottom">
-        </div>
-      </section>
-
-      <div class="note">사진은 이 기기 안에서만 처리되고 어디로도 전송되지 않아요</div>
-      <div class="footlinks">
-        <a href="guide.html">활용 가이드</a><span>·</span>
-        <a href="guide/">장수별 가이드</a><span>·</span>
-        <a href="guide/photo-merge.html">사진 합치기</a><span>·</span>
-        <a href="guide/photo-3.html">3장</a><span>·</span>
-        <a href="guide/photo-4.html">4장</a><span>·</span>
-        <a href="guide/photo-6-9.html">6·9장</a><span>·</span>
-        <a href="guide/taekwondo.html">도장 사진</a><span>·</span>
-        <a href="guide/print.html">인쇄용</a><span>·</span>
-        <a href="about.html">소개</a><span>·</span>
-        <a href="terms.html">이용약관</a><span>·</span>
-        <a href="privacy.html">개인정보처리방침</a><span>·</span>
-        <a href="https://github.com/KURING-A/auto-collage" rel="noopener">소스</a><span>·</span>
-        <a href="https://github.com/KURING-A/auto-collage/issues" rel="noopener">문의</a>
-      </div>
-      <div class="bizinfo">
-        <span>자동 콜라주 · 무료로 운영하는 개인 프로젝트 · 사진은 기기 안에서만 처리</span>
-        <!-- 상호·사업자등록번호·주소·연락처: 광고·유료 기능을 붙일 때 이 자리에 기재 -->
-        <span>문의는 위 GitHub 이슈로 받습니다</span>
-      </div>
-    </div>
-  </aside>
 </main>
 
-<label class="picker" hidden aria-hidden="true"><input id="file" type="file" accept="image/*" multiple></label>
-
-<div class="dropmask" id="dropmask"><b>여기에 놓으면 사진이 들어갑니다</b></div>
-
-<div class="busy" id="busy" role="dialog" aria-modal="true" aria-live="polite">
-  <div class="bcard">
-    <p id="busyText">만드는 중…</p>
-    <div class="bar"><i id="bar"></i></div>
-    <div class="pct" id="busyPct">0%</div>
-    <button class="stop" id="stopBtn">멈추기</button>
+<!-- ══ 사진 관리 시트 ══ -->
+<div class="sheet wide" id="photoSheet" hidden role="dialog" aria-label="사진 관리">
+  <div class="sheet-head"><b>사진 관리</b><button type="button" id="photoSheetClose">닫기 ✕</button></div>
+  <div class="photobar" id="photobar">
+    <div class="pbhead">
+      <span>사진을 누른 뒤 ◀ ▶ · ↻ · ✕</span>
+      <button class="chip" id="stripToggle" type="button" hidden>전체 보기</button>
+      <button class="chip" id="swapBtn" type="button" aria-pressed="false" title="켜 두고 사진 두 장을 차례로 누르면 두 칸의 자리만 맞바뀝니다">🔁 교체 모드</button>
+      <button class="chip" id="undoBtn" type="button" hidden title="방금 바꾼 사진을 한 번에 되돌립니다">↩ 되돌리기</button>
+      <div class="ptacts">
+        <button data-act="left" title="앞으로 이동" aria-label="앞으로 이동">◀</button>
+        <button data-act="right" title="뒤로 이동" aria-label="뒤로 이동">▶</button>
+        <button data-act="rot" title="90도 회전" aria-label="90도 회전">↻</button>
+        <button data-act="del" class="del" title="이 사진 빼기" aria-label="이 사진 빼기">✕</button>
+      </div>
+    </div>
+    <div class="strip" id="strip"></div>
+    <div class="ptname" id="ptname">사진을 누르면 고르기 · 끌어서 자리 맞바꾸기</div>
+  </div>
+  <div class="row" id="adjRow">
+    <div class="lbl"><span>사진 위치·확대</span><b id="adjInfo">판에서 사진을 눌러 고르세요</b></div>
+    <div class="adjgrid">
+      <label>확대<input id="adjZoom" type="range" min="1" max="3" step="0.05" value="1" aria-label="확대 1~3배"></label>
+      <label>좌우<input id="adjX" type="range" min="-100" max="100" step="1" value="0" aria-label="좌우 위치"></label>
+      <label>상하<input id="adjY" type="range" min="-100" max="100" step="1" value="0" aria-label="상하 위치"></label>
+    </div>
+    <div class="adjbtns"><button class="dynbtn" id="adjReset" type="button">↺ 자동 맞춤으로 되돌리기</button></div>
+  </div>
+  <div class="row">
+    <div class="lbl"><span>인물 중심 자동 크롭</span><b id="faceState">켜짐</b></div>
+    <div class="seg" id="segFace">
+      <button data-k="faceCrop" data-v="1" aria-pressed="true">켜기</button>
+      <button data-k="faceCrop" data-v="0" aria-pressed="false">끄기</button>
+    </div>
+    <span class="dynhint" id="faceStatus">사진을 넣으면 얼굴을 찾아 그 중심으로 자동 크롭합니다</span>
+  </div>
+  <div class="row">
+    <div class="lbl"><span>이 판 사진</span><b id="gPhotoInfo">—</b></div>
+    <div class="plist" id="plist"></div>
+  </div>
+  <div class="row swaprow">
+    <div class="lbl"><span>자리 맞바꾸기</span><b id="swapInfo">꺼짐</b></div>
+    <button class="dynbtn" id="swapBtn2" type="button">🔁 교체 모드 켜기</button>
+  </div>
+  <div class="mgr-slot" id="photoMgrSlot"></div>
+  <button class="clear-btn" id="clearAll" type="button">🗑 사진 전체 삭제 (작업 끝났으면 누르세요)</button>
+  <div class="privacy-box" id="privacyBox">
+    <b>🔒 사진은 내 기기에서만</b>
+    <ul>
+      <li>사진 원본·얼굴·위치 정보는 어디에도 전송되지 않습니다. 결과물 이미지에는 원본 GPS·EXIF 메타데이터가 들어가지 않습니다.</li>
+      <li>자동 저장되는 범위: <b>설정값만</b>(localStorage). 사진은 저장하지 않으며, 이 탭을 닫으면 메모리에서 사라집니다.</li>
+      <li>공용 PC에서는 작업 후 <b>사진 전체 삭제</b>를 눌러 주세요.</li>
+    </ul>
   </div>
 </div>
-<div class="sheet" id="cleanSheet" hidden role="dialog" aria-label="사진 정리 검토">
+
+<!-- ══ 고급 설정 시트 (기본 화면에는 보이지 않음) ══ -->
+<div class="sheet wide" id="advSheet" hidden role="dialog" aria-label="고급 설정">
+  <div class="sheet-head"><b>고급 설정</b><button type="button" id="advSheetClose">닫기 ✕</button></div>
+  <details class="adv" id="advDetails" open>
+    <summary><span>틀 · 배경 <b>기본값 그대로 써도 좋아요</b></span></summary>
+    <div class="advbody">
+      <div class="row">
+        <div class="lbl"><span>다이나믹 배치</span><b id="dynName">판마다 틀 바뀜</b></div>
+        <div class="dynbar">
+          <button class="switch dynSw" id="dynToggle" role="switch" aria-checked="true" aria-label="다이나믹 배치 켜기/끄기"><i></i><em>켜짐</em></button>
+          <button class="dynbtn js-shuffle" id="dynShuffle" type="button">🎲 배치 다시 섞기</button>
+        </div>
+        <span class="dynhint" id="dynHint">판마다 틀·칸 비율·여백이 조금씩 달라집니다</span>
+      </div>
+      <div class="row">
+        <div class="lbl"><span>틀 고르기</span><b id="layDesc">자동 (판마다 섞임)</b></div>
+        <div class="seg" id="segLay">
+          <button data-k="lay" data-v="auto" aria-pressed="true">자동</button>
+          <button data-k="lay" data-v="grid" aria-pressed="false">격자</button>
+          <button data-k="lay" data-v="magazine" aria-pressed="false">매거진</button>
+          <button data-k="lay" data-v="hero" aria-pressed="false">히어로</button>
+          <button data-k="lay" data-v="free" aria-pressed="false">자유</button>
+          <button data-k="lay" data-v="mixed" aria-pressed="false">혼합</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lbl"><span>사진 프레임</span><b id="frameName">둥근 액자</b></div>
+        <div class="seg" id="segStyle">
+          <button data-k="style" data-v="sharp" aria-pressed="false">인쇄</button>
+          <button data-k="style" data-v="round" aria-pressed="true">둥근 액자</button>
+          <button data-k="style" data-v="polaroid" aria-pressed="false">폴라로이드</button>
+          <button data-k="style" data-v="film" aria-pressed="false">필름</button>
+          <button data-k="style" data-v="circle" aria-pressed="false">동그라미</button>
+          <button data-k="style" data-v="stamp" aria-pressed="false">우표</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lbl"><span>배경</span><b id="bgName">모눈노트</b></div>
+        <div class="bgs" id="bgGrid">
+          <button class="bgbtn" data-k="bg" data-v="grid" aria-pressed="true"><span class="bgdot" style="background:linear-gradient(90deg,rgba(140,125,105,.18) 1px,transparent 1px),linear-gradient(rgba(140,125,105,.18) 1px,transparent 1px),#fbf8f2;background-size:8px 8px"></span>모눈</button>
+          <button class="bgbtn" data-k="bg" data-v="dot" aria-pressed="false"><span class="bgdot" style="background:radial-gradient(#37c5a4 1.6px,transparent 1.6px),#f4fbf9;background-size:9px 9px"></span>도트</button>
+          <button class="bgbtn" data-k="bg" data-v="white" aria-pressed="false"><span class="bgdot" style="background:#ffffff"></span>흰색</button>
+          <button class="bgbtn" data-k="bg" data-v="cream" aria-pressed="false"><span class="bgdot" style="background:#f3eadc"></span>크림</button>
+          <button class="bgbtn" data-k="bg" data-v="sky" aria-pressed="false"><span class="bgdot" style="background:linear-gradient(135deg,#cce7ff,#d7f7ee)"></span>하늘</button>
+          <button class="bgbtn" data-k="bg" data-v="pink" aria-pressed="false"><span class="bgdot" style="background:#f7e1e6"></span>핑크</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lbl"><span>스티커 장식</span><b id="decoName">은은하게</b></div>
+        <div class="seg" id="segDeco">
+          <button data-k="deco" data-v="soft" aria-pressed="true">은은하게</button>
+          <button data-k="deco" data-v="none" aria-pressed="false">없음</button>
+        </div>
+      </div>
+    </div>
+  </details>
+  <details class="adv">
+    <summary><span>판 크기 · 저장 형식</span></summary>
+    <div class="advbody">
+      <div class="row">
+        <div class="lbl"><span>판 비율</span><b id="dimInfo" class="js-diminfo">2000 × 2000 px</b></div>
+        <div class="seg" id="segRatio">
+          <button data-k="ratio" data-v="1:1" aria-pressed="true">1:1</button>
+          <button data-k="ratio" data-v="4:5" aria-pressed="false">4:5</button>
+          <button data-k="ratio" data-v="3:4" aria-pressed="false">3:4</button>
+          <button data-k="ratio" data-v="9:16" aria-pressed="false">9:16</button>
+          <button data-k="ratio" data-v="16:9" aria-pressed="false">16:9</button>
+          <button data-k="ratio" data-v="a4" aria-pressed="false">A4</button>
+          <button data-k="ratio" data-v="custom" aria-pressed="false">직접</button>
+        </div>
+        <div class="dims" id="customDims" hidden>
+          <input id="cwInput" type="number" min="400" max="3000" step="10" value="1440" aria-label="가로 픽셀">
+          <span>×</span>
+          <input id="chInput" type="number" min="400" max="3000" step="10" value="1440" aria-label="세로 픽셀">
+          <span>px</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lbl"><span>한 판에 몇 장</span><b id="perInfo" class="js-perinfo">4장씩</b></div>
+        <div class="seg" id="segPer">
+          <button data-k="per" data-v="1" aria-pressed="false">1</button>
+          <button data-k="per" data-v="2" aria-pressed="false">2</button>
+          <button data-k="per" data-v="3" aria-pressed="false">3</button>
+          <button data-k="per" data-v="4" aria-pressed="true">4</button>
+          <button data-k="per" data-v="5" aria-pressed="false">5</button>
+          <button data-k="per" data-v="6" aria-pressed="false">6</button>
+          <button data-k="per" data-v="9" aria-pressed="false">9</button>
+          <button data-k="per" data-v="12" aria-pressed="false">12</button>
+        </div>
+      </div>
+      <div class="row smartrow">
+        <div class="lbl"><span>스마트 장수</span><b id="smartName">마지막 판 1장 방지</b></div>
+        <div class="dynbar">
+          <button class="switch" id="smartToggle" role="switch" aria-checked="true" aria-label="스마트 장수 재분배 켜기/끄기"><i></i><em>켜짐</em></button>
+          <span class="dynhint" id="smartHint">21장 → 4·4·4·4·5처럼 고르게 나눕니다</span>
+        </div>
+      </div>
+      <div class="row duo">
+        <div class="half">
+          <div class="lbl"><span>사진 기울기</span><b id="tiltVal">50%</b></div>
+          <input id="tilt" type="range" min="0" max="100" step="5" value="50" aria-label="기울기">
+        </div>
+        <div class="half">
+          <div class="lbl"><span>여백</span><b id="gapVal">자동</b></div>
+          <div class="seg" id="segGapAuto">
+            <button data-k="autoGap" data-v="1" aria-pressed="true">자동</button>
+            <button data-k="autoGap" data-v="0" aria-pressed="false">직접</button>
+          </div>
+          <input id="gap" type="range" min="0" max="30" step="1" value="10" class="rng" aria-label="여백 직접 조절">
+        </div>
+      </div>
+      <div class="row">
+        <div class="lbl"><span>저장 형식</span><b id="outInfo">JPG · 화질 92</b></div>
+        <div class="seg" id="segOut">
+          <button data-k="outType" data-v="jpeg" aria-pressed="true">JPG 고화질 (기본)</button>
+          <button data-k="outType" data-v="png" aria-pressed="false">PNG 무손실</button>
+        </div>
+        <div id="qWrap">
+          <div class="lbl" style="margin-top:8px"><span>JPG 화질 (0.92 이상)</span><b id="qVal">92</b></div>
+          <input id="qRange" type="range" min="92" max="100" step="1" value="92" aria-label="JPG 화질">
+        </div>
+      </div>
+      <div class="row">
+        <div class="lbl"><span>아래 문구</span><b id="capVal">켜짐</b></div>
+        <div class="seg" id="segCap" style="margin-bottom:8px">
+          <button data-k="caption" data-v="1" aria-pressed="true">켜기</button>
+          <button data-k="caption" data-v="0" aria-pressed="false">끄기</button>
+        </div>
+        <div class="seg" id="segFont" style="margin-bottom:8px">
+          <button data-k="font" data-v="sans" aria-pressed="true">고딕</button>
+          <button data-k="font" data-v="pen" aria-pressed="false">손글씨</button>
+          <button data-k="font" data-v="serif" aria-pressed="false">명조</button>
+        </div>
+        <input id="capText" type="text" placeholder="예: 2026 여름 여행 · 제주" maxlength="28" aria-label="아래 문구">
+      </div>
+    </div>
+  </details>
+</div>
+
+<!-- ══ 사진 정리 검토 시트 ══ -->
+<div class="sheet wide" id="cleanSheet" hidden role="dialog" aria-label="사진 정리 검토">
   <div class="sheet-head">
     <b id="cleanTitle">사진 정리 검토</b>
-    <button id="cleanClose">닫기 ✕</button>
+    <button type="button" id="cleanClose">닫기 ✕</button>
   </div>
   <span class="sheet-hint" id="cleanHint">추천 제외된 사진입니다. 복구를 누르면 원본 그대로 다시 사용합니다.</span>
+  <section class="cleanup" id="cleanupBox" aria-label="사진 정리">
+    <div class="cl-head"><b>🧹 사진 정리</b><span id="anState">사진을 넣으면 중복·흐림을 자동으로 살펴봅니다</span></div>
+    <div class="cl-sum" id="cleanSummary">원본 0장 / 완전 중복 0장 / 유사 후보 0장 / 흐림 후보 0장 / 현재 사용 0장 / 예상 결과물 0장</div>
+    <div class="cl-bar" id="anBar" hidden><i id="anBarFill"></i></div>
+    <div class="cl-actions">
+      <button class="cl-primary" id="clReview" type="button">추천 사진 검토</button>
+      <button id="clApply" type="button" disabled>추천 제외 적용</button>
+      <button id="clRestore" type="button">전체 복구</button>
+      <button id="clReapply" type="button">추천 다시 적용</button>
+      <button id="clSort" type="button">촬영시간순 정렬</button>
+      <button id="anCancel" type="button" hidden>분석 멈추기</button>
+      <button id="retryFailedFiles" type="button" hidden>실패 파일 다시 처리</button>
+      <button id="retryFailed" type="button" hidden>실패 판 다시 저장</button>
+    </div>
+    <div class="cl-verify" id="verifyLine"></div>
+  </section>
   <div class="cl-list" id="cleanList"></div>
   <div class="sheet-foot">
-    <button class="dynbtn primary-soft" id="cleanRestoreAll">제외 모두 복구</button>
+    <button class="dynbtn primary-soft" id="cleanRestoreAll" type="button">제외 모두 복구</button>
   </div>
 </div>
+
+<!-- ══ 칸 바꾸기 시트 ══ -->
 <div class="sheet" id="repSheet" hidden role="dialog" aria-label="사진 바꾸기">
   <div class="sheet-head">
     <b id="repTitle">이 칸 바꾸기</b>
@@ -1166,6 +1115,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
 </div>
 <input id="fileOne" type="file" accept="image/*" hidden>
 
+<!-- ══ 저장·공유 시트 ══ -->
 <div class="sheet" id="saveSheet" hidden role="dialog" aria-label="저장·공유 방식">
   <div class="sheet-head">
     <b id="saveSheetTitle">어떻게 내보낼까요?</b>
@@ -1204,8 +1154,22 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<label class="picker" hidden aria-hidden="true"><input id="file" type="file" accept="image/*" multiple></label>
 
+<div class="dropmask" id="dropmask"><b>여기에 놓으면 사진이 들어갑니다</b></div>
+
+<div class="busy" id="busy" role="dialog" aria-modal="true" aria-live="polite">
+  <div class="bcard">
+    <p id="busyText">만드는 중…</p>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="pct" id="busyPct">0%</div>
+    <button class="stop" id="stopBtn">멈추기</button>
+  </div>
+</div>
+
+<div id="mosBox" hidden></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
   'use strict';
@@ -2528,7 +2492,9 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(!iw || !ih) return;
     const c = clampCrop(item, iw, ih, w, h);
     const dw = iw * c.sc, dh = ih * c.sc;
-    x2.drawImage(bmp, x + w / 2 - c.ox * dw, y + h / 2 - c.oy * dh, dw, dh);
+    const left = x + w / 2 - c.ox * dw, top = y + h / 2 - c.oy * dh;
+    x2.drawImage(bmp, left, top, dw, dh);
+    if(typeof mosPaint === 'function') mosPaint(x2, item, bmp, left, top, dw, dh);
   }
   function drawInFrame(x2, item, bmp, x, y, w, h, radius){
     x2.save(); rr(x2, x, y, w, h, radius); x2.clip();
@@ -2825,6 +2791,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(c.height !== th) c.height = th;
     const x2 = c.getContext('2d');
     LITE = !!o.lite;
+    mosFrameBegin(o, k);
     if(o.live || o.peek){
       /* 배경 + 종이 그레인은 캐시한 판을 통째로 붙인다 */
       x2.setTransform(1, 0, 0, 1, 0, 0);
@@ -3917,6 +3884,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       const v=buildVerification();
       r.verify.innerHTML = '저장 전 ID 검증 8종: 입력 <b>'+v.input+'</b> · 유효 <b>'+v.valid+'</b> · 손상 <b>'+v.damaged+'</b> · 사용자 제외 <b>'+v.userExcluded+'</b> · 자동 제외 <b>'+v.autoExcluded+'</b> · 실제 배치 <b>'+v.placed+'</b> · 중복 배치 <b>'+v.dupPlaced+'</b> · 미배치 <b>'+v.missing+'</b> — 선택·배치된 사진 내부 ID 기준 <b>배치 누락 '+v.missing+'</b> (인물별 누락 검증은 별개)' + (v.ok ? '' : ' ⚠ 검증 불일치');
     }
+    try{ paintSummaryLine(); }catch(e){}
   }
   let cleanupTimer=0;
   function scheduleCleanupRefresh(){
@@ -3932,7 +3900,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   function finishAnalysis(){
     if(analysis._finishedFlag) return; analysis._finishedFlag=true;
     if(!orderLocked) sortActiveByTaken(false);
-    for(const p of photos) if(p.ok===true && cfg.faceCrop && !p.faceChecked && !faceQueue.includes(p)) faceQueue.push(p);
+    for(const p of photos) if(p.ok===true && (cfg.faceCrop || cfg.faceMosaic) && !p.faceChecked && !faceQueue.includes(p)) faceQueue.push(p);
     if(faceQueue.length) pumpFace();
     analysis.total=0; analysis.done=0; analysis.pending=0;
     renderStrip(); renderPlist(); requestRender(); renderCleanup();
@@ -4213,7 +4181,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       (found ? ' · 인물 중심 자동 크롭' : ' · 얼굴이 없어 가운데 크롭');
   }
   async function pumpFace(){
-    if(!cfg.faceCrop) return;
+    if(!cfg.faceCrop && !cfg.faceMosaic) return;
     if(faceState.running) return;
     faceState.running = true;
     paintFaceStatus();
@@ -4286,6 +4254,9 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     }catch(e){ /* 얼굴 검출이 실패해도 사진은 반드시 그대로 그려진다 */ }
     faceState.running = false;
     paintFaceStatus();
+    if(typeof paintMosaicUI === 'function') paintMosaicUI();
+    if(typeof paintSummaryLine === 'function') paintSummaryLine();
+    if(photos.length) scheduleRender();
     if(photos.length && curPageInfo && !curPageInfo.done) {}
   }
   function autoFitPhoto(p){
@@ -4568,6 +4539,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   let dragState = null, pinchState = null;
   cv.addEventListener('pointerdown', e => {
     if(!photos.length || !curPageInfo) return;
+    if(mosMode){ mosPointerDown(e); return; }
     try{ cv.setPointerCapture(e.pointerId); }catch(_){}
     const pt = cvPoint(e);
     activePts.set(e.pointerId, {x: e.clientX, y: e.clientY, pt});
@@ -4593,6 +4565,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     e.preventDefault();
   });
   cv.addEventListener('pointermove', e => {
+    if(mosMode){ mosPointerMove(e); return; }
     if(!activePts.has(e.pointerId)) return;
     const rec = activePts.get(e.pointerId);
     rec.x = e.clientX; rec.y = e.clientY;
@@ -4620,6 +4593,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     }
   });
   function endCanvasPointer(e){
+    if(mosMode){ mosPointerUp(e); return; }
     if(!activePts.has(e.pointerId)) return;
     activePts.delete(e.pointerId);
     if(activePts.size < 2) pinchState = null;
@@ -4671,7 +4645,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         if(!b) throw new Error('open');
         p.ok = true;
         if(b.width){ p._iw = b.width; p._ih = b.height; }
-        if(cfg.faceCrop && !p.faceChecked) faceQueue.push(p);
+        if((cfg.faceCrop || cfg.faceMosaic) && !p.faceChecked) faceQueue.push(p);
       }catch(e){ p.ok = false; p.err = 'open'; bad.push(p.name || '사진'); }
     }
     if(bad.length){
@@ -4720,7 +4694,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       onControl(b.dataset.k, b.dataset.v);
     });
   });
-  $('#bgGrid').addEventListener('click', e => {
+  const _bgGridEl = document.getElementById('bgGrid');
+  if(_bgGridEl) _bgGridEl.addEventListener('click', e => {
     const b = e.target.closest('.bgbtn[data-k]'); if(!b) return;
     onControl(b.dataset.k, b.dataset.v);
   });
@@ -4766,8 +4741,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   /* 탭 */
   function setTab(t){
     tab = t;
-    document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
-    document.querySelectorAll('#panels .group').forEach(g => g.classList.toggle('on', g.dataset.group === t));
+    if(t === 'photo'){ closeReplaceSheet(); openSheet('photoSheet'); renderStrip(); renderPlist(); paintAdjust(); }
+    else if(t === 'text') openSheet('advSheet');
   }
   /* 모바일: 탭을 누르면 새 탭 내용이 고정 스테이지 바로 아래부터 보이게 스크롤을 맞춘다 */
   function scrollToTabsTop(){
@@ -4779,7 +4754,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     const y = nat - (hdr.getBoundingClientRect().height + sc.getBoundingClientRect().height);
     if(Math.abs(window.scrollY - Math.max(0, y)) > 4) window.scrollTo(0, Math.max(0, y));
   }
-  $('#tabs').addEventListener('click', e => {
+  const _tabsEl = document.getElementById('tabs');
+  if(_tabsEl) _tabsEl.addEventListener('click', e => {
     const b = e.target.closest('button[data-tab]'); if(!b) return;
     setTab(b.dataset.tab);
     scrollToTabsTop();
@@ -5302,14 +5278,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   const photoMgrSlot = document.getElementById('photoMgrSlot');
   const workEl = document.querySelector('.work');
   const actionsEl = document.querySelector('.actions');
-  function layoutPhotoBar(){
-    if(!photobarEl || !photoMgrSlot) return;
-    if(mqMobile.matches){
-      if(photobarEl.parentElement !== photoMgrSlot) photoMgrSlot.appendChild(photobarEl);
-    } else if(photobarEl.parentElement !== workEl){
-      workEl.insertBefore(photobarEl, actionsEl);
-    }
-  }
+  function layoutPhotoBar(){ /* 단순 UI: 사진 관리는 시트 안에 고정 */ }
   layoutPhotoBar();
   if(mqMobile.addEventListener) mqMobile.addEventListener('change', layoutPhotoBar);
   else window.addEventListener('resize', layoutPhotoBar);
@@ -5331,8 +5300,333 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(r.sheet) r.sheet.addEventListener('click', e=>{ if(e.target===r.sheet) closeCleanSheet(); });
     if(r.retry) r.retry.addEventListener('click',()=>{ if(lastSaveFailures.length) retryFailedSaves(); });
   })();
+  /* ══════════════════════════════════════════════════════════════════════
+     심플 UI + 모자이크 (2026-12-16)
+     · 모자이크는 로컬 캔버스에서만 계산합니다 (외부 전송 0)
+     · 얼굴 자동(face-api TinyFaceDetector, vendor/ 자체 호스팅) / 얼굴별 켜고 끄기 /
+       손으로 끌어 영역 가리기 — 미리보기와 저장 JPG/PNG·ZIP 에 똑같이 구워집니다
+     ══════════════════════════════════════════════════════════════════════ */
+  var mosMode = false;                 /* 직접 모자이크 모드(화면 조작) */
+  var MOS_UI = false, MOS_K = 1;       /* 이번 프레임이 화면용인지 · 배율 */
+  var mosHits = [], mosGeom = null;    /* 탭 판정용 화면 좌표 · 사진칸 역변환 행렬 */
+  var mosBmpSeq = 0, MOS_CACHE = new Map();
+  var MOS_FACE_PAD = 0.22;             /* 얼굴 상자 여유(눈·턱까지 덮도록) */
+  var MOS_BLOCKS = 12;                 /* 얼굴 폭을 12칸 픽셀로 나눔 */
+
+  function mosBmpKey(bmp){
+    if(!bmp) return 'x';
+    try{ if(!bmp._mosId) bmp._mosId = 'm' + (++mosBmpSeq); return bmp._mosId; }catch(e){ return 'x'; }
+  }
+  function mosFaceOn(item, i){
+    if(!item) return false;
+    if(item.faceMask && item.faceMask[i] !== undefined) return !!item.faceMask[i];
+    return !!cfg.faceMosaic;
+  }
+  function mosFaceBox(f){
+    const padX = (f.w || 0) * MOS_FACE_PAD, padY = (f.h || 0) * MOS_FACE_PAD;
+    const x0 = Math.max(0, f.x - padX), y0 = Math.max(0, f.y - padY);
+    const x1 = Math.min(1, f.x + f.w + padX), y1 = Math.min(1, f.y + f.h + padY);
+    return {x: x0, y: y0, w: Math.max(0.012, x1 - x0), h: Math.max(0.012, y1 - y0)};
+  }
+  function mosClipRect(r){
+    if(!r) return null;
+    const x0 = Math.max(0, r.x), y0 = Math.max(0, r.y);
+    const x1 = Math.min(1, r.x + r.w), y1 = Math.min(1, r.y + r.h);
+    if(x1 - x0 < 0.015 || y1 - y0 < 0.015) return null;
+    return {x: x0, y: y0, w: x1 - x0, h: y1 - y0};
+  }
+  function mosaicCount(){
+    let n = 0;
+    for(const p of photos){
+      if(p.faces) for(let i = 0; i < p.faces.length; i++) if(mosFaceOn(p, i)) n++;
+      if(p.rects) n += p.rects.length;
+    }
+    return n;
+  }
+  function mosHasMask(item){
+    if(!item) return false;
+    if(item.rects && item.rects.length) return true;
+    if(item.faces && item.faces.length) for(let i = 0; i < item.faces.length; i++) if(mosFaceOn(item, i)) return true;
+    return false;
+  }
+  /* 픽셀 모자이크 한 칸 — 원본에서 작게 줄인 판을 만들어 캐시하고, 확대해 붙인다 */
+  function mosTile(bmp, sx, sy, sw, sh){
+    const bh = Math.max(2, MOS_BLOCKS);
+    const bw = Math.max(2, Math.round(MOS_BLOCKS));
+    const key = mosBmpKey(bmp) + '|' + Math.round(sx) + ',' + Math.round(sy) + ',' + Math.round(sw) + ',' + Math.round(sh) + '|' + bw + 'x' + bh;
+    let t = MOS_CACHE.get(key);
+    if(t) return t;
+    t = document.createElement('canvas');
+    t.width = bw; t.height = bh;
+    const g = t.getContext('2d');
+    g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = 'high';
+    try{ g.drawImage(bmp, sx, sy, sw, sh, 0, 0, bw, bh); }catch(e){ return null; }
+    MOS_CACHE.set(key, t);
+    if(MOS_CACHE.size > 320){ try{ MOS_CACHE.delete(MOS_CACHE.keys().next().value); }catch(e){} }
+    return t;
+  }
+  function mosDrawBox(x2, bmp, box, left, top, dw, dh){
+    const iw = bmp.width, ih = bmp.height;
+    const sx = box.x * iw, sy = box.y * ih, sw = box.w * iw, sh = box.h * ih;
+    if(sw < 3 || sh < 3) return;
+    const t = mosTile(bmp, sx, sy, sw, sh);
+    if(!t) return;
+    x2.save();
+    x2.imageSmoothingEnabled = false;
+    x2.drawImage(t, left + box.x * dw, top + box.y * dh, box.w * dw, box.h * dh);
+    x2.restore();
+  }
+  /* 사진을 그린 그 자리(자르기·확대·회전·프레임 클립 안)에서 모자이크를 덧그린다 */
+  function mosPaint(x2, item, bmp, left, top, dw, dh){
+    if(!item || !bmp || !bmp.width) return;
+    const m = x2.getTransform();
+    const gi = MOS_UI ? photos.indexOf(item) : -1;
+    if(gi >= 0) mosGeom.set(gi, {left, top, dw, dh, m: {a: m.a, b: m.b, c: m.c, d: m.d, e: m.e, f: m.f}});
+    const faces = item.faces || [], rects = item.rects || [];
+    if(!faces.length && !rects.length) return;
+    for(let i = 0; i < faces.length; i++){
+      const on = mosFaceOn(item, i);
+      if(!on && !MOS_UI) continue;
+      const box = mosFaceBox(faces[i]);
+      if(on) mosDrawBox(x2, bmp, box, left, top, dw, dh);
+      if(gi >= 0) mosRecord(gi, i, 'face', box, m, left, top, dw, dh, on);
+    }
+    for(let i = 0; i < rects.length; i++){
+      const box = mosClipRect(rects[i]);
+      if(!box) continue;
+      mosDrawBox(x2, bmp, box, left, top, dw, dh);
+      if(gi >= 0) mosRecord(gi, i, 'rect', box, m, left, top, dw, dh, true);
+    }
+  }
+  function mosRecord(gi, idx, kind, box, m, left, top, dw, dh, on){
+    const x0 = left + box.x * dw, y0 = top + box.y * dh;
+    const x1 = x0 + box.w * dw, y1 = y0 + box.h * dh;
+    let minX = 1e12, minY = 1e12, maxX = -1e12, maxY = -1e12;
+    const pts = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]];
+    for(let i = 0; i < 4; i++){
+      const lx = (m.a * pts[i][0] + m.c * pts[i][1] + m.e) / MOS_K;
+      const ly = (m.b * pts[i][0] + m.d * pts[i][1] + m.f) / MOS_K;
+      if(lx < minX) minX = lx; if(lx > maxX) maxX = lx;
+      if(ly < minY) minY = ly; if(ly > maxY) maxY = ly;
+    }
+    mosHits.push({gi, idx, kind, on: !!on, x: minX, y: minY, w: Math.max(0, maxX - minX), h: Math.max(0, maxY - minY)});
+  }
+  function mosFrameBegin(o, k){
+    MOS_UI = !!(o && o.ui);
+    MOS_K = k || 1;
+    if(MOS_UI){ mosHits = []; mosGeom = new Map(); }
+  }
+  function mosHitAt(pt){
+    if(!pt) return null;
+    let best = null;
+    for(const h of mosHits){
+      if(pt.x < h.x || pt.x > h.x + h.w || pt.y < h.y || pt.y > h.y + h.h) continue;
+      if(!best || h.w * h.h < best.w * best.h) best = h;
+    }
+    return best;
+  }
+  function mosToPhoto(geo, pt){
+    if(!geo || !geo.m) return {x: 0.5, y: 0.5};
+    const m = geo.m, det = m.a * m.d - m.b * m.c;
+    if(!det) return {x: 0.5, y: 0.5};
+    const X = pt.x * MOS_K - m.e, Y = pt.y * MOS_K - m.f;
+    const ux = (m.d * X - m.c * Y) / det;
+    const uy = (m.a * Y - m.b * X) / det;
+    return {x: (ux - geo.left) / Math.max(1e-6, geo.dw), y: (uy - geo.top) / Math.max(1e-6, geo.dh)};
+  }
+
+  /* ── 모자이크 모드 조작(끌어서 영역, 탭으로 얼굴/영역 토글) ── */
+  var mosDrag = null;
+  function mosMarquee(pt){
+    const el = document.getElementById('mosBox');
+    if(!el || !curPageInfo) return;
+    const r = cv.getBoundingClientRect();
+    if(!r.width) return;
+    const sx = r.width / curPageInfo.W, sy = r.height / curPageInfo.H;
+    const x0 = Math.min(mosDrag.x0, pt.x), y0 = Math.min(mosDrag.y0, pt.y);
+    el.hidden = false;
+    el.style.left = (r.left + x0 * sx) + 'px';
+    el.style.top = (r.top + y0 * sy) + 'px';
+    el.style.width = Math.abs(pt.x - mosDrag.x0) * sx + 'px';
+    el.style.height = Math.abs(pt.y - mosDrag.y0) * sy + 'px';
+  }
+  function mosHideMarquee(){
+    const el = document.getElementById('mosBox');
+    if(el) el.hidden = true;
+  }
+  function mosPointerDown(e){
+    if(!photos.length || !curPageInfo) return;
+    try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+    const pt = cvPoint(e);
+    if(!pt) return;
+    mosDrag = {id: e.pointerId, x0: pt.x, y0: pt.y, pt, moved: false, rect: cv.getBoundingClientRect()};
+    e.preventDefault();
+  }
+  function mosPointerMove(e){
+    if(!mosDrag || mosDrag.id !== e.pointerId) return;
+    const pt = cvPoint(e);
+    if(!pt) return;
+    mosDrag.pt = pt;
+    if(!mosDrag.moved && Math.hypot(pt.x - mosDrag.x0, pt.y - mosDrag.y0) > 5) mosDrag.moved = true;
+    if(mosDrag.moved) mosMarquee(pt);
+    e.preventDefault();
+  }
+  function mosPointerUp(e){
+    if(!mosDrag || mosDrag.id !== e.pointerId) return;
+    const d = mosDrag;
+    mosDrag = null;
+    mosHideMarquee();
+    if(e.type !== 'pointerup') return;
+    const pt = cvPoint(e) || d.pt;
+    if(!pt) return;
+    if(!d.moved){
+      const hit = mosHitAt(pt);
+      if(!hit){ showToast('얼굴을 누르면 그 얼굴만, 끌면 네모 영역을 가립니다'); return; }
+      const item = photos[hit.gi];
+      if(!item) return;
+      if(hit.kind === 'rect'){
+        item.rects = (item.rects || []).filter((_, i) => i !== hit.idx);
+        requestRender();
+        showToast('모자이크 영역을 지웠어요');
+      } else {
+        item.faceMask = item.faceMask || {};
+        const now = mosFaceOn(item, hit.idx) ? 0 : 1;
+        item.faceMask[hit.idx] = now;
+        requestRender();
+        showToast(now ? (hit.idx + 1) + '번 얼굴 모자이크 켬' : (hit.idx + 1) + '번 얼굴 모자이크 끔', !!now);
+      }
+      paintMosaicUI();
+      return;
+    }
+    const c1 = hitCellAt({x: d.x0, y: d.y0});
+    const c2 = hitCellAt(pt);
+    if(c1 < 0 || c1 !== c2){ showToast('한 사진 안에서 끌어 주세요'); return; }
+    const gi = pageStart(page) + c1;
+    const item = photos[gi], geo = mosGeom && mosGeom.get(gi);
+    if(!item || !geo){ showToast('잠시 뒤 다시 시도해 주세요'); return; }
+    const a = mosToPhoto(geo, {x: d.x0, y: d.y0});
+    const b = mosToPhoto(geo, pt);
+    const box = {x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(b.x - a.x), h: Math.abs(b.y - a.y)};
+    const clipped = mosClipRect(box);
+    if(!clipped || clipped.w < 0.02 || clipped.h < 0.02){ showToast('조금 더 크게 끌어 주세요'); return; }
+    item.rects = item.rects || [];
+    item.rects.push(clipped);
+    requestRender();
+    showToast('모자이크 영역을 추가했어요 · 누르면 지워집니다', true);
+    paintMosaicUI();
+  }
+
+  /* ── 모자이크 버튼 · 안내 ── */
+  function ensureFaces(){
+    let added = 0;
+    for(const p of photos){
+      if(p.ok === true && !p.faceChecked && faceQueue.indexOf(p) < 0){ faceQueue.push(p); added++; }
+    }
+    if(added && typeof pumpFace === 'function') pumpFace();
+    return added;
+  }
+  function toggleFaceMosaic(force){
+    cfg.faceMosaic = (typeof force === 'boolean') ? (force ? 1 : 0) : (cfg.faceMosaic ? 0 : 1);
+    if(cfg.faceMosaic) ensureFaces();
+    paintMosaicUI();
+    if(typeof paintControls === 'function') paintControls();
+    persist();
+    requestRender();
+    showToast(cfg.faceMosaic ? '얼굴 자동 모자이크 켜짐' : '얼굴 자동 모자이크 꺼짐', !!cfg.faceMosaic);
+  }
+  function toggleMosMode(force){
+    mosMode = (typeof force === 'boolean') ? !!force : !mosMode;
+    if(mosMode){
+      closeReplaceSheet();
+      if(document.body.classList.contains('zoom')){}
+      ensureFaces();
+    }
+    document.body.classList.toggle('mosmode', mosMode);
+    paintMosaicUI();
+    requestRender();
+    if(!mosMode) showToast('직접 모자이크 꺼짐');
+  }
+  function paintMosaicUI(){
+    const fm = document.getElementById('faceMosToggle');
+    if(fm) fm.setAttribute('aria-pressed', cfg.faceMosaic ? 'true' : 'false');
+    const mm = document.getElementById('mosModeBtn');
+    if(mm) mm.setAttribute('aria-pressed', mosMode ? 'true' : 'false');
+    const hud = document.getElementById('mosHud');
+    if(hud){
+      hud.hidden = !mosMode;
+      if(mosMode) hud.textContent = '얼굴 탭 = 그 얼굴만 · 끌기 = 네모 영역';
+    }
+    document.body.classList.toggle('mosmode', mosMode);
+  }
+  /* 정리 요약 한 줄: 중복·흐림 N장 [검토] · 모자이크 N곳 */
+  function paintSummaryLine(){
+    const el = document.getElementById('sumShort');
+    if(!el) return;
+    let dup = 0;
+    try{
+      const c = exclusionCounts(), cc = candidateCounts();
+      dup = (c.exact || 0) + (c.similar || 0) + (c.quality || 0) + (cc.similar || 0) + (cc.quality || 0);
+    }catch(e){}
+    const n = photos.length, mos = mosaicCount();
+    let t = '사진 <b>' + n + '</b>장';
+    t += dup ? ' · 중복·흐림 <b>' + dup + '</b>장' : ' · 중복·흐림 없음';
+    if(mos) t += ' · 모자이크 <b>' + mos + '</b>곳';
+    if(analysis.pending > 0) t = '정리 중 ' + analysis.done + '/' + analysis.total + ' · ' + t;
+    el.innerHTML = t;
+    const rv = document.getElementById('sumReview');
+    if(rv) rv.hidden = !(dup || parked.length || removedIds.size);
+  }
+
+  /* ── 시트 열고 닫기 ── */
+  function openSheet(id){
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.hidden = false; el.classList.add('on');
+    document.body.classList.add('sheet-open');
+  }
+  function closeSheet(id){
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.hidden = true; el.classList.remove('on');
+    document.body.classList.remove('sheet-open');
+  }
+  function wireSimpleUI(){
+    const on = (id, ev, fn) => { const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); };
+    on('openPhotoSheet', 'click', () => { closeReplaceSheet(); openSheet('photoSheet'); renderStrip(); renderPlist(); paintAdjust(); });
+    on('photoSheetClose', 'click', function(){ closeSheet('photoSheet'); });
+    on('openAdvSheet', 'click', function(){ openSheet('advSheet'); });
+    on('advSheetClose', 'click', function(){ closeSheet('advSheet'); });
+    on('clearAll3', 'click', clearAllPhotos);
+    on('faceMosToggle', 'click', function(){ toggleFaceMosaic(); });
+    on('mosModeBtn', 'click', function(){ toggleMosMode(); });
+    on('sumReview', 'click', function(){
+      if(!parked.length && !candidateCounts().total && !removedIds.size){ showToast('검토할 제외 사진이 없어요'); return; }
+      openCleanSheet();
+    });
+    document.querySelectorAll('.sheet.wide').forEach(function(sh){
+      sh.addEventListener('click', function(e){ if(e.target === sh) closeSheet(sh.id); });
+    });
+    paintMosaicUI();
+    paintSummaryLine();
+  }
+  window.__AC_MOSAIC__ = {
+    get mode(){ return mosMode; },
+    get auto(){ return !!cfg.faceMosaic; },
+    count(){ return mosaicCount(); },
+    faces(){ return photos.map(function(p){ return (p.faces || []).length; }); },
+    hits(){ return mosHits.map(function(h){ return {gi: h.gi, kind: h.kind, idx: h.idx, on: h.on, x: Math.round(h.x), y: Math.round(h.y), w: Math.round(h.w), h: Math.round(h.h)}; }); },
+    setAuto(on){ toggleFaceMosaic(!!on); },
+    setMode(on){ if(!!on !== mosMode) toggleMosMode(!!on); },
+    toggleFace(i, f){ const p = photos[i]; if(!p || !p.faces || !p.faces[f]) return null; p.faceMask = p.faceMask || {}; p.faceMask[f] = mosFaceOn(p, f) ? 0 : 1; requestRender(); paintMosaicUI(); return p.faceMask[f]; },
+    rects(i){ return photos[i] ? (photos[i].rects || []).map(function(r){ return {x: r.x, y: r.y, w: r.w, h: r.h}; }) : []; },
+    addRect(i, r){ const p = photos[i]; if(!p) return 0; p.rects = p.rects || []; const c = mosClipRect(r); if(!c) return 0; p.rects.push(c); requestRender(); return p.rects.length; },
+    clear(i){ const p = photos[i]; if(!p) return; p.rects = []; p.faceMask = {}; requestRender(); }
+  };
+
+
   paintControls();
-  setTab('frame');
+  wireSimpleUI();
   renderStrip(); renderPlist(); renderCleanup();
   requestRender();
   window.__collage = {
