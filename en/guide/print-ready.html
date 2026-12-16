@@ -8,10 +8,10 @@
 <meta name="keywords" content="print photo collage,photo collage A4,3:4 photo collage,300 dpi photo print,print ready collage,photo collage pixel size,4x6 photo collage">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="auto-collage">
-<link rel="canonical" href="https://kuring-a.github.io/auto-collage/en/guide/print-ready.html">
-  <link rel="alternate" hreflang="ko" href="https://kuring-a.github.io/auto-collage/guide/print.html">
-  <link rel="alternate" hreflang="en" href="https://kuring-a.github.io/auto-collage/en/guide/print-ready.html">
-  <link rel="alternate" hreflang="x-default" href="https://kuring-a.github.io/auto-collage/guide/print.html">
+<link rel="canonical" href="print-ready.html">
+  <link rel="alternate" hreflang="ko" href="../../guide/print.html">
+  <link rel="alternate" hreflang="en" href="print-ready.html">
+  <link rel="alternate" hreflang="x-default" href="../../guide/print.html">
 <!-- GSC-VERIFY : Google Search Console 소유 확인 메타 태그를 아래에 붙여넣으세요.
      예) <meta name="google-site-verification" content="발급받은_문자열">
      지금은 주석 상태입니다. 태그를 넣은 뒤 이 주석 표시는 남겨 두세요. -->
@@ -21,9 +21,9 @@
 <meta property="og:site_name" content="자동 콜라주 · Auto Collage">
 <meta property="og:title" content="Print-Ready Photo Collage — A4 and 3:4 Pixel Sizes | Auto Collage">
 <meta property="og:description" content="Print a photo collage without blur or cropped edges: A4 pixel sizes at 300 DPI, 3:4 and 4x6 ratios, printer margins and the 3000 px limit explained.">
-<meta property="og:url" content="https://kuring-a.github.io/auto-collage/en/guide/print-ready.html">
+<meta property="og:url" content="print-ready.html">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://kuring-a.github.io/auto-collage/og-image.png">
+<meta property="og:image" content="../../og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Print-Ready Photo Collage — A4 and 3:4 Pixel Sizes | Auto Collage">
 <meta name="twitter:description" content="Print a photo collage without blur or cropped edges: A4 pixel sizes at 300 DPI, 3:4 and 4x6 ratios, printer margins and the 3000 px limit explained.">
@@ -60,10 +60,10 @@
     },
     {
       "@type": "Question",
-      "name": "Can I get a JPEG instead of a PNG?",
+      "name": "Can I choose between JPG and PNG?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Only PNG is offered. PNG is lossless, which is better for print; the files are just larger. If size is a problem, generate fewer sheets per run or use 1:1."
+        "text": "Both are offered: JPG (quality 92, default) and PNG (lossless, select it in the format setting). PNG is better for print; JPG files are smaller. If size is a problem, use JPG or 1:1."
       }
     },
     {
@@ -86,19 +86,19 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Auto Collage",
-      "item": "https://kuring-a.github.io/auto-collage/en/"
+      "item": ".."
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Guides",
-      "item": "https://kuring-a.github.io/auto-collage/en/guide/"
+      "item": "./"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "Print-ready collage",
-      "item": "https://kuring-a.github.io/auto-collage/en/guide/print-ready.html"
+      "item": "print-ready.html"
     }
   ]
 }
@@ -190,13 +190,40 @@
     th,td{padding:9px 9px;font-size:12.8px}
   }
 </style>
+<script>
+/* __AC_SEO_DYNAMIC__ 도메인 이전 대비: 현재 페이지 주소 기준으로 canonical·hreflang·OG·JSON-LD를 절대 URL로 맞춘다 */
+(function(){
+  try{
+    var here = location.origin + location.pathname.replace(/index\.html$/, '');
+    var abs = function(u){ if(!u) return u; try{ return new URL(u, here).href; }catch(e){ return u; } };
+    var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute('href', here);
+    var ogu = document.querySelector('meta[property="og:url"]'); if(ogu) ogu.setAttribute('content', here);
+    var ogi = document.querySelector('meta[property="og:image"]'); if(ogi) ogi.setAttribute('content', abs(ogi.getAttribute('content')));
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function(l){ l.setAttribute('href', abs(l.getAttribute('href'))); });
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
+      try{
+        var fix = function(o){
+          if(!o) return;
+          if(Array.isArray(o)){ o.forEach(fix); return; }
+          if(typeof o === 'object'){
+            ['url','item','image'].forEach(function(k){ if(typeof o[k] === 'string') o[k] = abs(o[k]); });
+            Object.keys(o).forEach(function(k){ if(typeof o[k] === 'object') fix(o[k]); });
+          }
+        };
+        var j = JSON.parse(sc.textContent); fix(j); sc.textContent = JSON.stringify(j);
+      }catch(e){}
+    });
+    window.__AC_BASE__ = new URL('./', here).href;
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
 <nav class="topnav" aria-label="Main menu">
   <a href="../index.html">Collage tool</a><a href="./" class="on">Guides</a><a href="../../privacy.html">Privacy (KO)</a><a href="../../about.html">About (KO)</a>
 </nav>
-<div class="langbar">Language: <a href="https://kuring-a.github.io/auto-collage/guide/print.html">한국어</a> · <strong>English</strong></div>
+<div class="langbar">Language: <a href="../../guide/print.html">한국어</a> · <strong>English</strong></div>
 <nav class="crumb" aria-label="위치"><a href="../index.html">Auto Collage</a><span class="sep">›</span><a href="./">Guides</a><span class="sep">›</span><span>Print-ready collage</span></nav>
 
 <h1>Print-ready photo collage — pixels, margins, and the 3:4 frame</h1>
@@ -248,7 +275,7 @@
   <li><b>Keep captions inside</b> — a caption pushed to the very bottom edge is the first thing to be clipped. Keep it short and let the layout place it above the edge.</li>
   <li><b>Print at 100%</b> — if the print dialog has "fit to page" enabled, the image is scaled up and cropped. Set scale to 100%, paper to A4, margins to none or minimum.</li>
 </ul>
-<div class="tip"><b>Save as PNG</b> — the tool downloads PNG, which is lossless. Open the file in a photo viewer or drop it into a document and print from there. Avoid re-saving as JPEG at low quality between steps.</div>
+<div class="tip"><b>Save as PNG</b> — pick PNG (lossless) in the format setting for print. Open the file in a photo viewer or drop it into a document and print from there. Avoid extra re-saving at low quality between steps.</div>
 
 <h2 id="quality">Three habits that protect print quality</h2>
 <ul>
@@ -272,7 +299,7 @@
   <p>Six one-click presets (default dynamic, travel, lovely, school &amp; studio notice, vintage film, clean grid) set layout, frame, background, decorations and typeface together. Then change only what you dislike, tab by tab.</p>
 </div></div>
 <div class="step"><div class="n">5</div><div class="b"><b>Save</b>
-  <p>One sheet saves as a single PNG; several sheets download as a ZIP (split every 150 sheets). A progress bar shows the count and you can stop half-way. If you only like some of the sheets, save those one at a time.</p>
+  <p>One sheet saves as a single JPG (quality 92 by default; PNG optional in the format setting); several sheets download as a ZIP (split every 150 sheets). The Save & Share sheet also offers Save as photos, Share several images, and Save this sheet. A progress bar shows the count and you can stop half-way. If you only like some of the sheets, save those one at a time.</p>
 </div></div>
 
 
@@ -302,8 +329,8 @@
 <details><summary>My print has white edges or a cropped border</summary>
 <p>The printer cannot reach the paper edge. Set margins to none or minimum in the print dialog, keep scale at 100%, and use a frame so the crop falls on the border rather than the content.</p></details>
 
-<details><summary>Can I get a JPEG instead of a PNG?</summary>
-<p>Only PNG is offered. PNG is lossless, which is better for print; the files are just larger. If size is a problem, generate fewer sheets per run or use 1:1.</p></details>
+<details><summary>Can I choose between JPG and PNG?</summary>
+<p>Both are offered: JPG (quality 92, default) and PNG (lossless, select it in the format setting). PNG is better for print; JPG files are smaller. If size is a problem, use JPG or 1:1.</p></details>
 
 <details><summary>Printed colours look different from the screen</summary>
 <p>Screens emit light, printers use ink, so prints are usually darker and less saturated. Proof one sheet, and prefer brighter photos for print.</p></details>
