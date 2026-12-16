@@ -166,6 +166,7 @@
   .ad-slot .ad-tag{position:absolute;top:8px;left:11px;font-size:9.5px;letter-spacing:.14em;color:var(--muted);font-weight:700;line-height:1}
   .ad-box{min-height:64px;display:flex;align-items:center;justify-content:center}
   .ad-ph{margin:0;font-size:11.5px;color:var(--muted)}
+  .ad-slot:not(.is-filled){display:none}
   .ad-slot.is-filled{border:0;background:transparent;padding:0}
   .ad-slot.is-filled .ad-tag,.ad-slot.is-filled .ad-ph{display:none}
   .rel{margin:34px 0 0}
@@ -226,8 +227,7 @@
   <a class="btn" href="../index.html">도구 열기</a>
 </div>
 <div class="ad-slot" aria-label="광고 영역">
-  <span class="ad-tag">AD</span>
-  <div class="ad-box"><p class="ad-ph">광고 영역 (준비 중)</p></div>
+  <div class="ad-box"><!-- 광고 코드를 붙이면 여기에 표시됩니다 · 비어 있으면 자리째 숨김 --></div>
 </div>
 
 <h2 id="ratio34">2. 3:4 비율 — 증명사진과 인화지</h2>
