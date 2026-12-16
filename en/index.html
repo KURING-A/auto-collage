@@ -8,10 +8,10 @@
 <meta name="keywords" content="merge photos into one,combine photos,photo collage maker free,merge pictures online free,no upload photo collage,free collage maker">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="auto-collage">
-<link rel="canonical" href="https://kuring-a.github.io/auto-collage/en/">
-  <link rel="alternate" hreflang="ko" href="https://kuring-a.github.io/auto-collage/">
-  <link rel="alternate" hreflang="en" href="https://kuring-a.github.io/auto-collage/en/">
-  <link rel="alternate" hreflang="x-default" href="https://kuring-a.github.io/auto-collage/">
+<link rel="canonical" href="./">
+  <link rel="alternate" hreflang="ko" href="..">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="x-default" href="..">
 <!-- GSC-VERIFY : Google Search Console 소유 확인 메타 태그를 아래에 붙여넣으세요.
      예) <meta name="google-site-verification" content="발급받은_문자열">
      지금은 주석 상태입니다. 태그를 넣은 뒤 이 주석 표시는 남겨 두세요. -->
@@ -21,9 +21,9 @@
 <meta property="og:site_name" content="자동 콜라주 · Auto Collage">
 <meta property="og:title" content="Free Photo Collage Maker — Merge Photos, No Upload | Auto Collage">
 <meta property="og:description" content="Merge photos into one image free in your browser: 3-12 photos per collage for chat, Instagram or A4 print. No upload, no sign-up, no watermark.">
-<meta property="og:url" content="https://kuring-a.github.io/auto-collage/en/">
+<meta property="og:url" content="./">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://kuring-a.github.io/auto-collage/og-image.png">
+<meta property="og:image" content="../og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free Photo Collage Maker — Merge Photos, No Upload | Auto Collage">
 <meta name="twitter:description" content="Merge photos into one image free in your browser: 3-12 photos per collage for chat, Instagram or A4 print. No upload, no sign-up, no watermark.">
@@ -86,7 +86,7 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Auto Collage",
-      "item": "https://kuring-a.github.io/auto-collage/en/"
+      "item": "./"
     }
   ]
 }
@@ -96,7 +96,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Auto Collage (자동 콜라주)",
-  "url": "https://kuring-a.github.io/auto-collage/en/",
+  "url": "./",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Web browser (desktop and mobile)",
   "inLanguage": [
@@ -115,7 +115,7 @@
     "12 backgrounds",
     "4 layouts",
     "11 one-click presets",
-    "PNG and ZIP export",
+    "JPG (default) / PNG and ZIP export",
     "Share straight to chat apps on mobile",
     "Duplicate and blurry photo cleanup",
     "No upload, client-side only"
@@ -209,6 +209,33 @@
     th,td{padding:9px 9px;font-size:12.8px}
   }
 </style>
+<script>
+/* __AC_SEO_DYNAMIC__ 도메인 이전 대비: 현재 페이지 주소 기준으로 canonical·hreflang·OG·JSON-LD를 절대 URL로 맞춘다 */
+(function(){
+  try{
+    var here = location.origin + location.pathname.replace(/index\.html$/, '');
+    var abs = function(u){ if(!u) return u; try{ return new URL(u, here).href; }catch(e){ return u; } };
+    var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute('href', here);
+    var ogu = document.querySelector('meta[property="og:url"]'); if(ogu) ogu.setAttribute('content', here);
+    var ogi = document.querySelector('meta[property="og:image"]'); if(ogi) ogi.setAttribute('content', abs(ogi.getAttribute('content')));
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function(l){ l.setAttribute('href', abs(l.getAttribute('href'))); });
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
+      try{
+        var fix = function(o){
+          if(!o) return;
+          if(Array.isArray(o)){ o.forEach(fix); return; }
+          if(typeof o === 'object'){
+            ['url','item','image'].forEach(function(k){ if(typeof o[k] === 'string') o[k] = abs(o[k]); });
+            Object.keys(o).forEach(function(k){ if(typeof o[k] === 'object') fix(o[k]); });
+          }
+        };
+        var j = JSON.parse(sc.textContent); fix(j); sc.textContent = JSON.stringify(j);
+      }catch(e){}
+    });
+    window.__AC_BASE__ = new URL('./', here).href;
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -237,13 +264,13 @@
 <ul>
   <li><b>Photos per sheet:</b> 1, 2, 3, 4, 5, 6, 9 or 12 — smart distribution on by default avoids a lonely 1-photo last sheet (21 photos at 4/sheet → 4·4·4·4·5); switch it off for exact fixed counts.</li>
   <li><b>Automatic photo cleanup:</b> exact duplicates (SHA-256) and recompressed copies are excluded automatically and restorably; consecutive or near-identical shots are suggested for exclusion using dHash + pHash + colour grid + centre difference. Severe blur, black frames, overexposure and unreadable files are suggested too, while intentional subject motion blur is kept. Same-background photos of different people stay. Review, restore one/all, or reapply suggestions from the Photo tab.</li>
-  <li><b>Time order and files:</b> EXIF DateTimeOriginal sort first, natural filename order when EXIF is missing; manual reordering locks your order. Files are named like 2026-12-16_001.png. A 300–1000 photo batch is analysed in Web Workers with a pre-save check that originals = used + excluded, with no missing or accidental duplicates.</li>
+  <li><b>Time order and files:</b> EXIF DateTimeOriginal sort first, natural filename order when EXIF is missing; manual reordering locks your order. Files are named like 2026-12-16_자동콜라주_001.jpg. A 300–1000 photo batch is analysed in Web Workers with a pre-save check that originals = used + excluded, with no missing or accidental duplicates.</li>
   <li><b>Sheet size:</b> 1:1, 4:5, 9:16, 16:9, or custom pixels (400–3000 per side).</li>
   <li><b>Looks:</b> 15 frames (print, rounded, polaroid, arch, circle, stamp, film, heart, star, cloud, scallop, hexagon, octagon, ticket, torn paper), 12 backgrounds, 8 layouts (including mixed frames, editorial, scrapbook and film strip), three levels of decoration, tilt and gap sliders, optional caption, three typefaces.</li>
   <li><b>Eleven one-click presets</b> — default dynamic, travel, lovely, school &amp; studio notice, vintage film, clean grid, print A4, gallery mix, editorial, film strip, scrapbook.</li>
   <li><b>Dynamic layout (on by default)</b> — every sheet varies slightly in frame, cell size, margin and tilt, with a shuffle button and an off switch.</li>
   <li><b>Editing:</b> rotate 90°, reorder, swap positions, delete, drag and drop, paste with Ctrl+V, settings remembered between visits.</li>
-  <li><b>Output:</b> one PNG per sheet, or a ZIP for a batch (split every 150 sheets), dated sequential names, a progress bar you can stop, and retry for failed sheets.</li>
+  <li><b>Output:</b> JPG by default (quality 92) or PNG, one image per sheet, or a ZIP for a batch (split every 150 sheets), dated sequential names like 2026-12-16_자동콜라주_001.jpg, a progress bar you can stop, retry for failed sheets, and a Save &amp; Share sheet (save as photos, share several, ZIP, save this sheet).</li>
 </ul>
 
 <h2 id="privacy">Why "no upload" is the point</h2>
@@ -266,7 +293,7 @@
   <p>Eleven one-click presets (default dynamic, travel, lovely, school &amp; studio notice, vintage film, clean grid, print A4, gallery mix, editorial, film strip, scrapbook) set layout, frame, background, decorations and typeface together. Then change only what you dislike, tab by tab.</p>
 </div></div>
 <div class="step"><div class="n">5</div><div class="b"><b>Save</b>
-  <p>One sheet saves as a single PNG; several sheets download as a ZIP (split every 150 sheets). Files are named like 2026-12-16_001.png and checked before saving so no original photo is missed. A progress bar shows the count, you can stop half-way, and failed sheets can be retried. If you only like some of the sheets, save those one at a time.</p>
+  <p>One sheet saves as a single JPG (quality 92 by default; PNG optional in the format setting); several sheets download as a ZIP (split every 150 sheets). The Save & Share sheet also offers Save as photos, Share several images, and Save this sheet. Files are named like 2026-12-16_자동콜라주_001.jpg and checked before saving so no original photo is missed. A progress bar shows the count, you can stop half-way, and failed sheets can be retried. If you only like some of the sheets, save those one at a time.</p>
 </div></div>
 
 
@@ -283,8 +310,8 @@
     <tr><td>틀 / 배치</td><td>Frame · layout (even grid, mixed sizes, stagger, scattered)</td></tr>
     <tr><td>배경 / 꾸밈</td><td>Background · decorations (subtle, full, none)</td></tr>
     <tr><td>아래 문구</td><td>Caption printed under the photos</td></tr>
-    <tr><td>이 판 PNG</td><td>Save this sheet as one PNG</td></tr>
-    <tr><td>전체 저장</td><td>Save every sheet — one PNG, or a ZIP when there are several</td></tr>
+    <tr><td>이 판 JPG</td><td>Save this sheet (JPG by default, PNG if selected)</td></tr>
+    <tr><td>전체 저장</td><td>Save every sheet — one JPG, or a ZIP when there are several</td></tr>
   </tbody>
 </table>
 </div>
@@ -302,7 +329,7 @@
 
 <h2 id="guides">Guides</h2>
 <div class="relgrid">
-  <a class="relcard" href="guide/merge-photos.html"><b>Merge photos into one image</b><span>The basics: pick many, get one clean collage as PNG or ZIP</span></a>
+  <a class="relcard" href="guide/merge-photos.html"><b>Merge photos into one image</b><span>The basics: pick many, get one clean collage as JPG, PNG or ZIP</span></a>
   <a class="relcard" href="guide/3-photo-collage.html"><b>3-photo collage</b><span>Four layouts, and the ratio that stops portrait photos being cropped</span></a>
   <a class="relcard" href="guide/4-photo-collage.html"><b>4-photo collage</b><span>The everyday four-up — layouts, ratios and print sizes</span></a>
   <a class="relcard" href="guide/print-ready.html"><b>Print-ready collage (A4 · 3:4)</b><span>Pixel sizes, margins and cropping before you hit print</span></a>
