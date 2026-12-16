@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merge Photos Into One Image Online — Free, No Upload | Auto Collage</title>
+<meta name="description" content="Merge photos into one image free in your browser: pick many photos, get tidy 4- and 6-photo collages as PNG or ZIP. No sign-up, no watermark, no uploads.">
+<meta name="keywords" content="merge photos into one,combine photos,merge pictures online free,photo collage maker free,no upload photo collage,merge images without uploading,free collage maker no sign up">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="auto-collage">
+<link rel="canonical" href="https://kuring-a.github.io/auto-collage/en/guide/merge-photos.html">
+  <link rel="alternate" hreflang="ko" href="https://kuring-a.github.io/auto-collage/guide/photo-merge.html">
+  <link rel="alternate" hreflang="en" href="https://kuring-a.github.io/auto-collage/en/guide/merge-photos.html">
+  <link rel="alternate" hreflang="x-default" href="https://kuring-a.github.io/auto-collage/guide/photo-merge.html">
+<!-- GSC-VERIFY : Google Search Console 소유 확인 메타 태그를 아래에 붙여넣으세요.
+     예) <meta name="google-site-verification" content="발급받은_문자열">
+     지금은 주석 상태입니다. 태그를 넣은 뒤 이 주석 표시는 남겨 두세요. -->
+<!-- NAVER-VERIFY : 네이버 서치어드바이저 소유 확인 메타 태그를 아래에 붙여넣으세요.
+     예) <meta name="naver-site-verification" content="발급받은_문자열"> -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="자동 콜라주 · Auto Collage">
+<meta property="og:title" content="Merge Photos Into One Image Online — Free, No Upload | Auto Collage">
+<meta property="og:description" content="Merge photos into one image free in your browser: pick many photos, get tidy 4- and 6-photo collages as PNG or ZIP. No sign-up, no watermark, no uploads.">
+<meta property="og:url" content="https://kuring-a.github.io/auto-collage/en/guide/merge-photos.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://kuring-a.github.io/auto-collage/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Merge Photos Into One Image Online — Free, No Upload | Auto Collage">
+<meta name="twitter:description" content="Merge photos into one image free in your browser: pick many photos, get tidy 4- and 6-photo collages as PNG or ZIP. No sign-up, no watermark, no uploads.">
+<meta name="theme-color" content="#37c5a4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2337c5a4'/%3E%3Crect x='10' y='10' width='20' height='20' rx='5' fill='%23fff'/%3E%3Crect x='34' y='10' width='20' height='20' rx='5' fill='%23fff' opacity='.72'/%3E%3Crect x='10' y='34' width='20' height='20' rx='5' fill='%23fff' opacity='.72'/%3E%3Crect x='34' y='34' width='20' height='20' rx='5' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my photos really not uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Correct. There is no server that accepts images: the page is static HTML and JavaScript served from GitHub Pages. Files are decoded in browser memory, drawn to a canvas, and saved back to your device as a download. The only outbound request is for the web fonts. You can confirm it yourself by opening your browser's network panel while you work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free? Do I need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Free, with no account, no login and no payment. There is also no watermark on the result and no limit on how many photos you add."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the collages commercially?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The images you make are yours to use, including in shop listings and social posts. Just remember that the rights to the photos themselves belong to whoever took them, and to the people in them — get permission before publishing pictures of other people, especially children."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What file do I get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A PNG. One sheet downloads as a single PNG; several sheets download as a ZIP archive split every 150 sheets. PNG is lossless, which keeps text and edges sharp when printed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and the layout adapts to a narrow screen. Large batches are safer on a computer: phone browsers have less memory, so save 30–50 sheets at a time rather than 300."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I merge more than 200 photos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The thumbnail strip lists 200 at a time, but saving works across the whole set. Very large batches are split into 150-sheet ZIP files."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Auto Collage",
+      "item": "https://kuring-a.github.io/auto-collage/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://kuring-a.github.io/auto-collage/en/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Merge photos into one",
+      "item": "https://kuring-a.github.io/auto-collage/en/guide/merge-photos.html"
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --paper:#f7f4ee; --card:#fff; --ink:#191713; --muted:#7d7669;
+    --line:#e5dfd4; --mint:#37c5a4; --mint-ink:#04231c;
+    --shadow:0 8px 24px rgba(25,23,19,.07);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.75;font-size:15.5px;padding:18px 16px 56px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto}
+  .topnav{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav a{flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);
+    color:var(--ink);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;line-height:1.1}
+  .topnav a.on{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
+  .crumb{font-size:12px;color:var(--muted);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  .crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .crumb .sep{opacity:.5}
+  h1{font-size:25px;line-height:1.36;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 8px}
+  .date{font-size:12px;color:var(--muted);margin:6px 0 0}
+  h2{font-size:19px;margin:38px 0 10px;letter-spacing:-.01em;font-weight:800;padding-top:6px}
+  h3{font-size:16px;margin:22px 0 6px;font-weight:700}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:20px}
+  li{margin:5px 0}
+  a{color:#177f6d}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin:16px 0}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:linear-gradient(135deg,rgba(55,197,164,.14),rgba(55,197,164,.04));
+    border:1px solid rgba(55,197,164,.35);border-radius:16px;padding:16px 18px;margin:18px 0}
+  .cta > div{flex:1 1 220px;min-width:0}
+  .cta b{display:block;font-size:15px;margin-bottom:2px}
+  .cta p{margin:0;font-size:13.5px;color:var(--muted)}
+  .btn{display:inline-block;padding:12px 18px;border-radius:12px;background:var(--mint);color:var(--mint-ink);
+    font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;background:var(--card);border-radius:12px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);padding:10px 11px;text-align:left;vertical-align:top}
+  th{background:rgba(55,197,164,.10);font-weight:800;font-size:12.5px;color:#155e50;white-space:nowrap}
+  td:first-child{font-weight:700}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .step{display:flex;gap:12px;margin:14px 0;align-items:flex-start}
+  .step .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--mint);color:var(--mint-ink);
+    font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .step .b{flex:1 1 auto;min-width:0}
+  .step b{font-size:15px}
+  .step p{margin:3px 0 0;font-size:14px;color:#3d3a34}
+  .warn{background:#fff6ee;border:1px solid #f3d7b8;border-radius:14px;padding:14px 16px;margin:16px 0;font-size:14px}
+  .warn b{color:#8a4b12}
+  .warn p{margin:6px 0 0}
+  .tip{background:rgba(55,197,164,.09);border:1px solid rgba(55,197,164,.3);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:14px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 16px;margin:10px 0}
+  details[open]{box-shadow:var(--shadow)}
+  summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"Q. ";color:var(--mint);font-weight:800}
+  details p{margin:9px 0 2px;font-size:14px;color:#3d3a34}
+  .ad-slot{position:relative;margin:26px 0;padding:14px 12px 12px;border:1.5px dashed var(--line);border-radius:14px;
+    background:rgba(0,0,0,.016);text-align:center}
+  .ad-slot .ad-tag{position:absolute;top:8px;left:11px;font-size:9.5px;letter-spacing:.14em;color:var(--muted);font-weight:700;line-height:1}
+  .ad-box{min-height:64px;display:flex;align-items:center;justify-content:center}
+  .ad-ph{margin:0;font-size:11.5px;color:var(--muted)}
+  .ad-slot.is-filled{border:0;background:transparent;padding:0}
+  .ad-slot.is-filled .ad-tag,.ad-slot.is-filled .ad-ph{display:none}
+  .rel{margin:34px 0 0}
+  .relgrid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 0}
+  .relcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+    text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(25,23,19,.04)}
+  .relcard b{display:block;font-size:14.5px;margin-bottom:2px}
+  .relcard span{display:block;font-size:12.8px;color:var(--muted);line-height:1.55}
+  .relcard:hover{border-color:var(--mint)}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:8px 12px}
+  footer a{color:var(--muted)}
+  .biz{display:block;width:100%;font-size:11.5px;opacity:.85;margin-top:2px}
+  .langbar{font-size:12px;color:var(--muted);margin:0 0 12px}
+  .langbar a{color:var(--muted)}
+  @media (max-width:520px){
+    h1{font-size:22px}
+    body{font-size:15px;padding:14px 13px 44px}
+    .cta{flex-direction:column;align-items:flex-start}
+    .btn{margin-left:0}
+    th,td{padding:9px 9px;font-size:12.8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="topnav" aria-label="Main menu">
+  <a href="../index.html">Collage tool</a><a href="./" class="on">Guides</a><a href="../../privacy.html">Privacy (KO)</a><a href="../../about.html">About (KO)</a>
+</nav>
+<div class="langbar">Language: <a href="https://kuring-a.github.io/auto-collage/guide/photo-merge.html">한국어</a> · <strong>English</strong></div>
+<nav class="crumb" aria-label="위치"><a href="Auto Collage">../index.html</a><span class="sep">›</span><a href="Guides">./</a><span class="sep">›</span><span>Merge photos into one</span></nav>
+
+<h1>Merge photos into one image — without uploading a single file</h1>
+<p class="sub">Most online collage tools ask you to upload your photos to their server first. This one never does: the pictures are read and drawn inside your browser, and only the finished image is handed back to you.</p>
+<p class="date">Last updated: December 16, 2026</p>
+
+<h2 id="why">Why merging photos is worth two minutes</h2>
+<p>Sending fifteen separate photos is the fastest way to lose someone's attention. In group chats, the pictures push the actual message off the screen; in an inbox, fifteen attachments turn into a folder nobody opens. A single merged image fixes both problems at once: one thumbnail, one tap to save, one thing to forward.</p>
+<p>The same logic applies to anything you have to hand over — a set of receipts for an expense claim, before-and-after shots for a repair, four photos of a room you are renting out. Examiners, landlords and colleagues would rather see one tidy sheet than scroll through a gallery.</p>
+
+<h2 id="what">What this tool actually does</h2>
+<p>This is not a drag-and-drop canvas where you place every photo by hand. You add photos, choose how many should share a sheet, and the tool produces finished collages — as many sheets as your photos need.</p>
+<ul>
+  <li><b>Photos per sheet:</b> 1, 2, 3, 4, 5, 6, 9 or 12. Sheets are split automatically; the last one holds the remainder.</li>
+  <li><b>Sheet size:</b> 1:1, 4:5, 9:16, 16:9, or a custom pixel size from 400 to 3000 px on each side.</li>
+  <li><b>Looks:</b> 14 frames, 12 backgrounds, 4 layouts (even grid, mixed sizes, staggered, scattered), three levels of decoration, a tilt and gap slider, an optional caption, and three typefaces.</li>
+  <li><b>Six one-click presets</b> that set the whole look at once — useful when you do not want to think about design.</li>
+  <li><b>Photo handling:</b> rotate 90°, reorder, delete, clear all, drag and drop, paste with Ctrl+V.</li>
+  <li><b>Saving:</b> one PNG for a single sheet, a ZIP when you generate several (split into 150-sheet files).</li>
+  <li><b>No account, no watermark, no upload.</b> The page is static; there is no backend to receive your images.</li>
+</ul>
+<div class="tip"><b>Your photos stay on your device.</b> Auto Collage is a static web page with no server that receives images. Files are decoded in browser memory, drawn to a canvas, and handed back to you as a download. Close the tab and nothing is left behind. The only outbound request the page makes is for its web fonts.</div>
+
+<div class="cta">
+  <div>
+    <b>Try it with the photos on your phone</b>
+    <p>Four photos per sheet and a square canvas are the defaults — press save and it is ready to send.</p>
+  </div>
+  <a class="btn" href="../index.html">Open the collage tool</a>
+</div>
+<div class="ad-slot" aria-label="Ad space">
+  <span class="ad-tag">AD</span>
+  <div class="ad-box"><p class="ad-ph">Ad space (reserved)</p></div>
+</div>
+
+<h2 id="steps">Merging photos in five steps</h2>
+<div class="step"><div class="n">1</div><div class="b"><b>Add your photos</b>
+  <p>Click the empty area or the add button and select several photos at once. On a computer you can also drag files onto the page or press <b>Ctrl+V</b>. Nothing leaves your device — the browser reads the files straight into memory.</p>
+</div></div>
+<div class="step"><div class="n">2</div><div class="b"><b>Choose photos per sheet</b>
+  <p>Pick 1, 2, 3, 4, 5, 6, 9 or 12. The tool splits your photos into sheets automatically and keeps the last sheet for whatever is left over. Step through them with the previous/next arrows under the preview.</p>
+</div></div>
+<div class="step"><div class="n">3</div><div class="b"><b>Pick a size</b>
+  <p>1:1 for chat apps and square posts, 4:5 for Instagram, 9:16 for stories, 16:9 for a blog header — or type your own width and height (400–3000 px each).</p>
+</div></div>
+<div class="step"><div class="n">4</div><div class="b"><b>Pick a look</b>
+  <p>Six one-click presets (default dynamic, travel, lovely, school &amp; studio notice, vintage film, clean grid) set layout, frame, background, decorations and typeface together. Then change only what you dislike, tab by tab.</p>
+</div></div>
+<div class="step"><div class="n">5</div><div class="b"><b>Save</b>
+  <p>One sheet saves as a single PNG; several sheets download as a ZIP (split every 150 sheets). A progress bar shows the count and you can stop half-way. If you only like some of the sheets, save those one at a time.</p>
+</div></div>
+
+
+<h2 id="ratio">Choosing a size that fits where you post it</h2>
+<div class="tw">
+<table>
+  <caption class="sr">Recommended sizes by destination</caption>
+  <thead><tr><th>Destination</th><th>Ratio</th><th>Pixels</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>WhatsApp, KakaoTalk, Messenger groups</td><td>1:1</td><td>1440 × 1440</td><td>Safest default; nothing gets cropped in previews</td></tr>
+    <tr><td>Instagram feed</td><td>4:5</td><td>1440 × 1800</td><td>Uses the most vertical space</td></tr>
+    <tr><td>Stories, Reels cover</td><td>9:16</td><td>1440 × 2560</td><td>Keep faces away from the top and bottom edges</td></tr>
+    <tr><td>Blog or website header</td><td>16:9</td><td>1440 × 810</td><td>Wide banner for the top of an article</td></tr>
+    <tr><td>Printing (A4 portrait)</td><td>Custom</td><td>2121 × 3000</td><td>About 256 DPI — see the print guide</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The default canvas is 1440 px on its long side, which is roughly 12 cm at 300 DPI — plenty for messaging and social, tight for A4. If you generate more than 60 sheets in one go, the output is scaled down automatically (84% above 60, 72% above 200) so the browser does not run out of memory. For print jobs, save in batches of 60 or fewer.</p>
+
+<h2 id="pick">How many photos belong on one sheet?</h2>
+<p>Ask what the viewer will do with it. On a phone, faces below about 8% of the screen height stop being recognisable, and most people do not pinch to zoom a chat image. That puts the practical ceiling at six photos when people matter, and nine to twelve when the point is the event rather than the individuals.</p>
+<div class="tw">
+<table>
+  <caption class="sr">Photo count by use</caption>
+  <thead><tr><th>Per sheet</th><th>Works well for</th><th>Watch out</th></tr></thead>
+  <tbody>
+    <tr><td>1–2</td><td>A hero shot, a portrait, a single moment</td><td>You end up with many sheets</td></tr>
+    <tr><td>3</td><td>Before / during / after, three people, three steps</td><td>Portrait photos lose top and bottom</td></tr>
+    <tr><td>4</td><td>The everyday default, one day of a trip</td><td>Hard to get wrong</td></tr>
+    <tr><td>5–6</td><td>Crowded events, class or team notices</td><td>Faces get small on a phone</td></tr>
+    <tr><td>9–12</td><td>Summarising an event, a month, a team</td><td>Not for keeping individual photos</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="frames">Frames, briefly</h2>
+<div class="tw">
+<table>
+  <caption class="sr">The 14 frames and when to use them</caption>
+  <thead><tr><th>Group</th><th>Frames</th><th>Best for</th></tr></thead>
+  <tbody>
+    <tr><td>Clean frames</td><td>Rounded · Arch · Hexagon · Octagon</td><td>Notices, records, anything you do not want to decorate</td></tr>
+    <tr><td>Album looks</td><td>Polaroid · Stamp · Film · Scallop · Torn paper</td><td>Trips, family, everyday photos where mood matters</td></tr>
+    <tr><td>Cut-outs</td><td>Circle · Heart · Star · Cloud · Ticket</td><td>One to four large photos, faces and people</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>For anything that reads as a notice, pick a clean frame and a white or cream background: the photos stay legible and printing uses far less ink. Album frames — polaroid, film, stamp, torn paper — suit trips and family photos, and cut-out frames look best when a sheet holds only one to four photos.</p>
+
+<h2 id="mistakes">Common problems and fixes</h2>
+<div class="tw">
+<table>
+  <caption class="sr">Common problems and fixes</caption>
+  <thead><tr><th>Problem</th><th>Why</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>Heads or feet cut off</td><td>Cell ratio differs from photo ratio, so the image is centre-filled</td><td>Pick photos with the subject in the middle, or lower the photo count per sheet</td></tr>
+    <tr><td>Blurry result</td><td>A small photo (often one received in a chat app) was enlarged</td><td>Use the original file — scaling up never adds detail</td></tr>
+    <tr><td>Colours clash on one sheet</td><td>Mixed lighting: daylight, tungsten, fluorescent</td><td>Group photos taken in the same light</td></tr>
+    <tr><td>Only one ZIP downloads</td><td>The browser blocked multiple downloads</td><td>Allow multiple downloads for this site from the address bar</td></tr>
+    <tr><td>Saving stalls mid-way</td><td>Phone memory</td><td>Use a desktop, or save 50 sheets at a time</td></tr>
+    <tr><td>Photos are in the wrong order</td><td>Files arrive sorted by name</td><td>Rename to 01_, 02_ … or drag thumbnails to reorder</td></tr>
+  </tbody>
+</table>
+</div>
+
+
+<h2 id="faq">Frequently asked questions</h2>
+<details><summary>Are my photos really not uploaded?</summary>
+<p>Correct. There is no server that accepts images: the page is static HTML and JavaScript served from GitHub Pages. Files are decoded in browser memory, drawn to a canvas, and saved back to your device as a download. The only outbound request is for the web fonts. You can confirm it yourself by opening your browser's network panel while you work.</p></details>
+
+<details><summary>Is it free? Do I need an account?</summary>
+<p>Free, with no account, no login and no payment. There is also no watermark on the result and no limit on how many photos you add.</p></details>
+
+<details><summary>Can I use the collages commercially?</summary>
+<p>The images you make are yours to use, including in shop listings and social posts. Just remember that the rights to the photos themselves belong to whoever took them, and to the people in them — get permission before publishing pictures of other people, especially children.</p></details>
+
+<details><summary>What file do I get?</summary>
+<p>A PNG. One sheet downloads as a single PNG; several sheets download as a ZIP archive split every 150 sheets. PNG is lossless, which keeps text and edges sharp when printed.</p></details>
+
+<details><summary>Does it work on a phone?</summary>
+<p>Yes, and the layout adapts to a narrow screen. Large batches are safer on a computer: phone browsers have less memory, so save 30–50 sheets at a time rather than 300.</p></details>
+
+<details><summary>Can I merge more than 200 photos?</summary>
+<p>The thumbnail strip lists 200 at a time, but saving works across the whole set. Very large batches are split into 150-sheet ZIP files.</p></details>
+
+<div class="cta">
+  <div>
+    <b>Merge your photos now</b>
+    <p>Nothing to install, nothing to sign up for, nothing uploaded.</p>
+  </div>
+  <a class="btn" href="../index.html">Open the collage tool</a>
+</div>
+
+<section class="rel" aria-label="Related guides">
+  <h2 style="margin-top:0">Related guides</h2>
+  <div class="relgrid">
+    <a class="relcard" href="3-photo-collage.html"><b>3-photo collage</b><span>Layouts and ratios that suit exactly three photos</span></a><a class="relcard" href="4-photo-collage.html"><b>4-photo collage</b><span>The everyday four-up, done properly</span></a><a class="relcard" href="print-ready.html"><b>Print-ready collage (A4 · 3:4)</b><span>Pixel sizes, margins and cropping for printing</span></a>
+  </div>
+</section>
+
+<footer>
+  <a href="../index.html">Auto Collage</a>
+  <a href="./">All guides</a>
+  <a href="merge-photos.html">Merge photos</a>
+  <a href="4-photo-collage.html">4-photo collage</a>
+  <a href="print-ready.html">Print-ready</a>
+  <a href="../../terms.html">Terms (KO)</a>
+  <a href="../../privacy.html">Privacy (KO)</a>
+  <a href="https://github.com/KURING-A/auto-collage/issues" rel="noopener">Contact</a>
+  <span class="biz">© 2026 auto-collage · Photos are processed in your browser and never uploaded.</span>
+</footer>
+</div>
+</body>
+</html>
