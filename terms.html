@@ -8,15 +8,15 @@
 <meta name="keywords" content="자동 콜라주 이용약관,사진 콜라주 도구 약관,무료 웹 도구 약관">
 <meta name="robots" content="index,follow">
 <meta name="author" content="auto-collage">
-<link rel="canonical" href="https://kuring-a.github.io/auto-collage/terms.html">
-<link rel="alternate" hreflang="ko" href="https://kuring-a.github.io/auto-collage/terms.html">
+<link rel="canonical" href="terms.html">
+<link rel="alternate" hreflang="ko" href="terms.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="자동 콜라주 · Auto Collage">
 <meta property="og:title" content="이용약관 | 자동 콜라주 (auto-collage)">
 <meta property="og:description" content="자동 콜라주의 이용약관. 무료로 제공되는 사진 콜라주 도구의 서비스 내용, 이용자의 의무(초상권·저작권), 지식재산권, 광고 게재, 책임의 한계를 정리했습니다.">
-<meta property="og:url" content="https://kuring-a.github.io/auto-collage/terms.html">
+<meta property="og:url" content="terms.html">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://kuring-a.github.io/auto-collage/og-image.png">
+<meta property="og:image" content="og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#37c5a4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2337c5a4'/%3E%3Crect x='10' y='10' width='20' height='20' rx='5' fill='%23fff'/%3E%3Crect x='34' y='10' width='20' height='20' rx='5' fill='%23fff' opacity='.72'/%3E%3Crect x='10' y='34' width='20' height='20' rx='5' fill='%23fff' opacity='.72'/%3E%3Crect x='34' y='34' width='20' height='20' rx='5' fill='%23fff'/%3E%3C/svg%3E">
@@ -29,13 +29,13 @@
       "@type": "ListItem",
       "position": 1,
       "name": "자동 콜라주",
-      "item": "https://kuring-a.github.io/auto-collage/"
+      "item": "./"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "이용약관",
-      "item": "https://kuring-a.github.io/auto-collage/terms.html"
+      "item": "terms.html"
     }
   ]
 }
@@ -127,6 +127,33 @@
     th,td{padding:9px 9px;font-size:12.8px}
   }
 </style>
+<script>
+/* __AC_SEO_DYNAMIC__ 도메인 이전 대비: 현재 페이지 주소 기준으로 canonical·hreflang·OG·JSON-LD를 절대 URL로 맞춘다 */
+(function(){
+  try{
+    var here = location.origin + location.pathname.replace(/index\.html$/, '');
+    var abs = function(u){ if(!u) return u; try{ return new URL(u, here).href; }catch(e){ return u; } };
+    var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute('href', here);
+    var ogu = document.querySelector('meta[property="og:url"]'); if(ogu) ogu.setAttribute('content', here);
+    var ogi = document.querySelector('meta[property="og:image"]'); if(ogi) ogi.setAttribute('content', abs(ogi.getAttribute('content')));
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function(l){ l.setAttribute('href', abs(l.getAttribute('href'))); });
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
+      try{
+        var fix = function(o){
+          if(!o) return;
+          if(Array.isArray(o)){ o.forEach(fix); return; }
+          if(typeof o === 'object'){
+            ['url','item','image'].forEach(function(k){ if(typeof o[k] === 'string') o[k] = abs(o[k]); });
+            Object.keys(o).forEach(function(k){ if(typeof o[k] === 'object') fix(o[k]); });
+          }
+        };
+        var j = JSON.parse(sc.textContent); fix(j); sc.textContent = JSON.stringify(j);
+      }catch(e){}
+    });
+    window.__AC_BASE__ = new URL('./', here).href;
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -148,8 +175,8 @@
 <h2>2. 서비스의 내용</h2>
 <ul>
   <li>사진을 한 판에 1·2·3·4·5·6·9·12장으로 배치해 이미지로 만드는 기능</li>
-  <li>판 비율(1:1 · 4:5 · 9:16 · 16:9 · 직접 입력), 프레임 14종, 배경 12종, 배치 4종, 원클릭 스타일 6종 등 꾸미기 기능</li>
-  <li>만든 이미지를 PNG 한 장 또는 ZIP 파일로 내려받는 기능</li>
+  <li>판 비율(1:1 · 4:5 · 3:4 · 9:16 · 16:9 · A4 · 직접 입력), 프레임 15종, 배경 12종, 배치 11종, 원클릭 스타일 12종 등 꾸미기 기능</li>
+  <li>만든 이미지를 JPG(기본 · 화질 0.92 이상) 또는 PNG로 내려받는 기능 — 사진으로 저장, 여러 장 바로 공유(OS 공유 시트), 전체 ZIP 다운로드, 개별(이 판) 저장</li>
   <li>사진은 서비스의 서버로 전송되지 않고 이용자의 브라우저(기기) 안에서만 처리됩니다.</li>
 </ul>
 <p>서비스는 무료로 제공되며, 운영자는 사전 고지 후 기능을 추가·변경하거나 중단할 수 있습니다. 무료 서비스의 특성상 특정 기능의 영구 제공을 보장하지는 않습니다.</p>
@@ -169,7 +196,7 @@
 <p>서비스는 운영 비용을 충당하기 위해 화면 일부에 광고를 게재할 수 있습니다. 현재는 광고 코드가 삽입되어 있지 않으며, 광고를 게재할 경우 광고 영역임을 화면에 표시합니다. 광고 내용은 광고 사업자가 정하며, 광고를 통한 거래의 책임은 이용자와 해당 광고주 사이에 있습니다.</p>
 
 <h2>6. 개인정보</h2>
-<p>서비스는 회원가입·로그인이 없고, 사진을 서버로 전송하지 않습니다. 브라우저 저장소(localStorage)에 마지막 설정만 저장합니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+<p>서비스는 회원가입·로그인이 없고, 사진을 서버로 전송하지 않습니다. 브라우저 저장소(localStorage)에 마지막 설정만 저장합니다. 로컬 통계 훅은 기본 비활성(외부 전송 0)이며, 서비스 워커는 앱 파일만 캐시하고 사진·작업 데이터는 캐시하지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
 
 <h2>7. 책임의 한계</h2>
 <ul>

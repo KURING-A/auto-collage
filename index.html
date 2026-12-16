@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>자동 콜라주 — 사진 여러 장 한 번에 묶기 (4컷·5컷 무료) | auto-collage</title>
-<meta name="description" content="사진 여러 장을 한 번에 골라 4컷·5컷·9컷 콜라주로 자동으로 묶어 주는 무료 도구. 모임·여행·학원·도장·어린이집 사진 수백 장도 브라우저 안에서 바로 정리되고, 사진은 서버로 전송되지 않습니다.">
+<title>자동 콜라주 — 사진 300장, 한 번에 75장으로 (4컷 기준 · 무료) | auto-collage</title>
+<meta name="description" content="사진 300장을 한 번에 넣으면 4컷 기준 75장 콜라주로 자동으로 정리합니다. 수백 장의 사진을 자동으로 정리하고 밴드에 올리기 좋은 콜라주로 만들어 드려요. 무료 · 회원가입 없음 · 워터마크 없음 · 사진은 내 기기에서만 처리됩니다.">
 <meta name="keywords" content="자동 콜라주,사진 콜라주,사진 합치기,사진 여러장 묶기,4컷 사진,5컷 사진,9컷 콜라주,사진 ZIP 저장,여행 사진 정리,모임 사진,학원 사진 공지,도장 사진,어린이집 사진,무료 사진 편집">
 <meta name="robots" content="index,follow">
 <meta name="author" content="auto-collage">
@@ -12,37 +12,91 @@
      예) <meta name="google-site-verification" content="발급받은_문자열"> -->
 <!-- NAVER-VERIFY : 네이버 서치어드바이저 소유 확인 메타 태그를 이 자리에 붙여넣으세요.
      예) <meta name="naver-site-verification" content="발급받은_문자열"> -->
-<link rel="canonical" href="https://kuring-a.github.io/auto-collage/">
-<link rel="alternate" hreflang="ko" href="https://kuring-a.github.io/auto-collage/">
-<link rel="alternate" hreflang="en" href="https://kuring-a.github.io/auto-collage/en/">
-<link rel="alternate" hreflang="x-default" href="https://kuring-a.github.io/auto-collage/">
+<link rel="canonical" href="./">
+<link rel="alternate" hreflang="ko" href="./">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="alternate" hreflang="x-default" href="./">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="자동 콜라주 (auto-collage)">
-<meta property="og:title" content="자동 콜라주 — 사진 여러 장 한 번에 묶기">
-<meta property="og:description" content="사진 여러 장을 골라 두면 4컷·5컷·9컷 콜라주로 알아서 묶어 줍니다. 여행·모임·학원·도장·어린이집 사진 수백 장도 설치 없이 브라우저에서만 처리되고, 사진은 어디로도 전송되지 않습니다.">
-<meta property="og:url" content="https://kuring-a.github.io/auto-collage/">
+<meta property="og:title" content="자동 콜라주 — 사진 300장, 한 번에 75장으로">
+<meta property="og:description" content="수백 장의 사진을 자동으로 정리하고 밴드에 올리기 좋은 콜라주로 만들어 드려요. 무료 · 회원가입 없음 · 워터마크 없음 · 사진은 내 기기에서만 처리됩니다.">
+<meta property="og:url" content="./">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://kuring-a.github.io/auto-collage/og-image.png">
+<meta property="og:image" content="og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="자동 콜라주 — 사진 여러 장 한 번에 묶기">
-<meta name="twitter:description" content="사진 여러 장을 골라 두면 4컷·5컷 콜라주로 알아서 묶어 줍니다. 사진은 브라우저 안에서만 처리됩니다.">
+<meta name="twitter:title" content="자동 콜라주 — 사진 300장, 한 번에 75장으로">
+<meta name="twitter:description" content="수백 장의 사진을 자동으로 정리하고 밴드에 올리기 좋은 콜라주로 만들어 드려요. 사진은 내 기기에서만 처리됩니다.">
 <meta name="theme-color" content="#37c5a4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&family=Nanum+Myeongjo:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="자동 콜라주">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<!-- 외부 CDN 대신 저장소 안 vendor/ 에서 불러옵니다 (외부 통신 0) -->
+<link rel="stylesheet" href="vendor/fonts.css">
+<script>
+/* 통계 훅 — 기본 비활성(enabled:false), 외부 전송 0. 파일명·사진·얼굴 등 개인정보는 담지 않는다. */
+window.__AC_STATS__ = window.__AC_STATS__ || {
+  enabled: false, transport: null, events: [],
+  track: function(name, data){
+    if(!this.enabled || typeof name !== 'string') return false;
+    var safe = {};
+    if(data && typeof data === 'object'){
+      Object.keys(data).forEach(function(k){
+        var v = data[k];
+        if(typeof v === 'number' || typeof v === 'boolean') safe[k] = v;
+      });
+    }
+    this.events.push({name: name, t: Date.now(), data: safe});
+    if(this.events.length > 200) this.events.shift();
+    if(typeof this.transport === 'function'){ try{ this.transport(name, safe); }catch(e){} }
+    return true;
+  },
+  summary: function(){ var c = {}; this.events.forEach(function(e){ c[e.name] = (c[e.name]||0)+1; }); return c; },
+  clear: function(){ this.events.length = 0; }
+};
+function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data); }catch(e){ return false; } }
+</script>
+<script>
+/* 도메인 이전 대비: 루트(/)·하위 경로(/auto-collage/) 어디에 놓여도 canonical·OG·JSON-LD 주소를 현재 주소 기준 절대 URL로 맞춘다 */
+(function(){
+  try{
+    var p = location.pathname.replace(/index\.html$/, '');
+    if(!/\/$/.test(p)) p += '/';
+    var dir = location.origin + p;
+    var abs = function(u){ if(!u) return u; try{ return new URL(u, dir).href; }catch(e){ return u; } };
+    var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute('href', dir);
+    var ogu = document.querySelector('meta[property="og:url"]'); if(ogu) ogu.setAttribute('content', dir);
+    var ogi = document.querySelector('meta[property="og:image"]'); if(ogi) ogi.setAttribute('content', abs(ogi.getAttribute('content')));
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function(l){ l.setAttribute('href', abs(l.getAttribute('href'))); });
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
+      try{
+        var j = JSON.parse(sc.textContent);
+        if(j.url) j.url = dir;
+        if(j.image) j.image = abs(j.image);
+        if(Array.isArray(j.itemListElement)) j.itemListElement.forEach(function(it){ if(it.item) it.item = abs(it.item); });
+        if(j.breadcrumb && Array.isArray(j.breadcrumb.itemListElement)) j.breadcrumb.itemListElement.forEach(function(it){ if(it.item) it.item = abs(it.item); });
+        sc.textContent = JSON.stringify(j);
+      }catch(e){}
+    });
+    window.__AC_BASE__ = dir;
+  }catch(e){}
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2337c5a4'/%3E%3Crect x='10' y='10' width='20' height='20' rx='5' fill='%23fff'/%3E%3Crect x='34' y='10' width='20' height='20' rx='5' fill='%23fff' opacity='.72'/%3E%3Crect x='10' y='34' width='20' height='20' rx='5' fill='%23fff' opacity='.72'/%3E%3Crect x='34' y='34' width='20' height='20' rx='5' fill='%23fff'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": ["WebApplication", "SoftwareApplication"],
   "name": "자동 콜라주 (auto-collage)",
-  "url": "https://kuring-a.github.io/auto-collage/",
+  "url": "./",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "웹 브라우저 (PC·모바일)",
   "inLanguage": "ko",
   "description": "여러 장의 사진을 4컷·5컷 콜라주로 자동으로 묶어 주는 무료 웹 도구. 여행·모임·학원·도장·어린이집 사진 수백 장을 한 판씩 정리해 공유·공지에 바로 올릴 수 있고, 사진은 브라우저 안에서만 처리됩니다.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-  "featureList": ["여러 장 한 번에 불러오기", "원클릭 스타일 프리셋 6종", "3·4·5·6·9·12컷 자동 배치", "판마다 배치가 달라지는 다이나믹 틀", "1:1 / 4:5 / 9:16 / 16:9 및 직접 입력", "프레임 15종·배경 12종", "사진 회전·순서 변경·자리 맞바꾸기", "중복·흐린 사진 자동 정리", "폰에서 카톡·밴드로 바로 공유", "개별 이미지·ZIP 저장"]
+  "featureList": ["여러 장 한 번에 불러오기", "원클릭 스타일 프리셋 12종", "3·4·5·6·9·12컷 자동 배치", "판마다 배치가 달라지는 다이나믹 틀", "1:1 / 4:5 / 3:4 / 9:16 / 16:9 / A4 및 직접 입력", "프레임 15종·배경 12종", "사진 회전·순서 변경·자리 맞바꾸기", "중복·흐린 사진 정리(완전 동일만 자동 제외, 후보는 추천)", "폰에서 카톡·밴드로 바로 공유", "사진으로 저장·개별 저장·ZIP 저장", "오프라인(PWA) 지원"]
 }
 </script>
 <style>
@@ -588,7 +642,84 @@
     #saveAll.btn.primary{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:var(--shadow-sm)}
     #saveShare.btn.ghost{background:var(--mint);color:var(--mint-ink);border-color:var(--mint);box-shadow:0 6px 16px rgba(55,197,164,.28)}
   }
+
+  /* ══ 출시 고도화: 첫 화면 흐름·신뢰 문구·개인정보 안내·강조 삭제 ══════════ */
+  body.is-empty .lede{display:none}
+  body.is-empty .photobar{display:none}
+  .empty .flow{display:flex;gap:5px;list-style:none;padding:0;margin:10px 0 0;width:100%;max-width:600px}
+  .empty .flow li{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 4px;border-radius:10px;border:1.5px solid var(--line);background:rgba(255,255,255,.7);font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;min-width:0}
+  .empty .flow li i{font-style:normal;width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--line);color:var(--ink);font-size:9.5px;flex:0 0 auto}
+  .empty .flow li.on{border-color:var(--mint);color:var(--ink);background:rgba(55,197,164,.12)}
+  .empty .flow li.on i{background:var(--mint);color:var(--mint-ink)}
+  .empty .emptytitle{display:block;color:var(--ink);font-size:18px;font-weight:800;line-height:1.35;word-break:keep-all;text-wrap:balance}
+  .empty .emptytitle small{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:4px}
+  .empty .emptytrust{display:block;font-size:11.5px;font-weight:700;color:#0d6b55;background:rgba(55,197,164,.10);border:1px solid rgba(55,197,164,.28);border-radius:999px;padding:5px 12px;margin-top:4px;word-break:keep-all;line-height:1.45}
+  .privacy-box{margin:10px 12px 0;padding:10px 11px;border:1.5px solid var(--line);border-radius:13px;background:var(--soft);font-size:11px;line-height:1.55;color:var(--muted);font-weight:700}
+  .privacy-box b{color:var(--ink);font-size:11.5px}
+  .privacy-box ul{margin:4px 0 0;padding-left:16px}
+  .privacy-box li{margin:2px 0;word-break:keep-all}
+  .privacy-box li b{color:var(--ink)}
+  .clear-btn{display:block;width:100%;margin-top:8px;min-height:44px;border-radius:12px;border:1.5px solid rgba(200,60,60,.45);background:rgba(200,60,60,.07);color:#a5302a;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  .clear-btn:hover{background:rgba(200,60,60,.12)}
+  .cl-sum{line-height:1.6}
+  .cl-sum .cl-row-sum{display:flex;flex-wrap:wrap;gap:4px 6px}
+  .cl-sum .cl-chip{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+  .cl-sum .cl-chip.hot{border-color:rgba(55,197,164,.45);background:rgba(55,197,164,.10)}
+  .cl-sum .cl-chip.warn{border-color:rgba(200,60,60,.35);background:rgba(200,60,60,.07);color:#a5302a}
+  .cl-verify{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.55;margin-top:6px;word-break:keep-all}
+  .cl-verify b{color:var(--ink)}
+  .cl-cand-head{font-size:11px;font-weight:800;color:var(--muted);margin:8px 2px 2px}
+  .cl-row button.cl-exclude{background:var(--card);border-color:var(--line);color:var(--ink)}
+  .save-privacy{margin-top:8px;font-size:10.5px;line-height:1.55;font-weight:700;color:var(--muted);word-break:keep-all}
+  .save-privacy b{color:var(--ink)}
+  .save-note{margin-top:6px;font-size:11px;font-weight:800;color:#a5302a;line-height:1.45}
+  .save-note[hidden]{display:none}
+  .save-opt .so-tx small.share-warn{color:#a5302a}
+  .toast .toast-sm{font-size:10.5px}
+  @media (min-width:900px){
+    body.is-empty .side, body.is-empty .actions{display:none}
+    body.is-empty .app{grid-template-columns:minmax(0,1fr)}
+    body.is-empty .stage .empty{max-width:760px;margin:0 auto}
+    body.is-empty .stage-card{min-height:min(64vh,580px)}
+  }
+  @media (max-width:899px){
+    .empty .emptytitle{font-size:18.5px}
+    .empty .emptytitle small{display:block;font-size:11px;margin:2px 0 0}
+    .empty .emptytrust{font-size:10.5px;padding:4px 10px}
+    .empty .flow{gap:3px;margin-top:8px}
+    .empty .flow li{font-size:9.5px;padding:5px 2px;gap:3px;border-radius:8px}
+    .empty .flow li i{width:14px;height:14px;font-size:8.5px}
+    .privacy-box{margin:8px 0 0}
+    .cl-chip{font-size:10px}
+  }
 </style>
+<script>
+/* __AC_SEO_DYNAMIC__ 도메인 이전 대비: 현재 페이지 주소 기준으로 canonical·hreflang·OG·JSON-LD를 절대 URL로 맞춘다 */
+(function(){
+  try{
+    var here = location.origin + location.pathname.replace(/index\.html$/, '');
+    var abs = function(u){ if(!u) return u; try{ return new URL(u, here).href; }catch(e){ return u; } };
+    var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute('href', here);
+    var ogu = document.querySelector('meta[property="og:url"]'); if(ogu) ogu.setAttribute('content', here);
+    var ogi = document.querySelector('meta[property="og:image"]'); if(ogi) ogi.setAttribute('content', abs(ogi.getAttribute('content')));
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function(l){ l.setAttribute('href', abs(l.getAttribute('href'))); });
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
+      try{
+        var fix = function(o){
+          if(!o) return;
+          if(Array.isArray(o)){ o.forEach(fix); return; }
+          if(typeof o === 'object'){
+            ['url','item','image'].forEach(function(k){ if(typeof o[k] === 'string') o[k] = abs(o[k]); });
+            Object.keys(o).forEach(function(k){ if(typeof o[k] === 'object') fix(o[k]); });
+          }
+        };
+        var j = JSON.parse(sc.textContent); fix(j); sc.textContent = JSON.stringify(j);
+      }catch(e){}
+    });
+    window.__AC_BASE__ = new URL('./', here).href;
+  }catch(e){}
+})();
+</script>
 </head>
 <body class="is-empty">
 
@@ -605,19 +736,26 @@
   </nav>
   <div class="meta"><span id="count"><b>0</b>장</span><span class="saved" id="savedTag">자동 저장</span></div>
 </header>
-<p class="lede">사진 300장을 한 번에 넣어도 75판으로 알아서 묶습니다. 중복·흐린 사진은 자동으로 걸러 내고, 밴드·카톡·도장 공지에 바로 쓰는 4장 콜라주로 완성 — 무료 · 회원가입 없음 · 사진은 서버로 전송되지 않습니다.</p>
+<p class="lede"><b>사진 300장, 한 번에 75장으로.</b> (4컷 기준 예시) · 수백 장의 사진을 자동으로 정리하고 밴드에 올리기 좋은 콜라주로 만들어 드려요. 무료 · 회원가입 없음 · 워터마크 없음 · 사진은 내 기기에서만 처리됩니다.</p>
 
 <main class="app">
   <!-- ═══ 왼쪽: 미리보기 + 사진 + 저장 ═══ -->
   <section class="work" aria-label="미리보기">
     <div class="card stage-card">
       <div class="stage" id="stage">
-        <div class="empty" id="empty" role="button" tabindex="0" aria-label="사진 고르기">
+        <div class="empty" id="empty" role="button" tabindex="0" aria-label="사진 한 번에 선택하기">
           <span class="dzicon" aria-hidden="true">🖼️</span>
-          <b>사진 300장을 넣어도, 알아서 정리하고 묶어 드려요</b>
-          <span class="dzsub">중복·흐린 사진은 자동으로 걸러내고, 4장씩 콜라주로 · 300장 → 75판</span>
-          <span class="emptycta">📷 사진 고르기</span>
-          <button class="emptyalt" id="sampleBtn" type="button">✨ 샘플 사진 12장으로 바로 체험</button>
+          <b class="emptytitle">사진 300장, 한 번에 75장으로.<small>(4컷 기준 예시)</small></b>
+          <span class="dzsub">수백 장의 사진을 자동으로 정리하고 밴드에 올리기 좋은 콜라주로 만들어 드려요.</span>
+          <span class="emptytrust">무료 · 회원가입 없음 · 워터마크 없음 · 사진은 내 기기에서만 처리됩니다.</span>
+          <span class="emptycta">📷 사진 한 번에 선택하기</span>
+          <button class="emptyalt" id="sampleBtn" type="button">✨ 샘플로 체험하기</button>
+          <ol class="flow" id="flowSteps" aria-label="사용 순서 4단계">
+            <li data-step="1" class="on"><i>1</i><span>사진 선택</span></li>
+            <li data-step="2"><i>2</i><span>자동 정리</span></li>
+            <li data-step="3"><i>3</i><span>결과 확인</span></li>
+            <li data-step="4"><i>4</i><span>저장·공유</span></li>
+          </ol>
           <span class="dzchips"><span>한 번에 수백 장 선택</span><span>파일 끌어다 놓기</span><span>Ctrl + V 붙여넣기</span></span>
         </div>
         <canvas id="cv" hidden></canvas>
@@ -653,7 +791,7 @@
 
     <div class="actions">
       <button class="btn soft grow" id="addBtn"><span class="lf">＋ 사진 추가</span><span class="sf">＋ 사진</span></button>
-      <button class="btn ghost grow" id="saveOne" disabled><span class="lf">이 판 PNG</span><span class="sf">이 판</span></button>
+      <button class="btn ghost grow" id="saveOne" disabled><span class="lf">이 판 저장</span><span class="sf">이 판</span></button>
       <button class="btn primary grow" id="saveAll" disabled>전체 저장</button>
       <button class="btn ghost grow" id="saveShare" disabled title="폰으로 저장하거나 카톡·밴드로 바로 보내기"><span class="lf">📤 저장·공유</span><span class="sf">📤 공유</span></button>
     </div>
@@ -675,6 +813,7 @@
         <button class="preset" data-p="editorial" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#f7f1e7,#e7dbc9)"><i></i><i></i><i></i><i></i></span>에디토리얼</button>
         <button class="preset" data-p="filmstrip" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#3a352c,#17150f)"><i></i><i></i><i></i><i></i></span>필름 스트립</button>
         <button class="preset" data-p="scrapbook" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#f3eadc,#e6d6bd)"><i></i><i></i><i></i><i></i></span>스크랩북</button>
+        <button class="preset" data-p="school" aria-pressed="false" title="교육기관 기본 — 사진 크게, 장식·기울기 최소"><span class="sw" style="background:linear-gradient(135deg,#ffffff,#f1f5f4)"><i></i><i></i><i></i><i></i></span>교육기관 추천</button>
       </div>
     </div>
 
@@ -862,16 +1001,16 @@
           </div>
         </div>
         <div class="row">
-          <div class="lbl"><span>저장 형식</span><b id="outInfo">PNG · 무손실</b></div>
+          <div class="lbl"><span>저장 형식</span><b id="outInfo">JPG · 화질 92</b></div>
           <div class="seg" id="segOut">
-            <button data-k="outType" data-v="png" aria-pressed="true">PNG 무손실</button>
-            <button data-k="outType" data-v="jpeg" aria-pressed="false">JPG 고화질</button>
+            <button data-k="outType" data-v="jpeg" aria-pressed="true">JPG 고화질 (기본)</button>
+            <button data-k="outType" data-v="png" aria-pressed="false">PNG 무손실</button>
           </div>
-          <div id="qWrap" hidden>
-            <div class="lbl" style="margin-top:8px"><span>JPG 화질 (0.92 이상)</span><b id="qVal">94</b></div>
-            <input id="qRange" type="range" min="92" max="100" step="1" value="94" aria-label="JPG 화질">
+          <div id="qWrap">
+            <div class="lbl" style="margin-top:8px"><span>JPG 화질 (0.92 이상)</span><b id="qVal">92</b></div>
+            <input id="qRange" type="range" min="92" max="100" step="1" value="92" aria-label="JPG 화질">
           </div>
-          <span class="dynhint">긴 변 2000px PNG로 저장 · 인쇄는 '인쇄용 A4' 프리셋이나 A4 비율(1414×2000)을 쓰세요</span>
+          <span class="dynhint">기본 JPG(화질 92) — 학부모가 확대해도 글씨가 선명하고 PNG보다 용량이 작아요. 긴 변 2000px · 인쇄는 '인쇄용 A4' 또는 A4 비율(1414×2000)을 쓰세요</span>
         </div>
         <div class="row">
           <div class="lbl"><span>아래 문구</span><b id="capVal">켜짐</b></div>
@@ -895,16 +1034,19 @@
         <!-- 사진 정리: 중복·흐림·불량을 추천 제외하고 언제든 복구 -->
         <section class="cleanup" id="cleanupBox" aria-label="사진 정리">
           <div class="cl-head"><b>🧹 사진 정리</b><span id="anState">사진을 넣으면 중복·흐림을 자동으로 살펴봅니다</span></div>
-          <div class="cl-sum" id="cleanSummary">원본 0 · 사용 0 · 제외 0 · 완성 0</div>
+          <div class="cl-sum" id="cleanSummary">원본 0장 / 완전 중복 0장 / 유사 후보 0장 / 흐림 후보 0장 / 현재 사용 0장 / 예상 결과물 0장</div>
           <div class="cl-bar" id="anBar" hidden><i id="anBarFill"></i></div>
           <div class="cl-actions">
-            <button class="cl-primary" id="clReview">검토하기</button>
-            <button id="clRestore">제외 모두 복구</button>
+            <button class="cl-primary" id="clReview">추천 사진 검토</button>
+            <button id="clApply" disabled>추천 제외 적용</button>
+            <button id="clRestore">전체 복구</button>
             <button id="clReapply">추천 다시 적용</button>
             <button id="clSort">촬영시간순 정렬</button>
             <button id="anCancel" hidden>분석 멈추기</button>
+            <button id="retryFailedFiles" hidden>실패 파일 다시 처리</button>
             <button id="retryFailed" hidden>실패 판 다시 저장</button>
           </div>
+          <div class="cl-verify" id="verifyLine"></div>
         </section>
         <!-- 모바일에서는 사진 관리 바(photobar)가 이 자리로 옮겨진다 -->
         <div class="row" id="adjRow">
@@ -930,7 +1072,15 @@
         <div class="row">
           <div class="lbl"><span>이 판 사진</span><b id="gPhotoInfo">—</b></div>
           <div class="plist" id="plist"></div>
-          <button class="mini" id="clearAll">사진 모두 지우기</button>
+          <button class="clear-btn" id="clearAll" type="button">🗑 사진 전체 삭제 (작업 끝났으면 누르세요)</button>
+        </div>
+        <div class="privacy-box" id="privacyBox">
+          <b>🔒 개인정보 보호 — 사진은 내 기기에서만</b>
+          <ul>
+            <li>사진 원본·썸네일·얼굴·위치 정보는 어디에도 전송되지 않습니다. 결과물 이미지에는 원본 GPS·EXIF 메타데이터가 들어가지 않습니다.</li>
+            <li>자동 저장되는 범위: <b>설정값만</b>(localStorage). 사진은 자동 저장(IndexedDB 없음)하지 않으며, 이 탭을 닫으면 메모리에서 사라집니다.</li>
+            <li>공용 PC에서는 작업 후 위 <b>사진 전체 삭제</b> 버튼을 눌러 주세요.</li>
+          </ul>
         </div>
         <div class="row swaprow">
           <div class="lbl"><span>자리 맞바꾸기</span><b id="swapInfo">꺼짐</b></div>
@@ -1021,27 +1171,36 @@
     <b id="saveSheetTitle">어떻게 내보낼까요?</b>
     <button id="saveClose">닫기 ✕</button>
   </div>
-  <span class="sheet-hint" id="saveSheetHint">3판 · PNG · 사진은 기기 안에서만 처리</span>
+  <span class="sheet-hint" id="saveSheetHint">3판 · JPG · 사진은 이 기기 안에서만 처리</span>
   <div class="save-opts" id="saveOpts">
-    <button class="save-opt primary" id="optShare" data-opt="share">
-      <span class="so-ic" aria-hidden="true">📤</span>
-      <span class="so-tx"><b>카톡·밴드로 바로 보내기</b><small id="optShareSub">압축 없이 사진 그대로 · 10판이 넘으면 10판씩 끊어 보냅니다</small></span>
-    </button>
-    <button class="save-opt" id="optImages" data-opt="images">
+    <button class="save-opt primary" id="optImages" data-opt="photos">
       <span class="so-ic" aria-hidden="true">🖼️</span>
-      <span class="so-tx"><b>이미지 한 장씩 저장</b><small>압축 풀 필요 없이 바로 저장 · 여러 파일 저장을 물으면 ‘허용’을 누르세요</small></span>
+      <span class="so-tx"><b>사진으로 저장</b><small id="optPhotosSub">판마다 차례로 저장합니다 · 브라우저가 여러 파일 저장을 물으면 ‘허용’을 누르세요</small></span>
+    </button>
+    <button class="save-opt" id="optShare" data-opt="share">
+      <span class="so-ic" aria-hidden="true">📤</span>
+      <span class="so-tx"><b>여러 장 바로 공유</b><small id="optShareSub">카톡·밴드·에어드롭으로 한 번에 · 10판 또는 60MB가 넘으면 나눠 보냅니다</small></span>
     </button>
     <button class="save-opt" id="optZip" data-opt="zip">
       <span class="so-ic" aria-hidden="true">🗂️</span>
-      <span class="so-tx"><b>ZIP 한 파일로 저장</b><small>PC에서 한 번에 받아 정리할 때</small></span>
+      <span class="so-tx"><b>전체 ZIP 다운로드</b><small>PC에서 한 번에 받아 정리할 때 · 150판마다 자동 분할</small></span>
+    </button>
+    <button class="save-opt" id="optOne" data-opt="one">
+      <span class="so-ic" aria-hidden="true">📄</span>
+      <span class="so-tx"><b>개별 사진 저장 (이 판만)</b><small id="optOneSub">지금 보고 있는 판 한 장만 저장합니다</small></span>
     </button>
   </div>
+  <div class="save-note" id="saveNotice" hidden></div>
   <div class="save-step" id="shareStep" hidden>
     <button id="shareNow">📤 공유하기</button>
     <button class="ghost" id="shareCancel">그만</button>
   </div>
   <div class="save-extra">
     <label id="folderRow" hidden><input type="checkbox" id="optFolder"> 📁 폴더를 골라 그 안에 저장 (PC 크롬)</label>
+  </div>
+  <div class="save-privacy">
+    <b>사진은 내 기기에서만 처리됩니다.</b> 서버 전송·자동 저장 없음 — 여는 동안만 메모리에 있고, 탭을 닫으면 사라집니다(저장되는 건 설정값뿐). 공용 PC에서는 작업 후 꼭 <b>사진 전체 삭제</b>를 눌러 주세요.
+    <button class="clear-btn" id="clearAll2" type="button">🗑 사진 전체 삭제</button>
   </div>
 </div>
 
@@ -1089,7 +1248,8 @@
     gallery: {name:'갤러리 믹스', per:6, lay:'mixed', style:'round', bg:'white', deco:'soft', font:'sans', tilt:10, autoGap:1, gap:10, ratio:'1:1', caption:0},
     editorial:{name:'에디토리얼', per:4, lay:'editorial', style:'sharp', bg:'cream', deco:'none', font:'serif', tilt:0, autoGap:1, gap:10, ratio:'4:5', caption:0},
     filmstrip:{name:'필름 스트립', per:6, lay:'filmstrip', style:'film', bg:'cream', deco:'none', font:'serif', tilt:0, autoGap:1, gap:10, ratio:'4:5', caption:0},
-    scrapbook:{name:'스크랩북',   per:4, lay:'scrapbook', style:'polaroid', bg:'cream', deco:'soft', font:'pen', tilt:60, autoGap:1, gap:10, ratio:'4:5', caption:0}
+    scrapbook:{name:'스크랩북',   per:4, lay:'scrapbook', style:'polaroid', bg:'cream', deco:'soft', font:'pen', tilt:60, autoGap:1, gap:10, ratio:'4:5', caption:0},
+    school:  {name:'교육기관 추천', per:4, lay:'grid', style:'sharp', bg:'white', deco:'none', font:'sans', tilt:0, autoGap:1, gap:10, ratio:'4:5', caption:0}
   };
 
   let photos = [];
@@ -1097,7 +1257,7 @@
   let swapMode = false, swapFrom = -1;   /* 교체 모드: 두 사진을 차례로 눌러 자리만 바꾸기 */
   let cfg = {per:4, ratio:'1:1', cw:1440, ch:1440, lay:'auto', tilt:50, gap:10, autoGap:1, bg:'grid',
              style:'round', deco:'soft', font:'sans', caption:1, cap:'', preset:'dynamic', dynamic:1,
-             faceCrop:1, outType:'png', quality:0.94, smartCount:1};
+             faceCrop:1, outType:'jpeg', quality:0.92, smartCount:1};
   const KEY = 'collage.cfg.v9';
   try{
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -1106,8 +1266,9 @@
       if(cfg.lay === 'bento') cfg.lay = 'auto';
       if(!PER_OPTS.includes(Number(cfg.per))) cfg.per = 4;
       if(!RATIO[cfg.ratio] && cfg.ratio !== 'custom') cfg.ratio = '1:1';
-      cfg.outType = cfg.outType === 'jpeg' ? 'jpeg' : 'png';
-      cfg.quality = Math.max(0.92, Math.min(1, Number(cfg.quality) || 0.94));
+      /* 기본 내보내기 형식은 JPEG(화질 0.92 이상). PNG는 사용자가 고른 경우에만 유지한다 */
+      cfg.outType = s.outType === 'png' ? 'png' : 'jpeg';
+      cfg.quality = Math.max(0.92, Math.min(1, Number(cfg.quality) || 0.92));
       cfg.faceCrop = Number(cfg.faceCrop) === 0 ? 0 : 1;
       cfg.smartCount = Number(cfg.smartCount) === 0 ? 0 : 1;
       if(!s.preset) cfg.preset = null;
@@ -1123,21 +1284,26 @@
      작은 묶음(13장 미만)은 기존 판 수를 지켜 기존 동작·테스트와 호환하고, 마지막 1장만 고르게 폅니다.
      고정 모드(cfg.smartCount=0)는 정확히 cfg.per장씩 나눕니다. */
   let _rangesKey = '', _rangesCache = [{s:0,e:0}];
-  function pageRanges(){
-    const n = photos.length, per = cfg.per;
-    const key = n + '|' + per + '|' + cfg.smartCount;
-    if(key === _rangesKey) return _rangesCache;
-    if(!n){ _rangesKey = key; _rangesCache = [{s:0,e:0}]; return _rangesCache; }
+  /* 장수 n장일 때 판 수(스마트 장수 규칙 포함) — 예상 결과물 계산과 pageRanges가 함께 쓴다 */
+  function pagesForCount(n){
+    if(!n || n <= 0) return 0;
+    const per = cfg.per;
     let P = Math.max(1, Math.ceil(n / per));
     if(cfg.smartCount && per >= 2){
       if(n <= per + 1) P = 1;
       else if(n >= 13){
         const pf = Math.floor(n / per);
         if(pf >= 1 && Math.ceil(n / pf) <= per + 1) P = pf;
-      } else if(P > 1 && n - (P - 1) * per === 1){
-        P = P;   /* 판 수 유지, 아래에서 균등 분배 → 9장/4 = 3·3·3 */
       }
     }
+    return P;
+  }
+  function pageRanges(){
+    const n = photos.length, per = cfg.per;
+    const key = n + '|' + per + '|' + cfg.smartCount;
+    if(key === _rangesKey) return _rangesCache;
+    if(!n){ _rangesKey = key; _rangesCache = [{s:0,e:0}]; return _rangesCache; }
+    const P = pagesForCount(n);
     const base = Math.floor(n / P), rem = n % P;
     const out = []; let s = 0;
     for(let i = 0; i < P; i++){
@@ -2078,8 +2244,18 @@
     const iw = item._iw || 0, ih = item._ih || 0;
     if(!iw || !ih) return null;
     const ar = iw / ih, f = item.face;
-    /* zoom=1 꽉 채우기에서 보이는 가로/세로 비율이 얼굴 상자보다 작으면 잘린다 */
-    return {minAR: f.w * ar, maxAR: ar / f.h};
+    /* zoom=1 꽉 채우기에서 보이는 가로/세로 비율이 얼굴(또는 인물 영역)보다 작으면 잘린다.
+       · 단체사진: 모든 인물이 들어오도록 가로 여유를 조금 더 요구
+       · 전신(발차기 등): 세로 영역을 크게 잡아 너무 납작한(가로로 긴) 칸을 피한다 */
+    let fw = f.w, fh = f.h;
+    if(f.body) fh = Math.min(1, f.h + 0.35);
+    if(f.group) fw = Math.min(1, f.w * 1.08);
+    return {minAR: fw * ar, maxAR: ar / fh};
+  }
+  /* 얼굴(또는 전신 보정) 중심 — 크롭 중심 좌표 */
+  function faceCenter(p){
+    const f = p && p.face; if(!f) return {x: 0.5, y: 0.5};
+    return {x: f.x, y: (f.targetY != null ? f.targetY : f.y)};
   }
   /* 겹칠 때 가운데(얼굴 자리)는 절대 가리지 않는다 — 가운데 46% 보호 상자와 교차하는지 */
   function centralHit(covered, cover){
@@ -2252,6 +2428,7 @@
   function dropPreview(item){
     if(!item) return;
     previewLRU.delete(item);
+    try{ if(item._prev && item._prev.width){ item._prev.width = 0; item._prev.height = 0; } }catch(e){}
     item._prev = null;
   }
   /* 이미 디코드해 둔 비트맵에서 미리보기 캔버스를 만든다(같은 사진을 두 번 디코드하지 않게) */
@@ -2874,6 +3051,10 @@
       }
     }
     const info = drawPlan(c, plan, bmps, o);
+    if(!o.live && !o.peek){
+      /* 저장용으로 원본에서 새로 만든 ImageBitmap은 그린 뒤 바로 해제한다 (대량 저장 메모리 누수 방지) */
+      for(const b of bmps){ if(b && typeof b.close === 'function'){ try{ b.close(); }catch(e){} } }
+    }
     perfMark(o.peek ? 'peek' : o.live ? 'page-live' : 'page-save', performance.now() - t0, {w: c.width});
     return info;
   }
@@ -2905,10 +3086,11 @@
     pos.innerHTML = (page + 1) + ' / ' + P + ' 판<small id="posSub">사진 ' + n + '장</small>';
     prev.disabled = page === 0; next.disabled = page >= P - 1;
     const EXT_LABEL = outExt().toUpperCase();
+    if(saveOne) saveOne.innerHTML = '<span class="lf">이 판 ' + EXT_LABEL + '</span><span class="sf">이 판</span>';
     saveBtn.innerHTML = P > 1 ? ('<span class="lf">전체 저장 (' + P + '판)</span><span class="sf">저장 ' + P + '판</span>')
                              : ('<span class="lf">전체 저장 (' + EXT_LABEL + ')</span><span class="sf">저장 ' + EXT_LABEL + '</span>');
     const vv=buildVerification();
-    saveBtn.title = '저장 전 요약 — 원본 '+vv.total+' / 사용 '+vv.used+' / 제외 '+vv.excluded+' / 완성 '+P+'\n'+(P > 1 ? P + '판을 ZIP으로 저장합니다(150판마다 자동 분할)' : EXT_LABEL + ' 한 장으로 저장합니다');
+    saveBtn.title = '저장 전 요약 — 원본 '+vv.input+' / 사용 '+vv.active+' / 자동 제외 '+vv.autoExcluded+' / 완성 '+P+' ('+EXT_LABEL+')' + '\n'+(P > 1 ? P + '판을 ZIP으로 저장합니다(150판마다 자동 분할)' : EXT_LABEL + ' 한 장으로 저장합니다');
     if(typeof renderCleanup === 'function') renderCleanup();
     const [a, b] = curSlice();
     gPhotoInfo.textContent = (a + 1) + '–' + b + '번 · ' + (b - a) + '장';
@@ -3352,8 +3534,8 @@
         mk(blob.sunset, '샘플사진_09_해변노을_복사본.jpg'), mk(bCafe, '샘플사진_10_카페_흔들림.jpg'),
         mk(blob.sea, '샘플사진_11_여름바다_복사본.jpg'), mk(bFlower, '샘플사진_12_꽃밭_흔들림.jpg')
       ];
+      acTrack('sample', {count: files.length});
       addFiles(files, '');
-      showToast('샘플 12장을 넣었어요 · 중복·흐린 사진을 자동으로 걸러 내고 콜라주를 만듭니다', true);
     }catch(err){
       showToast('샘플 사진을 만들지 못했어요 · 사진 고르기로 직접 넣어 주세요');
     }finally{
@@ -3465,6 +3647,7 @@
     state: document.getElementById('anState'), sum: document.getElementById('cleanSummary'), bar: document.getElementById('anBar'), fill: document.getElementById('anBarFill'),
     cancel: document.getElementById('anCancel'), review: document.getElementById('clReview'), restore: document.getElementById('clRestore'),
     reapply: document.getElementById('clReapply'), sort: document.getElementById('clSort'), retry: document.getElementById('retryFailed'),
+    apply: document.getElementById('clApply'), retryFiles: document.getElementById('retryFailedFiles'), verify: document.getElementById('verifyLine'),
     sheet: document.getElementById('cleanSheet'), list: document.getElementById('cleanList'), title: document.getElementById('cleanTitle'),
     hint: document.getElementById('cleanHint'), close: document.getElementById('cleanClose'), restoreAll: document.getElementById('cleanRestoreAll')
   });
@@ -3552,14 +3735,18 @@
       fallbackAnalyze(p).then(r=>{ anInFlight--; analysis.paused=false; onAnalyzed(p,r); pumpAn(); });
     }
   }
+  /* 배타적 분류: 완전 중복(자동 제외) > 유사 후보 > 흐림 후보 — 한 장은 한 사유에만 잡힌다.
+     기본 정책: 완전 동일 사진만 자동 제외한다. 유사·흐림은 '추천 제외 후보'로 표시만 하고 그대로 사용하며,
+     [추천 제외 적용]을 눌러야 빠진다(운동 모션블러·다른 인물·단체·애매한 사진은 보수적으로 후보에도 안 잡힌다). */
   function classifyPhoto(p){
-    if(!p.metrics){ if(!p.ok) parkItem(p,'quality','열 수 없음'); return; }
-    /* 1) 파일 해시 완전 동일 (이름만 다른 동일 포함) */
+    p._cand = null;
+    if(!p.metrics){ if(p.ok === false) parkItem(p,'damaged','열 수 없는 파일 (손상·HEIC)'); return; }
+    /* 1) 파일 해시 완전 동일 (이름만 다른 동일 포함) — 자동 제외 */
     for(const q of photos){
       if(q===p || q._excl || !q.metrics || q.ok===false) continue;
       if(q.metrics.hash === p.metrics.hash){ parkItem(p,'exact','완전 동일 (파일 해시 일치)'); return; }
     }
-    /* 2) 지각적으로 같은 사진(재압축·크기만 다름) / 연속 촬영 유사 */
+    /* 2) 지각적으로 같은 사진(재압축·크기만 다름)은 자동 제외, 연속 촬영 유사는 후보로만 */
     let best=null, bestRel=null;
     for(const q of photos){
       if(q===p || q._excl || !q.metrics || q.ok===false) continue;
@@ -3570,20 +3757,24 @@
     if(best){
       if(best.rel.kind==='exact'){
         if(!p._forceKeep){ parkItem(p,'exact','동일 (크기·압축률만 다름)', best.q._id); return; }
-      } else {
-        const gid = best.q._simGroup || ('sim' + (++simSeq)); best.q._simGroup = gid;
-        if(!p._forceKeep){
-          if(qualityScore(p) > qualityScore(best.q) + 3 && !best.q._forceKeep){
-            p._simGroup=gid; parkItem(best.q,'similar','유사 사진 추천 제외 (더 선명한 사진 유지)', gid); return;
+      } else if(!p._forceKeep){
+        const gid = best.q._simGroup || ('sim' + (++simSeq)); best.q._simGroup = gid; p._simGroup = gid;
+        if(!best.q._forceKeep && !best.q._cand){
+          if(qualityScore(p) > qualityScore(best.q) + 3){
+            best.q._cand = {kind:'similar', label:'유사 사진 후보 (더 선명한 사진 유지 추천)', group:gid, partner:p._id};
+          } else {
+            p._cand = {kind:'similar', label:'유사 사진 후보', group:gid, partner:best.q._id};
           }
-          p._simGroup=gid; parkItem(p,'similar','유사 사진 추천 제외', gid); return;
-        } else { p._simGroup=gid; }
+        } else if(!p._cand){
+          /* 짝이 이미 후보거나 복구된 사진이면 새 사진을 후보로 표시하지 않고 유지 */
+        }
+        return;   /* 유사로 분류된 사진은 흐림으로 중복 집계하지 않는다 */
       }
     }
-    /* 3) 흐림·불량 — 확신이 강한 것만 */
+    /* 3) 흐림·불량 — 확신이 강한 것만 '후보'로 표시 (기본은 사용 유지) */
     if(!p._forceKeep){
       const why=qualityBad(p.metrics);
-      if(why){ parkItem(p,'quality',why); return; }
+      if(why){ p._cand={kind:'quality', label:why}; return; }
     }
   }
   function onAnalyzed(p, r){
@@ -3592,10 +3783,13 @@
     analysis.done++;
     p._analysed=true;
     if(r && r.ok && r.metrics){
-      p.ok=true; p.err=''; p.metrics=r.metrics; p._iw=r.metrics.w; p._ih=r.metrics.h; p.takenAt=r.metrics.takenAt||0;
+      p.ok=true; p.err=''; p._failed=false; p._cand=null;
+      p.metrics=r.metrics; p._iw=r.metrics.w; p._ih=r.metrics.h; p.takenAt=r.metrics.takenAt||0;
+      p._hires = !!(r.metrics.w * r.metrics.h > 40000000 || Math.max(r.metrics.w, r.metrics.h) >= 10000);
       classifyPhoto(p);
     } else {
-      p.ok=false; p.err='open'; parkItem(p,'quality','열 수 없는 파일 (손상·HEIC)');
+      p.ok=false; p.err='open'; p._failed=true;
+      parkItem(p,'damaged','열 수 없는 파일 (손상·HEIC)');
     }
     analysisSchedule();
     if(analysis.pending<=0 && anInFlight<=0 && !anQueue.length) finishAnalysis();
@@ -3603,7 +3797,7 @@
   function parkItem(p, kind, label, group){
     if(!p || p._excl) return;
     const i=photos.indexOf(p); if(i>=0) photos.splice(i,1);
-    p._excl={kind,label,group:group||''};
+    p._cand=null; p._excl={kind,label,group:group||''};
     if(!parked.includes(p)) parked.push(p);
     if(sel===p) sel=-1; else if(i>=0 && sel>i) sel--;
     if(swapFrom===i) swapFrom=-1;
@@ -3611,9 +3805,13 @@
     analysisSchedule();
   }
   function restoreItem(p, quiet){
-    if(!p) return false;
+    if(!p || !p._excl) return false;
+    if(p._excl.kind === 'damaged'){
+      if(!quiet) showToast('열 수 없는(손상) 파일이라 복구할 수 없어요 · JPG·PNG로 변환해 다시 넣어 주세요');
+      return false;
+    }
     const k=parked.indexOf(p); if(k>=0) parked.splice(k,1);
-    p._excl=null; p._forceKeep=true;
+    p._excl=null; p._forceKeep=true; p._cand=null;
     if(!photos.includes(p)){
       /* 원래 촬영·파일명 순서 자리 근처에 끼운다 */
       let at=photos.length;
@@ -3624,54 +3822,101 @@
     if(!quiet) showToast((p.name||'사진')+' 복구 — 다시 사용합니다', true);
     return true;
   }
+  /* 전체 복구 — 제외된 사진을 모두 되살리고 추천 후보 표시도 모두 해제한다 */
   function restoreAllParked(){
-    if(!parked.length){ showToast('복구할 제외 사진이 없어요'); return; }
-    const n=parked.length;
-    const list=parked.slice(); parked=[];
-    list.forEach(p=>{ p._excl=null; p._forceKeep=true; if(!photos.includes(p)) photos.push(p); });
+    let n = 0;
+    const list = parked.slice(); const keep = [];
+    list.forEach(p=>{
+      if(p._excl && p._excl.kind === 'damaged'){ keep.push(p); return; }   /* 손상 파일은 복구 불가 */
+      p._excl=null; p._forceKeep=true; p._cand=null; if(!photos.includes(p)) photos.push(p); n++; analysisSchedule();
+    });
+    parked = keep;
+    let cleared = 0;
+    photos.forEach(p=>{ if(p._cand){ p._cand=null; cleared++; } });
+    if(!n && !cleared){ showToast(keep.length ? '손상 파일만 남아 있어 복구할 사진이 없어요 (손상 '+keep.length+'장은 열 수 없음)' : '복구할 제외·후보 사진이 없어요'); return; }
     photos.sort((a,b)=>(a._seq||0)-(b._seq||0));
     if(!orderLocked) sortActiveByTaken(false);
-    analysisSchedule();
-    renderStrip(); renderPlist(); requestRender(); renderCleanup();
-    showToast(n+'장 모두 복구했습니다 — 원본 그대로 사용합니다', true);
+    renderStrip(); renderPlist(); requestRender(); renderCleanup(); syncCleanSheet();
+    showToast((n ? n+'장 복구' : '') + (n && cleared ? ' · ' : '') + (cleared ? '추천 후보 '+cleared+'장 해제' : '') + (keep.length ? ' · 손상 '+keep.length+'장은 열 수 없어 제외 유지' : '') + ' — 원본 그대로 사용합니다', true);
+  }
+  /* 추천 제외 적용 — 지금까지 '후보'로만 표시해 둔 사진을 실제로 빼고 보관한다 */
+  function applyRecommendations(){
+    const list = photos.filter(p => p._cand && !p._forceKeep);
+    if(!list.length){ showToast('적용할 추천 제외 후보가 없어요'); return 0; }
+    let n = 0;
+    list.forEach(p=>{
+      const c = p._cand; if(!c) return;
+      p._cand = null;
+      parkItem(p, c.kind, c.label, c.group); n++;
+    });
+    if(sel >= photos.length) sel = -1;
+    analysisSchedule(); renderStrip(); renderPlist(); requestRender(); renderCleanup(); syncCleanSheet();
+    showToast('추천 제외 적용 — ' + n + '장을 뺐습니다 · [전체 복구]로 되돌릴 수 있어요', true);
+    acTrack('apply_recommendations', {count: n});
+    return n;
   }
   function reapplyRecommendations(){
     const all=photos.concat(parked).sort((a,b)=>(a._seq||0)-(b._seq||0));
-    all.forEach(p=>{ p._excl=null; p._forceKeep=false; p._simGroup=''; });
+    all.forEach(p=>{ p._excl=null; p._forceKeep=false; p._simGroup=''; p._cand=null; });
     parked=[]; photos=[]; sel=-1;
     all.forEach(p=>{
       photos.push(p);
-      if(p.ok===false || (p._analysed && !p.metrics)) parkItem(p,'quality','열 수 없는 파일 (손상·HEIC)');
+      if(p.ok===false || (p._analysed && !p.metrics)) parkItem(p,'damaged','열 수 없는 파일 (손상·HEIC)');
       else if(p._analysed) classifyPhoto(p);
     });
     if(!orderLocked) sortActiveByTaken(false);
     analysisSchedule();
-    renderStrip(); renderPlist(); requestRender(); renderCleanup();
-    const c=exclusionCounts();
-    showToast('추천 다시 적용 — 동일 '+c.exact+' · 유사 '+c.similar+' · 흐림/불량 '+c.quality, true);
+    renderStrip(); renderPlist(); requestRender(); renderCleanup(); syncCleanSheet();
+    const c=exclusionCounts(), cc=candidateCounts();
+    showToast('추천 다시 적용 — 완전 중복 '+c.exact+' · 유사 후보 '+(c.similar+cc.similar)+' · 흐림 후보 '+(c.quality+cc.quality), true);
   }
+  /* 보관(제외)된 사진 종류별 수 — 카테고리는 서로 배타적 */
   function exclusionCounts(){
-    const c={exact:0,similar:0,quality:0};
+    const c={exact:0,similar:0,quality:0,damaged:0};
     parked.forEach(p=>{ if(p._excl && c[p._excl.kind]!==undefined) c[p._excl.kind]++; });
     return c;
   }
+  /* 아직 사용 중인 추천 제외 후보 수 (적용 전) */
+  function candidateCounts(){
+    const c={similar:0,quality:0,total:0};
+    photos.forEach(p=>{ if(p._cand){ if(c[p._cand.kind]!==undefined) c[p._cand.kind]++; c.total++; } });
+    return c;
+  }
+  function failedFileCount(){
+    let n=0; for(const p of registry.values()) if(p.ok===false || p._failed) n++;
+    return n;
+  }
   function renderCleanup(){
     const r=anRefs(); if(!r.sum) return;
-    const total=registry.size, active=photos.length, c=exclusionCounts();
-    const excluded=Math.max(0,total-active), pagesN=photos.length?pages():0;
-    const direct=Math.max(0,excluded-c.exact-c.similar-c.quality);
-    r.sum.innerHTML='원본 <b>'+total+'</b> · 사용 <b>'+active+'</b> · 제외 <b>'+excluded+'</b> <em>(동일 '+c.exact+' · 유사 '+c.similar+' · 흐림/불량 '+c.quality+(direct?' · 직접 뺌 '+direct:'')+')</em> · 완성 <b>'+pagesN+'</b>';
+    const total=registry.size, active=photos.length, c=exclusionCounts(), cc=candidateCounts();
+    const similarTotal = c.similar + cc.similar;
+    const qualityTotal = c.quality + cc.quality;
+    const expectedPages = pagesForCount(Math.max(0, active - cc.total));
+    r.sum.title = '예상 결과물 = 유사·흐림 추천 후보를 모두 제외했을 때 만들어지는 콜라주 판 수';
+    r.sum.innerHTML = '원본 <b>'+total+'</b>장 / 완전 중복 <b>'+c.exact+'</b>장 / 유사 후보 <b>'+similarTotal+'</b>장 / 흐림 후보 <b>'+qualityTotal+'</b>장'
+      + (c.damaged ? ' / 손상 <b>'+c.damaged+'</b>장' : '')
+      + ' / 현재 사용 <b>'+active+'</b>장 / 예상 결과물 <b>'+expectedPages+'</b>장';
     if(r.state){
       if(analysis.pending>0 && !analysis.paused) r.state.textContent='중복·품질 확인 중 '+analysis.done+'/'+analysis.total;
       else if(analysis.paused && analysis.pending>0) r.state.textContent='분석을 멈췄습니다 · '+analysis.pending+'장 남음';
-      else if(analysis.total) r.state.textContent='정리 완료 · 추천 제외는 언제든 복구할 수 있어요';
+      else if(analysis.total) {
+        let hs=0; for(const p of registry.values()) if(p._hires) hs++;
+        r.state.textContent='정리 완료 · 완전 동일만 자동 제외 · 유사·흐림은 추천 후보(기본 유지)' + (hs ? ' · 초고해상도 '+hs+'장은 미리보기 축소 처리' : '');
+      }
       else r.state.textContent='사진을 넣으면 중복·흐림을 자동으로 살펴봅니다';
     }
     if(r.bar){ r.bar.hidden=!(analysis.total>0 && analysis.pending>0); const pct=analysis.total?Math.round(analysis.done/analysis.total*100):0; if(r.fill) r.fill.style.width=pct+'%'; }
     if(r.cancel){ r.cancel.hidden=!(analysis.total>0 && analysis.pending>0); r.cancel.textContent=analysis.paused?'분석 이어하기':'분석 멈추기'; }
-    if(r.restore) r.restore.disabled=!parked.length;
-    if(r.review) r.review.disabled=!parked.length && !removedIds.size;
+    if(r.restore){ const restorable = parked.filter(p=>!(p._excl && p._excl.kind==='damaged')).length; r.restore.disabled = !restorable && !cc.total; }
+    if(r.apply){ r.apply.disabled=!cc.total; r.apply.textContent=cc.total ? ('추천 제외 적용 ('+cc.total+'장)') : '추천 제외 적용'; }
+    if(r.review) r.review.disabled=!parked.length && !cc.total && !removedIds.size;
     if(r.retry) r.retry.hidden=!lastSaveFailures.length;
+    const nf = failedFileCount();
+    if(r.retryFiles){ r.retryFiles.hidden=!nf; r.retryFiles.textContent='실패 파일 다시 처리 ('+nf+'장)'; }
+    if(r.verify){
+      const v=buildVerification();
+      r.verify.innerHTML = '저장 전 ID 검증 8종: 입력 <b>'+v.input+'</b> · 유효 <b>'+v.valid+'</b> · 손상 <b>'+v.damaged+'</b> · 사용자 제외 <b>'+v.userExcluded+'</b> · 자동 제외 <b>'+v.autoExcluded+'</b> · 실제 배치 <b>'+v.placed+'</b> · 중복 배치 <b>'+v.dupPlaced+'</b> · 미배치 <b>'+v.missing+'</b> — 선택·배치된 사진 내부 ID 기준 <b>배치 누락 '+v.missing+'</b> (인물별 누락 검증은 별개)' + (v.ok ? '' : ' ⚠ 검증 불일치');
+    }
   }
   let cleanupTimer=0;
   function scheduleCleanupRefresh(){
@@ -3692,8 +3937,11 @@
     analysis.total=0; analysis.done=0; analysis.pending=0;
     renderStrip(); renderPlist(); requestRender(); renderCleanup();
     syncCleanSheet();
-    const c=exclusionCounts();
-    if(c.exact+c.similar+c.quality>0) showToast('사진 정리 완료 — 동일 '+c.exact+' · 유사 '+c.similar+' · 흐림/불량 '+c.quality+' (검토·복구 가능)', true);
+    const c=exclusionCounts(), cc=candidateCounts();
+    acTrack('analysis_done', {exact: c.exact, similar: c.similar + cc.similar, quality: c.quality + cc.quality, damaged: c.damaged});
+    let hs=0; for(const p of registry.values()) if(p._hires) hs++;
+    if(c.exact+c.damaged+cc.total>0)
+      showToast('사진 정리 완료 — 완전 중복 '+c.exact+' 자동 제외 · 유사 후보 '+(c.similar+cc.similar)+' · 흐림 후보 '+(c.quality+cc.quality)+' (후보는 기본 유지 · [추천 제외 적용] 가능)' + (hs ? ' · 초고해상도 '+hs+'장' : ''), true);
   }
   function enqueueAnalysis(items){
     if(!items.length) return;
@@ -3720,11 +3968,13 @@
   }
   function markOrderManual(){ orderLocked=true; }
 
-  /* Job 8: 최종 결과물 검증 — 누락·의도치 않은 중복·원본=사용+제외 */
+  /* Job 8: 최종 결과물 검증 8종 — 전체 입력 / 유효 / 손상 / 사용자 제외 / 자동 제외 / 실제 배치 / 중복 배치 / 미배치
+     · '배치 누락 0'은 선택·배치된 사진의 내부 ID 기준이다 — 인물별 누락 여부와는 별개다. */
   function buildVerification(){
     const total=registry.size;
-    const origInActive=new Set(), origDamagedActive=new Set(), seenIds=new Map(); let unintendedDup=0, used=0, damagedActive=0, damagedTotal=0;
-    for(const p of registry.values()) if(p.ok===false) damagedTotal++;
+    let damaged=0; for(const p of registry.values()) if(p.ok===false) damaged++;
+    const valid=total-damaged;
+    const origInActive=new Set(), origDamagedActive=new Set(), seenIds=new Map(); let unintendedDup=0, used=0, damagedActive=0;
     const allSlots=[];
     for(let pi=0; pi<pages(); pi++){ for(const p of pageSlice(pi)) allSlots.push({p, page:pi}); }
     for(const {p} of allSlots){
@@ -3734,16 +3984,28 @@
       if(p.ok===false){ damagedActive++; if(oid) origDamagedActive.add(oid); continue; }
       used++;
     }
-    for(const [id,n] of seenIds) if(n>1) unintendedDup += n-1;
+    for(const [,n] of seenIds) if(n>1) unintendedDup += n-1;
+    const parkedIds=new Set(parked.map(p=>p._id));
+    const removed=new Set([...removedIds].filter(id=>registry.has(id)));
     let missing=0; const missingNames=[];
-    const accounted=new Set([...origInActive, ...removedIds, ...parked.map(p=>p._id)]);
-    for(const [id,p] of registry){ if(!accounted.has(id)){ missing++; if(missingNames.length<5) missingNames.push(p.name||id); } }
-    const excluded=total-origInActive.size;
-    const usedOrig=origInActive.size-origDamagedActive.size;
-    /* 원본 = 사용(정상 원본) + 제외 + (복구된 손상 파일) — 누락·의도치 않은 중복이 0이어야 정상 */
-    const ok = missing===0 && unintendedDup===0 && (usedOrig+origDamagedActive.size+excluded)===total;
-    return {total, normal:total-damagedTotal, used, usedOrig, damaged:damagedTotal, damagedActive, excluded, active:photos.length, parked:parked.length, removed:removedIds.size,
-            missing, missingNames, unintendedDup, collages:photos.length?pages():0, ok};
+    for(const [id,p] of registry){
+      if(p.ok === false) continue;   /* 손상 파일은 damaged로 따로 집계 */
+      if(!origInActive.has(id) && !parkedIds.has(id) && !removed.has(id)){
+        missing++; if(missingNames.length<5) missingNames.push(p.name||id);
+      }
+    }
+    let invalidPlaced=0;
+    for(const id of origInActive){ const p=registry.get(id); if(p && p.ok===false) invalidPlaced++; }
+    const placed=Math.max(0, origInActive.size - invalidPlaced);
+    const autoExcluded=parked.filter(p=>p._excl && p._excl.kind!=='damaged').length;
+    const userExcluded=removed.size;
+    const excluded=Math.max(0, total-origInActive.size);
+    const usedOrig=placed;
+    const reconciles = valid === placed + autoExcluded + userExcluded + missing;
+    const ok = missing===0 && unintendedDup===0 && reconciles;
+    return {input:total, valid, damaged, userExcluded, autoExcluded, placed, dupPlaced:unintendedDup, missing,
+            total, normal:valid, used, usedOrig, damagedActive, excluded, active:photos.length, parked:parked.length, removed:removed.size,
+            missingNames, unintendedDup, collages:photos.length?pages():0, reconciles, ok};
   }
   function syncCleanSheet(){
     const r=anRefs(); if(!r.sheet || r.sheet.hidden) return;
@@ -3751,42 +4013,104 @@
   }
   function renderCleanSheet(){
     const r=anRefs(); if(!r.list) return;
-    r.title.textContent='사진 정리 검토 · 제외 '+parked.length+'장';
+    const cc=candidateCounts();
+    r.title.textContent='사진 정리 검토 · 제외 '+parked.length+'장 · 후보 '+cc.total+'장';
     r.list.innerHTML='';
-    if(!parked.length){ const d=document.createElement('div'); d.className='cl-empty'; d.textContent='추천 제외된 사진이 없습니다.'; r.list.appendChild(d); }
-    parked.forEach(p=>{
+    if(r.hint) r.hint.textContent='기본은 완전 동일 사진만 자동 제외입니다. 후보는 아직 사용 중이며 [제외]를 눌러야 빠집니다. 제외된 사진은 [복구]로 언제든 되돌릴 수 있어요.';
+    const mkRow = (p, label, btnCls, btnTxt, fn) => {
       const row=document.createElement('div'); row.className='cl-row';
       const im=document.createElement('img'); im.src=p.thumb||p.url; im.alt=''; im.loading='lazy'; row.appendChild(im);
       const info=document.createElement('div'); info.className='cl-info';
       const b=document.createElement('b'); b.textContent=p.name||'사진'; info.appendChild(b);
-      const sp=document.createElement('span'); sp.textContent=(p._excl&&p._excl.label)||'추천 제외'; info.appendChild(sp); row.appendChild(info);
-      const btn=document.createElement('button'); btn.className='cl-restore'; btn.textContent='복구';
-      btn.addEventListener('click',()=>{ restoreItem(p); renderStrip(); renderPlist(); requestRender(); renderCleanup(); renderCleanSheet(); });
+      const sp=document.createElement('span'); sp.textContent=label; info.appendChild(sp); row.appendChild(info);
+      const btn=document.createElement('button'); btn.className=btnCls; btn.textContent=btnTxt;
+      btn.addEventListener('click', fn);
       row.appendChild(btn); r.list.appendChild(row);
-    });
-    if(r.restoreAll) r.restoreAll.hidden=!parked.length;
+    };
+    if(parked.length){
+      const h=document.createElement('div'); h.className='cl-cand-head'; h.textContent='제외된 사진 — 복구 가능 ('+parked.length+'장)'; r.list.appendChild(h);
+      parked.forEach(p=>{
+        if(p._excl && p._excl.kind === 'damaged'){
+          mkRow(p, (p._excl.label||'열 수 없는 파일') + ' · 복구 불가', 'cl-exclude', '제외 유지', ()=>{});
+        } else {
+          mkRow(p, (p._excl&&p._excl.label)||'제외', 'cl-restore', '복구', ()=>{
+            restoreItem(p); renderStrip(); renderPlist(); requestRender(); renderCleanup(); renderCleanSheet();
+          });
+        }
+      });
+    }
+    const cands=photos.filter(p=>p._cand);
+    if(cands.length){
+      const h=document.createElement('div'); h.className='cl-cand-head'; h.textContent='추천 제외 후보 — 아직 사용 중 ('+cands.length+'장)'; r.list.appendChild(h);
+      cands.forEach(p=>{
+        const c=p._cand;
+        mkRow(p, (c.kind==='similar'?'유사 후보 · ':'흐림 후보 · ')+c.label, 'cl-exclude', '제외', ()=>{
+          p._cand=null; parkItem(p, c.kind, c.label, c.group);
+          renderStrip(); renderPlist(); requestRender(); renderCleanup(); renderCleanSheet();
+        });
+      });
+    }
+    if(!parked.length && !cands.length){
+      const d=document.createElement('div'); d.className='cl-empty';
+      d.textContent = removedIds.size ? ('직접 뺀 사진 '+removedIds.size+'장이 있습니다. 복구는 [추천 다시 적용]으로 할 수 있어요.') : '추천 제외된 사진이 없습니다.';
+      r.list.appendChild(d);
+    }
+    if(r.restoreAll) r.restoreAll.hidden=!parked.length && !cands.length;
   }
   function openCleanSheet(){ const r=anRefs(); if(!r.sheet) return; renderCleanSheet(); r.sheet.hidden=false; r.sheet.classList.add('on'); document.body.classList.add('sheet-open'); }
   function closeCleanSheet(){ const r=anRefs(); if(!r.sheet) return; r.sheet.hidden=true; r.sheet.classList.remove('on'); document.body.classList.remove('sheet-open'); }
 
-  /* ── 파일 받기 ─────────────────────────────────────────── */
+  /* ── 파일 받기 ───────────────────────────────────────────
+     지원: JPG·PNG·WebP·HEIC(HEIF)·AVIF·GIF·BMP — 열 수 없는 파일(HEIC·손상)·미지원 형식·사진이 아닌 파일은
+     조용히 버리지 않고 무엇이 왜 빠졌는지 반드시 안내한다. 같은 파일명은 내부 ID로 따로 관리한다. */
+  let lastAddNotices = [];
+  const IMG_OK_EXT = ['jpg','jpeg','png','webp','heic','heif','avif','gif','bmp'];
+  const IMG_OK_MIME = ['image/jpeg','image/png','image/webp','image/heic','image/heif','image/avif','image/gif','image/bmp'];
   function addFiles(list, suffix){
     const raw = Array.from(list || []);
     if(!raw.length) return;
-    const files = raw.filter(f => !f.type || f.type.startsWith('image/'));
-    if(!files.length){ showToast('사진 파일이 아니에요 (JPG·PNG 등 사진 파일을 골라 주세요)'); return; }
+    const files = [], skipped = [], unsupported = [], heics = [], dupNames = [];
+    const seenNames = new Set(); registry.forEach(p=>{ if(p.name) seenNames.add(p.name); });
+    raw.forEach(f => {
+      const nm = f.name || '';
+      const low = nm.toLowerCase();
+      const ext = low.indexOf('.') >= 0 ? low.slice(low.lastIndexOf('.')+1) : '';
+      const tp = (f.type||'').toLowerCase();
+      if(tp && !tp.startsWith('image/')){ skipped.push(nm || '이름 없는 파일'); return; }
+      if(tp.startsWith('image/') && IMG_OK_MIME.indexOf(tp) < 0 && !IMG_OK_EXT.includes(ext)){ unsupported.push(nm || tp); return; }
+      if(!tp && ext && !IMG_OK_EXT.includes(ext)){ skipped.push(nm || '이름 없는 파일'); return; }
+      if(tp && IMG_OK_MIME.indexOf(tp) >= 0 && ext && ext.length <= 5 && IMG_OK_EXT.indexOf(ext) < 0 && tp.indexOf(ext) < 0){
+        /* 예: .heic 확장자인데 MIME이 다르거나 그 반대 — 시도는 하되 지원 목록 밖 확장자는 알린다 */
+      }
+      if(ext==='heic' || ext==='heif' || tp==='image/heic' || tp==='image/heif') heics.push(nm || 'HEIC');
+      files.push(f);
+      if(nm){ if(seenNames.has(nm)) dupNames.push(nm); seenNames.add(nm); }
+    });
+    if(!files.length){
+      const why = skipped.length ? (skipped.slice(0,2).join(', ') + (skipped.length>2 ? ' 외 '+(skipped.length-2)+'개' : '') + ' — 사진 파일이 아니에요')
+                : (unsupported.length ? ('지원하지 않는 형식이에요 (' + unsupported.slice(0,2).join(', ') + ')') : '사진 파일이 아니에요');
+      showToast(why + ' · JPG·PNG·WebP 를 골라 주세요');
+      return;
+    }
     const added=[];
     files.forEach((f, k) => {
       let name = f.name;
       if(!name) { name = '붙여넣은사진'; try{ f = new File([f], name + '_' + (k + 1) + '.png', {type: f.type || 'image/png'}); }catch(e){} }
       const it={file:f, url:URL.createObjectURL(f), rot:0, name:name, ok:null, err:'', zoom:1, ox:0.5, oy:0.5,
-                face:null, faceChecked:false, adjUser:false, _id:'p'+(++idSeq), _seq:++seqSeq, _excl:null,
+                face:null, faceChecked:false, adjUser:false, _id:'p'+(++idSeq), _seq:++seqSeq, _excl:null, _cand:null,
                 _analysed:false, metrics:null, takenAt:0};
       registry.set(it._id,it); photos.push(it); added.push(it);
     });
     sel=-1; swapFrom=-1;
     renderStrip(); renderPlist(); requestRender(); renderCleanup();
-    showToast(files.length+'장 추가 · 모두 '+photos.length+'장 · 자동으로 중복·흐림을 살펴요', true);
+    const notes = [];
+    if(skipped.length) notes.push('사진 파일 아님 '+skipped.length+'장 건너뜀');
+    if(unsupported.length) notes.push('지원 안 하는 형식 '+unsupported.length+'장 건너뜀 ('+unsupported.slice(0,1).join(',')+')');
+    if(heics.length) notes.push('HEIC/HEIF '+heics.length+'장 — 아이폰 HEIC는 사진 앱에서 JPG로 내보내 주세요');
+    if(dupNames.length) notes.push('같은 파일명 '+dupNames.length+'장은 내부 ID로 따로 관리');
+    lastAddNotices = notes;
+    showToast(files.length+'장 추가 · 모두 '+photos.length+'장 · 자동으로 중복·흐림을 살펴요' + (notes.length ? ' · ' + notes.join(' · ') : ''), true);
+    acTrack('photos_added', {count: files.length});
     enqueueAnalysis(added);
     syncUndoBtn();
   }
@@ -3846,17 +4170,22 @@
   function loadFaceLib(){
     if(faceState.lib === 'ready') return Promise.resolve(true);
     if(faceState.loading) return faceState.loading;
+    /* file:// 로 바로 열면 브라우저가 로컬 파일 fetch를 막아 얼굴 검출을 쓸 수 없다 — 콘솔 오류 없이 가운데 크롭으로 넘어간다.
+       (로컬에서 얼굴 검출까지 보려면 python3 -m http.server 같은 로컬 서버로 열면 된다) */
+    if(location.protocol === 'file:'){ faceState.lib = 'fail'; return Promise.resolve(false); }
     faceState.lib = 'loading';
     faceState.loading = new Promise(resolve => {
       let done = false;
       const finish = ok => { if(done) return; done = true; faceState.lib = ok ? 'ready' : 'fail'; if(!ok) faceState.loading = null; resolve(ok); };
       try{
         const sc = document.createElement('script');
-        sc.src = 'https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js';
+        /* 외부 CDN 없이 저장소 안 vendor/face-api 에서만 불러온다 (외부 통신 0) */
+        const faceBase = new URL('vendor/face-api/', document.baseURI).href;
+        sc.src = faceBase + 'face-api.min.js';
         sc.async = true;
         sc.onload = async () => {
           try{
-            await faceapi.nets.tinyFaceDetector.loadFromUri('https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@master/weights');
+            await faceapi.nets.tinyFaceDetector.loadFromUri(faceBase + 'weights/');
             finish(true);
           }catch(e){ finish(false); }
         };
@@ -3921,13 +4250,19 @@
               if(sc > bestScore){ bestScore = sc; best = bx; }
             }
             if(boxes.length >= 2){
-              /* 단체사진: 모든 얼굴을 감싸는 영역을 중심으로 잡고 머리 위 여유를 더한다 */
+              /* 단체사진: 모든 얼굴을 감싸는 영역(+머리 위·가로 여유)을 중심으로 — 전체 인물이 최대한 다 들어오게 */
               const avgH=sumH/boxes.length;
-              const fw=Math.max(0.05, maxX-minX), fh=Math.min(1, maxY-minY+avgH*0.35);
-              p.face={x:(minX+maxX)/2, y:Math.max(fh/2, Math.min(1-fh/2, (minY+maxY)/2-avgH*0.07)), w:fw, h:fh, n:boxes.length, group:true};
+              const fw0=Math.max(0.05, maxX-minX), fh0=Math.min(1, maxY-minY+avgH*0.35);
+              const fw=Math.min(1, fw0 + avgH*0.55), fh=Math.min(1, fh0 + avgH*0.25);
+              const cx=(minX+maxX)/2, cy=Math.max(fh/2, Math.min(1-fh/2, (minY+maxY)/2-avgH*0.10));
+              p.face={x:cx, y:cy, w:fw, h:fh, n:boxes.length, group:true, targetY:cy};
             } else if(best){
-              p.face = {x: (best.x + best.width / 2) / c.width, y: (best.y + best.height / 2) / c.height,
-                        w: best.width / c.width, h: best.height / c.height, n: boxes.length};
+              const fx=(best.x + best.width / 2) / c.width, fy=(best.y + best.height / 2) / c.height;
+              const fw=best.width / c.width, fh=best.height / c.height;
+              /* 얼굴이 작고 위쪽에 있으면 전신(발차기·달리기·점프) 사진으로 보고 아래쪽까지 담기게 크롭 중심을 내린다 */
+              const body = (fh < 0.22 && fy < 0.62);
+              const ty = body ? Math.min(0.86, Math.max(fy, (fy - fh/2 + 1) / 2)) : fy;
+              p.face = {x: fx, y: fy, w: fw, h: fh, n: boxes.length, body: body, targetY: ty};
             } else p.face = null;
             p.faces=boxes;
           } else { p.face = null; p.faces=null; }
@@ -3935,7 +4270,7 @@
           let changed = false;
           if(!p.adjUser){
             if(p.face && cfg.faceCrop){
-              const nx = p.face.x, ny = p.face.y;
+              const fc = faceCenter(p), nx = fc.x, ny = fc.y;
               if(Math.abs((p.ox || 0.5) - nx) > 0.002 || Math.abs((p.oy || 0.5) - ny) > 0.002) changed = true;
               p.ox = nx; p.oy = ny;
             }
@@ -3956,7 +4291,7 @@
   function autoFitPhoto(p){
     if(!p) return;
     p.zoom = 1; p.adjUser = false;
-    if(p.face && cfg.faceCrop){ p.ox = p.face.x; p.oy = p.face.y; }
+    if(p.face && cfg.faceCrop){ const fc = faceCenter(p); p.ox = fc.x; p.oy = fc.y; }
     else { p.ox = 0.5; p.oy = 0.5; }
   }
   function rotatePoint90(x, y, rot){
@@ -3970,7 +4305,7 @@
     const nw = ((p.rot || 0) + 90) % 360;
     if(p.face){
       const [nx, ny] = rotatePoint90(p.face.x, p.face.y, 90);
-      p.face = {x: nx, y: ny, w: p.face.h, h: p.face.w, n: p.face.n};
+      p.face = {x: nx, y: ny, w: p.face.h, h: p.face.w, n: p.face.n, group: p.face.group, body: p.face.body, targetY: ny};
     }
     {
       const [nx, ny] = rotatePoint90(Number.isFinite(p.ox) ? p.ox : 0.5, Number.isFinite(p.oy) ? p.oy : 0.5, 90);
@@ -4048,7 +4383,7 @@
                faceChecked: !!(src.face || src.faceChecked), adjUser: false, thumb: src.thumb || null,
                _iw: src._iw, _ih: src._ih, _id: 'slot' + (++idSeq), _srcId: src._srcId || src._id,
                _seq: src._seq, _dupIntent: true, _analysed: true, metrics: src.metrics || null, takenAt: src.takenAt || 0};
-    if(cfg.faceCrop && p.face){ p.ox = p.face.x; p.oy = p.face.y; }
+    if(cfg.faceCrop && p.face){ const fc = faceCenter(p); p.ox = fc.x; p.oy = fc.y; }
     return p;
   }
   function replaceCellWithPhoto(cell, j){
@@ -4370,7 +4705,7 @@
       if(cfg.faceCrop){
         for(const p of photos) if(p.ok === true && !p.faceChecked && !faceQueue.includes(p)) faceQueue.push(p);
         if(faceQueue.length) pumpFace();
-        for(const p of photos) if(p.face && !p.adjUser){ p.ox = p.face.x; p.oy = p.face.y; }
+        for(const p of photos) if(p.face && !p.adjUser){ const fc = faceCenter(p); p.ox = fc.x; p.oy = fc.y; }
       } else {
         for(const p of photos) if(p.face && !p.adjUser){ p.ox = 0.5; p.oy = 0.5; }
       }
@@ -4478,18 +4813,23 @@
   });
   swapBtn.addEventListener('click', () => setSwapMode(!swapMode));
   swapBtn2.addEventListener('click', () => setSwapMode(!swapMode));
-  $('#clearAll').addEventListener('click', () => {
-    const totalNow=photos.length+parked.length;
+  /* 작업 완료 후 전체 삭제 — 목록·캐시·ObjectURL·미리보기 캔버스까지 메모리에서 모두 해제한다 */
+  function clearAllPhotos(){
+    const totalNow = photos.length + parked.length;
     if(!totalNow) return;
-    if(!confirm('넣은 사진 ' + totalNow + '장을 모두 지울까요? (기기에 있는 원본은 그대로입니다)')) return;
-    registry.forEach(p=>{ p._analysed=true; p._cancelled=true; URL.revokeObjectURL(p.url); dropPreview(p); });
-    parked.forEach(p=>{ try{ URL.revokeObjectURL(p.url); dropPreview(p); }catch(e){} });
+    if(!confirm('넣은 사진 ' + totalNow + '장을 모두 지울까요? (기기에 있는 원본 파일은 그대로입니다)')) return;
+    registry.forEach(p=>{ p._analysed=true; p._cancelled=true; try{ dropPreview(p); }catch(e){} try{ if(p.url) URL.revokeObjectURL(p.url); }catch(e){} });
+    parked.forEach(p=>{ try{ dropPreview(p); }catch(e){} try{ if(p.url) URL.revokeObjectURL(p.url); }catch(e){} });
     photos = []; parked = []; registry.clear(); removedIds.clear();
-    anQueue.length=0; sel = -1; page = 0; analysis.total=0; analysis.done=0; analysis.pending=0; analysis._finishedFlag=true;
-    orderLocked=false; lastSaveFailures=[];
+    anQueue.length=0; thumbQueue.length=0; faceQueue.length=0;
+    sel = -1; page = 0; analysis.total=0; analysis.done=0; analysis.pending=0; analysis._finishedFlag=true; analysis.paused=false;
+    orderLocked=false; lastSaveFailures=[]; saveResumeAt=-1; saveResumeMeta=''; stripAll=false;
+    thumbRunning=0;
     renderStrip(); renderPlist(); requestRender(); renderCleanup(); syncCleanSheet();
-    showToast('사진을 모두 비웠어요 · 설정은 그대로입니다');
-  });
+    showToast('사진을 모두 메모리에서 지웠어요 · 설정만 남습니다');
+    acTrack('clear_all', {count: totalNow});
+  }
+  $('#clearAll').addEventListener('click', clearAllPhotos);
 
   document.addEventListener('keydown', e => {
     const tag = (e.target && e.target.tagName) || '';
@@ -4515,27 +4855,68 @@
   }
 
   function dateBase(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  /* 파일명 정렬 보장: YYYY-MM-DD_자동콜라주_001.jpg (3자리 0-패딩 → 파일앱·갤러리 순서 유지) */
+  function pad3(n){ return String(n).padStart(3, '0'); }
+  function outName(i){ return dateBase() + '_자동콜라주_' + pad3((i|0) + 1) + '.' + outExt(); }
+  function zipOutName(first, last){ return dateBase() + '_자동콜라주_' + pad3(first) + '-' + pad3(last) + '.zip'; }
   function photoSignature(){ return photos.map(p=>[p._id,p.rot||0,+(p.zoom||1).toFixed(2),+(p.ox||.5).toFixed(3),+(p.oy||.5).toFixed(3),p.adjUser?1:0].join(':')).join('|')+'#'+JSON.stringify(cfg); }
+  /* 저장 직전 자동 복구 시도 — 미배치 원본을 되살리고, 같은 내부 ID가 두 번 배치된 슬롯을 정리한다 */
+  function autoRecoverForSave(){
+    let recovered = 0;
+    const v0 = buildVerification();
+    if(v0.missing > 0){
+      const inActive = new Set();
+      for(let pi=0; pi<pages(); pi++) for(const p of pageSlice(pi)) if(p) inActive.add(p._srcId||p._id);
+      const pkIds = new Set(parked.map(p=>p._id));
+      for(const [id, p] of registry){
+        if(p.ok === false) continue;
+        if(!inActive.has(id) && !pkIds.has(id) && !removedIds.has(id)){
+          p._excl = null; p._cand = null; p._forceKeep = true;
+          if(!photos.includes(p)) photos.push(p);
+          recovered++;
+        }
+      }
+      if(recovered && !orderLocked) sortActiveByTaken(false);
+    }
+    /* 중복 배치: 같은 내부 ID 사진 객체가 두 번 들어가 있으면 뒤엣것을 뺀다 (의도적 복제 슬롯은 _id가 달라 영향 없음) */
+    const seen = new Set(), clean = [];
+    for(const p of photos){
+      const k = p && p._id;
+      if(k && seen.has(k)){ recovered++; continue; }
+      if(k) seen.add(k);
+      clean.push(p);
+    }
+    if(clean.length !== photos.length){ photos = clean; if(sel >= photos.length) sel = -1; }
+    if(recovered){ renderStrip(); renderPlist(); requestRender(); renderCleanup(); }
+    return recovered;
+  }
   function verifyForSave(){
-    const v=buildVerification();
+    let v=buildVerification();
     if(!v.ok){
+      const rec = autoRecoverForSave();
+      if(rec > 0){
+        v = buildVerification();
+        if(v.ok){ showToast('저장 전 ID 검증 — 자동 복구 '+rec+'건 후 8종 검증 통과', true); return true; }
+      }
       console.warn('collage verify failed',v);
-      showToast('저장 전 검증 실패 — 누락 '+v.missing+' · 중복 '+v.unintendedDup+' · 원본 '+v.total+' ≠ 사용 '+v.used+'+제외 '+v.excluded+'. 사진 정리를 확인해 주세요');
+      showToast('저장 전 ID 검증 실패 — 입력 '+v.input+' · 유효 '+v.valid+' · 손상 '+v.damaged+' · 사용자 제외 '+v.userExcluded+' · 자동 제외 '+v.autoExcluded+' · 배치 '+v.placed+' · 중복 배치 '+v.dupPlaced+' · 미배치 '+v.missing+' (사진 정리를 확인해 주세요)');
       return false;
     }
     return true;
   }
-  saveOne.addEventListener('click', async () => {
+  async function saveCurrentPage(){
     if(!photos.length) return;
     if(!guardSave() || !verifyForSave()) return;
     const c = document.createElement('canvas');
     try{
       await drawPage(c, page);
       const b = await toBlob(c);
-      if(b){ download(b, dateBase()+'_'+String(page+1).padStart(3,'0')+'.'+outExt()); showToast((page + 1) + '번 판 저장 완료', true); }
+      if(b){ const name = outName(page); download(b, name); showToast((page + 1) + '번 판 저장 완료 · ' + name, true); acTrack('save', {pages: 1, format: outExt() === 'jpg' ? 1 : 2}); }
       else showToast('저장에 실패했습니다');
     }catch(err){ showToast('저장에 실패했습니다'); }
-  });
+    finally{ try{ c.width = 0; c.height = 0; }catch(e){} }
+  }
+  saveOne.addEventListener('click', saveCurrentPage);
 
   const CRC = (() => { const t = new Uint32Array(256); for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; } return t; })();
   function crc32(u8){ let c = 0xFFFFFFFF; for(let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
@@ -4590,7 +4971,7 @@
         const v=buildVerification(); showBusy('저장 준비 중 · 원본 '+v.total+' / 사용 '+v.used+' / 제외 '+v.excluded+' / 완성 '+v.collages);
         setProgress(0,1,'저장 준비 중');
         await drawPage(c, all[0]); const b=await toBlob(c); setProgress(1,1,'저장 준비 중');
-        if(b){ download(b, base+'_'+String(all[0]+1).padStart(3,'0')+'.'+outExt()); showToast('저장 완료', true); }
+        if(b){ download(b, outName(all[0])); showToast('저장 완료 · ' + outName(all[0]), true); acTrack('save', {pages: 1, format: outExt() === 'jpg' ? 1 : 2}); }
         else { lastSaveFailures=[all[0]]; renderCleanup(); showToast('저장에 실패했습니다 · 실패 판 다시 저장을 눌러 주세요'); }
         hideBusy(); return;
       }
@@ -4605,15 +4986,14 @@
           await drawPage(c,i);
           const b=await toBlob(c); if(!b) throw new Error('blob');
           const u8=new Uint8Array(await b.arrayBuffer());
-          buf.push({name:base+'_'+String(i+1).padStart(3,'0')+'.'+outExt(),data:u8});
+          buf.push({name:outName(i),data:u8});
           made++;
         }catch(err){ fail.push(i); console.warn('page save failed',i,err); }
         setProgress(k+1,P,lbl);
         if(buf.length===ZIP_PER_FILE || k===P-1){
           if(buf.length){
             const first=all[Math.max(0,k-buf.length+1)]+1, last=all[k]+1;
-            const name=parts>1 ? base+'_콜라주_'+String(first).padStart(3,'0')+'-'+String(last).padStart(3,'0')+'.zip'
-                              : base+'_콜라주_'+String(first).padStart(3,'0')+'-'+String(last).padStart(3,'0')+'.zip';
+            const name=zipOutName(first, last);
             download(zip(buf),name); buf=[]; part++;
             await new Promise(r=>setTimeout(r,700));
           }
@@ -4621,7 +5001,7 @@
       }
       if(stopFlag && buf.length){
         const sIdx=all[Math.max(0,lastDone-buf.length+1)], eIdx=all[Math.max(0,lastDone)];
-        const first=base+'_부분_'+String(sIdx+1).padStart(3,'0')+'-'+String(eIdx+1).padStart(3,'0')+'.zip';
+        const first=dateBase()+'_자동콜라주_부분_'+pad3(sIdx+1)+'-'+pad3(eIdx+1)+'.zip';
         download(zip(buf), first); buf=[]; await new Promise(r=>setTimeout(r,500));
       }
       hideBusy();
@@ -4635,7 +5015,7 @@
         showToast(made+'판 저장 · 실패 '+fail.length+'판은 사진 탭의 초록 버튼으로 다시 시도하세요');
       }
       else if(stopFlag) showToast(made+'판까지 만들어 저장했습니다 · 나머지 '+(P-lastDone-1)+'판은 전체 저장을 다시 누르면 이어서 만듭니다');
-      else showToast(P+'판 저장 완료 · '+base+'_###.'+outExt(), true);
+      else { showToast(P+'판 저장 완료 · '+dateBase()+'_자동콜라주_001.'+outExt()+' ~ '+pad3(P)+'.'+outExt(), true); acTrack('save', {pages: P, format: outExt() === 'jpg' ? 1 : 2}); }
     }catch(err){
       busyText.textContent='저장에 실패했습니다.\n장 수를 줄이거나 한 판당 장 수를 늘려 다시 해보세요.';
       await new Promise(r=>setTimeout(r,2400)); hideBusy();
@@ -4647,6 +5027,24 @@
     if(!guardSave() || !verifyForSave()) return;
     const list=lastSaveFailures.slice();
     await savePageSet(list, true);
+  }
+  /* 실패한 파일(열 수 없음·손상)만 골라 다시 분석·디코드한다 */
+  function retryFailedFiles(){
+    const list=[]; for(const p of registry.values()) if(p.ok===false || p._failed) list.push(p);
+    if(!list.length){ showToast('다시 처리할 실패 파일이 없어요'); return 0; }
+    const ids = new Set(list.map(p=>p._id));
+    parked = parked.filter(p=>{ if(ids.has(p._id) && p._excl && p._excl.kind==='damaged'){ p._excl=null; return false; } return true; });
+    photos = photos.filter(p=>!ids.has(p._id));
+    list.forEach(p=>{
+      p.ok=null; p.err=''; p._failed=false; p._analysed=false; p._anQueued=false;
+      p.metrics=null; p._cand=null; p._forceKeep=false; p._excl=null; p.takenAt=0;
+      photos.push(p);
+    });
+    if(!orderLocked) sortActiveByTaken(false);
+    renderStrip(); renderPlist(); requestRender(); renderCleanup();
+    enqueueAnalysis(list);
+    showToast(list.length+'장을 다시 처리합니다 — 손상 파일은 계속 열지 못할 수 있어요', true);
+    return list.length;
   }
   async function startSaveAll(){
     if(!photos.length) return;
@@ -4672,7 +5070,9 @@
   const saveSheetHint = document.getElementById('saveSheetHint');
   const saveOptsEl = document.getElementById('saveOpts');
   const optShare = document.getElementById('optShare'), optImages = document.getElementById('optImages'), optZip = document.getElementById('optZip');
+  const optOne = document.getElementById('optOne'), optOneSub = document.getElementById('optOneSub');
   const optShareSub = document.getElementById('optShareSub');
+  const saveNotice = document.getElementById('saveNotice');
   const shareStep = document.getElementById('shareStep'), shareNowBtn = document.getElementById('shareNow'), shareCancelBtn = document.getElementById('shareCancel');
   const folderRow = document.getElementById('folderRow'), optFolder = document.getElementById('optFolder');
   const SHARE_CHUNK = 10;
@@ -4682,9 +5082,26 @@
   function canShareFiles(){
     try{
       if(!navigator.share || !navigator.canShare) return false;
-      const blob = new Blob(['collage'], {type: 'image/png'});
-      return !!navigator.canShare({ files: [new File([blob], 'collage.png', {type: 'image/png'})] });
+      const jpg = cfg.outType === 'jpeg';
+      const type = jpg ? 'image/jpeg' : 'image/png';
+      const blob = new Blob(['collage'], {type: type});
+      return !!navigator.canShare({ files: [new File([blob], 'collage.' + outExt(), {type: type})] });
     }catch(err){ return false; }
+  }
+  /* 기기별 우선 노출: 모바일은 [사진으로 저장]·[공유] 먼저, PC는 [전체 ZIP] 먼저 */
+  function layoutSaveOpts(){
+    if(!saveOptsEl) return;
+    const mob = phoneView();
+    const hasFolder = typeof window.showDirectoryPicker === 'function' && !mob;
+    const order = mob ? [optImages, optShare, optZip, optOne] : [optZip, optImages, optShare, optOne];
+    order.forEach(el => { if(el) saveOptsEl.appendChild(el); });
+    [optImages, optShare, optZip, optOne].forEach(el => { if(el) el.classList.remove('primary'); });
+    const first = mob ? optImages : optZip;
+    if(first) first.classList.add('primary');
+    const psub = document.getElementById('optPhotosSub');
+    if(psub) psub.textContent = mob
+      ? '휴대폰 다운로드 폴더에 판마다 차례로 저장합니다 · 여러 파일 저장을 물으면 ‘허용’을 누르세요'
+      : (hasFolder ? '한 장씩 다운로드하거나, 아래 ‘폴더를 골라 저장’으로 한 폴더에 모아 저장합니다' : '판마다 차례로 다운로드 폴더에 저장합니다');
   }
   function resetShareStep(){
     shareState = null;
@@ -4696,11 +5113,20 @@
     if(!photos.length){ showToast('먼저 사진을 넣어 주세요'); return; }
     const P = pages(), EXT = outExt().toUpperCase(), can = canShareFiles();
     if(saveSheetHint) saveSheetHint.textContent = '모두 ' + P + '판 · ' + EXT + ' · 사진은 이 기기 안에서만 처리';
+    layoutSaveOpts();
     if(optShare){
       optShare.disabled = !can;
-      if(optShareSub) optShareSub.textContent = can
-        ? (P > SHARE_CHUNK ? '압축 없이 사진 그대로 · ' + SHARE_CHUNK + '판씩 ' + Math.ceil(P / SHARE_CHUNK) + '번에 나눠 보냅니다' : '압축 없이 사진 그대로 · 카톡·밴드·에어드롭')
-        : '이 브라우저는 바로 보내기를 지원하지 않아요 · 아래 저장을 써 주세요';
+      if(optShareSub){
+        optShareSub.classList.toggle('share-warn', !can);
+        optShareSub.textContent = can
+          ? (P > SHARE_CHUNK ? '압축 없이 사진 그대로 · 최대 ' + SHARE_CHUNK + '판/60MB씩 나눠 보냅니다' : '압축 없이 사진 그대로 · 카톡·밴드·에어드롭')
+          : '이 브라우저는 여러 장 바로 공유를 지원하지 않아요 — 사진으로 저장 또는 전체 ZIP을 쓰세요';
+      }
+    }
+    if(optOneSub) optOneSub.textContent = (page + 1) + '번 판 한 장만 ' + EXT + '로 저장합니다';
+    if(saveNotice){
+      if(!can) { saveNotice.hidden = false; saveNotice.textContent = '이 브라우저·앱은 파일 공유를 지원하지 않습니다. 갤러리로 직접 저장하는 기능은 없어요 — [사진으로 저장]으로 다운로드 폴더에 저장한 뒤 카톡·밴드에 첨부해 주세요.'; }
+      else saveNotice.hidden = true;
     }
     const hasFolder = typeof window.showDirectoryPicker === 'function' && !phoneView();
     if(folderRow) folderRow.hidden = !hasFolder;
@@ -4714,7 +5140,7 @@
     resetShareStep();
   }
 
-  /* ① 이미지 한 장씩 — ZIP 없이 바로 저장(지원하면 고른 폴더에) */
+  /* ① 사진으로 저장 — ZIP 없이 판마다 차례로 저장(지원하면 PC 크롬은 고른 폴더에) */
   async function pickSaveFolder(){
     if(!(optFolder && optFolder.checked && typeof window.showDirectoryPicker === 'function')) return null;
     try{ return await window.showDirectoryPicker({ id: 'auto-collage-save', mode: 'readwrite' }); }
@@ -4723,11 +5149,11 @@
   async function saveImagesOneByOne(){
     if(!photos.length) return;
     if(!guardSave() || !verifyForSave()) return;
-    const P = pages(), base = dateBase(), c = document.createElement('canvas');
+    const P = pages(), c = document.createElement('canvas');
     const dir = await pickSaveFolder();
     stopFlag = false;
     let made = 0; const fail = [];
-    showBusy(dir ? '고른 폴더에 저장하는 중…' : '이미지 한 장씩 저장하는 중…');
+    showBusy(dir ? '고른 폴더에 저장하는 중…' : '사진으로 저장하는 중…');
     setProgress(0, P, '저장 중');
     try{
       for(let i = 0; i < P; i++){
@@ -4735,7 +5161,7 @@
         try{
           await drawPage(c, i);
           const b = await toBlob(c); if(!b) throw new Error('blob');
-          const name = base + '_' + String(i + 1).padStart(3, '0') + '.' + outExt();
+          const name = outName(i);
           if(dir){
             const fh = await dir.getFileHandle(name, {create: true});
             const w = await fh.createWritable(); await w.write(b); await w.close();
@@ -4749,45 +5175,56 @@
       }
     }catch(err){
       console.warn('sequential save failed', err);
-    }finally{ hideBusy(); }
+    }finally{ hideBusy(); try{ c.width = 0; c.height = 0; }catch(e){} }
     lastSaveFailures = fail; renderCleanup();
     if(fail.length) showToast(made + '판 저장 · ' + fail.length + '판은 실패했어요 · 사진 탭의 초록 버튼으로 다시 시도');
-    else showToast(made + '판 저장 완료' + (dir ? ' · 골라 둔 폴더에 넣었어요' : ' · 브라우저가 여러 파일 저장을 물으면 허용을 눌러 주세요'), true);
+    else { acTrack('save', {pages: made, format: outExt() === 'jpg' ? 1 : 2});
+      showToast(made + '판 저장 완료' + (dir ? ' · 골라 둔 폴더에 넣었어요' : (phoneView() ? ' · 다운로드 폴더에 저장했어요 — 갤러리 앱의 다운로드에서 확인하세요' : ' · 브라우저가 여러 파일 저장을 물으면 허용을 눌러 주세요')), true); }
   }
 
-  /* ② 바로 공유 — 준비가 끝난 뒤 누를 때마다 10판씩 보낸다(사용자 동작 필요) */
+  /* ② 여러 장 바로 공유 — 준비가 끝난 뒤 누를 때마다 최대 10판/60MB씩 보낸다(사용자 동작 필요) */
+  const SHARE_MAX_BYTES = 60 * 1024 * 1024;   /* 한 번에 공유할 최대 용량(약 60MB) — 넘으면 자동 분할 */
   async function buildShareChunk(start){
-    const P = shareState.P, end = Math.min(start + SHARE_CHUNK, P), base = dateBase();
+    const P = shareState.P;
     const c = document.createElement('canvas'), files = [];
     const type = cfg.outType === 'jpeg' ? 'image/jpeg' : 'image/png';
     stopFlag = false;
     showBusy('공유할 사진 만드는 중…'); setProgress(start, P, '공유 준비');
+    let end = start, bytes = 0;
     try{
-      for(let i = start; i < end; i++){
+      for(let i = start; i < P && files.length < SHARE_CHUNK; i++){
         if(stopFlag) break;
         await drawPage(c, i);
         const b = await toBlob(c); if(!b) throw new Error('blob');
-        files.push(new File([b], base + '_' + String(i + 1).padStart(3, '0') + '.' + outExt(), {type: type}));
-        setProgress(i + 1, P, '공유 준비');
+        if(files.length && bytes + b.size > SHARE_MAX_BYTES) break;
+        files.push(new File([b], outName(i), {type: type}));
+        bytes += b.size; end = i + 1;
+        setProgress(end, P, '공유 준비');
       }
     }catch(err){ console.warn('share build failed', err); }
-    finally{ hideBusy(); }
-    shareState.files = files; shareState.end = end;
-    const totalChunks = Math.ceil(P / SHARE_CHUNK), no = Math.floor(start / SHARE_CHUNK) + 1;
+    finally{ hideBusy(); try{ c.width = 0; c.height = 0; }catch(e){} }
+    shareState.files = files; shareState.end = end > start ? end : start; shareState.bytes = bytes;
+    shareState.chunkNo = (shareState.chunkNo || 0) + 1;
+    const chunksLeft = Math.ceil((P - shareState.end) / SHARE_CHUNK);
+    const totalChunks = shareState.chunkNo + chunksLeft;
+    const no = shareState.chunkNo;
+    let shareable = files.length > 0;
+    try{ if(shareable && navigator.canShare) shareable = !!navigator.canShare({files: files}); }catch(e){ shareable = false; }
     if(shareNowBtn){
-      shareNowBtn.disabled = files.length === 0;
+      shareNowBtn.disabled = !shareable;
       shareNowBtn.textContent = files.length === 0 ? '보낼 사진을 만들지 못했어요'
         : (totalChunks > 1 ? '📤 공유하기 (' + no + '/' + totalChunks + '묶음 · ' + files.length + '판)' : '📤 공유하기 (' + files.length + '판)');
     }
-    if(saveSheetHint) saveSheetHint.textContent = totalChunks > 1
-      ? '압축 없이 사진 그대로 · ' + no + '/' + totalChunks + '묶음 · 버튼을 누르면 공유 화면이 열립니다'
-      : '압축 없이 사진 그대로 · 버튼을 누르면 공유 화면이 열립니다';
+    if(saveSheetHint) saveSheetHint.textContent = (!shareable && files.length)
+      ? '이 묶음은 이 브라우저에서 공유할 수 없어요 · 사진으로 저장이나 ZIP을 써 주세요'
+      : (totalChunks > 1 ? '압축 없이 사진 그대로 · ' + no + '/' + totalChunks + '묶음 · 버튼을 누르면 공유 화면이 열립니다'
+                          : '압축 없이 사진 그대로 · 버튼을 누르면 공유 화면이 열립니다');
   }
   async function prepareShare(){
     if(!photos.length) return;
     if(!guardSave() || !verifyForSave()) return;
-    if(!canShareFiles()){ showToast('이 브라우저는 바로 보내기를 지원하지 않아요 · 이미지 저장이나 ZIP을 써 주세요'); return; }
-    shareState = {P: pages(), end: 0, files: []};
+    if(!canShareFiles()){ showToast('이 브라우저는 여러 장 바로 공유를 지원하지 않아요 · 사진으로 저장이나 ZIP을 써 주세요'); return; }
+    shareState = {P: pages(), end: 0, files: [], chunkNo: 0, bytes: 0};
     if(saveOptsEl) saveOptsEl.hidden = true;
     if(shareStep) shareStep.hidden = false;
     if(shareNowBtn){ shareNowBtn.disabled = true; shareNowBtn.textContent = '준비 중…'; }
@@ -4797,13 +5234,27 @@
     if(!shareState || !shareState.files || !shareState.files.length) return;
     if(shareNowBtn) shareNowBtn.disabled = true;
     try{
+      if(navigator.canShare && !navigator.canShare({files: shareState.files})){
+        const e = new Error('not-shareable'); e.name = 'NotShareableError'; throw e;
+      }
       await navigator.share({ files: shareState.files, title: '자동 콜라주', text: '자동 콜라주 ' + shareState.files.length + '판' });
+      acTrack('share', {result: 1});
       const next = shareState.end;
-      if(next < shareState.P){ await buildShareChunk(next); showToast('보냈어요 · 다음 묶음도 공유해 주세요', true); }
+      if(next < shareState.P){ await buildShareChunk(next); showToast('보냈어요 · 다음 묶음(' + shareState.files.length + '판)도 공유해 주세요', true); }
       else { showToast(shareState.P + '판 모두 보냈어요', true); closeSaveSheet(); }
     }catch(err){
       if(shareNowBtn) shareNowBtn.disabled = false;
-      if(!(err && err.name === 'AbortError')) showToast('바로 보내기가 안 됐어요 · 이미지 저장이나 ZIP을 써 주세요');
+      const nm = err && err.name;
+      if(nm === 'AbortError'){
+        /* 공유 취소 — 실패가 아니므로 실패 안내를 띄우지 않고 구분해서 알린다 */
+        acTrack('share', {result: 2});
+        showToast('공유를 취소했어요 — 사진은 그대로 있습니다. 필요하면 [사진으로 저장]이나 ZIP을 써 주세요');
+        if(saveSheetHint) saveSheetHint.textContent = '공유를 취소했어요 · 사진은 그대로 있습니다 · 사진으로 저장 또는 ZIP을 쓸 수 있어요';
+      } else {
+        acTrack('share', {result: 3});
+        showToast('공유에 실패했어요 — 이 브라우저·앱에서 파일 공유가 막혔을 수 있어요. [사진으로 저장]이나 ZIP을 써 주세요');
+        if(saveSheetHint) saveSheetHint.textContent = '공유 실패 · 아래 사진으로 저장 또는 ZIP을 써 주세요';
+      }
     }
   }
   if(saveShareBtn) saveShareBtn.addEventListener('click', openSaveSheet);
@@ -4812,9 +5263,12 @@
   if(saveSheetEl) saveSheetEl.addEventListener('click', e => { if(e.target === saveSheetEl) closeSaveSheet(); });
   if(optZip) optZip.addEventListener('click', () => { closeSaveSheet(); startSaveAll(); });
   if(optImages) optImages.addEventListener('click', () => { closeSaveSheet(); saveImagesOneByOne(); });
+  if(optOne) optOne.addEventListener('click', () => { closeSaveSheet(); saveCurrentPage(); });
   if(optShare) optShare.addEventListener('click', prepareShare);
   if(shareNowBtn) shareNowBtn.addEventListener('click', doShare);
   if(shareCancelBtn) shareCancelBtn.addEventListener('click', resetShareStep);
+  const clearAll2 = document.getElementById('clearAll2');
+  if(clearAll2) clearAll2.addEventListener('click', () => { closeSaveSheet(); clearAllPhotos(); });
 
   /* 글꼴 준비되면 한 번 다시 그리기 (손글씨·명조가 캔버스에도 적용되도록) */
   if(document.fonts && document.fonts.load){
@@ -4869,6 +5323,8 @@
     if(r.restore) r.restore.addEventListener('click', restoreAllParked);
     if(r.restoreAll) r.restoreAll.addEventListener('click',()=>{ restoreAllParked(); closeCleanSheet(); });
     if(r.reapply) r.reapply.addEventListener('click', reapplyRecommendations);
+    if(r.apply) r.apply.addEventListener('click', applyRecommendations);
+    if(r.retryFiles) r.retryFiles.addEventListener('click', retryFailedFiles);
     if(r.sort) r.sort.addEventListener('click',()=>{ markOrderManual(); orderLocked=false; sortActiveByTaken(true); sel=-1; renderStrip(); renderPlist(); requestRender(); showToast('EXIF 촬영시간순 → 없는 사진은 파일명순으로 정렬했습니다', true); });
     if(r.cancel) r.cancel.addEventListener('click',()=>{ analysis.paused=!analysis.paused; if(!analysis.paused) pumpAn(); renderCleanup(); showToast(analysis.paused?'사진 분석을 멈췄습니다 · 이어서 할 수 있어요':'분석을 이어서 합니다'); });
     if(r.close) r.close.addEventListener('click', closeCleanSheet);
@@ -4882,12 +5338,15 @@
   window.__collage = {
     get photos(){ return photos; }, get cfg(){ return cfg; }, get page(){ return page; },
     addFiles, setTab, openReplaceSheet, closeReplaceSheet, replaceCellWithPhoto, undoReplace,
-    enterSample, openSaveSheet, closeSaveSheet, saveImagesOneByOne, prepareShare, startSaveAll,
-    get canShareFiles(){ return canShareFiles(); }, get shareState(){ return shareState ? {P:shareState.P, end:shareState.end, files:shareState.files.length} : null; },
+    enterSample, openSaveSheet, closeSaveSheet, saveImagesOneByOne, prepareShare, startSaveAll, saveCurrentPage,
+    layoutSaveOpts, clearAllPhotos, applyRecommendations, retryFailedFiles, candidateCounts, exclusionCounts,
+    pagesForCount, outName, dateBase, zipOutName, savePageSet,
+    get canShareFiles(){ return canShareFiles(); }, get shareState(){ return shareState ? {P:shareState.P, end:shareState.end, files:shareState.files.length, bytes:shareState.bytes||0} : null; },
     get undoable(){ return !!replaceUndo; }, get parked(){ return parked; }, get registry(){ return registry; },
+    get lastAddNotices(){ return lastAddNotices; },
     restoreItem(p){ restoreItem(p); renderStrip(); renderPlist(); requestRender(); renderCleanup(); },
     restoreAllParked, reapplyRecommendations, buildVerification,
-    get analysis(){ return {total:analysis.total, done:analysis.done, pending:analysis.pending, paused:analysis.paused, workers:anWorkers.length, concurrency:AN_WORKERS}; },
+    get analysis(){ return {total:analysis.total, done:analysis.done, pending:analysis.pending, paused:analysis.paused, workers:anWorkers.length, concurrency:AN_WORKERS, failed:failedFileCount()}; },
     get orderLocked(){ return orderLocked; },
     debug: {
       canvasSize,
@@ -4925,7 +5384,11 @@
       pageInfo(){ return curPageInfo; },
       busy(){ return !!(typeof renderBusy !== 'undefined' && (renderBusy || renderDirty)); },
       verification(){ return buildVerification(); },
-      cleanup(){ return {counts:exclusionCounts(), summary:document.getElementById('cleanSummary')?.textContent||'', parked:parked.map(p=>({name:p.name, kind:p._excl&&p._excl.kind, label:p._excl&&p._excl.label, id:p._id}))}; },
+      cleanup(){ return {counts:exclusionCounts(), candidates:candidateCounts(), summary:document.getElementById('cleanSummary')?.textContent||'',
+                 verifyLine:document.getElementById('verifyLine')?.textContent||'',
+                 parked:parked.map(p=>({name:p.name, kind:p._excl&&p._excl.kind, label:p._excl&&p._excl.label, id:p._id})),
+                 candidateList:photos.filter(p=>p._cand).map(p=>({name:p.name, kind:p._cand.kind, label:p._cand.label, id:p._id}))}; },
+      faceCenter(p){ return faceCenter(p); },
       pageRanges(){ return pageRanges(); },
       /* 조작 프레임 계측: kind별 페이지 수·평균·p50·최대(ms) */
       perf(reset){
@@ -4987,6 +5450,22 @@
       }
     }
   };
+})();
+</script>
+<script>
+/* PWA — 서비스 워커는 https(또는 localhost)에서만 등록한다. 핵심 앱 파일만 캐시하고 사진·작업 데이터는 절대 캐시하지 않는다. */
+(function(){
+  try{
+    if(!('serviceWorker' in navigator)) return;
+    if(!(location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) return;
+    window.addEventListener('load', function(){
+      try{
+        var base = window.__AC_BASE__ || (location.origin + location.pathname.replace(/[^/]*$/, ''));
+        if(!/\/$/.test(base)) base += '/';
+        navigator.serviceWorker.register(base + 'sw.js', {scope: base}).catch(function(){});
+      }catch(e){}
+    });
+  }catch(e){}
 })();
 </script>
 </body>
