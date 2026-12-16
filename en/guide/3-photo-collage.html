@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3 Photo Collage Maker — Layouts That Actually Work | Auto Collage</title>
+<meta name="description" content="Make a free 3 photo collage in your browser: four three-photo layouts and the ratios that stop portrait photos being cropped. No upload, no sign-up.">
+<meta name="keywords" content="3 photo collage,three photo collage maker,3 picture collage,3 photo collage free,three pictures in one,3 photo layout">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="auto-collage">
+<link rel="canonical" href="https://kuring-a.github.io/auto-collage/en/guide/3-photo-collage.html">
+  <link rel="alternate" hreflang="ko" href="https://kuring-a.github.io/auto-collage/guide/photo-3.html">
+  <link rel="alternate" hreflang="en" href="https://kuring-a.github.io/auto-collage/en/guide/3-photo-collage.html">
+  <link rel="alternate" hreflang="x-default" href="https://kuring-a.github.io/auto-collage/guide/photo-3.html">
+<!-- GSC-VERIFY : Google Search Console 소유 확인 메타 태그를 아래에 붙여넣으세요.
+     예) <meta name="google-site-verification" content="발급받은_문자열">
+     지금은 주석 상태입니다. 태그를 넣은 뒤 이 주석 표시는 남겨 두세요. -->
+<!-- NAVER-VERIFY : 네이버 서치어드바이저 소유 확인 메타 태그를 아래에 붙여넣으세요.
+     예) <meta name="naver-site-verification" content="발급받은_문자열"> -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="자동 콜라주 · Auto Collage">
+<meta property="og:title" content="3 Photo Collage Maker — Layouts That Actually Work | Auto Collage">
+<meta property="og:description" content="Make a free 3 photo collage in your browser: four three-photo layouts and the ratios that stop portrait photos being cropped. No upload, no sign-up.">
+<meta property="og:url" content="https://kuring-a.github.io/auto-collage/en/guide/3-photo-collage.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://kuring-a.github.io/auto-collage/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3 Photo Collage Maker — Layouts That Actually Work | Auto Collage">
+<meta name="twitter:description" content="Make a free 3 photo collage in your browser: four three-photo layouts and the ratios that stop portrait photos being cropped. No upload, no sign-up.">
+<meta name="theme-color" content="#37c5a4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2337c5a4'/%3E%3Crect x='10' y='10' width='20' height='20' rx='5' fill='%23fff'/%3E%3Crect x='34' y='10' width='20' height='20' rx='5' fill='%23fff' opacity='.72'/%3E%3Crect x='10' y='34' width='20' height='20' rx='5' fill='%23fff' opacity='.72'/%3E%3Crect x='34' y='34' width='20' height='20' rx='5' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What happens if I add seven photos with three per sheet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You get three sheets: 3 + 3 + 1. The last sheet holds only one photo, so two cells stay empty. If that looks unfinished, either trim to six photos or make the leftover photo its own single-photo sheet with a different look."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I stack three photos vertically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The even grid places the three cells side by side. Choose 9:16 and the cells become tall, which suits vertical photos; there is no dedicated three-row layout yet. If you need a true vertical stack, two or four photos per sheet will get closer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can one of the three photos be bigger?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — choose the mixed sizes layout. One large cell and two small ones. Reorder the thumbnails to control which photo takes the large cell."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How large can I print a three-photo collage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On a 1440 px sheet each cell is roughly 460 px wide, which is about 4 cm at 300 DPI — fine for small prints. For A4, set a custom size of 2121 × 3000 before saving and keep the batch under 60 sheets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the colours of the three photos be matched?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not automatically, and the tool has no colour-correction controls. Group photos taken in the same light and the sheet will look consistent; mixing daylight and indoor fluorescent shots is what makes a collage look uneven."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Auto Collage",
+      "item": "https://kuring-a.github.io/auto-collage/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://kuring-a.github.io/auto-collage/en/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "3-photo collage",
+      "item": "https://kuring-a.github.io/auto-collage/en/guide/3-photo-collage.html"
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --paper:#f7f4ee; --card:#fff; --ink:#191713; --muted:#7d7669;
+    --line:#e5dfd4; --mint:#37c5a4; --mint-ink:#04231c;
+    --shadow:0 8px 24px rgba(25,23,19,.07);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.75;font-size:15.5px;padding:18px 16px 56px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto}
+  .topnav{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav a{flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);
+    color:var(--ink);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;line-height:1.1}
+  .topnav a.on{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
+  .crumb{font-size:12px;color:var(--muted);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  .crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .crumb .sep{opacity:.5}
+  h1{font-size:25px;line-height:1.36;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 8px}
+  .date{font-size:12px;color:var(--muted);margin:6px 0 0}
+  h2{font-size:19px;margin:38px 0 10px;letter-spacing:-.01em;font-weight:800;padding-top:6px}
+  h3{font-size:16px;margin:22px 0 6px;font-weight:700}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:20px}
+  li{margin:5px 0}
+  a{color:#177f6d}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin:16px 0}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:linear-gradient(135deg,rgba(55,197,164,.14),rgba(55,197,164,.04));
+    border:1px solid rgba(55,197,164,.35);border-radius:16px;padding:16px 18px;margin:18px 0}
+  .cta > div{flex:1 1 220px;min-width:0}
+  .cta b{display:block;font-size:15px;margin-bottom:2px}
+  .cta p{margin:0;font-size:13.5px;color:var(--muted)}
+  .btn{display:inline-block;padding:12px 18px;border-radius:12px;background:var(--mint);color:var(--mint-ink);
+    font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;background:var(--card);border-radius:12px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);padding:10px 11px;text-align:left;vertical-align:top}
+  th{background:rgba(55,197,164,.10);font-weight:800;font-size:12.5px;color:#155e50;white-space:nowrap}
+  td:first-child{font-weight:700}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .step{display:flex;gap:12px;margin:14px 0;align-items:flex-start}
+  .step .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--mint);color:var(--mint-ink);
+    font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .step .b{flex:1 1 auto;min-width:0}
+  .step b{font-size:15px}
+  .step p{margin:3px 0 0;font-size:14px;color:#3d3a34}
+  .warn{background:#fff6ee;border:1px solid #f3d7b8;border-radius:14px;padding:14px 16px;margin:16px 0;font-size:14px}
+  .warn b{color:#8a4b12}
+  .warn p{margin:6px 0 0}
+  .tip{background:rgba(55,197,164,.09);border:1px solid rgba(55,197,164,.3);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:14px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 16px;margin:10px 0}
+  details[open]{box-shadow:var(--shadow)}
+  summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"Q. ";color:var(--mint);font-weight:800}
+  details p{margin:9px 0 2px;font-size:14px;color:#3d3a34}
+  .ad-slot{position:relative;margin:26px 0;padding:14px 12px 12px;border:1.5px dashed var(--line);border-radius:14px;
+    background:rgba(0,0,0,.016);text-align:center}
+  .ad-slot .ad-tag{position:absolute;top:8px;left:11px;font-size:9.5px;letter-spacing:.14em;color:var(--muted);font-weight:700;line-height:1}
+  .ad-box{min-height:64px;display:flex;align-items:center;justify-content:center}
+  .ad-ph{margin:0;font-size:11.5px;color:var(--muted)}
+  .ad-slot.is-filled{border:0;background:transparent;padding:0}
+  .ad-slot.is-filled .ad-tag,.ad-slot.is-filled .ad-ph{display:none}
+  .rel{margin:34px 0 0}
+  .relgrid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 0}
+  .relcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+    text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(25,23,19,.04)}
+  .relcard b{display:block;font-size:14.5px;margin-bottom:2px}
+  .relcard span{display:block;font-size:12.8px;color:var(--muted);line-height:1.55}
+  .relcard:hover{border-color:var(--mint)}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:8px 12px}
+  footer a{color:var(--muted)}
+  .biz{display:block;width:100%;font-size:11.5px;opacity:.85;margin-top:2px}
+  .langbar{font-size:12px;color:var(--muted);margin:0 0 12px}
+  .langbar a{color:var(--muted)}
+  @media (max-width:520px){
+    h1{font-size:22px}
+    body{font-size:15px;padding:14px 13px 44px}
+    .cta{flex-direction:column;align-items:flex-start}
+    .btn{margin-left:0}
+    th,td{padding:9px 9px;font-size:12.8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="topnav" aria-label="Main menu">
+  <a href="../index.html">Collage tool</a><a href="./" class="on">Guides</a><a href="../../privacy.html">Privacy (KO)</a><a href="../../about.html">About (KO)</a>
+</nav>
+<div class="langbar">Language: <a href="https://kuring-a.github.io/auto-collage/guide/photo-3.html">한국어</a> · <strong>English</strong></div>
+<nav class="crumb" aria-label="위치"><a href="Auto Collage">../index.html</a><span class="sep">›</span><a href="Guides">./</a><span class="sep">›</span><span>3-photo collage</span></nav>
+
+<h1>3 photo collage — three is harder than four, and here is why</h1>
+<p class="sub">Four photos form a square without thinking. Three need a decision: three equal columns, one big photo with two small ones, a staggered row, or an overlapping pile. This guide covers when each works.</p>
+<p class="date">Last updated: December 16, 2026</p>
+
+<h2 id="when">When three photos is exactly right</h2>
+<p>Three is the number of things that are almost a series: the before, the during and the after; the first day, the middle, the last; three people on a team; three angles of the same object. Putting a fourth photo in dilutes it, and two breaks the sequence.</p>
+<ul>
+  <li><b>A process</b> — a haircut, a repair, a recipe, a child learning to ride a bike.</li>
+  <li><b>Three people</b> — siblings, a trio of friends, a three-person team. A four-cell grid leaves a hole that looks like a mistake.</li>
+  <li><b>Three versions of one scene</b> — close, medium, wide; morning, noon, evening.</li>
+  <li><b>Three items</b> — products, dishes, three things you made. A neat catalogue strip.</li>
+</ul>
+
+<h2 id="layouts">The four three-photo layouts</h2>
+<div class="tw">
+<table>
+  <caption class="sr">Three-photo layouts compared</caption>
+  <thead><tr><th>Layout</th><th>Shape</th><th>Best for</th><th>Watch out</th></tr></thead>
+  <tbody>
+    <tr><td>Even grid</td><td>Three equal cells side by side</td><td>Photos taken from the same distance — products, dishes, a list</td><td>Different compositions look mismatched</td></tr>
+    <tr><td>Mixed sizes</td><td>One large photo, two small</td><td>Days with one clear hero shot</td><td>A portrait in the large cell loses its top and bottom</td></tr>
+    <tr><td>Staggered</td><td>Cell heights offset slightly</td><td>Travel and everyday photos, relaxed mood</td><td>Can look too casual for a formal notice</td></tr>
+    <tr><td>Scattered</td><td>Photos tilted and overlapping</td><td>Polaroid and film album looks</td><td>Overlaps cover faces — check the preview</td></tr>
+  </tbody>
+</table>
+</div>
+<p>For notices and records, pick even grid. To emphasise one photo, mixed sizes does the job and lets you put your best image in the large cell. For personal albums, staggered or scattered gives the page a scrapbook feel.</p>
+<div class="tip"><b>Your photos stay on your device.</b> Auto Collage is a static web page with no server that receives images. Files are decoded in browser memory, drawn to a canvas, and handed back to you as a download. Close the tab and nothing is left behind. The only outbound request the page makes is for its web fonts.</div>
+
+<div class="cta">
+  <div>
+    <b>Three photos, one sheet</b>
+    <p>Set photos per sheet to 3 and the tool builds one sheet from exactly three pictures.</p>
+  </div>
+  <a class="btn" href="../index.html">Open the collage tool</a>
+</div>
+<div class="ad-slot" aria-label="Ad space">
+  <span class="ad-tag">AD</span>
+  <div class="ad-box"><p class="ad-ph">Ad space (reserved)</p></div>
+</div>
+
+<h2 id="ratio">The ratio is where three-photo collages go wrong</h2>
+<p>A three-photo sheet gives each cell more vertical height than a four-photo grid does. Feed it portrait photos, which is what most phones produce, and the cells crop the top and bottom of the frame — which is how foreheads and shoes disappear.</p>
+<ul>
+  <li><b>1:1</b> — for chat apps. Fine when subjects are centred; expect a slight vertical crop on portrait photos.</li>
+  <li><b>4:5</b> — the friendliest ratio for three photos, and what Instagram wants. Portrait photos lose the least.</li>
+  <li><b>9:16</b> — for stories. Cells become tall slivers, which suits full-body shots and vertical scenery.</li>
+  <li><b>16:9</b> — a wide banner. Three photos read as a filmstrip.</li>
+</ul>
+<p>The simplest fix for cropping is consistency: choose all landscape or all portrait photos. Mixing one landscape into two portrait shots crops the wide photo hard at the sides, and it looks like an accident rather than a choice.</p>
+
+<h2 id="look">Frames and decoration for three photos</h2>
+<p>Three photos per sheet means large cells, so the decorative frames that get lost on a nine-photo grid actually work here. Circle, heart, star, cloud and ticket frames all read clearly at this size. Clean frames — rounded, arch, hexagon, octagon — are the safe choice for anything that needs to look official. For family and children's photos, the "lovely" preset pairs a heart frame with a pink background and handwriting; for trips, the "travel" preset gives you polaroid frames on a sky background with a scattered layout.</p>
+
+<h2 id="steps">Making a three-photo collage</h2>
+<div class="step"><div class="n">1</div><div class="b"><b>Add your photos</b>
+  <p>Click the empty area or the add button and select several photos at once. On a computer you can also drag files onto the page or press <b>Ctrl+V</b>. Nothing leaves your device — the browser reads the files straight into memory.</p>
+</div></div>
+<div class="step"><div class="n">2</div><div class="b"><b>Choose photos per sheet</b>
+  <p>Pick 1, 2, 3, 4, 5, 6, 9 or 12. The tool splits your photos into sheets automatically and keeps the last sheet for whatever is left over. Step through them with the previous/next arrows under the preview.</p>
+</div></div>
+<div class="step"><div class="n">3</div><div class="b"><b>Pick a size</b>
+  <p>1:1 for chat apps and square posts, 4:5 for Instagram, 9:16 for stories, 16:9 for a blog header — or type your own width and height (400–3000 px each).</p>
+</div></div>
+<div class="step"><div class="n">4</div><div class="b"><b>Pick a look</b>
+  <p>Six one-click presets (default dynamic, travel, lovely, school &amp; studio notice, vintage film, clean grid) set layout, frame, background, decorations and typeface together. Then change only what you dislike, tab by tab.</p>
+</div></div>
+<div class="step"><div class="n">5</div><div class="b"><b>Save</b>
+  <p>One sheet saves as a single PNG; several sheets download as a ZIP (split every 150 sheets). A progress bar shows the count and you can stop half-way. If you only like some of the sheets, save those one at a time.</p>
+</div></div>
+
+
+<h2 id="mistakes">Common problems and fixes</h2>
+<div class="tw">
+<table>
+  <caption class="sr">Common problems and fixes</caption>
+  <thead><tr><th>Problem</th><th>Why</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>Heads or feet cut off</td><td>Cell ratio differs from photo ratio, so the image is centre-filled</td><td>Pick photos with the subject in the middle, or lower the photo count per sheet</td></tr>
+    <tr><td>Blurry result</td><td>A small photo (often one received in a chat app) was enlarged</td><td>Use the original file — scaling up never adds detail</td></tr>
+    <tr><td>Colours clash on one sheet</td><td>Mixed lighting: daylight, tungsten, fluorescent</td><td>Group photos taken in the same light</td></tr>
+    <tr><td>Only one ZIP downloads</td><td>The browser blocked multiple downloads</td><td>Allow multiple downloads for this site from the address bar</td></tr>
+    <tr><td>Saving stalls mid-way</td><td>Phone memory</td><td>Use a desktop, or save 50 sheets at a time</td></tr>
+    <tr><td>Photos are in the wrong order</td><td>Files arrive sorted by name</td><td>Rename to 01_, 02_ … or drag thumbnails to reorder</td></tr>
+  </tbody>
+</table>
+</div>
+
+
+<h2 id="faq">Frequently asked questions</h2>
+<details><summary>What happens if I add seven photos with three per sheet?</summary>
+<p>You get three sheets: 3 + 3 + 1. The last sheet holds only one photo, so two cells stay empty. If that looks unfinished, either trim to six photos or make the leftover photo its own single-photo sheet with a different look.</p></details>
+
+<details><summary>Can I stack three photos vertically?</summary>
+<p>The even grid places the three cells side by side. Choose 9:16 and the cells become tall, which suits vertical photos; there is no dedicated three-row layout yet. If you need a true vertical stack, two or four photos per sheet will get closer.</p></details>
+
+<details><summary>Can one of the three photos be bigger?</summary>
+<p>Yes — choose the mixed sizes layout. One large cell and two small ones. Reorder the thumbnails to control which photo takes the large cell.</p></details>
+
+<details><summary>How large can I print a three-photo collage?</summary>
+<p>On a 1440 px sheet each cell is roughly 460 px wide, which is about 4 cm at 300 DPI — fine for small prints. For A4, set a custom size of 2121 × 3000 before saving and keep the batch under 60 sheets.</p></details>
+
+<details><summary>Can the colours of the three photos be matched?</summary>
+<p>Not automatically, and the tool has no colour-correction controls. Group photos taken in the same light and the sheet will look consistent; mixing daylight and indoor fluorescent shots is what makes a collage look uneven.</p></details>
+
+<div class="cta">
+  <div>
+    <b>Build your three-photo sheet</b>
+    <p>Pick 3 photos per sheet, choose 4:5, and save.</p>
+  </div>
+  <a class="btn" href="../index.html">Open the collage tool</a>
+</div>
+
+<section class="rel" aria-label="Related guides">
+  <h2 style="margin-top:0">Related guides</h2>
+  <div class="relgrid">
+    <a class="relcard" href="merge-photos.html"><b>Merge photos into one image</b><span>The basics — pick many, get one clean collage</span></a><a class="relcard" href="4-photo-collage.html"><b>4-photo collage</b><span>The everyday four-up, done properly</span></a><a class="relcard" href="print-ready.html"><b>Print-ready collage (A4 · 3:4)</b><span>Pixel sizes, margins and cropping for printing</span></a>
+  </div>
+</section>
+
+<footer>
+  <a href="../index.html">Auto Collage</a>
+  <a href="./">All guides</a>
+  <a href="merge-photos.html">Merge photos</a>
+  <a href="4-photo-collage.html">4-photo collage</a>
+  <a href="print-ready.html">Print-ready</a>
+  <a href="../../terms.html">Terms (KO)</a>
+  <a href="../../privacy.html">Privacy (KO)</a>
+  <a href="https://github.com/KURING-A/auto-collage/issues" rel="noopener">Contact</a>
+  <span class="biz">© 2026 auto-collage · Photos are processed in your browser and never uploaded.</span>
+</footer>
+</div>
+</body>
+</html>
