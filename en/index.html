@@ -232,13 +232,15 @@
 <h2 id="what">What it does</h2>
 <p>Most "merge photos" pages work like this: you upload pictures to someone else's server, arrange them in a drag-and-drop editor, and download the result. This one skips the middle step — and the server. You add photos, choose a photos-per-sheet count, and the tool lays out every sheet for you, dividing your batch automatically.</p>
 <ul>
-  <li><b>Photos per sheet:</b> 1, 2, 3, 4, 5, 6, 9 or 12 — the leftover always lands on the final sheet.</li>
+  <li><b>Photos per sheet:</b> 1, 2, 3, 4, 5, 6, 9 or 12 — smart distribution on by default avoids a lonely 1-photo last sheet (21 photos at 4/sheet → 4·4·4·4·5); switch it off for exact fixed counts.</li>
+  <li><b>Automatic photo cleanup:</b> exact duplicates (SHA-256) and recompressed copies are excluded automatically and restorably; consecutive or near-identical shots are suggested for exclusion using dHash + pHash + colour grid + centre difference. Severe blur, black frames, overexposure and unreadable files are suggested too, while intentional subject motion blur is kept. Same-background photos of different people stay. Review, restore one/all, or reapply suggestions from the Photo tab.</li>
+  <li><b>Time order and files:</b> EXIF DateTimeOriginal sort first, natural filename order when EXIF is missing; manual reordering locks your order. Files are named like 2026-12-16_001.png. A 300–1000 photo batch is analysed in Web Workers with a pre-save check that originals = used + excluded, with no missing or accidental duplicates.</li>
   <li><b>Sheet size:</b> 1:1, 4:5, 9:16, 16:9, or custom pixels (400–3000 per side).</li>
   <li><b>Looks:</b> 15 frames (print, rounded, polaroid, arch, circle, stamp, film, heart, star, cloud, scallop, hexagon, octagon, ticket, torn paper), 12 backgrounds, 8 layouts (including mixed frames, editorial, scrapbook and film strip), three levels of decoration, tilt and gap sliders, optional caption, three typefaces.</li>
   <li><b>Eleven one-click presets</b> — default dynamic, travel, lovely, school &amp; studio notice, vintage film, clean grid, print A4, gallery mix, editorial, film strip, scrapbook.</li>
   <li><b>Dynamic layout (on by default)</b> — every sheet varies slightly in frame, cell size, margin and tilt, with a shuffle button and an off switch.</li>
   <li><b>Editing:</b> rotate 90°, reorder, swap positions, delete, drag and drop, paste with Ctrl+V, settings remembered between visits.</li>
-  <li><b>Output:</b> one PNG per sheet, or a ZIP for a batch (split every 150 sheets), with a progress bar you can stop.</li>
+  <li><b>Output:</b> one PNG per sheet, or a ZIP for a batch (split every 150 sheets), dated sequential names, a progress bar you can stop, and retry for failed sheets.</li>
 </ul>
 
 <h2 id="privacy">Why "no upload" is the point</h2>
@@ -252,7 +254,7 @@
   <p>Click the empty area or the add button and select several photos at once. On a computer you can also drag files onto the page or press <b>Ctrl+V</b>. Nothing leaves your device — the browser reads the files straight into memory.</p>
 </div></div>
 <div class="step"><div class="n">2</div><div class="b"><b>Choose photos per sheet</b>
-  <p>Pick 1, 2, 3, 4, 5, 6, 9 or 12. The tool splits your photos into sheets automatically and keeps the last sheet for whatever is left over. Step through them with the previous/next arrows under the preview.</p>
+  <p>Pick 1, 2, 3, 4, 5, 6, 9 or 12. With smart distribution (default), leftovers are balanced so no sheet ends up with a single photo; turn it off in the Frame tab for exact fixed counts. Photos are sorted by EXIF capture time (or natural filename), and you can step through sheets with the previous/next arrows under the preview.</p>
 </div></div>
 <div class="step"><div class="n">3</div><div class="b"><b>Pick a size</b>
   <p>1:1 for chat apps and square posts, 4:5 for Instagram, 9:16 for stories, 16:9 for a blog header — or type your own width and height (400–3000 px each).</p>
@@ -261,7 +263,7 @@
   <p>Eleven one-click presets (default dynamic, travel, lovely, school &amp; studio notice, vintage film, clean grid, print A4, gallery mix, editorial, film strip, scrapbook) set layout, frame, background, decorations and typeface together. Then change only what you dislike, tab by tab.</p>
 </div></div>
 <div class="step"><div class="n">5</div><div class="b"><b>Save</b>
-  <p>One sheet saves as a single PNG; several sheets download as a ZIP (split every 150 sheets). A progress bar shows the count and you can stop half-way. If you only like some of the sheets, save those one at a time.</p>
+  <p>One sheet saves as a single PNG; several sheets download as a ZIP (split every 150 sheets). Files are named like 2026-12-16_001.png and checked before saving so no original photo is missed. A progress bar shows the count, you can stop half-way, and failed sheets can be retried. If you only like some of the sheets, save those one at a time.</p>
 </div></div>
 
 
