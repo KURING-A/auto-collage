@@ -29,7 +29,7 @@
 <meta name="theme-color" content="#37c5a4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&family=Nanum+Myeongjo:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&family=Nanum+Myeongjo:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2337c5a4'/%3E%3Crect x='10' y='10' width='20' height='20' rx='5' fill='%23fff'/%3E%3Crect x='34' y='10' width='20' height='20' rx='5' fill='%23fff' opacity='.72'/%3E%3Crect x='10' y='34' width='20' height='20' rx='5' fill='%23fff' opacity='.72'/%3E%3Crect x='34' y='34' width='20' height='20' rx='5' fill='%23fff'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -457,6 +457,10 @@
         <button class="preset" data-p="vintage" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#f3eadc,#e3d5c0)"><i></i><i></i><i></i><i></i></span>빈티지 필름</button>
         <button class="preset" data-p="clean" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#f6f7f8,#e8eef0)"><i></i><i></i><i></i><i></i></span>깔끔한 모음</button>
         <button class="preset" data-p="print" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#ffffff,#f1f1ee)"><i></i><i></i><i></i><i></i></span>인쇄용 A4</button>
+        <button class="preset" data-p="gallery" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#ffffff,#e8f1ee)"><i></i><i></i><i></i><i></i></span>갤러리 믹스</button>
+        <button class="preset" data-p="editorial" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#f7f1e7,#e7dbc9)"><i></i><i></i><i></i><i></i></span>에디토리얼</button>
+        <button class="preset" data-p="filmstrip" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#3a352c,#17150f)"><i></i><i></i><i></i><i></i></span>필름 스트립</button>
+        <button class="preset" data-p="scrapbook" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#f3eadc,#e6d6bd)"><i></i><i></i><i></i><i></i></span>스크랩북</button>
       </div>
     </div>
 
@@ -489,12 +493,17 @@
             <button data-k="lay" data-v="free" aria-pressed="false">자유</button>
             <button data-k="lay" data-v="stagger" aria-pressed="false">지그재그</button>
             <button data-k="lay" data-v="scatter" aria-pressed="false">흩뿌리기(겹침)</button>
+            <button data-k="lay" data-v="mixed" aria-pressed="false">혼합 프레임</button>
+            <button data-k="lay" data-v="editorial" aria-pressed="false">에디토리얼</button>
+            <button data-k="lay" data-v="scrapbook" aria-pressed="false">스크랩북</button>
+            <button data-k="lay" data-v="filmstrip" aria-pressed="false">필름 스트립</button>
           </div>
         </div>
 
         <div class="row">
           <div class="lbl"><span>사진 프레임</span><b id="frameName">둥근 액자</b></div>
           <div class="seg" id="segStyle">
+            <button data-k="style" data-v="sharp" aria-pressed="false" title="군더더기 없는 각진 인쇄 프레임">인쇄</button>
             <button data-k="style" data-v="round" aria-pressed="true">둥근 액자</button>
             <button data-k="style" data-v="polaroid" aria-pressed="false">폴라로이드</button>
             <button data-k="style" data-v="arch" aria-pressed="false">아치 창문</button>
@@ -743,8 +752,9 @@
   const PER_OPTS = [1, 2, 3, 4, 5, 6, 9, 12];
   const LONG_EDGE = 2000;                    /* 판 긴 변 기본 해상도(px) — 예전 1440에서 올림 */
   const BG_LABEL = {grid:'모눈노트', gingham:'체크', dot:'도트', terrazzo:'테라조', sunset:'노을', sky:'하늘', lavender:'라벤더', night:'밤하늘', white:'흰색', cream:'크림', pink:'핑크', black:'블랙'};
-  const LAY_LABEL = {auto:'자동 (판마다 섞임)', grid:'균등 격자', magazine:'매거진', hero:'히어로', free:'자유 분할', stagger:'지그재그', scatter:'흩뿌리기(겹침)'};
-  const FRAME_LABEL = {round:'둥근 액자', polaroid:'폴라로이드', arch:'아치 창문', circle:'동그라미', stamp:'우표', film:'필름', heart:'하트', star:'별', cloud:'구름', scallop:'꽃잎 테두리', hex:'육각형', octagon:'팔각형', ticket:'티켓', torn:'찢긴 종이'};
+  const LAY_LABEL = {auto:'자동 (판마다 섞임)', grid:'균등 격자', magazine:'매거진', hero:'히어로', free:'자유 분할', stagger:'지그재그', scatter:'흩뿌리기(겹침)',
+                     mixed:'혼합 프레임', editorial:'에디토리얼', scrapbook:'스크랩북', filmstrip:'필름 스트립'};
+  const FRAME_LABEL = {sharp:'인쇄 프레임', round:'둥근 액자', polaroid:'폴라로이드', arch:'아치 창문', circle:'동그라미', stamp:'우표', film:'필름', heart:'하트', star:'별', cloud:'구름', scallop:'꽃잎 테두리', hex:'육각형', octagon:'팔각형', ticket:'티켓', torn:'찢긴 종이'};
   const DECO_LABEL = {soft:'은은하게', cute:'가득', none:'없음'};
   const DARK_BGS = new Set(['night','black']);
   const STRIP_MAX = 200;
@@ -758,7 +768,11 @@
     academy: {name:'도장·학원 안내', per:6, lay:'grid', style:'round', bg:'white', deco:'none', font:'sans', tilt:0, autoGap:1, gap:10, ratio:'4:5', caption:1},
     vintage: {name:'빈티지 필름', per:4, lay:'magazine', style:'film', bg:'cream', deco:'none', font:'serif', tilt:20, autoGap:1, gap:10, ratio:'4:5', caption:1},
     clean:   {name:'깔끔한 모음', per:9, lay:'grid', style:'round', bg:'white', deco:'none', font:'sans', tilt:0, autoGap:1, gap:10, ratio:'1:1', caption:0},
-    print:   {name:'인쇄용 A4',   per:4, lay:'magazine', style:'round', bg:'white', deco:'none', font:'sans', tilt:0, autoGap:1, gap:10, ratio:'a4', caption:0}
+    print:   {name:'인쇄용 A4',   per:4, lay:'magazine', style:'round', bg:'white', deco:'none', font:'sans', tilt:0, autoGap:1, gap:10, ratio:'a4', caption:0},
+    gallery: {name:'갤러리 믹스', per:6, lay:'mixed', style:'round', bg:'white', deco:'soft', font:'sans', tilt:10, autoGap:1, gap:10, ratio:'1:1', caption:0},
+    editorial:{name:'에디토리얼', per:4, lay:'editorial', style:'sharp', bg:'cream', deco:'none', font:'serif', tilt:0, autoGap:1, gap:10, ratio:'4:5', caption:0},
+    filmstrip:{name:'필름 스트립', per:6, lay:'filmstrip', style:'film', bg:'cream', deco:'none', font:'serif', tilt:0, autoGap:1, gap:10, ratio:'4:5', caption:0},
+    scrapbook:{name:'스크랩북',   per:4, lay:'scrapbook', style:'polaroid', bg:'cream', deco:'soft', font:'pen', tilt:60, autoGap:1, gap:10, ratio:'4:5', caption:0}
   };
 
   let photos = [];
@@ -887,8 +901,8 @@
 
   function autoGapPx(W, per, style){
     const S = SHAPE_FRAMES[style];
-    const base = S ? S.gap : style === 'polaroid' ? 0.032 : style === 'stamp' ? 0.028 :
-                 style === 'film' ? 0.020 : style === 'round' ? 0.022 : 0.024;
+    const base = S ? S.gap : style === 'polaroid' ? 0.032 : style === 'stamp' ? 0.028 : style === 'sharp' ? 0.019 :
+                 style === 'film' ? 0.027 : style === 'round' ? 0.022 : 0.024;
     const k = per <= 1 ? 1.7 : per <= 2 ? 1.35 : per <= 4 ? 1 : per <= 6 ? 0.86 : per <= 9 ? 0.74 : 0.64;
     return Math.max(6, Math.round(W * base * k));
   }
@@ -1226,6 +1240,246 @@
     return [hero, ...splitRegion(g, sy, W - 2*g, sh, g, n - 1, r, amp)];
   }
 
+  /* ══ 예쁜 배치 v4 — 에디토리얼 · 혼합 프레임 · 스크랩북 · 필름 스트립 ══════
+     v3 엔진 위에 '디자이너가 잡은 판' 느낌의 패밀리를 얹는다.
+       mixed      한 판 안에서 히어로는 아치/폴라로이드, 보조 칸은 동그라미·우표·티켓
+       editorial  한쪽에 시원한 여백 + 타이포 자리, 사진은 비대칭 배치
+       scrapbook  폴라로이드가 살짝 겹치고 기울어진 스크랩북 (얼굴은 가운데 보호)
+       filmstrip  35mm 필름 한 줄이 이어진 배치
+     칸(box)에 fr(모양)·tilt(각도)·strip(필름 줄) 속성을 붙여 그린다.
+     ────────────────────────────────────────────────────────────────── */
+
+  /* 영역(x0,y0,w,h) 안에서 타일링 — tile()의 영역판 */
+  function tileIn(x0, y0, w, h, g, colW, rowH, spans, gm){
+    const nC = colW.length, nR = rowH.length;
+    if(gm) g = Math.round(g * gm);
+    const sC = colW.reduce((a, b) => a + b, 0) || 1;
+    const sR = rowH.reduce((a, b) => a + b, 0) || 1;
+    const IW = w - g * (nC + 1), IH = h - g * (nR + 1);
+    const cw = colW.map(v => v / sC * IW), rh = rowH.map(v => v / sR * IH);
+    const cx = [], cy = [];
+    let acc = x0 + g; cw.forEach(v => { cx.push(acc); acc += v + g; });
+    acc = y0 + g;    rh.forEach(v => { cy.push(acc); acc += v + g; });
+    return spans.map(s => {
+      let bw = g * (s.cs - 1), bh = g * (s.rs - 1);
+      for(let i = 0; i < s.cs; i++) bw += cw[s.c + i] || 0;
+      for(let i = 0; i < s.rs; i++) bh += rh[s.r + i] || 0;
+      return {x: cx[s.c], y: cy[s.r], w: bw, h: bh};
+    });
+  }
+
+  /* 영역을 n칸 격자로 — 칸 비율이 가장 고르게 되는 열 수를 고르고, 줄마다 폭을 고르게 나눈다.
+     마지막 줄이 덜 차면 그 줄 칸들을 같은 폭으로 늘려 납작한 칸이 생기지 않게 한다. */
+  function fillGrid(x0, y0, w, h, g, n, r, opt){
+    const o = opt || {};
+    const minAR = o.minAR || 0.5, maxAR = o.maxAR || 2.05;
+    let best = null;
+    for(let cols = 1; cols <= n; cols++){
+      const rows = Math.ceil(n / cols);
+      const lastN = n - (rows - 1) * cols;
+      const cwFull = (w - g * (cols + 1)) / cols;
+      const chAll = (h - g * (rows + 1)) / rows;
+      if(cwFull < 24 || chAll < 24) continue;
+      const ars = [cwFull / chAll];
+      if(lastN && lastN !== cols){
+        const cwLast = (w - g * (lastN + 1)) / lastN;
+        ars.push(cwLast / chAll);
+      }
+      let score = 0;
+      for(const ar of ars){
+        score += Math.abs(Math.log(ar));
+        if(ar < minAR) score += (minAR - ar) * 4;
+        if(ar > maxAR) score += (ar - maxAR) * 4;
+      }
+      if(!best || score < best.score) best = {cols, rows, score};
+    }
+    if(!best) best = {cols: 1, rows: n};
+    const {cols, rows} = best;
+    const rowH = jw(r, rows, 0.05), sumH = rowH.reduce((a, b) => a + b, 0) || 1;
+    const IH = h - g * (rows + 1);
+    const out = [];
+    let acc = y0 + g;
+    for(let rw = 0; rw < rows; rw++){
+      const hh = rowH[rw] / sumH * IH;
+      const cnt = Math.min(cols, n - rw * cols);
+      const colW = jw(r, cnt, 0.05), sumW = colW.reduce((a, b) => a + b, 0) || 1;
+      const IW = w - g * (cnt + 1);
+      let acx = x0 + g;
+      for(let c = 0; c < cnt; c++){
+        const ww = colW[c] / sumW * IW;
+        out.push({x: acx, y: acc, w: ww, h: hh});
+        acx += ww + g;
+      }
+      acc += hh + g;
+    }
+    return out;
+  }
+
+  /* 혼합 프레임: 칸 크기 순서대로 모양을 돌려 붙인다 (히어로=아치/폴라로이드) */
+  const MIX_RINGS = [
+    ['arch','polaroid','circle','stamp','round','ticket','round','film','round','stamp','circle','round'],
+    ['polaroid','arch','stamp','circle','round','film','round','ticket','round','circle','stamp','round']
+  ];
+  function assignMixed(boxes, r){
+    const order = boxes.map((b, i) => i).sort((i, j) => boxes[j].w * boxes[j].h - boxes[i].w * boxes[i].h);
+    const ring = MIX_RINGS[r.b() ? 0 : 1];
+    let k = 0;
+    for(const i of order){
+      const b = boxes[i], ar = b.w / b.h;
+      let fr = ring[k % ring.length];
+      k++;
+      if(fr === 'circle' && !(ar > 0.82 && ar < 1.24)) fr = 'round';
+      if(fr === 'arch' && ar < 0.52) fr = 'polaroid';
+      if(fr === 'arch' && ar > 1.45) fr = 'round';
+      b.fr = fr;
+    }
+    return boxes;
+  }
+
+  /* 여러 장수 공통: 격자에 span으로 큰 칸을 섞는다 — 모든 칸이 0.45~2.25 비율에 들어오게 */
+  function mixedLayout(W, H, g, n, r){
+    const full = (cw, rh, sp) => tileIn(g, g, W - 2*g, H - 2*g, g, cw, rh, sp);
+    if(n === 3) return full([1.5, 1], [1, 1],
+      [{c:0,r:0,cs:1,rs:2},{c:1,r:0,cs:1,rs:1},{c:1,r:1,cs:1,rs:1}]);
+    if(n === 4) return full([1.45, 1], [1, 1, 1],
+      [{c:0,r:0,cs:1,rs:3},{c:1,r:0,cs:1,rs:1},{c:1,r:1,cs:1,rs:1},{c:1,r:2,cs:1,rs:1}]);
+    if(n === 5) return full([1, 1, 1], [1, 1, 1],
+      [{c:0,r:0,cs:2,rs:2},{c:2,r:0,cs:1,rs:2},
+       {c:0,r:2,cs:1,rs:1},{c:1,r:2,cs:1,rs:1},{c:2,r:2,cs:1,rs:1}]);
+    if(n === 6) return full([1, 1, 1, 1], [1, 1, 1],
+      [{c:0,r:0,cs:2,rs:2},{c:2,r:0,cs:2,rs:1},{c:2,r:1,cs:1,rs:1},{c:3,r:1,cs:1,rs:1},
+       {c:0,r:2,cs:2,rs:1},{c:2,r:2,cs:2,rs:1}]);
+    if(n === 9) return full([1,1,1,1], [1.15,1,1,0.85],
+      [{c:0,r:0,cs:2,rs:2},{c:2,r:0,cs:2,rs:1},{c:2,r:1,cs:1,rs:1},{c:3,r:1,cs:1,rs:1},
+       {c:0,r:2,cs:1,rs:1},{c:1,r:2,cs:1,rs:1},{c:2,r:2,cs:2,rs:2},
+       {c:0,r:3,cs:1,rs:1},{c:1,r:3,cs:1,rs:1}]);
+    if(n === 12) return full([1,1,1,1], [1.1,1,0.95,0.95],
+      [{c:0,r:0,cs:2,rs:2},{c:2,r:0,cs:1,rs:2},{c:3,r:0,cs:1,rs:1},{c:3,r:1,cs:1,rs:1},
+       {c:0,r:2,cs:1,rs:1},{c:1,r:2,cs:1,rs:1},{c:2,r:2,cs:2,rs:1},
+       {c:0,r:3,cs:1,rs:1},{c:1,r:3,cs:1,rs:1},{c:2,r:3,cs:2,rs:1},
+       {c:3,r:2,cs:1,rs:1},{c:3,r:3,cs:1,rs:1}]);
+    /* 나머지 장수: 히어로 한 칸 + 나머지 격자 */
+    const side = r.b() ? 'left' : 'top';
+    const boxes = heroBoxes(W, H, g, n, r, side, r.f(0.44, 0.56));
+    return boxes;
+  }
+
+  /* 에디토리얼: 왼쪽/오른쪽 한 칸에 글자 자리를 비우고 사진은 두 영역에 비대칭으로 */
+  function editorialLayout(W, H, g, n, r){
+    const IW = W - 2*g, IH = H - 2*g;
+    const side = r.b() ? 'left' : 'right';
+    const tw = Math.round(IW * r.f(0.32, 0.39));
+    const th = Math.round(IH * r.f(0.24, 0.31));
+    const colW = tw, tallH = IH - th - g;
+    const wideW = IW - tw - g;
+    let n1 = n <= 1 ? 0 : Math.max(1, Math.min(n - 1, Math.round(n * 0.38)));
+    const n2 = n - n1;
+    const narrow = side === 'left' ? g : W - g - tw;
+    const wideX = side === 'left' ? g + tw + g : g;
+    const boxes = [];
+    if(n1 > 0){
+      const nb = fillGrid(narrow, g, colW, tallH, g, n1, r, {minAR: 0.62, maxAR: 1.5});
+      boxes.push(...nb);
+    }
+    if(n2 > 0){
+      const wb = fillGrid(wideX, g, wideW, IH, g, n2, r, {minAR: 0.62, maxAR: 2.1});
+      boxes.push(...wb);
+    }
+    const typeX = side === 'left' ? g : W - g - tw;
+    boxes.extra = {type: {x: typeX, y: H - g - th, w: tw, h: th, align: 'left'}};
+    return boxes;
+  }
+
+  /* 기울어진 카드도 페이지 여백 안에 들도록 회전 바운딩박스 기준으로 다시 앉힌다 */
+  function fitRotated(box, W, H, g){
+    const a = box.tilt || 0;
+    const cs = Math.abs(Math.cos(a)), sn = Math.abs(Math.sin(a));
+    let bw = box.w * cs + box.h * sn, bh = box.h * cs + box.w * sn;
+    let w = box.w, h = box.h;
+    const maxW = W - 2 * g, maxH = H - 2 * g;
+    if(bw > maxW || bh > maxH){
+      const k = Math.min(maxW / bw, maxH / bh);
+      w *= k; h *= k;
+      bw *= k; bh *= k;
+    }
+    const cx = Math.min(W - g - bw / 2, Math.max(g + bw / 2, box.x + box.w / 2));
+    const cy = Math.min(H - g - bh / 2, Math.max(g + bh / 2, box.y + box.h / 2));
+    return {x: cx - w / 2, y: cy - h / 2, w, h};
+  }
+
+  /* 스크랩북: 큰 폴라로이드 하나 + 작은 것들, 살짝 기울여 이웃과 조금씩 겹친다 */
+  function scrapbookLayout(W, H, g, n, r){
+    const full = (cw, rh, sp) => tileIn(g * 0.8, g * 0.8, W - g * 1.6, H - g * 1.6, g * 1.55, cw, rh, sp);
+    let base;
+    if(n === 3) base = full([1.35, 1], [1, 1],
+      [{c:0,r:0,cs:1,rs:2},{c:1,r:0,cs:1,rs:1},{c:1,r:1,cs:1,rs:1}]);
+    else if(n === 4) base = full([1.35, 1], [1, 1, 1],
+      [{c:0,r:0,cs:1,rs:3},{c:1,r:0,cs:1,rs:1},{c:1,r:1,cs:1,rs:1},{c:1,r:2,cs:1,rs:1}]);
+    else if(n === 5) base = full([1, 1, 1], [1, 1, 1],
+      [{c:0,r:0,cs:2,rs:2},{c:2,r:0,cs:1,rs:2},
+       {c:0,r:2,cs:1,rs:1},{c:1,r:2,cs:1,rs:1},{c:2,r:2,cs:1,rs:1}]);
+    else if(n === 6) base = full([1, 1, 1, 1], [1, 1, 1],
+      [{c:0,r:0,cs:2,rs:2},{c:2,r:0,cs:2,rs:1},{c:2,r:1,cs:1,rs:1},{c:3,r:1,cs:1,rs:1},
+       {c:0,r:2,cs:2,rs:1},{c:2,r:2,cs:2,rs:1}]);
+    else base = fillGrid(g, g, W - 2*g, H - 2*g, g * 1.75, n, r, {minAR: 0.6, maxAR: 1.7});
+    const out = base.map(b => {
+      const ex = r.f(1.01, 1.07), ey = r.f(1.01, 1.07);
+      const nw = Math.min(W - 2*g, b.w * ex), nh = Math.min(H - 2*g, b.h * ey);
+      const nx = Math.max(g * 0.75, Math.min(W - g * 0.75 - nw, b.x - (nw - b.w) / 2 + r.f(-1, 1) * g * 0.26));
+      const ny = Math.max(g * 0.75, Math.min(H - g * 0.75 - nh, b.y - (nh - b.h) / 2 + r.f(-1, 1) * g * 0.26));
+      const tilt = r.f(-0.055, 0.055);
+      const fit = fitRotated({x: nx, y: ny, w: nw, h: nh, tilt}, W, H, g * 0.75);
+      return {x: fit.x, y: fit.y, w: fit.w, h: fit.h, fr: 'polaroid', tilt};
+    });
+    /* 가장 큰 폴라로이드 한 장에만 손글씨 날짜를 남긴다 */
+    let bi = 0;
+    out.forEach((b, i) => { if(b.w * b.h > out[bi].w * out[bi].h) bi = i; });
+    if(out[bi]) out[bi].dateMark = 1;
+    return out;
+  }
+
+  /* 필름 스트립: 세로로 이어진 35mm 필름. 칸 간격 0(이어짐)이고 페이지를 가장 잘 채우는 줄 수를 고른다 */
+  function filmStripLayout(W, H, g, n, r){
+    const availW = W - 2*g, availH = H - 2*g;
+    const gapBase = Math.max(g * 1.6, 18);
+    let best = null;
+    for(const asp of [0.75, 1.0, 1.5]){
+      for(let sc = 1; sc <= Math.min(n, 3); sc++){
+        const k = Math.ceil(n / sc);
+        let fh = availH / k, fw = fh * asp, band = fw * 0.135, gap = gapBase;
+        let sw = fw + band * 2, totalW = sc * sw + (sc - 1) * gap;
+        if(totalW > availW){
+          const s = availW / totalW;
+          fw *= s; fh *= s; band *= s; gap *= s; sw *= s; totalW = availW;
+        }
+        const totalH = k * fh;
+        if(totalH > availH + 0.5) continue;
+        const fillW = totalW / availW, fillH = totalH / availH;
+        const score = -(fillW * fillH) + sc * 0.05 + Math.abs(asp - 1) * 0.04;
+        if(!best || score < best.score) best = {sc, k, fw, fh, band, gap, sw, totalW, totalH, score};
+      }
+    }
+    if(!best) best = {sc: 1, k: n, fw: availW * 0.4, fh: availH / n, band: availW * 0.05, gap: gapBase, sw: availW * 0.5, totalW: availW * 0.5, totalH: availH};
+    const {sc, k, fw, fh, band, gap, sw} = best;
+    const strips = [], boxes = [];
+    let x0 = g + (availW - best.totalW) / 2;
+    const yTop = g + (availH - best.totalH) / 2;
+    for(let s = 0; s < sc; s++){
+      const cnt = Math.min(k, n - s * k);
+      if(cnt <= 0) break;
+      const sh = cnt * fh;
+      const slack = Math.max(0, (availH - sh) / 2 - (availH - best.totalH) / 2 - g * 0.5);
+      const y0 = yTop + Math.max(-slack, Math.min(slack, r.f(-1, 1) * Math.min(slack, g * 0.6)));
+      strips.push({x: x0, y: y0, w: sw, h: sh, band, fh, cnt, rr: Math.min(12, sw * 0.035)});
+      for(let j = 0; j < cnt; j++){
+        boxes.push({x: x0 + band, y: y0 + j * fh, w: fw, h: fh, strip: s, fr: 'film', tilt: 0});
+      }
+      x0 += sw + gap;
+    }
+    boxes.extra = {strips};
+    return boxes;
+  }
+
   /* ── 장수별 배치 틀 — fam: grid(균등) · magazine(매거진) · hero(히어로) · free(자유 분할) ── */
   const TPL = {};
   function reg(n, id, fam, name, build){ (TPL[n] = TPL[n] || []).push({id, fam, name, build}); }
@@ -1339,6 +1593,14 @@
   reg(12, 'free12', 'free', '자유 분할', (W,H,g,r) => splitRegion(g,g,W-2*g,H-2*g,g,12,r,0.12));
   reg(12, 'free12b', 'free', '자유 분할 B', (W,H,g,r) => splitRegion(g,g,W-2*g,H-2*g,g,12,r,0.2));
 
+  /* 예쁜 패밀리(혼합·에디토리얼·스크랩북·필름)는 장수별로 모두 등록해 둔다 */
+  [1,2,3,4,5,6,9,12].forEach(n => {
+    reg(n, 'mixed' + n, 'mixed', '혼합 프레임', (W,H,g,r) => assignMixed(mixedLayout(W,H,g,n,r), r));
+    reg(n, 'ed' + n, 'editorial', '에디토리얼', (W,H,g,r) => editorialLayout(W,H,g,n,r));
+    if(n >= 3) reg(n, 'scrap' + n, 'scrapbook', '스크랩북', (W,H,g,r) => scrapbookLayout(W,H,g,n,r));
+    reg(n, 'film' + n, 'filmstrip', '필름 스트립', (W,H,g,r) => filmStripLayout(W,H,g,n,r));
+  });
+
   /* 7·8·10·11장 같은 나머지 장수 — 히어로·자유 분할·(가능하면) 격자 틀을 즉석에서 만든다 */
   function genericTemplates(n){
     const out = [];
@@ -1348,6 +1610,14 @@
       build:(W,H,g,r) => splitRegion(g,g,W-2*g,H-2*g,g,n,r,0.12)});
     out.push({id:'freeG' + n + 'b', fam:'free', name:'자유 분할 B',
       build:(W,H,g,r) => splitRegion(g,g,W-2*g,H-2*g,g,n,r,0.2)});
+    out.push({id:'mixedG' + n, fam:'mixed', name:'혼합 프레임',
+      build:(W,H,g,r) => assignMixed(mixedLayout(W,H,g,n,r), r)});
+    out.push({id:'edG' + n, fam:'editorial', name:'에디토리얼',
+      build:(W,H,g,r) => editorialLayout(W,H,g,n,r)});
+    if(n >= 3) out.push({id:'scrapG' + n, fam:'scrapbook', name:'스크랩북',
+      build:(W,H,g,r) => scrapbookLayout(W,H,g,n,r)});
+    out.push({id:'filmG' + n, fam:'filmstrip', name:'필름 스트립',
+      build:(W,H,g,r) => filmStripLayout(W,H,g,n,r)});
     for(let c = 2; c <= 6; c++){
       if(n % c === 0){ const rr = n / c; if(rr >= 2 && rr <= 6)
         out.push({id:'gridG' + n + '_' + c + 'x' + rr, fam:'grid', name:c + ' × ' + rr,
@@ -1365,7 +1635,8 @@
   function poolFor(count, lay){
     const all = templatesFor(count);
     lay = lay || cfg.lay;
-    if(lay === 'grid' || lay === 'magazine' || lay === 'hero' || lay === 'free'){
+    if(lay === 'grid' || lay === 'magazine' || lay === 'hero' || lay === 'free' ||
+       lay === 'mixed' || lay === 'editorial' || lay === 'scrapbook' || lay === 'filmstrip'){
       const p = all.filter(t => t.fam === lay);
       if(p.length) return p;
     }
@@ -1376,17 +1647,41 @@
     return all;
   }
 
-  /* 판 순서대로 틀을 뽑되 이웃한 판은 틀도 패밀리도 달라지게 섞는다 */
+  /* 판 순서대로 틀을 뽑되 이웃한 판은 틀도 패밀리도 달라지게 섞는다.
+     자동 모드에서는 패밀리를 번갈아 뽑아 6판이면 6가지 느낌이 나오게 한다. */
   function deckFor(n, per, lay){
     const key = [dynSeed, per, n, lay || cfg.lay].join('|');
     if(key === deckKey) return deckCache;
     const pool = poolFor(per, lay || cfg.lay);
     const r = rngOf((dynSeed ^ Math.imul(per, 7919) ^ Math.imul(n, 104729)) >>> 0);
+    const shuffle = arr => {
+      const a = arr.slice();
+      for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    };
     const out = [];
+    const auto = !lay || lay === 'auto';
+    if(auto){
+      const groups = {};
+      pool.forEach(t => { (groups[t.fam] = groups[t.fam] || []).push(t); });
+      Object.keys(groups).forEach(f => { groups[f] = shuffle(groups[f]); });
+      let famOrder = shuffle(Object.keys(groups));
+      let guard = 0;
+      while(out.length < n && guard++ < n * 40){
+        for(const f of famOrder){
+          if(out.length >= n) break;
+          if(!groups[f] || !groups[f].length) groups[f] = shuffle(pool.filter(t => t.fam === f));  // 한 바퀴 다 쓰면 다시 채운다
+          if(!groups[f].length) continue;
+          out.push(groups[f].shift());
+        }
+        famOrder = shuffle(famOrder);
+      }
+      deckKey = key; deckCache = out;
+      return out;
+    }
     let prevFam = '', prevId = '';
     while(out.length < n){
-      const bag = pool.slice();
-      for(let i = bag.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); const t = bag[i]; bag[i] = bag[j]; bag[j] = t; }
+      const bag = shuffle(pool);
       let pick = -1;
       for(let i = 0; i < bag.length; i++) if(bag[i].id !== prevId && bag[i].fam !== prevFam){ pick = i; break; }
       if(pick < 0) for(let i = 0; i < bag.length; i++) if(bag[i].id !== prevId){ pick = i; break; }
@@ -1399,7 +1694,6 @@
 
   /* ── 겹침·이탈 검수 게이트 ─────────────────────────────────────── */
   const MIN_GAP_PX = W => Math.max(8, Math.min(16, Math.round(W * 0.007)));   /* 2000px 판 → 14px */
-  /* 얼굴이 잘리지 않으려면 이 사진의 칸은 어떤 비율(가로/세로)이어야 하는가 */
   function faceFitReq(item){
     if(!item || !item.face || !cfg.faceCrop || item.adjUser) return null;
     const iw = item._iw || 0, ih = item._ih || 0;
@@ -1408,7 +1702,15 @@
     /* zoom=1 꽉 채우기에서 보이는 가로/세로 비율이 얼굴 상자보다 작으면 잘린다 */
     return {minAR: f.w * ar, maxAR: ar / f.h};
   }
-  function validateBoxes(boxes, W, H, g, count, allowOverlap, reqs){
+  /* 겹칠 때 가운데(얼굴 자리)는 절대 가리지 않는다 — 가운데 46% 보호 상자와 교차하는지 */
+  function centralHit(covered, cover){
+    const px = covered.x + covered.w * 0.27, py = covered.y + covered.h * 0.27;
+    const pw = covered.w * 0.46, ph = covered.h * 0.46;
+    return cover.x < px + pw && px < cover.x + cover.w && cover.y < py + ph && py < cover.y + cover.h;
+  }
+  /* overlap: 'none' 겹침 금지 · 'safe' 작게 겹치되 얼굴 자리는 보호 · 'free' 자유(흩뿌리기) */
+  function validateBoxes(boxes, W, H, g, count, overlap, reqs){
+    const mode = overlap === true ? 'free' : (overlap === false || overlap === undefined) ? 'none' : overlap;
     if(!boxes || boxes.length !== count) return {ok:false, why:'count'};
     const eps = 0.75;
     const mg = Math.min(g, MIN_GAP_PX(W)) - 0.5;
@@ -1418,18 +1720,32 @@
       if(![b.x, b.y, b.w, b.h].every(Number.isFinite)) return {ok:false, why:'nan'};
       if(b.w < minSide || b.h < minSide) return {ok:false, why:'tiny'};
       if(b.x < g - eps || b.y < g - eps || b.x + b.w > W - g + eps || b.y + b.h > H - g + eps) return {ok:false, why:'out'};
+      /* 납작·홀쭉한 칸 금지 — 0.45 ~ 2.25 밖이면 다른 틀로 다시 */
       const ar = b.w / b.h;
-      if(!(ar >= 0.30 && ar <= 3.4)) return {ok:false, why:'aspect'};
+      if(!(ar >= 0.45 && ar <= 2.25)) return {ok:false, why:'aspect'};
       if(reqs && reqs[i]){
         if(ar < reqs[i].minAR - 0.002 || ar > reqs[i].maxAR + 0.002) return {ok:false, why:'face'};
       }
     }
-    if(!allowOverlap){
+    if(mode !== 'free'){
       for(let i = 0; i < boxes.length; i++) for(let j = i + 1; j < boxes.length; j++){
         const A = boxes[i], B = boxes[j];
         const gapX = Math.max(B.x - (A.x + A.w), A.x - (B.x + B.w));
         const gapY = Math.max(B.y - (A.y + A.h), A.y - (B.y + B.h));
-        if(gapX < mg && gapY < mg) return {ok:false, why:'overlap'};
+        /* 한 필름 줄 안의 이웃 칸은 간격 0으로 이어진다 (실제로 겹치면 안 됨) */
+        if(A.strip !== undefined && A.strip === B.strip){
+          const ovl = (A.x + A.w > B.x + 0.6) && (B.x + B.w > A.x + 0.6) &&
+                      (A.y + A.h > B.y + 0.6) && (B.y + B.h > A.y + 0.6);
+          if(ovl) return {ok:false, why:'overlap'};
+          continue;
+        }
+        if(mode === 'safe'){
+          const ix = Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x);
+          const iy = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y);
+          if(ix <= 0 || iy <= 0) continue;                     /* 두 축 중 하나라도 떨어져 있으면 겹침 아님 */
+          if(ix * iy > 0.085 * A.w * A.h || ix * iy > 0.085 * B.w * B.h) return {ok:false, why:'overlap'};
+          if(centralHit(A, B) || centralHit(B, A)) return {ok:false, why:'face'};
+        } else if(gapX < mg && gapY < mg) return {ok:false, why:'overlap'};
       }
     }
     return {ok:true};
@@ -1445,14 +1761,14 @@
     const sz = canvasSize();
     const W = sz.W, H = sz.H;
     const dyn = !!cfg.dynamic;
-    const allowOverlap = cfg.lay === 'scatter';
+    const userScatter = cfg.lay === 'scatter';
     const capH = cfg.caption ? Math.round(H * 0.085) : 0;
     const CH = H - capH;
     const seedBase = dyn ? ((dynSeed ^ Math.imul(index + 1, 2654435761)) >>> 0) : 1234567;
     const seedRng = rngOf(seedBase);
     let g = cfg.autoGap ? autoGapPx(W, cfg.per, cfg.style) : Math.round(cfg.gap * 3.2 * W / 1440);
     if(dyn) g = Math.round(g * seedRng.f(0.94, 1.06));
-    if(!allowOverlap) g = Math.max(MIN_GAP_PX(W), g);
+    if(!userScatter) g = Math.max(MIN_GAP_PX(W), g);
 
     const slice = photos.slice(index * cfg.per, index * cfg.per + cfg.per);
     const count = Math.max(1, slice.length);
@@ -1472,22 +1788,34 @@
     const cands = [];
     const push = t => { if(t && !cands.some(x => x.id === t.id)) cands.push(t); };
     push(primary);
-    pool.forEach(push);
+    /* 1순위 틀이 검수에서 떨어질 때, 이웃한 판과 같은 패밀리보다는 다른 패밀리가 먼저 나오게 (판마다 고정) */
+    const ordRng = rngOf((seedBase ^ 0x9e3779b9) >>> 0);
+    const rest = pool.slice();
+    for(let i = rest.length - 1; i > 0; i--){ const j = Math.floor(ordRng() * (i + 1)); const t = rest[i]; rest[i] = rest[j]; rest[j] = t; }
+    let nearFams = new Set();
+    if(dyn && count === cfg.per){
+      const deck = deckFor(total, cfg.per, cfg.lay);
+      [index - 1, index + 1].forEach(ix => { if(deck[ix]) nearFams.add(deck[ix].fam); });
+    }
+    rest.filter(t => !nearFams.has(t.fam)).forEach(push);
+    rest.filter(t => nearFams.has(t.fam)).forEach(push);
     for(let a = 0; a < 3; a++) push({id: 'split' + count + '_' + a, fam: 'free', name: '자유 분할',
       build: (WW, HH, gg, rr) => splitRegion(gg, gg, WW - 2*gg, HH - 2*gg, gg, count, rr, 0.12 + a * 0.04)});
 
     let lastBoxes = null, lastTpl = null;
     for(const tpl of cands){
+      const mode = tpl.fam === 'scrapbook' ? 'safe' : (userScatter ? 'free' : 'none');
       const tries = (primary && tpl.id === primary.id) ? 4 : 2;
       for(let k = 0; k < tries; k++){
         const rr = rngOf((seedBase ^ Math.imul(k + 1, 2654435761) ^ hashStr(tpl.id)) >>> 0);
-        let boxes = null;
-        try{ boxes = tpl.build(W, CH, g, rr); }catch(e){ boxes = null; }
-        if(!boxes) continue;
-        boxes = boxes.slice(0, count).map(b => ({x: b.x, y: b.y, w: b.w, h: b.h}));
+        let raw = null;
+        try{ raw = tpl.build(W, CH, g, rr); }catch(e){ raw = null; }
+        if(!raw) continue;
+        const extra = raw.extra || null;
+        let boxes = raw.slice(0, count).map(b => Object.assign({}, b));
         if(boxes.length !== count) continue;
         lastBoxes = boxes; lastTpl = tpl;
-        const v = validateBoxes(boxes, W, CH, g, count, allowOverlap, reqs);
+        const v = validateBoxes(boxes, W, CH, g, count, mode, reqs);
         if(v.ok){
           let use = boxes;
           if(cfg.lay === 'stagger'){
@@ -1497,7 +1825,7 @@
               c.y = Math.max(g, Math.min(CH - g - b.h, b.y + d));
               return c;
             });
-            if(validateBoxes(sh, W, CH, g, count, false, reqs).ok) use = sh;
+            if(validateBoxes(sh, W, CH, g, count, 'none', reqs).ok) use = sh;
           } else if(cfg.lay === 'scatter'){
             use = boxes.map(b => {
               const r2 = rngOf((seedBase ^ hashStr(b.x.toFixed(1) + ',' + b.y.toFixed(1))) >>> 0);
@@ -1506,21 +1834,17 @@
               let ny = b.y - (nh - b.h) / 2 + r2.f(-1, 1) * g * 0.3;
               nx = Math.max(2, Math.min(W - 2 - nw, nx));
               ny = Math.max(2, Math.min(CH - 2 - nh, ny));
-              return {x: nx, y: ny, w: nw, h: nh};
+              return Object.assign({}, b, {x: nx, y: ny, w: nw, h: nh});
             });
           }
-          return {boxes: use, tpl, g, W, H, CH, capH, allowOverlap, count, index};
+          return {boxes: use, tpl, g, W, H, CH, capH, allowOverlap: mode !== 'none', mode, extra, count, index};
         }
       }
     }
-    /* 최후 폴백: 균등 격자 — 검수 없이도 항상 통과한다 */
-    const cols = Math.max(1, Math.min(count, Math.round(Math.sqrt(count * (W / CH)))));
-    const rows = Math.ceil(count / cols);
-    const sp = [];
-    for(let i = 0; i < count; i++) sp.push({c: i % cols, r: Math.floor(i / cols), cs:1, rs:1});
-    const gb = tile(W, CH, g, Array.from({length: cols}, () => 1), Array.from({length: rows}, () => 1), sp);
+    /* 최후 폴백: 칸 비율이 가장 고른 균등 격자 */
+    const gb = fillGrid(g, g, W - 2*g, CH - 2*g, g, count, rngOf(seedBase ^ 977));
     return {boxes: gb, tpl: {id:'fallbackGrid', fam:'grid', name:'균등 격자'}, g, W, H, CH, capH,
-            allowOverlap, count, index};
+            allowOverlap: false, mode: 'none', extra: null, count, index};
   }
 
   /* ── 사진 자르기: 사진별 위치(ox,oy)·확대(zoom 1~3)·회전(rot)을 반영 ──
@@ -1553,9 +1877,155 @@
   function drawTape(x2, cx, cy, w, h, angle, color){
     x2.save();
     x2.translate(cx, cy); x2.rotate(angle);
-    x2.fillStyle = color; x2.globalAlpha = 0.74;
-    x2.shadowColor = 'rgba(0,0,0,.1)'; x2.shadowBlur = 4; x2.shadowOffsetY = 1;
+    x2.shadowColor = 'rgba(0,0,0,.13)'; x2.shadowBlur = 5; x2.shadowOffsetY = 2;
+    x2.fillStyle = color; x2.globalAlpha = 0.76;
     x2.fillRect(-w / 2, -h / 2, w, h);
+    /* 마스킹 테이프의 가로 결 */
+    x2.globalAlpha = 0.20;
+    x2.strokeStyle = 'rgba(255,255,255,.9)'; x2.lineWidth = Math.max(1, h * 0.05);
+    for(let i = -1; i <= 1; i++){
+      x2.beginPath(); x2.moveTo(-w / 2, i * h * 0.26); x2.lineTo(w / 2, i * h * 0.26); x2.stroke();
+    }
+    x2.restore();
+  }
+
+  /* ══ 고급 비주얼 — 다층 그림자 · 종이 질감 · 필름 줄 · 에디토리얼 타이포 ══════ */
+  function shadowSoft(x2, w){
+    x2.shadowColor = 'rgba(46,38,28,.20)';
+    x2.shadowBlur = Math.max(14, w * 0.055);
+    x2.shadowOffsetY = Math.max(5, w * 0.018);
+  }
+  function shadowTight(x2, w){
+    x2.shadowColor = 'rgba(46,38,28,.15)';
+    x2.shadowBlur = Math.max(5, w * 0.018);
+    x2.shadowOffsetY = Math.max(2, w * 0.005);
+  }
+  /* 카드를 2번(넓은 그림자 → 좁은 그림자) 칠해 종이처럼 도톰한 깊이를 준다 */
+  function cardWithShadow(x2, box, path, tone){
+    const w = Math.min(box.w, box.h);
+    const col = tone || (isDarkBg() ? '#23211c' : '#fffefb');
+    x2.save(); shadowSoft(x2, w); x2.fillStyle = col; path(x2); x2.fill(); x2.restore();
+    x2.save(); shadowTight(x2, w); x2.fillStyle = col; path(x2); x2.fill(); x2.restore();
+  }
+  /* 사진 둘레 1px 안쪽 선 — 액자에 사진이 바짝 붙지 않게 */
+  function hairline(x2, x, y, w, h, r){
+    x2.save();
+    rr(x2, x + 1, y + 1, Math.max(1, w - 2), Math.max(1, h - 2), Math.max(0, r));
+    x2.strokeStyle = 'rgba(255,255,255,.20)'; x2.lineWidth = 1.2; x2.stroke();
+    x2.restore();
+  }
+
+  let grainTile = null;
+  function grainPattern(x2){
+    if(!grainTile){
+      const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+      const g2 = c.getContext('2d');
+      const im = g2.createImageData(128, 128), d = im.data;
+      for(let i = 0; i < d.length; i += 4){
+        const v = 118 + Math.floor(Math.random() * 84);
+        d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 26;
+      }
+      g2.putImageData(im, 0, 0);
+      grainTile = c;
+    }
+    return x2.createPattern(grainTile, 'repeat');
+  }
+  function drawGrain(x2, W, H){
+    const dark = isDarkBg();
+    x2.save();
+    x2.globalCompositeOperation = dark ? 'screen' : 'multiply';
+    x2.globalAlpha = dark ? 0.09 : 0.055;
+    x2.fillStyle = grainPattern(x2);
+    x2.fillRect(0, 0, W, H);
+    x2.restore();
+  }
+
+  /* 35mm 필름 줄 — 사진보다 먼저 깔아 프레임이 이어져 보이게 */
+  function drawFilmStrips(x2, extra){
+    if(!extra || !extra.strips) return;
+    const dark = isDarkBg();
+    extra.strips.forEach(st => {
+      const w = st.w;
+      x2.save();
+      shadowSoft(x2, w * 0.6);
+      x2.fillStyle = dark ? '#0b0b09' : '#17150f';
+      rr(x2, st.x, st.y, st.w, st.h, st.rr); x2.fill();
+      x2.restore();
+      x2.save();
+      rr(x2, st.x + 1, st.y + 1, st.w - 2, st.h - 2, st.rr);
+      x2.strokeStyle = 'rgba(255,255,255,.09)'; x2.lineWidth = Math.max(1, w * 0.004); x2.stroke();
+      x2.restore();
+      const band = st.band;
+      const holeW = band * 0.54, holeH = Math.max(4, st.fh * 0.095);
+      const step = st.fh / 5;
+      x2.save();
+      x2.fillStyle = dark ? 'rgba(240,236,226,.72)' : 'rgba(250,246,238,.88)';
+      for(let y = st.y + step * 0.6; y < st.y + st.h - holeH * 0.4; y += step){
+        rr(x2, st.x + band * 0.22, y, holeW, holeH, Math.min(3, holeH * 0.36)); x2.fill();
+        rr(x2, st.x + st.w - band * 0.22 - holeW, y, holeW, holeH, Math.min(3, holeH * 0.36)); x2.fill();
+      }
+      x2.fillStyle = 'rgba(238,152,64,.92)';
+      x2.font = '700 ' + Math.max(8, Math.round(band * 0.40)) + 'px monospace';
+      x2.textAlign = 'center'; x2.textBaseline = 'middle';
+      for(let j = 0; j < st.cnt; j++){
+        x2.save();
+        x2.translate(st.x + band * 0.5, st.y + st.fh * (j + 0.5));
+        x2.rotate(-Math.PI / 2);
+        x2.fillText(String(j + 1).padStart(2, '0'), 0, 0);
+        x2.restore();
+      }
+      x2.restore();
+    });
+  }
+
+  /* 에디토리얼 타이포 — 비워 둔 한쪽에 영문 라벨·제목·날짜를 잡아 준다 */
+  function drawEditorialType(x2, W, H, tb){
+    if(!tb) return;
+    const c = ink();
+    const fFam = cfg.font === 'pen' ? '"Nanum Pen Script", "Nanum Pen", Pretendard, sans-serif'
+               : cfg.font === 'serif' ? '"Nanum Myeongjo", Hahmlet, serif'
+               : '"Noto Sans KR", Pretendard, system-ui, sans-serif';
+    const pad = Math.min(tb.w, tb.h) * 0.05;
+    const x = tb.x + pad * 0.5, w = tb.w - pad;
+    const d = new Date();
+    const date = d.getFullYear() + '. ' + String(d.getMonth() + 1).padStart(2, '0') + '. ' + String(d.getDate()).padStart(2, '0');
+    const title = (cfg.cap || '').trim() || '오늘의 사진';
+    const small = Math.max(10, Math.round(Math.min(w, tb.h) * 0.082));
+    x2.save();
+    x2.textAlign = 'left'; x2.textBaseline = 'alphabetic';
+    x2.fillStyle = c;
+    x2.globalAlpha = 0.72;
+    x2.font = '700 ' + small + 'px "Noto Sans KR", Pretendard, system-ui, sans-serif';
+    x2.fillText('PHOTO DIARY', x, tb.y + pad + small);
+    x2.globalAlpha = 0.32;
+    x2.fillRect(x, tb.y + pad + small * 1.5, Math.min(w * 0.42, small * 5.2), Math.max(1, small * 0.10));
+    const fScale = cfg.font === 'pen' ? 1.24 : cfg.font === 'serif' ? 1.08 : 1;
+    const big = Math.round(Math.min(w * 0.22, tb.h * 0.27) * fScale);
+    x2.globalAlpha = 1;
+    x2.font = '700 ' + big + 'px ' + fFam;
+    const words = String(title).split(/\s+/).filter(Boolean);
+    const lines = []; let cur = '';
+    for(const wd of words){
+      const t = cur ? cur + ' ' + wd : wd;
+      if(x2.measureText(t).width > w && cur){ lines.push(cur); cur = wd; if(lines.length >= 2) break; }
+      else cur = t;
+    }
+    if(cur && lines.length < 2) lines.push(cur);
+    const lh = big * 1.2;
+    const blockH = Math.max(0, lines.length - 1) * lh;
+    const bottomLimit = tb.y + tb.h - pad * 0.55;
+    let ty = Math.max(tb.y + pad + small * 3.3, tb.y + tb.h * 0.50);
+    if(ty + blockH > bottomLimit - small * 2.0) ty = bottomLimit - small * 2.0 - blockH;
+    ty = Math.max(ty, tb.y + pad + small * 2.4);
+    const dateY = Math.min(bottomLimit, ty + blockH + small * 2.1);
+    lines.slice(0, 2).forEach((ln, i) => {
+      if(ty + i * lh < dateY - small * 1.1) x2.fillText(ln, x, ty + i * lh);
+    });
+    x2.globalAlpha = 0.30;
+    x2.fillRect(x, dateY - small * 1.45, Math.min(w * 0.20, small * 3.2), Math.max(1, small * 0.09));
+    x2.globalAlpha = 0.55;
+    x2.font = '500 ' + Math.round(small * 1.02) + 'px "Noto Sans KR", Pretendard, system-ui, sans-serif';
+    x2.fillText(date, x, dateY);
     x2.restore();
   }
 
@@ -1582,30 +2052,64 @@
     /* 판마다 스티커를 조금씩 다른 자리에 붙인다 (사진 뒤 레이어) */
     const fx = v => rng ? v + rng.f(-0.022, 0.022) : v;
     const fs = (v, a, b) => rng ? v * rng.f(a, b) : v;
+    const rot = v => rng ? rng.f(-v, v) : 0;
+    const soft = () => { x2.shadowColor = 'rgba(40,32,22,.20)'; x2.shadowBlur = Math.max(3, W * 0.004); x2.shadowOffsetY = Math.max(1, W * 0.0015); };
+
     const sparkle = (x, y, s, col) => {
-      x2.save(); x2.translate(x, y); x2.fillStyle = col; x2.globalAlpha = 0.88;
+      x2.save(); x2.translate(x, y); x2.rotate(rot(0.35)); x2.fillStyle = col; x2.globalAlpha = 0.92; soft();
       x2.beginPath();
-      x2.moveTo(0, -s); x2.quadraticCurveTo(0, 0, s, 0);
-      x2.quadraticCurveTo(0, 0, 0, s); x2.quadraticCurveTo(0, 0, -s, 0);
-      x2.quadraticCurveTo(0, 0, 0, -s); x2.fill(); x2.restore();
+      x2.moveTo(0, -s); x2.quadraticCurveTo(s * 0.16, -s * 0.16, s, 0);
+      x2.quadraticCurveTo(s * 0.16, s * 0.16, 0, s); x2.quadraticCurveTo(-s * 0.16, s * 0.16, -s, 0);
+      x2.quadraticCurveTo(-s * 0.16, -s * 0.16, 0, -s); x2.fill(); x2.restore();
     };
-    const heart = (x, y, s, rot, col) => {
-      x2.save(); x2.translate(x, y); x2.rotate(rot); x2.fillStyle = col; x2.globalAlpha = 0.85;
+    const heart = (x, y, s, a, col) => {
+      x2.save(); x2.translate(x, y); x2.rotate(a); x2.fillStyle = col; x2.globalAlpha = 0.90; soft();
       x2.beginPath();
-      x2.moveTo(0, s * 0.35);
-      x2.bezierCurveTo(-s * 0.9, -s * 0.35, -s * 0.45, -s, 0, -s * 0.35);
-      x2.bezierCurveTo(s * 0.45, -s, s * 0.9, -s * 0.35, 0, s * 0.35);
+      x2.moveTo(0, s * 0.42);
+      x2.bezierCurveTo(-s * 0.94, -s * 0.32, -s * 0.42, -s * 1.02, 0, -s * 0.36);
+      x2.bezierCurveTo(s * 0.42, -s * 1.02, s * 0.94, -s * 0.32, 0, s * 0.42);
       x2.fill(); x2.restore();
     };
-    const s1 = W * 0.017;
-    sparkle(W * fx(0.045), CH * fx(0.055), fs(s1, 0.85, 1.22), dark ? '#ffe082' : '#f4a261');
-    sparkle(W * fx(0.955), CH * fx(0.94), fs(s1 * 0.85, 0.85, 1.22), dark ? '#80cbc4' : '#37c5a4');
+    const star = (x, y, s, a, col) => {
+      x2.save(); x2.translate(x, y); x2.rotate(a); x2.globalAlpha = 0.85;
+      x2.strokeStyle = col; x2.lineWidth = Math.max(2, s * 0.16); x2.lineJoin = 'round'; soft();
+      x2.beginPath();
+      for(let i = 0; i < 10; i++){
+        const ang = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? 0.44 : 1;
+        const px = Math.cos(ang) * s * k, py = Math.sin(ang) * s * k;
+        if(i) x2.lineTo(px, py); else x2.moveTo(px, py);
+      }
+      x2.closePath(); x2.stroke(); x2.restore();
+    };
+    const tape = (x, y, w, h, a, col) => {
+      x2.save(); x2.translate(x, y); x2.rotate(a); x2.globalAlpha = 0.62; x2.fillStyle = col; soft();
+      x2.fillRect(-w / 2, -h / 2, w, h);
+      x2.globalAlpha = 0.25; x2.fillStyle = 'rgba(255,255,255,.9)';
+      x2.fillRect(-w / 2, -h * 0.12, w, Math.max(1, h * 0.10));
+      x2.restore();
+    };
+    const ring = (x, y, r, col) => {
+      x2.save(); x2.translate(x, y); x2.rotate(rot(0.5));
+      x2.strokeStyle = col; x2.globalAlpha = 0.55; x2.lineWidth = Math.max(2, r * 0.10);
+      x2.setLineDash([Math.max(3, r * 0.22), Math.max(2, r * 0.16)]);
+      x2.beginPath(); x2.arc(0, 0, r, 0, Math.PI * 2); x2.stroke();
+      x2.setLineDash([]); x2.restore();
+    };
+
+    const s1 = W * 0.016;
+    const accent = dark ? '#ffd98a' : '#e8975a';
+    sparkle(W * fx(0.045), CH * fx(0.055), fs(s1, 0.9, 1.25), accent);
+    sparkle(W * fx(0.955), CH * fx(0.945), fs(s1 * 0.85, 0.9, 1.25), dark ? '#8fd9cd' : '#37c5a4');
+    ring(W * fx(0.965), CH * fx(0.075), fs(s1 * 2.3, 0.85, 1.2), dark ? 'rgba(255,255,255,.55)' : 'rgba(90,80,66,.42)');
     if(mode === 'cute'){
-      heart(W * fx(0.94), CH * fx(0.06), fs(s1 * 1.15, 0.88, 1.18), rng ? rng.f(-0.4, 0.4) : 0.25, '#f28482');
-      heart(W * fx(0.06), CH * fx(0.93), fs(s1 * 0.95, 0.88, 1.18), rng ? rng.f(-0.4, 0.4) : -0.2, '#f6bd60');
-      sparkle(W * fx(0.5), CH * fx(0.032), fs(s1 * 0.72, 0.85, 1.25), dark ? '#f48fb1' : '#e76f51');
-      sparkle(W * fx(0.03), CH * fx(0.5), fs(s1 * 0.65, 0.85, 1.25), '#8ecae6');
-      sparkle(W * fx(0.97), CH * fx(0.48), fs(s1 * 0.65, 0.85, 1.25), '#b5e48c');
+      tape(W * fx(0.5), CH * fx(0.028), fs(s1 * 4.4, 0.85, 1.15), fs(s1 * 1.1, 0.9, 1.1), rot(0.12), dark ? '#8a7f6a' : '#e6d7b8');
+      heart(W * fx(0.94), CH * fx(0.06), fs(s1 * 1.2, 0.9, 1.15), rot(0.4), '#f28482');
+      heart(W * fx(0.058), CH * fx(0.925), fs(s1 * 1.0, 0.9, 1.15), rot(0.35), '#f6bd60');
+      star(W * fx(0.5), CH * fx(0.036), fs(s1 * 1.25, 0.9, 1.2), rot(0.3), dark ? '#ffe6a8' : '#c9925b');
+      star(W * fx(0.035), CH * fx(0.5), fs(s1 * 0.95, 0.9, 1.25), rot(0.4), dark ? '#b7e4dd' : '#7fc8b7');
+      sparkle(W * fx(0.968), CH * fx(0.5), fs(s1 * 0.7, 0.9, 1.25), '#e8a0a0');
+      sparkle(W * fx(0.06), CH * fx(0.03), fs(s1 * 0.65, 0.9, 1.25), '#9fc4e8');
+      tape(W * fx(0.5), CH * fx(0.975), fs(s1 * 4.0, 0.85, 1.15), fs(s1 * 1.0, 0.9, 1.1), rot(0.1), dark ? '#8a7f6a' : '#dfe8e2');
     }
   }
 
@@ -1620,7 +2124,7 @@
     const date = d.getFullYear() + '. ' + String(d.getMonth() + 1).padStart(2, '0') + '. ' + String(d.getDate()).padStart(2, '0');
     const fFam = cfg.font === 'pen' ? '"Nanum Pen Script", "Nanum Pen", Pretendard, sans-serif'
                : cfg.font === 'serif' ? '"Nanum Myeongjo", Hahmlet, serif'
-               : 'Pretendard, system-ui, sans-serif';
+               : '"Noto Sans KR", Pretendard, system-ui, sans-serif';
     const fScale = cfg.font === 'pen' ? 1.28 : 1;
     x2.textBaseline = 'middle';
     x2.fillStyle = c;
@@ -1629,7 +2133,7 @@
       x2.textAlign = 'left';
       x2.fillText(text, W * 0.05, y0 + capH * 0.5);
       x2.globalAlpha = 0.55;
-      x2.font = '500 ' + Math.round(fs * 0.66) + 'px Pretendard, system-ui, sans-serif';
+      x2.font = '500 ' + Math.round(fs * 0.66) + 'px "Noto Sans KR", Pretendard, system-ui, sans-serif';
       x2.textAlign = 'right';
       x2.fillText(date, W * 0.95, y0 + capH * 0.54);
     } else {
@@ -1654,6 +2158,7 @@
     x2.setTransform(k, 0, 0, k, 0, 0);
     x2.globalAlpha = 1;
     drawBackground(x2, W, H);
+    drawGrain(x2, W, H);
 
     const dyn = !!cfg.dynamic;
     const rng = dyn ? rngOf((dynSeed ^ Math.imul(index + 1, 2654435761)) >>> 0) : null;
@@ -1663,10 +2168,12 @@
 
     /* 스티커·장식은 사진보다 먼저 그려 사진을 절대 가리지 않게 한다 */
     if(!o.peek) drawStickers(x2, W, CH, cfg.deco, rng);
+    drawFilmStrips(x2, plan.extra);
 
     for(let i = 0; i < slice.length && i < boxes.length; i++){
       const item = slice[i];
       const box = boxes[i];
+      const style = box.fr || cfg.style;
       let bmp;
       try{ bmp = await bitmap(item); }
       catch(e){
@@ -1678,7 +2185,7 @@
 
       const cxp = box.x + box.w / 2, cyp = box.y + box.h / 2;
       const rotR = dyn ? rng.f(-1, 1) : ((i * 37) % 7 - 3) / 3;
-      const baseRot = cfg.tilt === 0 ? 0 : rotR * tiltFactor;
+      const baseRot = Number.isFinite(box.tilt) ? box.tilt : (cfg.tilt === 0 ? 0 : rotR * tiltFactor);
       /* 기울인 만큼 살짝 줄여, 회전한 카드도 제 칸 밖으로 나가 이웃 칸을 침범하지 않게(겹침 0) */
       let fitS = 1;
       if(!plan.allowOverlap && baseRot !== 0){
@@ -1689,43 +2196,61 @@
       x2.save();
       x2.translate(cxp, cyp); x2.rotate(baseRot); x2.scale(fitS, fitS); x2.translate(-cxp, -cyp);
 
-      if(cfg.style === 'round'){
-        const pad = Math.min(box.w, box.h) * 0.036 * wob(0.82, 1.18);
+      if(box.strip !== undefined){
+        /* 필름 줄 안의 프레임 — 카드는 줄이 이미 그리고 있고 사진만 채운다 */
+        drawInFrame(x2, item, bmp, box.x, box.y, box.w, box.h, 2);
+        x2.save(); rr(x2, box.x + 1, box.y + 1, box.w - 2, box.h - 2, 2);
+        x2.strokeStyle = 'rgba(255,255,255,.13)'; x2.lineWidth = 1; x2.stroke(); x2.restore();
+
+      } else if(style === 'sharp'){
+        const pad = Math.min(box.w, box.h) * 0.020 * wob(0.85, 1.15);
+        const tone = isDarkBg() ? '#221f19' : '#fffefb';
+        x2.save();
+        x2.shadowColor = 'rgba(40,34,26,.15)';
+        x2.shadowBlur = Math.max(6, Math.min(box.w, box.h) * 0.020);
+        x2.shadowOffsetY = Math.max(2, Math.min(box.w, box.h) * 0.006);
+        x2.fillStyle = tone; x2.fillRect(box.x, box.y, box.w, box.h);
+        x2.restore();
+        const px = box.x + pad, py = box.y + pad, pw = box.w - pad * 2, ph = box.h - pad * 2;
+        drawInFrame(x2, item, bmp, px, py, pw, ph, 1.5);
+        x2.save();
+        const lw = Math.max(1, Math.min(box.w, box.h) * 0.0022);
+        x2.strokeStyle = isDarkBg() ? 'rgba(255,255,255,.13)' : 'rgba(40,34,26,.10)';
+        x2.lineWidth = lw; x2.strokeRect(box.x + lw / 2, box.y + lw / 2, box.w - lw, box.h - lw);
+        x2.restore();
+
+      } else if(style === 'round'){
+        const pad = Math.min(box.w, box.h) * 0.034 * wob(0.82, 1.18);
         const r = Math.min(box.w, box.h) * 0.16;
-        x2.save();
-        x2.shadowColor = 'rgba(0,0,0,.18)'; x2.shadowBlur = Math.max(8, box.w * 0.024); x2.shadowOffsetY = Math.max(3, box.w * 0.008);
-        x2.fillStyle = '#ffffff'; rr(x2, box.x, box.y, box.w, box.h, r); x2.fill();
-        x2.restore();
-        drawInFrame(x2, item, bmp, box.x + pad, box.y + pad, box.w - pad * 2, box.h - pad * 2, r * 0.78);
+        cardWithShadow(x2, box, p => rr(p, box.x, box.y, box.w, box.h, r));
+        const px = box.x + pad, py = box.y + pad, pw = box.w - pad * 2, ph = box.h - pad * 2;
+        drawInFrame(x2, item, bmp, px, py, pw, ph, r * 0.78);
+        hairline(x2, px, py, pw, ph, r * 0.78);
 
-      } else if(cfg.style === 'arch'){
-        const pad = Math.min(box.w, box.h) * 0.032 * wob(0.8, 1.2);
-        x2.save();
-        x2.shadowColor = 'rgba(0,0,0,.18)'; x2.shadowBlur = Math.max(8, box.w * 0.024); x2.shadowOffsetY = Math.max(3, box.w * 0.008);
-        x2.fillStyle = '#fffefb'; archPath(x2, box.x, box.y, box.w, box.h); x2.fill();
+      } else if(style === 'arch'){
+        const pad = Math.min(box.w, box.h) * 0.030 * wob(0.8, 1.2);
+        cardWithShadow(x2, box, p => archPath(p, box.x, box.y, box.w, box.h));
+        const px = box.x + pad, py = box.y + pad, pw = box.w - pad * 2, ph = box.h - pad * 2;
+        x2.save(); archPath(x2, px, py, pw, ph); x2.clip();
+        drawImageInRect(x2, item, bmp, px, py, pw, ph);
         x2.restore();
-        x2.save(); archPath(x2, box.x + pad, box.y + pad, box.w - pad * 2, box.h - pad * 2); x2.clip();
-        drawImageInRect(x2, item, bmp, box.x + pad, box.y + pad, box.w - pad * 2, box.h - pad * 2);
-        x2.restore();
+        x2.save(); archPath(x2, px, py, pw, ph);
+        x2.strokeStyle = 'rgba(255,255,255,.20)'; x2.lineWidth = 1.2; x2.stroke(); x2.restore();
 
-      } else if(cfg.style === 'circle'){
+      } else if(style === 'circle'){
         const d = Math.min(box.w, box.h);
-        const r = d / 2, pad = d * 0.04;
-        x2.save();
-        x2.shadowColor = 'rgba(0,0,0,.18)'; x2.shadowBlur = Math.max(8, d * 0.028); x2.shadowOffsetY = Math.max(3, d * 0.009);
-        x2.fillStyle = '#ffffff'; x2.beginPath(); x2.arc(cxp, cyp, r, 0, Math.PI * 2); x2.fill();
-        x2.restore();
+        const r = d / 2, pad = d * 0.038;
+        cardWithShadow(x2, {w: d, h: d}, p => { p.beginPath(); p.arc(cxp, cyp, r, 0, Math.PI * 2); });
         x2.save(); x2.beginPath(); x2.arc(cxp, cyp, r - pad, 0, Math.PI * 2); x2.clip();
         drawImageInRect(x2, item, bmp, cxp - (r - pad), cyp - (r - pad), (r - pad) * 2, (r - pad) * 2);
         x2.restore();
+        x2.save(); x2.beginPath(); x2.arc(cxp, cyp, r - pad, 0, Math.PI * 2);
+        x2.strokeStyle = 'rgba(255,255,255,.22)'; x2.lineWidth = 1.2; x2.stroke(); x2.restore();
 
-      } else if(cfg.style === 'stamp'){
-        const pad = Math.min(box.w, box.h) * 0.065 * wob(0.85, 1.15);
-        const tooth = Math.max(6, Math.min(box.w, box.h) * 0.036);
-        x2.save();
-        x2.shadowColor = 'rgba(0,0,0,.18)'; x2.shadowBlur = Math.max(8, box.w * 0.024); x2.shadowOffsetY = Math.max(3, box.w * 0.008);
-        x2.fillStyle = '#fffefb'; x2.fillRect(box.x, box.y, box.w, box.h);
-        x2.restore();
+      } else if(style === 'stamp'){
+        const pad = Math.min(box.w, box.h) * 0.062 * wob(0.85, 1.15);
+        const tooth = Math.max(6, Math.min(box.w, box.h) * 0.034);
+        cardWithShadow(x2, box, p => { p.beginPath(); p.rect(box.x, box.y, box.w, box.h); });
         x2.save();
         x2.fillStyle = isDarkBg() ? '#14130f' : '#efeae0';
         for(let sx = box.x + tooth; sx < box.x + box.w - tooth * 0.5; sx += tooth * 1.9){
@@ -1737,63 +2262,75 @@
           x2.beginPath(); x2.arc(box.x + box.w, sy, tooth * 0.45, 0, Math.PI * 2); x2.fill();
         }
         x2.restore();
-        drawInFrame(x2, item, bmp, box.x + pad, box.y + pad, box.w - pad * 2, box.h - pad * 2, 2);
+        const px = box.x + pad, py = box.y + pad, pw = box.w - pad * 2, ph = box.h - pad * 2;
+        drawInFrame(x2, item, bmp, px, py, pw, ph, 2);
+        hairline(x2, px, py, pw, ph, 2);
 
-      } else if(cfg.style === 'film'){
-        const r = Math.min(box.w, box.h) * 0.028;
-        const pad = Math.min(box.w, box.h) * 0.062 * wob(0.85, 1.15);
+      } else if(style === 'film'){
+        const r = Math.min(box.w, box.h) * 0.026;
+        const pad = Math.min(box.w, box.h) * 0.058 * wob(0.85, 1.15);
+        cardWithShadow(x2, box, p => rr(p, box.x, box.y, box.w, box.h, r), '#161410');
+        const px = box.x + pad, py = box.y + pad, pw = box.w - pad * 2, ph = box.h - pad * 2;
+        drawInFrame(x2, item, bmp, px, py, pw, ph, r * 0.5);
+        const hole = Math.max(4, pad * 0.40), step = pad * 1.85;
         x2.save();
-        x2.fillStyle = '#141414';
-        rr(x2, box.x, box.y, box.w, box.h, r); x2.fill();
-        x2.restore();
-        drawInFrame(x2, item, bmp, box.x + pad, box.y + pad, box.w - pad * 2, box.h - pad * 2, r * 0.5);
-        const hole = Math.max(4, pad * 0.42), step = pad * 1.9;
-        x2.save();
-        x2.fillStyle = 'rgba(255,255,255,.55)';
+        x2.fillStyle = 'rgba(250,246,238,.80)';
         for(let hx = box.x + pad; hx < box.x + box.w - pad - hole; hx += step){
-          x2.fillRect(hx, box.y + pad * 0.22, hole, hole * 0.7);
-          x2.fillRect(hx, box.y + box.h - pad * 0.9, hole, hole * 0.7);
+          rr(x2, hx, box.y + pad * 0.26, hole, hole * 0.72, 1); x2.fill();
+          rr(x2, hx, box.y + box.h - pad * 0.88, hole, hole * 0.72, 1); x2.fill();
         }
-        x2.fillStyle = '#f4a261';
-        x2.font = '700 ' + Math.max(9, Math.round(pad * 0.44)) + 'px monospace';
-        x2.fillText(String(index * cfg.per + i + 1).padStart(2, '0') + 'A', box.x + pad, box.y + box.h - pad * 0.36);
+        x2.fillStyle = '#f0a05a';
+        x2.font = '700 ' + Math.max(9, Math.round(pad * 0.42)) + 'px monospace';
+        x2.fillText(String(index * cfg.per + i + 1).padStart(2, '0') + 'A', box.x + pad, box.y + box.h - pad * 0.34);
         x2.restore();
 
-      } else if(SHAPE_FRAMES[cfg.style]){
-        const S = SHAPE_FRAMES[cfg.style];
+      } else if(SHAPE_FRAMES[style]){
+        const S = SHAPE_FRAMES[style];
         const m = Math.min(box.w, box.h);
         const pad = m * S.pad * wob(0.85, 1.15);
         const seed = index * 11 + i * 5 + 3;
+        cardWithShadow(x2, box, p => S.path(p, box.x, box.y, box.w, box.h, seed));
+        const px = box.x + pad, py = box.y + pad, pw = box.w - pad * 2, ph = box.h - pad * 2;
         x2.save();
-        x2.shadowColor = 'rgba(0,0,0,.18)'; x2.shadowBlur = Math.max(8, box.w * 0.024); x2.shadowOffsetY = Math.max(3, box.w * 0.008);
-        x2.fillStyle = '#fffefb';
-        S.path(x2, box.x, box.y, box.w, box.h, seed); x2.fill();
+        (S.inner || S.path)(x2, px, py, pw, ph, seed); x2.clip();
+        drawImageInRect(x2, item, bmp, px, py, pw, ph);
         x2.restore();
         x2.save();
-        (S.inner || S.path)(x2, box.x + pad, box.y + pad, box.w - pad * 2, box.h - pad * 2, seed); x2.clip();
-        drawImageInRect(x2, item, bmp, box.x + pad, box.y + pad, box.w - pad * 2, box.h - pad * 2);
+        (S.inner || S.path)(x2, px, py, pw, ph, seed);
+        x2.strokeStyle = 'rgba(255,255,255,.18)'; x2.lineWidth = 1.2; x2.stroke();
         x2.restore();
 
       } else { // polaroid + masking tape
-        const pad = Math.min(box.w, box.h) * 0.055 * wob(0.85, 1.15);
-        const bottom = Math.min(box.w, box.h) * 0.20 * wob(0.8, 1.22);
-        const r = Math.min(box.w, box.h) * 0.035;
-        x2.save();
-        x2.shadowColor = 'rgba(0,0,0,.22)'; x2.shadowBlur = Math.max(9, box.w * 0.032); x2.shadowOffsetY = Math.max(4, box.w * 0.009);
-        x2.fillStyle = '#fffefb';
-        rr(x2, box.x, box.y, box.w, box.h, r); x2.fill();
-        x2.restore();
-        drawInFrame(x2, item, bmp, box.x + pad, box.y + pad, box.w - pad * 2, box.h - pad - bottom, r * 0.5);
-        const tapeH = Math.max(10, pad * 0.85);
-        drawTape(x2, box.x + box.w * (dyn ? rng.f(0.32, 0.68) : 0.5), box.y + tapeH * 0.5 + 1,
-                 box.w * (dyn ? rng.f(0.2, 0.3) : 0.24), tapeH,
-                 (i % 2 === 0 ? -1 : 1) * (dyn ? rng.f(0.03, 0.13) : 0.08), TAPES[(index * cfg.per + i) % TAPES.length]);
+        const pad = Math.min(box.w, box.h) * 0.052 * wob(0.85, 1.15);
+        const bottom = Math.min(box.w, box.h) * 0.185 * wob(0.8, 1.22);
+        const r = Math.min(box.w, box.h) * 0.028;
+        cardWithShadow(x2, box, p => rr(p, box.x, box.y, box.w, box.h, r));
+        const px = box.x + pad, py = box.y + pad, pw = box.w - pad * 2, ph = box.h - pad - bottom;
+        drawInFrame(x2, item, bmp, px, py, pw, ph, r * 0.5);
+        hairline(x2, px, py, pw, ph, r * 0.5);
+        const tapeH = Math.max(10, pad * 0.82);
+        drawTape(x2, box.x + box.w * (dyn ? rng.f(0.32, 0.68) : 0.5), box.y + tapeH * 0.62 + 1,
+                 box.w * (dyn ? rng.f(0.17, 0.25) : 0.21), tapeH,
+                 (i % 2 === 0 ? -1 : 1) * (dyn ? rng.f(0.025, 0.09) : 0.06), TAPES[(index * cfg.per + i) % TAPES.length]);
+        if(box.dateMark){
+          const d0 = new Date();
+          const ds = d0.getFullYear() + '.' + String(d0.getMonth() + 1).padStart(2, '0') + '.' + String(d0.getDate()).padStart(2, '0');
+          x2.save();
+          x2.fillStyle = isDarkBg() ? 'rgba(255,255,255,.58)' : 'rgba(74,63,50,.55)';
+          x2.font = '400 ' + Math.max(10, Math.round(bottom * 0.34)) + 'px "Nanum Pen Script", "Noto Sans KR", sans-serif';
+          x2.textAlign = 'right'; x2.textBaseline = 'middle';
+          x2.fillText(ds, box.x + box.w - pad * 0.9, box.y + box.h - bottom * 0.46);
+          x2.restore();
+        }
       }
 
       x2.restore();
       if(bmp.close) bmp.close();
     }
-    if(!o.peek) drawCaption(x2, W, H, capH);
+    if(!o.peek){
+      drawEditorialType(x2, W, H, plan.extra && plan.extra.type);
+      drawCaption(x2, W, H, capH);
+    }
     return {index, boxes, g, W, H, CH, capH, count: slice.length,
             tplId: plan.tpl.id, tplName: plan.tpl.name, fam: plan.tpl.fam, valid: true};
   }
@@ -2908,9 +3445,36 @@
     get undoable(){ return !!replaceUndo; },
     debug: {
       canvasSize,
+      setConfig(c){
+        Object.assign(cfg, c || {});
+        reshuffle();
+        paintControls(); persist();
+        renderStrip(); renderPlist(); requestRender();
+      },
+      settle(){
+        return new Promise(res => {
+          let n = 0;
+          const tick = () => {
+            const busyNow = !!(typeof renderBusy !== 'undefined' && (renderBusy || renderDirty));
+            if(!busyNow || n++ > 2400) res(true); else setTimeout(tick, 30);
+          };
+          tick();
+        });
+      },
+      setPage(p){
+        page = Math.max(0, Math.min(pages() - 1, p | 0));
+        renderStrip(); renderPlist(); requestRender();
+      },
+      templates(per){ return templatesFor(per); },
+      gapPx(per){ const sz = canvasSize(); return Math.max(MIN_GAP_PX(sz.W), autoGapPx(sz.W, per, cfg.style)); },
+      rng(seed){ return rngOf(seed); },
+      validate(boxes, W, CH, g, count, mode){
+        const slice = photos.slice(page * cfg.per, page * cfg.per + count);
+        return validateBoxes(boxes, W, CH, g, count, mode || 'none', slice.map(faceFitReq));
+      },
       planForPage(index){
         const p = computePagePlan(index);
-        return {boxes: p.boxes, tpl: p.tpl.id, fam: p.tpl.fam, name: p.tpl.name, W: p.W, H: p.H, CH: p.CH, g: p.g, count: p.count};
+        return {boxes: p.boxes, tpl: p.tpl.id, fam: p.tpl.fam, name: p.tpl.name, W: p.W, H: p.H, CH: p.CH, g: p.g, count: p.count, mode: p.mode};
       },
       pageInfo(){ return curPageInfo; },
       busy(){ return !!(typeof renderBusy !== 'undefined' && (renderBusy || renderDirty)); },
@@ -2944,7 +3508,7 @@
       validatePlan(index){
         const p = computePagePlan(index);
         const slice = photos.slice(index * cfg.per, index * cfg.per + cfg.per);
-        return validateBoxes(p.boxes, p.W, p.CH, p.g, p.count, p.allowOverlap, slice.map(faceFitReq));
+        return validateBoxes(p.boxes, p.W, p.CH, p.g, p.count, p.mode || (p.allowOverlap ? 'free' : 'none'), slice.map(faceFitReq));
       },
       faceFitsOnPage(index){
         const p = computePagePlan(index);
