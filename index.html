@@ -377,9 +377,154 @@
     .stage-card{height:min(42dvh,340px);min-height:180px}
     body.zoom .stage-card{height:min(64dvh,520px)}
   }
+
+  /* ══ v5: 실사용 UI·UX 개편 (토스트·빈 상태·모바일 흐름·사진 조정 시트) ═══════ */
+  .quickbar{display:none}
+  .mgr-slot:empty{display:none}
+  .emptycta{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:12px 24px;border-radius:999px;background:var(--mint);
+    color:var(--mint-ink);font-size:14.5px;font-weight:800;line-height:1.15;box-shadow:0 6px 16px rgba(55,197,164,.28)}
+  .empty .dzsub{font-size:12.5px}
+  .empty b{word-break:keep-all;text-wrap:balance}
+  /* 토스트: 화면 맨 위 작은 필 — 캔버스·컨트롤을 가리지 않고, 탭하면 즉시 닫힘 */
+  .toast{left:0;right:0;margin:0 auto;width:max-content;max-width:92vw;top:calc(env(safe-area-inset-top,0px) + 6px);bottom:auto;padding:8px 14px;border-radius:999px;
+    font-size:12px;font-weight:800;line-height:1.3;transform:translateY(-18px);transition:opacity .18s,transform .18s;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .toast.on{transform:translateY(0);pointer-events:auto;cursor:pointer}
+  .toast.ok{background:#0f7a5f}
+  /* 세부 조정 접기 */
+  details.adv{border:1px solid var(--line);border-radius:13px;background:var(--soft);overflow:hidden}
+  details.adv>summary{list-style:none;cursor:pointer;padding:10px 12px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:12px;font-weight:800;color:var(--muted)}
+  details.adv>summary::-webkit-details-marker{display:none}
+  details.adv>summary b{color:var(--ink);font-weight:800}
+  details.adv>summary::after{content:"▾";font-size:13px;color:var(--muted);transition:transform .15s}
+  details.adv[open]>summary::after{transform:rotate(180deg)}
+  details.adv[open]>summary{border-bottom:1px solid var(--line)}
+  details.adv .advbody{padding:10px}
+  details.adv .row{border:0;background:transparent;padding:0}
+  .sheet-hint{display:block;margin:0 0 7px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.45;word-break:keep-all}
+  .photobar.swap-on{box-shadow:inset 0 0 0 2px #e76f51}
+  #photoMgrSlot .photobar{border:0;box-shadow:none;background:transparent;padding:0;border-radius:0}
+  #photoMgrSlot .photobar.swap-on{box-shadow:none}
+  #photoMgrSlot .photobar.swap-on .pbhead{background:rgba(231,111,81,.10);border-radius:11px;padding:5px 6px;margin:-5px -6px}
+
+  @media (max-width:899px){
+    :root{--hdr-h:calc(46px + env(safe-area-inset-top,0px));--stage-h:min(44dvh,400px);--bar-h:calc(64px + env(safe-area-inset-bottom,0px));}
+    html{height:auto}
+    body{min-height:100dvh}
+    .top{position:sticky;top:0;z-index:30;height:var(--hdr-h);padding:calc(env(safe-area-inset-top,0px) + 6px) 12px 6px;gap:8px;flex-wrap:nowrap;background:var(--paper);margin:0}
+    body:not(.is-empty) .top{box-shadow:0 1px 0 var(--line)}
+    .app{display:block;height:auto;min-height:0;overflow:visible;padding:0 9px calc(var(--bar-h) + 20px)}
+    .work{display:contents}
+    /* ── 스테이지: 상단 고정, 사진이 크게 보인다 ── */
+    .stage-card{position:sticky;top:var(--hdr-h);z-index:20;height:var(--stage-h);min-height:200px;margin-top:0;border-radius:0 0 18px 18px;border-top:0;box-shadow:0 8px 20px rgba(25,23,19,.10)}
+    .stage{padding:8px 8px 6px}
+    .zoombtn{padding:7px 12px;font-size:12px;min-height:36px;top:8px;right:8px}
+    .pager{padding:7px 10px;gap:7px}
+    .pager button{padding:7px 11px;min-height:36px;font-size:12.5px}
+    /* ── 빈 상태: '사진 고르기' 하나만 크게, 첫인상 깔끔 ── */
+    body.is-empty .app{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+    body.is-empty .stage-card{position:static;height:calc(100dvh - var(--hdr-h) - 16px);min-height:0;border-radius:18px;border-top:1px solid var(--line);margin-top:8px;box-shadow:var(--shadow)}
+    body.is-empty .side,body.is-empty .actions{display:none}
+    body.is-empty .stage{padding:12px}
+    .empty{min-height:0;height:100%;gap:9px;padding:26px 18px;border-width:2.5px}
+    .empty .dzicon{font-size:46px}
+    .empty b{font-size:18px;line-height:1.35}
+    .empty .dzsub{font-size:13.5px}
+    /* 페이지 넘김도 슬림하게 */
+    .pager{padding:5px 10px;gap:6px}
+    .peek canvas{width:34px;height:34px}
+    .peek span{max-width:52px;font-size:8px}
+    .emptycta{padding:15px 32px;font-size:16.5px;margin-top:12px}
+    .dzchips{margin-top:8px;gap:5px}
+    .dzchips span{font-size:10.5px;padding:4px 8px}
+    /* ── 설정 영역: 페이지 흐름 그대로, 탭만 스테이지 아래 고정 ── */
+    .side{border-radius:18px;overflow:visible;margin-top:8px}
+    .presets{padding:8px 10px;border-radius:18px 18px 0 0}
+    .presetgrid{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 1px 3px}
+    .preset{flex:0 0 auto;flex-direction:row;gap:7px;padding:7px 12px 7px 7px;border-radius:999px;font-size:12.5px;min-height:40px}
+    .sw{width:26px;height:26px;padding:2.5px;gap:1px;border-radius:8px}
+    /* 빠른 설정 바: 장수·비율·배치 섞기 */
+    .quickbar{display:block;padding:10px 10px 9px;border-bottom:1px solid var(--line);background:var(--card)}
+    .qsec + .qsec{margin-top:9px}
+    .qhead{display:flex;align-items:baseline;gap:6px;margin-bottom:5px;font-size:11.5px;font-weight:800;color:var(--muted);line-height:1.2}
+    .qhead b{color:var(--ink);font-weight:800}
+    .qseg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+    .qseg button{min-width:0;min-height:40px;padding:0 2px;border-radius:10px;font-size:13px;font-weight:800}
+    .qrow{display:flex;align-items:center;gap:8px}
+    .qrow .switch{min-height:40px;padding:4px 11px 4px 4px;gap:6px}
+    .qrow .qshuffle{flex:1 1 auto;min-height:40px;padding:8px 12px;border-radius:11px;font-size:13px;font-weight:800}
+    .qrow .dynbtn:disabled{opacity:.45}
+    /* 탭: 스테이지 바로 아래에 고정 */
+    .tabs{position:sticky;top:calc(var(--hdr-h) + var(--stage-h));z-index:19;padding:7px 8px;gap:4px;border-bottom:1px solid var(--line);border-radius:0}
+    .tabs button{min-height:40px;padding:8px 2px;font-size:12px}
+    .panels{overflow:visible;overscroll-behavior:auto;padding:10px 10px 14px;gap:10px;grid-template-columns:minmax(0,1fr)}
+    .group{gap:10px;grid-template-columns:minmax(0,1fr);min-width:0}
+    .group>*{min-width:0}
+    .mgr-slot{min-width:0}
+    .row{padding:10px 11px}
+    .lbl{font-size:12px}
+    .lbl b{font-size:12px}
+    .dynhint{font-size:11.5px;line-height:1.5}
+    .seg button{min-height:40px;padding:8px 6px;font-size:13px}
+    #segLay{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+    #segLay button{min-width:0;min-height:40px;padding:4px 2px;font-size:12px}
+    #segStyle{grid-template-columns:repeat(4,1fr);gap:5px}
+    #segStyle button{min-height:40px;font-size:12px;padding:6px 1px}
+    .bgs{grid-template-columns:repeat(4,1fr);gap:6px}
+    .bgbtn{min-height:62px;padding:7px 2px;font-size:11.5px}
+    .bgdot{width:30px;height:30px}
+    .dynrow,.perrow,.swaprow{display:none}
+    details.adv .advbody{padding:9px}
+    /* 사진 관리(photobar)가 사진 탭 안으로 들어왔을 때 */
+    .pbhead{gap:6px;row-gap:7px;font-size:12px}
+    .pbhead b{font-size:12px}
+    .pbhead .chip{min-height:38px;padding:7px 12px;font-size:12px}
+    .ptacts{gap:6px}
+    .ptacts button{width:44px;height:44px;font-size:17px;border-radius:11px}
+    .strip{gap:7px;padding:8px 1px 3px}
+    .thumb{width:58px;height:58px;border-radius:12px}
+    .thumb .x{width:24px;height:24px;font-size:14px;line-height:24px;top:2px;right:2px}
+    .thumb .ti{font-size:10px;padding:1px 5px}
+    .thumb.add{font-size:26px}
+    .ptname{margin-top:8px;font-size:12px;white-space:normal;line-height:1.45}
+    .plist{display:none}
+    .prow .pacts button{width:40px;height:40px}
+    .adjgrid{gap:8px}
+    .adjgrid label{grid-template-columns:44px 1fr;font-size:12px}
+    input[type=range]{-webkit-appearance:none;appearance:none;height:34px;background:transparent;margin:0}
+    input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--line)}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--mint);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+    input[type=range]:disabled::-webkit-slider-thumb{background:#b9b2a5}
+    .adjgrid input[type=range],.row.duo input[type=range]{height:34px}
+    .adjbtns .dynbtn,#swapBtn2,.mini{min-height:42px;font-size:12.5px}
+    .dims input{padding:10px 6px;font-size:14px}
+    /* 하단 고정 액션바 */
+    .actions{padding:8px 9px calc(8px + env(safe-area-inset-bottom,0px));gap:6px;align-items:stretch}
+    .actions .btn{min-height:48px;padding:12px 6px;font-size:13px}
+    /* 조정 시트: 화면 맨 아래에서 올라와 캔버스가 그대로 보인다 · 터치 타겟 44px */
+    .sheet{left:0;right:0;bottom:0;width:auto;transform:none;border-radius:20px 20px 0 0;padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px));
+      max-height:52dvh;overflow-y:auto;z-index:56;box-shadow:0 -12px 40px rgba(0,0,0,.28)}
+    .sheet::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 8px}
+    .sheet-head{gap:6px;margin-bottom:6px}
+    .sheet-head b{font-size:14px}
+    .sheet-head button{min-height:40px;padding:0 14px;font-size:12.5px}
+    .sheet-grid{gap:8px;padding:2px 1px 8px}
+    .repitem{width:64px;height:64px;border-radius:12px}
+    .repitem span{font-size:10px;padding:1px 5px}
+    .sheet-foot{gap:8px}
+    .sheet-foot .dynbtn{flex:1 1 100%;min-height:46px;padding:10px 12px;border-radius:12px;font-size:13.5px;font-weight:800}
+    .sheet-foot .dynbtn.primary-soft{background:rgba(55,197,164,.12);border-color:rgba(55,197,164,.4);color:#0d6b55}
+    /* 고정 스테이지·탭에 가리지 않게 스크롤 여백 */
+    .row,.group>*{scroll-margin-top:calc(var(--hdr-h) + var(--stage-h) + 60px)}
+    /* 크게 보기 */
+    body.zoom .side{display:none}
+    body.zoom .stage-card{position:static;height:calc(100dvh - var(--hdr-h) - var(--bar-h) - 10px);min-height:0;border-radius:16px;border-top:1px solid var(--line);margin-top:6px}
+    body.sheet-open .stage-card{position:sticky;height:min(44dvh,400px)}
+    body.zoom.sheet-open .stage-card{position:static;height:min(44dvh,400px);margin-top:6px}
+  }
 </style>
 </head>
-<body>
+<body class="is-empty">
 
 <header class="top">
   <div class="brand">
@@ -404,7 +549,8 @@
         <div class="empty" id="empty" role="button" tabindex="0" aria-label="사진 고르기">
           <span class="dzicon" aria-hidden="true">🖼️</span>
           <b>사진을 끌어다 놓거나 눌러서 고르세요</b>
-          <span>넣은 만큼 알아서 4장씩 예쁘게 담아 드려요</span>
+          <span class="dzsub">넣은 만큼 알아서 4장씩 예쁘게 담아 드려요</span>
+          <span class="emptycta">📷 사진 고르기</span>
           <span class="dzchips"><span>클릭해서 고르기</span><span>파일 끌어다 놓기</span><span>Ctrl + V 붙여넣기</span></span>
         </div>
         <canvas id="cv" hidden></canvas>
@@ -464,6 +610,39 @@
       </div>
     </div>
 
+    <!-- 빠른 설정 바 (모바일): 장수·비율·배치 섞기를 탭 안 뒤져도 바로 닿게 -->
+    <div class="quickbar" id="quickbar" aria-label="빠른 설정">
+      <div class="qsec">
+        <div class="qhead"><span>한 판에 몇 장</span><b class="js-perinfo">4장씩</b></div>
+        <div class="seg qseg" id="segPerQuick" role="group" aria-label="한 판에 몇 장">
+          <button data-k="per" data-v="1">1</button>
+          <button data-k="per" data-v="2">2</button>
+          <button data-k="per" data-v="3">3</button>
+          <button data-k="per" data-v="4">4</button>
+          <button data-k="per" data-v="5">5</button>
+          <button data-k="per" data-v="6">6</button>
+          <button data-k="per" data-v="9">9</button>
+          <button data-k="per" data-v="12">12</button>
+        </div>
+      </div>
+      <div class="qsec">
+        <div class="qhead"><span>판 비율</span><b class="js-diminfo">2000 × 2000 px</b></div>
+        <div class="seg qseg" id="segRatioQuick" role="group" aria-label="판 비율">
+          <button data-k="ratio" data-v="1:1">1:1</button>
+          <button data-k="ratio" data-v="4:5">4:5</button>
+          <button data-k="ratio" data-v="3:4">3:4</button>
+          <button data-k="ratio" data-v="9:16">9:16</button>
+          <button data-k="ratio" data-v="16:9">16:9</button>
+          <button data-k="ratio" data-v="a4">A4</button>
+          <button type="button" id="qCustomRatio">직접</button>
+        </div>
+      </div>
+      <div class="qsec qrow">
+        <button class="switch dynSw" id="qDyn" role="switch" aria-checked="true" aria-label="다이나믹 배치 켜기/끄기"><i></i><em>켜짐</em></button>
+        <button class="dynbtn qshuffle js-shuffle" id="qShuffle" title="지금까지 나온 틀을 버리고 새로 섞습니다">🎲 배치 다시 섞기</button>
+      </div>
+    </div>
+
     <nav class="tabs" id="tabs" role="tablist" aria-label="설정 탭">
       <button role="tab" data-tab="frame" aria-selected="true">🖼 틀·배치</button>
       <button role="tab" data-tab="bg" aria-selected="false">🎨 배경·꾸밈</button>
@@ -474,11 +653,11 @@
     <div class="panels" id="panels">
       <!-- 틀·배치 -->
       <section class="group on" data-group="frame">
-        <div class="row">
+        <div class="row dynrow">
           <div class="lbl"><span>다이나믹 배치</span><b id="dynName">판마다 틀 바뀜</b></div>
           <div class="dynbar">
-            <button class="switch" id="dynToggle" role="switch" aria-checked="true" aria-label="다이나믹 배치 켜기/끄기"><i></i><em>켜짐</em></button>
-            <button class="dynbtn" id="dynShuffle" title="지금까지 나온 틀을 버리고 새로 섞습니다">🎲 배치 다시 섞기</button>
+            <button class="switch dynSw" id="dynToggle" role="switch" aria-checked="true" aria-label="다이나믹 배치 켜기/끄기"><i></i><em>켜짐</em></button>
+            <button class="dynbtn js-shuffle" id="dynShuffle" title="지금까지 나온 틀을 버리고 새로 섞습니다">🎲 배치 다시 섞기</button>
           </div>
           <span class="dynhint" id="dynHint">판마다 틀·칸 비율·여백·기울기가 조금씩 달라집니다</span>
         </div>
@@ -521,8 +700,8 @@
           </div>
         </div>
 
-        <div class="row">
-          <div class="lbl"><span>한 판에 몇 장</span><b id="perInfo">4장씩</b></div>
+        <div class="row perrow">
+          <div class="lbl"><span>한 판에 몇 장</span><b id="perInfo" class="js-perinfo">4장씩</b></div>
           <div class="seg" id="segPer">
             <button data-k="per" data-v="1" aria-pressed="false">1</button>
             <button data-k="per" data-v="2" aria-pressed="false">2</button>
@@ -535,20 +714,26 @@
           </div>
         </div>
 
-        <div class="row duo">
-          <div class="half">
-            <div class="lbl"><span>사진 기울기</span><b id="tiltVal">50%</b></div>
-            <input id="tilt" type="range" min="0" max="100" step="5" value="50" aria-label="기울기">
-          </div>
-          <div class="half">
-            <div class="lbl"><span>여백</span><b id="gapVal">자동</b></div>
-            <div class="seg" id="segGapAuto" style="margin-bottom:2px">
-              <button data-k="autoGap" data-v="1" aria-pressed="true">자동</button>
-              <button data-k="autoGap" data-v="0" aria-pressed="false">직접</button>
+        <!-- 자주 쓰지 않는 세부 수치는 접어 둔다 (데스크톱은 펼친 상태) -->
+        <details class="adv" id="advDetails" open>
+          <summary><span>세부 조정 <b>기울기 · 여백</b></span></summary>
+          <div class="advbody">
+            <div class="row duo">
+              <div class="half">
+                <div class="lbl"><span>사진 기울기</span><b id="tiltVal">50%</b></div>
+                <input id="tilt" type="range" min="0" max="100" step="5" value="50" aria-label="기울기">
+              </div>
+              <div class="half">
+                <div class="lbl"><span>여백</span><b id="gapVal">자동</b></div>
+                <div class="seg" id="segGapAuto" style="margin-bottom:2px">
+                  <button data-k="autoGap" data-v="1" aria-pressed="true">자동</button>
+                  <button data-k="autoGap" data-v="0" aria-pressed="false">직접</button>
+                </div>
+                <input id="gap" type="range" min="0" max="30" step="1" value="10" class="rng" aria-label="여백 직접 조절">
+              </div>
             </div>
-            <input id="gap" type="range" min="0" max="30" step="1" value="10" class="rng" aria-label="여백 직접 조절">
           </div>
-        </div>
+        </details>
       </section>
 
       <!-- 배경·꾸밈 -->
@@ -583,7 +768,7 @@
       <!-- 글씨·크기 -->
       <section class="group" data-group="text">
         <div class="row">
-          <div class="lbl"><span>판 크기</span><b id="dimInfo">1440 × 1440 px</b></div>
+          <div class="lbl"><span>판 크기</span><b id="dimInfo" class="js-diminfo">1440 × 1440 px</b></div>
           <div class="seg" id="segRatio">
             <button data-k="ratio" data-v="1:1" aria-pressed="true">1:1</button>
             <button data-k="ratio" data-v="4:5" aria-pressed="false">4:5</button>
@@ -629,6 +814,8 @@
 
       <!-- 사진(모바일 관리 탭) -->
       <section class="group" data-group="photo">
+        <!-- 모바일에서는 사진 관리 바(photobar)가 이 자리로 옮겨진다 -->
+        <div id="photoMgrSlot" class="mgr-slot"></div>
         <div class="row" id="adjRow">
           <div class="lbl"><span>사진 위치·확대</span><b id="adjInfo">판에서 사진을 눌러 고르세요</b></div>
           <div class="adjgrid">
@@ -654,7 +841,7 @@
           <div class="plist" id="plist"></div>
           <button class="mini" id="clearAll">사진 모두 지우기</button>
         </div>
-        <div class="row">
+        <div class="row swaprow">
           <div class="lbl"><span>자리 맞바꾸기</span><b id="swapInfo">꺼짐</b></div>
           <button class="dynbtn" id="swapBtn2">🔁 교체 모드 켜기</button>
           <span class="dynhint">켜 두고 사진 두 장을 차례로 누르면 그 두 칸의 자리만 바뀝니다. PC에서는 드래그해 겹쳐 놓아도 같습니다.</span>
@@ -720,10 +907,11 @@
     <button id="repUndo" hidden>↩ 되돌리기</button>
     <button id="repClose">닫기 ✕</button>
   </div>
+  <span class="sheet-hint">사진을 누르면 이 칸이 바뀌어요 · 캔버스에서 사진을 끌어 위치를 옮길 수 있어요</span>
   <div class="sheet-grid" id="repGrid"></div>
   <div class="sheet-foot">
-    <button class="dynbtn" id="repAdd">📷 새 사진 추가 (기기에서)</button>
-    <button class="dynbtn" id="repAdjust">✋ 이 칸 위치·확대 조정</button>
+    <button class="dynbtn" id="repAdd">📷 새 사진 추가</button>
+    <button class="dynbtn primary-soft" id="repAdjust">✋ 이 칸 위치·확대 조정</button>
   </div>
 </div>
 <input id="fileOne" type="file" accept="image/*" hidden>
@@ -803,12 +991,15 @@
   const curSlice = () => [page * cfg.per, Math.min(photos.length, page * cfg.per + cfg.per)];
 
   let toastTimer = 0;
+  function hideToast(){ clearTimeout(toastTimer); toast.className = 'toast'; }
   function showToast(msg, ok){
     toast.textContent = msg;
     toast.className = 'toast on' + (ok ? ' ok' : '');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toast.className = 'toast'; }, 2400);
+    toastTimer = setTimeout(() => { toast.className = 'toast'; }, 2200);
   }
+  /* 탭하면 즉시 닫힘 — 캔버스 뒤에 누적되지 않는다 */
+  toast.addEventListener('click', hideToast);
 
   function canvasSize(){
     const P = pages();
@@ -840,10 +1031,10 @@
     tiltEl.value = cfg.tilt; tiltVal.textContent = cfg.tilt + '%';
     customDims.hidden = cfg.ratio !== 'custom';
     const sz = canvasSize();
-    dimInfo.textContent = sz.rawW + ' × ' + sz.rawH + ' px';
+    document.querySelectorAll('.js-diminfo').forEach(el => { el.textContent = sz.rawW + ' × ' + sz.rawH + ' px'; });
     gapEl.value = cfg.gap; gapVal.textContent = cfg.autoGap ? '자동' : cfg.gap;
     capVal.textContent = cfg.caption ? '켜짐' : '꺼짐';
-    perInfo.textContent = cfg.per + '장씩';
+    document.querySelectorAll('.js-perinfo').forEach(el => { el.textContent = cfg.per + '장씩'; });
     const oi = $('#outInfo'); if(oi) oi.textContent = cfg.outType === 'jpeg' ? ('JPG · 화질 ' + Math.round(cfg.quality * 100)) : 'PNG · 무손실';
     const qw = $('#qWrap'); if(qw) qw.hidden = cfg.outType !== 'jpeg';
     const qr = $('#qRange'); if(qr){ qr.value = String(Math.round(cfg.quality * 100)); }
@@ -858,14 +1049,31 @@
   const dynToggle = $('#dynToggle'), dynShuffle = $('#dynShuffle'), dynName = $('#dynName'), dynHint = $('#dynHint');
   function paintDyn(){
     const on = !!cfg.dynamic;
-    dynToggle.setAttribute('aria-checked', String(on));
-    dynToggle.querySelector('em').textContent = on ? '켜짐' : '꺼짐';
-    dynName.textContent = on ? '판마다 틀 바뀜' : '한 가지 틀 고정';
-    dynHint.textContent = on
+    document.querySelectorAll('.dynSw').forEach(sw => {
+      sw.setAttribute('aria-checked', String(on));
+      const em = sw.querySelector('em'); if(em) em.textContent = on ? '켜짐' : '꺼짐';
+    });
+    if(dynName) dynName.textContent = on ? '판마다 틀 바뀜' : '한 가지 틀 고정';
+    if(dynHint) dynHint.textContent = on
       ? '판마다 배치 패밀리(균등·매거진·히어로·자유)와 칸 비율이 바뀝니다 · 사진 겹침 0'
-      : '지금 고른 틀 한 가지로만 나갑니다 (판 배치는 고정)';
-    dynShuffle.disabled = !on;
+      : '지금 고른 틀 한 가지로만 나갑니다 (판 배치 고정)';
+    document.querySelectorAll('.js-shuffle').forEach(b => { b.disabled = !on; });
   }
+  function toggleDynamic(){
+    cfg.dynamic = cfg.dynamic ? 0 : 1;
+    cfg.preset = null;
+    paintDyn(); persist(); requestRender();
+    showToast(cfg.dynamic ? '다이나믹 배치 켜짐 — 판마다 틀이 바뀝니다'
+                          : '다이나믹 배치 꺼짐 — 한 가지 틀로 고정됩니다', true);
+  }
+  function shuffleDynamic(){
+    if(!cfg.dynamic){ showToast('다이나믹 배치를 켜면 배치를 새로 섞습니다'); return; }
+    reshuffle();
+    requestRender();
+    showToast('배치를 새로 섞었어요', true);
+  }
+  document.querySelectorAll('.dynSw').forEach(sw => sw.addEventListener('click', toggleDynamic));
+  document.querySelectorAll('.js-shuffle').forEach(b => b.addEventListener('click', shuffleDynamic));
 
   const isDarkBg = () => DARK_BGS.has(cfg.bg);
   const ink = () => isDarkBg() ? '#f4efe6' : '#1b1915';
@@ -2328,6 +2536,23 @@
       if(bmp.close) bmp.close();
     }
     if(!o.peek){
+      /* 미리보기에서만: 지금 조정 중인 칸에 초록 점선 테두리 (저장 이미지에는 들어가지 않는다) */
+      if(o.ui && typeof sel === 'number'){
+        const sCell = sel - index * cfg.per;
+        const sItem = slice[sCell];
+        if(sCell >= 0 && sCell < boxes.length && sItem && sItem.ok !== false){
+          const sb = boxes[sCell];
+          const lw = Math.max(3.5, Math.min(W, H) * 0.0052);
+          const ins = lw * 0.8;
+          x2.save();
+          x2.lineJoin = 'round';
+          x2.setLineDash([lw * 3, lw * 2]);
+          rr(x2, sb.x - ins, sb.y - ins, sb.w + ins * 2, sb.h + ins * 2, Math.min(sb.w, sb.h) * 0.055);
+          x2.strokeStyle = 'rgba(255,255,255,.92)'; x2.lineWidth = lw * 2.1; x2.stroke();
+          x2.strokeStyle = '#2fbf9f'; x2.lineWidth = lw; x2.stroke();
+          x2.restore();
+        }
+      }
       drawEditorialType(x2, W, H, plan.extra && plan.extra.type);
       drawCaption(x2, W, H, capH);
     }
@@ -2338,6 +2563,7 @@
   let renderToken = 0;
   async function render(){
     const n = photos.length;
+    document.body.classList.toggle('is-empty', n === 0);
     countEl.innerHTML = '<b>' + n + '</b>장';
     pcount.textContent = n;
     saveBtn.disabled = n === 0; saveOne.disabled = n === 0; addBtn.disabled = false;
@@ -2365,7 +2591,7 @@
     gPhotoInfo.textContent = (a + 1) + '–' + b + '번 · ' + (b - a) + '장';
 
     const my = ++renderToken;
-    const info = await drawPage(cv, page);
+    const info = await drawPage(cv, page, {ui: true});
     if(my !== renderToken) return;
     curPageInfo = info;
     const sub = document.getElementById('posSub');
@@ -2494,7 +2720,7 @@
       add.className = 'thumb add'; add.textContent = '＋'; add.setAttribute('aria-label', '사진 추가');
       add.addEventListener('click', openPicker);
       strip.appendChild(add);
-      ptname.textContent = '사진을 누르면 고르기 · 끌어서 자리 맞바꾸기';
+      ptname.textContent = '사진을 누른 뒤 ◀ ▶ 로 순서 변경 · ↻ 회전';
       setTools(-1);
       return;
     }
@@ -2539,10 +2765,10 @@
     if(swapMode){
       ptname.textContent = swapFrom >= 0
         ? (swapFrom + 1) + '번 선택됨 · 바꿀 다른 사진을 누르세요'
-        : '교체 모드 · 두 사진을 차례로 누르세요';
+        : '교체 모드 · 바꿀 두 사진을 차례로 누르세요';
     } else {
-      ptname.textContent = p ? ((i + 1) + '번 사진 · 끌어서 자리 맞바꾸기') :
-        (photos.length > 60 && !stripAll ? '이 판 사진만 표시 중' : '사진을 누르면 고르기 · 끌어서 자리 맞바꾸기');
+      ptname.textContent = p ? ((i + 1) + '번 사진 선택됨 · ◀ ▶ 순서 변경 · ↻ 회전') :
+        (photos.length > 60 && !stripAll ? '이 판 사진만 표시 중' : '사진을 누른 뒤 ◀ ▶ 로 순서 변경 · ↻ 회전');
     }
     const has = !!p;
     ptacts.querySelectorAll('button').forEach(b => {
@@ -2606,7 +2832,7 @@
     const t = photos[a]; photos[a] = photos[b]; photos[b] = t;
     sel = b; swapFrom = -1;
     renderStrip(); renderPlist(); requestRender();
-    showToast((a + 1) + '번 ↔ ' + (b + 1) + '번 자리를 바꿨습니다', true);
+    showToast((a + 1) + '번 ↔ ' + (b + 1) + '번 자리를 바꿨어요', true);
   }
   /* 교체 모드: 첫 번째 탭 = 기준, 두 번째 탭 = 맞바꿀 자리 */
   function tapSwap(i){
@@ -2619,11 +2845,13 @@
     swapMode = !!on; swapFrom = -1;
     if(swapMode) sel = -1;
     swapBtn.setAttribute('aria-pressed', String(swapMode));
+    swapBtn.textContent = swapMode ? '🔁 교체 모드 켬' : '🔁 교체 모드';
     swapBtn2.setAttribute('aria-pressed', String(swapMode));
     swapBtn2.textContent = swapMode ? '🔁 교체 모드 끄기' : '🔁 교체 모드 켜기';
     swapInfo.textContent = swapMode ? '켜짐 · 두 장을 차례로' : '꺼짐';
+    const pb = document.getElementById('photobar'); if(pb) pb.classList.toggle('swap-on', swapMode);
     renderStrip(); renderPlist();
-    if(swapMode) showToast('교체 모드 — 사진 두 장을 차례로 누르면 자리만 바뀝니다', true);
+    if(swapMode) showToast('교체 모드 — 사진 두 장을 차례로 누르세요', true);
   }
   function movePhoto(from, to){
     if(to < 0 || to >= photos.length || from === to) return;
@@ -2640,7 +2868,7 @@
     swapFrom = -1;
     const P = pages(); if(page > P - 1) page = P - 1;
     renderStrip(); renderPlist(); requestRender();
-    showToast((i + 1) + '번 사진을 뺐습니다');
+    showToast((i + 1) + '번 사진을 뺐어요');
   }
 
   function openPicker(){ file.click(); }
@@ -2664,7 +2892,7 @@
     sel = -1;
     swapFrom = -1;
     renderStrip(); renderPlist(); requestRender();
-    showToast(photos.length + '장 준비됨 · 프리셋을 눌러 보세요', true);
+    showToast(photos.length + '장 불러왔어요 · 프리셋을 골라 보세요', true);
     verifyItems(photos.slice(start));
     syncUndoBtn();
   }
@@ -2897,11 +3125,16 @@
     repUndo.hidden = !replaceUndo;
     repSheet.hidden = false;
     repSheet.classList.add('on');
+    document.body.classList.add('sheet-open');
+    scheduleRender();
   }
   function closeReplaceSheet(){
     if(!repSheet) return;
     repSheet.hidden = true; repSheet.classList.remove('on');
+    document.body.classList.remove('sheet-open');
+    const had = repCell >= 0;
     repCell = -1;
+    if(had && photos.length && curPageInfo) scheduleRender();
   }
   function cloneForSlot(src){
     const p = {file: src.file, url: src.url, rot: 0, name: src.name, ok: src.ok, err: src.err || '',
@@ -2920,7 +3153,7 @@
     pushUndo(gi, prev);
     closeReplaceSheet();
     renderStrip(); renderPlist(); requestRender();
-    showToast((gi + 1) + '번 칸 사진을 바꿨습니다 · 한 번에 되돌리기 가능', true);
+    showToast((gi + 1) + '번 칸 사진을 바꿨어요 · ↩ 되돌리기 가능', true);
   }
   async function replaceCellWithFile(cell, f){
     if(!curPageInfo || cell < 0 || !f) return;
@@ -2935,7 +3168,7 @@
     pushUndo(gi, prev);
     closeReplaceSheet();
     renderStrip(); renderPlist(); requestRender();
-    showToast((gi + 1) + '번 칸을 새 사진으로 바꿨습니다 · 한 번에 되돌리기 가능', true);
+    showToast((gi + 1) + '번 칸을 새 사진으로 바꿨어요', true);
   }
   function undoReplace(){
     if(!replaceUndo) return;
@@ -2945,7 +3178,7 @@
     syncUndoBtn();
     closeReplaceSheet();
     renderStrip(); renderPlist(); requestRender();
-    showToast((idx + 1) + '번 칸을 되돌렸습니다', true);
+    showToast((idx + 1) + '번 칸을 되돌렸어요', true);
   }
   if(repClose) repClose.addEventListener('click', closeReplaceSheet);
   if(repUndo) repUndo.addEventListener('click', undoReplace);
@@ -2954,8 +3187,13 @@
   if(repAdjustBtn) repAdjustBtn.addEventListener('click', () => {
     const gi = repCell >= 0 ? page * cfg.per + repCell : sel;
     closeReplaceSheet();
-    if(gi >= 0){ sel = gi; setTab('photo'); renderStrip(); renderPlist(); paintAdjust();
-      const row = document.getElementById('adjRow'); if(row && row.scrollIntoView) row.scrollIntoView({block:'start'}); }
+    if(gi >= 0){
+      sel = gi;
+      if(document.body.classList.contains('zoom')){ document.body.classList.remove('zoom'); zoomBtn.textContent = '⤢ 크게'; }
+      setTab('photo'); renderStrip(); renderPlist(); paintAdjust(); requestRender();
+      const row = document.getElementById('adjRow');
+      requestAnimationFrame(() => { if(row && row.scrollIntoView) row.scrollIntoView({block:'start'}); });
+    }
   });
   if(fileOne) fileOne.addEventListener('change', e => {
     const f = e.target.files && e.target.files[0];
@@ -3225,20 +3463,6 @@
     });
   });
 
-  dynToggle.addEventListener('click', () => {
-    cfg.dynamic = cfg.dynamic ? 0 : 1;
-    cfg.preset = null;
-    paintDyn(); persist(); requestRender();
-    showToast(cfg.dynamic ? '다이나믹 배치 켜짐 — 판마다 틀과 여백이 달라집니다'
-                          : '다이나믹 배치 꺼짐 — 한 가지 틀로만 나갑니다', true);
-  });
-  dynShuffle.addEventListener('click', () => {
-    if(!cfg.dynamic) return;
-    reshuffle();
-    requestRender();
-    showToast('배치를 다시 섞었습니다', true);
-  });
-
   tiltEl.addEventListener('input', () => {
     cfg.tilt = Number(tiltEl.value); cfg.preset = null;
     tiltVal.textContent = cfg.tilt + '%'; persist(); requestRender();
@@ -3271,14 +3495,36 @@
     document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
     document.querySelectorAll('#panels .group').forEach(g => g.classList.toggle('on', g.dataset.group === t));
   }
+  /* 모바일: 탭을 누르면 새 탭 내용이 고정 스테이지 바로 아래부터 보이게 스크롤을 맞춘다 */
+  function scrollToTabsTop(){
+    if(!window.matchMedia('(max-width:899px)').matches) return;
+    const qb = document.getElementById('quickbar');
+    const hdr = document.querySelector('.top'), sc = document.querySelector('.stage-card');
+    if(!qb || !hdr || !sc) return;
+    const nat = qb.getBoundingClientRect().bottom + window.scrollY;   /* 탭 바의 문서상 자연 위치 */
+    const y = nat - (hdr.getBoundingClientRect().height + sc.getBoundingClientRect().height);
+    if(Math.abs(window.scrollY - Math.max(0, y)) > 4) window.scrollTo(0, Math.max(0, y));
+  }
   $('#tabs').addEventListener('click', e => {
     const b = e.target.closest('button[data-tab]'); if(!b) return;
     setTab(b.dataset.tab);
+    scrollToTabsTop();
+  });
+  /* 빠른 설정 바의 '직접' 비율 → 글씨·크기 탭의 직접 입력으로 안내 */
+  const qCustomRatio = document.getElementById('qCustomRatio');
+  if(qCustomRatio) qCustomRatio.addEventListener('click', () => {
+    onControl('ratio', 'custom');
+    setTab('text');
+    requestAnimationFrame(() => {
+      const row = document.querySelector('#panels .group[data-group="text"] .row');
+      if(row && row.scrollIntoView) row.scrollIntoView({block:'start'});
+      const ci = document.getElementById('cwInput'); if(ci) ci.focus({preventScroll:true});
+    });
   });
 
   /* 페이지 넘김 · 사진 도구 */
-  prev.addEventListener('click', () => { if(page > 0){ page--; renderStrip(); renderPlist(); requestRender(); } });
-  next.addEventListener('click', () => { if(page < pages() - 1){ page++; renderStrip(); renderPlist(); requestRender(); } });
+  prev.addEventListener('click', () => { if(page > 0){ page--; selectedCell = -1; renderStrip(); renderPlist(); requestRender(); } });
+  next.addEventListener('click', () => { if(page < pages() - 1){ page++; selectedCell = -1; renderStrip(); renderPlist(); requestRender(); } });
   ptacts.addEventListener('click', e => {
     const b = e.target.closest('button[data-act]'); if(!b || sel < 0) return;
     const act = b.dataset.act;
@@ -3299,14 +3545,15 @@
     photos.forEach(p => URL.revokeObjectURL(p.url));
     photos = []; sel = -1; page = 0;
     renderStrip(); renderPlist(); requestRender();
-    showToast('사진을 모두 비웠습니다');
+    showToast('사진을 모두 비웠어요');
   });
 
   document.addEventListener('keydown', e => {
     const tag = (e.target && e.target.tagName) || '';
     if(tag === 'INPUT' || tag === 'TEXTAREA') return;
-    if(e.key === 'ArrowLeft' && page > 0){ page--; renderStrip(); renderPlist(); requestRender(); }
-    else if(e.key === 'ArrowRight' && page < pages() - 1){ page++; renderStrip(); renderPlist(); requestRender(); }
+    if(e.key === 'Escape' && repSheet && !repSheet.hidden){ closeReplaceSheet(); return; }
+    if(e.key === 'ArrowLeft' && page > 0){ page--; selectedCell = -1; renderStrip(); renderPlist(); requestRender(); }
+    else if(e.key === 'ArrowRight' && page < pages() - 1){ page++; selectedCell = -1; renderStrip(); renderPlist(); requestRender(); }
   });
 
   function toBlob(c){
@@ -3432,8 +3679,29 @@
   zoomBtn.addEventListener('click', () => {
     const on = document.body.classList.toggle('zoom');
     zoomBtn.textContent = on ? '⤡ 접기' : '⤢ 크게';
-    document.querySelector('.panels').scrollTop = 0;
+    if(on && window.scrollTo) window.scrollTo(0, 0);
+    const pn = document.querySelector('.panels'); if(pn) pn.scrollTop = 0;
   });
+
+  /* ── 모바일 배치: 사진 관리 바를 '사진' 탭 안으로 옮기고, 세부 조정은 접어 둔다 ── */
+  const mqMobile = window.matchMedia('(max-width:899px)');
+  const photobarEl = document.getElementById('photobar');
+  const photoMgrSlot = document.getElementById('photoMgrSlot');
+  const workEl = document.querySelector('.work');
+  const actionsEl = document.querySelector('.actions');
+  function layoutPhotoBar(){
+    if(!photobarEl || !photoMgrSlot) return;
+    if(mqMobile.matches){
+      if(photobarEl.parentElement !== photoMgrSlot) photoMgrSlot.appendChild(photobarEl);
+    } else if(photobarEl.parentElement !== workEl){
+      workEl.insertBefore(photobarEl, actionsEl);
+    }
+  }
+  layoutPhotoBar();
+  if(mqMobile.addEventListener) mqMobile.addEventListener('change', layoutPhotoBar);
+  else window.addEventListener('resize', layoutPhotoBar);
+  const advDetails = document.getElementById('advDetails');
+  if(advDetails && mqMobile.matches) advDetails.open = false;
 
   paintControls();
   setTab('frame');
