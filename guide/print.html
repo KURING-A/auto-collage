@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사진 인쇄용 콜라주 — A4·3:4 비율 해상도와 여백 | 자동 콜라주</title>
+<meta name="description" content="사진 콜라주를 인쇄할 때 필요한 A4 300dpi 픽셀값, 3:4 비율(증명사진·4×6 인화) 맞추는 법, 프린터 여백과 잘림 대비, 3000px 상한에서 최대 화질 뽑는 방법을 정리했습니다.">
+<meta name="keywords" content="사진 인쇄,콜라주 인쇄,A4 사진 인쇄,3x4 사진,증명사진 3x4,4x6 인화,사진 300dpi,인쇄용 사진 만들기,사진 출력">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="auto-collage">
+<link rel="canonical" href="https://kuring-a.github.io/auto-collage/guide/print.html">
+  <link rel="alternate" hreflang="ko" href="https://kuring-a.github.io/auto-collage/guide/print.html">
+  <link rel="alternate" hreflang="en" href="https://kuring-a.github.io/auto-collage/en/guide/print-ready.html">
+  <link rel="alternate" hreflang="x-default" href="https://kuring-a.github.io/auto-collage/guide/print.html">
+<!-- GSC-VERIFY : Google Search Console 소유 확인 메타 태그를 아래에 붙여넣으세요.
+     예) <meta name="google-site-verification" content="발급받은_문자열">
+     지금은 주석 상태입니다. 태그를 넣은 뒤 이 주석 표시는 남겨 두세요. -->
+<!-- NAVER-VERIFY : 네이버 서치어드바이저 소유 확인 메타 태그를 아래에 붙여넣으세요.
+     예) <meta name="naver-site-verification" content="발급받은_문자열"> -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="자동 콜라주 · Auto Collage">
+<meta property="og:title" content="사진 인쇄용 콜라주 — A4·3:4 비율 해상도와 여백 | 자동 콜라주">
+<meta property="og:description" content="사진 콜라주를 인쇄할 때 필요한 A4 300dpi 픽셀값, 3:4 비율(증명사진·4×6 인화) 맞추는 법, 프린터 여백과 잘림 대비, 3000px 상한에서 최대 화질 뽑는 방법을 정리했습니다.">
+<meta property="og:url" content="https://kuring-a.github.io/auto-collage/guide/print.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://kuring-a.github.io/auto-collage/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사진 인쇄용 콜라주 — A4·3:4 비율 해상도와 여백 | 자동 콜라주">
+<meta name="twitter:description" content="사진 콜라주를 인쇄할 때 필요한 A4 300dpi 픽셀값, 3:4 비율(증명사진·4×6 인화) 맞추는 법, 프린터 여백과 잘림 대비, 3000px 상한에서 최대 화질 뽑는 방법을 정리했습니다.">
+<meta name="theme-color" content="#37c5a4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2337c5a4'/%3E%3Crect x='10' y='10' width='20' height='20' rx='5' fill='%23fff'/%3E%3Crect x='34' y='10' width='20' height='20' rx='5' fill='%23fff' opacity='.72'/%3E%3Crect x='10' y='34' width='20' height='20' rx='5' fill='%23fff' opacity='.72'/%3E%3Crect x='34' y='34' width='20' height='20' rx='5' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "A4 300dpi로 만들려면 몇 픽셀인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2480 × 3508px입니다. 다만 이 도구의 직접 입력은 3000px까지라, A4는 세로 3000px에 맞춘 2121 × 3000(약 256dpi)을 권합니다. 가정용 프린터에서는 차이를 알아보기 어렵습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3:4 비율이 목록에 없어요",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본 비율은 1:1 · 4:5 · 9:16 · 16:9 네 가지이고, 3:4는 직접 입력에서 1440 × 1920으로 넣으면 됩니다. 4:5(1440 × 1800)도 3:4와 비슷해 액자·사진첩에 무난합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "인쇄하면 가장자리가 잘려요",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "프린터가 지원하지 않는 최소 여백(3~5mm) 때문입니다. 인쇄 대화상자에서 배율을 100%로 두고 여백을 '없음/최소'로 바꾸거나, 프레임을 써서 여백을 디자인에 넣으면 해결됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "JPEG로 저장할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지금은 PNG로만 저장됩니다. PNG는 무손실이라 인쇄 품질에는 유리하고, 파일 크기만 조금 큽니다. 용량이 문제라면 판 수를 나누거나 비율을 1:1로 맞추세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "인쇄물 색이 화면과 다릅니다",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모니터는 빛으로, 프린터는 잉크로 색을 냅니다. 특히 어두운 사진은 인쇄에서 더 어둡게 나옵니다. 한 장을 먼저 시험 인쇄하고, 필요하면 밝은 사진 위주로 판을 다시 고르세요."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "자동 콜라주",
+      "item": "https://kuring-a.github.io/auto-collage/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "https://kuring-a.github.io/auto-collage/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "인쇄·출력용 (A4·3:4)",
+      "item": "https://kuring-a.github.io/auto-collage/guide/print.html"
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --paper:#f7f4ee; --card:#fff; --ink:#191713; --muted:#7d7669;
+    --line:#e5dfd4; --mint:#37c5a4; --mint-ink:#04231c;
+    --shadow:0 8px 24px rgba(25,23,19,.07);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.75;font-size:15.5px;padding:18px 16px 56px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto}
+  .topnav{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav a{flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);
+    color:var(--ink);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;line-height:1.1}
+  .topnav a.on{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
+  .crumb{font-size:12px;color:var(--muted);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+  .crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .crumb .sep{opacity:.5}
+  h1{font-size:25px;line-height:1.36;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 8px}
+  .date{font-size:12px;color:var(--muted);margin:6px 0 0}
+  h2{font-size:19px;margin:38px 0 10px;letter-spacing:-.01em;font-weight:800;padding-top:6px}
+  h3{font-size:16px;margin:22px 0 6px;font-weight:700}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:20px}
+  li{margin:5px 0}
+  a{color:#177f6d}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin:16px 0}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:linear-gradient(135deg,rgba(55,197,164,.14),rgba(55,197,164,.04));
+    border:1px solid rgba(55,197,164,.35);border-radius:16px;padding:16px 18px;margin:18px 0}
+  .cta > div{flex:1 1 220px;min-width:0}
+  .cta b{display:block;font-size:15px;margin-bottom:2px}
+  .cta p{margin:0;font-size:13.5px;color:var(--muted)}
+  .btn{display:inline-block;padding:12px 18px;border-radius:12px;background:var(--mint);color:var(--mint-ink);
+    font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;background:var(--card);border-radius:12px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);padding:10px 11px;text-align:left;vertical-align:top}
+  th{background:rgba(55,197,164,.10);font-weight:800;font-size:12.5px;color:#155e50;white-space:nowrap}
+  td:first-child{font-weight:700}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .step{display:flex;gap:12px;margin:14px 0;align-items:flex-start}
+  .step .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--mint);color:var(--mint-ink);
+    font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .step .b{flex:1 1 auto;min-width:0}
+  .step b{font-size:15px}
+  .step p{margin:3px 0 0;font-size:14px;color:#3d3a34}
+  .warn{background:#fff6ee;border:1px solid #f3d7b8;border-radius:14px;padding:14px 16px;margin:16px 0;font-size:14px}
+  .warn b{color:#8a4b12}
+  .warn p{margin:6px 0 0}
+  .tip{background:rgba(55,197,164,.09);border:1px solid rgba(55,197,164,.3);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:14px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 16px;margin:10px 0}
+  details[open]{box-shadow:var(--shadow)}
+  summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"Q. ";color:var(--mint);font-weight:800}
+  details p{margin:9px 0 2px;font-size:14px;color:#3d3a34}
+  .ad-slot{position:relative;margin:26px 0;padding:14px 12px 12px;border:1.5px dashed var(--line);border-radius:14px;
+    background:rgba(0,0,0,.016);text-align:center}
+  .ad-slot .ad-tag{position:absolute;top:8px;left:11px;font-size:9.5px;letter-spacing:.14em;color:var(--muted);font-weight:700;line-height:1}
+  .ad-box{min-height:64px;display:flex;align-items:center;justify-content:center}
+  .ad-ph{margin:0;font-size:11.5px;color:var(--muted)}
+  .ad-slot.is-filled{border:0;background:transparent;padding:0}
+  .ad-slot.is-filled .ad-tag,.ad-slot.is-filled .ad-ph{display:none}
+  .rel{margin:34px 0 0}
+  .relgrid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 0}
+  .relcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+    text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(25,23,19,.04)}
+  .relcard b{display:block;font-size:14.5px;margin-bottom:2px}
+  .relcard span{display:block;font-size:12.8px;color:var(--muted);line-height:1.55}
+  .relcard:hover{border-color:var(--mint)}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:8px 12px}
+  footer a{color:var(--muted)}
+  .biz{display:block;width:100%;font-size:11.5px;opacity:.85;margin-top:2px}
+  .langbar{font-size:12px;color:var(--muted);margin:0 0 12px}
+  .langbar a{color:var(--muted)}
+  @media (max-width:520px){
+    h1{font-size:22px}
+    body{font-size:15px;padding:14px 13px 44px}
+    .cta{flex-direction:column;align-items:flex-start}
+    .btn{margin-left:0}
+    th,td{padding:9px 9px;font-size:12.8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="topnav" aria-label="주요 메뉴">
+  <a href="../index.html">자동 콜라주</a><a href="./" class="on">가이드</a><a href="../terms.html">이용약관</a><a href="../privacy.html">개인정보</a><a href="../about.html">소개</a>
+</nav>
+<nav class="crumb" aria-label="위치"><a href="자동 콜라주">../index.html</a><span class="sep">›</span><a href="가이드">./</a><span class="sep">›</span><span>인쇄·출력용 (A4·3:4)</span></nav>
+
+<h1>사진 인쇄용 콜라주 — A4와 3:4 비율, 해상도 맞추기</h1>
+<p class="sub">화면에서 예쁘던 이미지가 인쇄하면 흐려지거나 가장자리가 잘립니다. 이유는 대부분 해상도와 여백, 비율 세 가지입니다. 인쇄용으로 저장할 때 확인할 값을 정리했습니다.</p>
+<p class="date">최종 정리: 2026년 12월 16일</p>
+
+<h2 id="diff">1. 화면용과 인쇄용은 무엇이 다른가</h2>
+<p>화면은 픽셀을 그대로 보여 주고, 인쇄는 1인치에 몇 개의 점을 찍을지(dpi)로 품질이 정해집니다. 같은 1440px 이미지라도 300dpi로 인쇄하면 폭이 약 12cm이고, 150dpi로 인쇄하면 24cm가 됩니다. 크게 뽑을수록 같은 픽셀이 넓게 퍼지므로 흐려 보입니다.</p>
+<p>그래서 인쇄용은 <b>종이 크기 × dpi</b>로 필요한 픽셀을 먼저 계산하고, 그 값을 도구의 <b>직접 입력</b>에 넣는 순서가 편합니다.</p>
+<div class="tw">
+<table>
+  <caption class="sr">종이 크기별 필요 픽셀</caption>
+  <thead><tr><th>용도</th><th>종이 크기</th><th>300dpi 픽셀</th><th>이 도구에서</th></tr></thead>
+  <tbody>
+    <tr><td>A4 세로</td><td>210 × 297mm</td><td>2480 × 3508</td><td>세로가 3000px 상한을 넘어 <b>2121 × 3000</b>(약 256dpi) 권장</td></tr>
+    <tr><td>A5 · 엽서</td><td>148 × 210mm</td><td>1748 × 2480</td><td>그대로 입력 가능</td></tr>
+    <tr><td>3:4 세로</td><td>12.2 × 16.3cm</td><td>1440 × 1920</td><td>비율 직접 입력으로 넣기</td></tr>
+    <tr><td>4×6 인화지</td><td>102 × 152mm</td><td>1200 × 1800</td><td>2:3 비율. 직접 입력 필요</td></tr>
+    <tr><td>증명사진 3×4cm</td><td>30 × 40mm</td><td>354 × 472</td><td>작아서 어떤 설정으로도 충분</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>3000px 상한</b> — 직접 입력은 가로·세로 각각 400~3000px까지 받습니다. A4 300dpi(3508px)는 이 상한을 살짝 넘기 때문에, A4는 <b>2121 × 3000</b>으로 저장하는 것이 현실적인 최대치입니다. 약 256dpi로, 일반 가정용 프린터 출력에서는 차이를 느끼기 어렵습니다.</p>
+<div class="cta">
+  <div>
+    <b>자동 콜라주로 바로 만들기</b>
+    <p>'직접 입력'에서 가로·세로 픽셀을 넣으면 그 크기로 저장됩니다.</p>
+  </div>
+  <a class="btn" href="../index.html">도구 열기</a>
+</div>
+<div class="ad-slot" aria-label="광고 영역">
+  <span class="ad-tag">AD</span>
+  <div class="ad-box"><p class="ad-ph">광고 영역 (준비 중)</p></div>
+</div>
+
+<h2 id="ratio34">2. 3:4 비율 — 증명사진과 인화지</h2>
+<p>3:4는 세로로 긴 비율입니다. 증명사진(3×4cm)과 반명함이 이 비율이고, 사진첩·액자에도 흔합니다. 도구의 기본 비율 목록(1:1 · 4:5 · 9:16 · 16:9)에는 3:4가 따로 없으므로 <b>직접 입력</b>에서 <b>1440 × 1920</b>(3:4)을 넣어 만드세요.</p>
+<ul>
+  <li><b>증명사진 크기로 뽑기</b> — 3×4cm는 300dpi에서 354×472px입니다. 한 장에 여러 명분을 담아 인쇄한 뒤 자르는 방식이 실용적입니다. 6장 콜라주로 3:4 비율에 담으면 A4 한 장에 여유 있게 들어갑니다.</li>
+  <li><b>4×6 인화지</b> — 4×6인치는 <b>2:3</b> 비율입니다. 3:4 이미지를 그대로 인쇄하면 위아래가 잘리므로, 인화용은 직접 입력에서 1200 × 1800으로 만드세요.</li>
+  <li><b>액자·사진첩</b> — 3:4나 4:5 모두 무난합니다. 액자에 맞추려면 액자 안쪽 실측 크기를 재서 비율을 정하는 것이 확실합니다.</li>
+</ul>
+
+<h2 id="margin">3. 여백과 잘림 — 인쇄에서 가장 흔한 사고</h2>
+<ul>
+  <li><b>프린터 최소 여백</b> — 가정용 프린터는 보통 가장자리 3~5mm를 인쇄하지 못합니다. '테두리 없음'을 지원하지 않는 경우가 많아, 가장자리에 중요한 글씨를 두면 잘립니다.</li>
+  <li><b>대비책 1 — 여백을 디자인에 넣기</b> — 프레임(둥근 액자·폴라로이드)을 쓰면 사진 둘레에 여백이 생겨 잘림이 덜 보입니다.</li>
+  <li><b>대비책 2 — 문구를 안쪽으로</b> — 아래 문구가 너무 아래에 붙으면 잘립니다. 문구는 짧게, 사진은 가운데로 모으세요.</li>
+  <li><b>대비책 3 — 100% 크기로 인쇄</b> — 인쇄 대화상자에서 '페이지에 맞추기'가 켜져 있으면 확대되어 잘립니다. 배율을 100%로 두고, 용지는 A4, 여백은 '없음' 또는 '최소'로 지정하세요.</li>
+</ul>
+<div class="tip"><b>저장은 PNG로</b> — 이 도구는 결과를 PNG로 내려받습니다. PNG는 다시 압축 손실이 없어 인쇄에 유리합니다. 저장한 파일을 사진 앱이나 문서 프로그램에 넣어 인쇄하거나, 브라우저에서 이미지를 열어 인쇄하면 됩니다.</div>
+
+<h2 id="quality">4. 품질을 지키는 세 가지 습관</h2>
+<ul>
+  <li><b>원본이 작으면 크게 뽑지 않기</b> — 메신저로 받은 사진은 이미 줄어 있습니다. 1000px 사진을 A4로 늘리면 반드시 흐려집니다.</li>
+  <li><b>인쇄용은 60판 이하로 나눠 저장</b> — 한 번에 60판을 넘게 만들면 브라우저 부담을 줄이려고 출력 크기가 자동으로 84%, 200판을 넘으면 72%로 줄어듭니다. 인쇄용은 10~60판씩 끊어 저장하세요.</li>
+  <li><b>한 장으로 시험 인쇄</b> — 먼저 한 판만 뽑아 색과 밝기를 확인하세요. 모니터와 프린터는 색이 다르고, 특히 어두운 사진은 인쇄에서 더 어둡게 나옵니다.</li>
+</ul>
+<p><b>잉크도 생각하세요</b> — 밤하늘·블랙 배경은 잉크를 많이 먹고 얼룩이 잘 보입니다. 인쇄용은 흰색·크림 배경이 가장 안전하고, 모눈·체크 배경도 생각보다 잉크를 많이 씁니다.</p>
+
+<h2 id="steps">5. 인쇄까지의 순서</h2>
+<div class="step"><div class="n">1</div><div class="b"><b>종이 크기로 픽셀 계산</b><p>위 표에서 용도에 맞는 픽셀을 고릅니다. A4면 2121 × 3000, 3:4면 1440 × 1920, 4×6 인화면 1200 × 1800입니다.</p></div></div>
+<div class="step"><div class="n">2</div><div class="b"><b>사진 넣고 판 나누기</b><p>사진을 넣고 '한 판에 몇 장'을 정합니다. 인쇄는 얼굴이 보여야 하므로 4~6장이 적당합니다.</p></div></div>
+<div class="step"><div class="n">3</div><div class="b"><b>배경·프레임을 인쇄에 맞게</b><p>배경은 흰색·크림, 프레임은 둥근 액자, 꾸밈은 '없음'으로 두면 잉크와 잘림 모두 유리합니다.</p></div></div>
+<div class="step"><div class="n">4</div><div class="b"><b>PNG로 저장</b><p>한 판은 '이 판 PNG', 여러 판은 '전체 저장'. 인쇄용은 60판 이하로 나눠 저장하세요.</p></div></div>
+<div class="step"><div class="n">5</div><div class="b"><b>인쇄 설정 확인</b><p>용지 A4, 배율 100%, 여백 없음(또는 최소), 품질 '사진' 또는 '고품질'로 인쇄합니다. 첫 장은 흑백이나 일반 품질로 시험해 보면 잉크를 아낄 수 있습니다.</p></div></div>
+
+<h2 id="mistakes">6. 자주 하는 실수</h2>
+<div class="tw">
+<table>
+  <caption class="sr">자주 하는 실수와 해결</caption>
+  <thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead>
+  <tbody>
+    <tr><td>머리가 잘려 나옴</td><td>칸 비율과 사진 비율이 달라 가운데를 기준으로 채워 넣음</td><td>인물을 가운데 두고 다시 고르거나, 그 판의 장수를 줄여 크게 배치</td></tr>
+    <tr><td>사진이 흐릿함</td><td>메신저로 받은 작은 사진을 늘려 씀</td><td>원본 파일로 다시 넣기. 늘리기는 화질을 되살리지 못함</td></tr>
+    <tr><td>판 색감이 제각각</td><td>형광등·노을·실내 조명이 섞인 사진</td><td>같은 시간대에 찍은 사진끼리 묶기</td></tr>
+    <tr><td>ZIP이 하나만 받아짐</td><td>브라우저의 여러 파일 다운로드 차단</td><td>주소창 오른쪽 차단 표시 → 이 사이트의 여러 파일 다운로드 허용</td></tr>
+    <tr><td>저장이 중간에 멈춤</td><td>휴대폰 메모리 부족</td><td>PC에서 하거나 50판씩 나눠 저장</td></tr>
+    <tr><td>순서가 뒤죽박죽</td><td>파일 이름 순으로 들어감</td><td>01_ · 02_ 형식으로 이름을 정리하거나 썸네일을 끌어 순서를 바꾸기</td></tr>
+  </tbody>
+</table>
+</div>
+
+
+<h2 id="faq">7. 자주 묻는 질문</h2><details><summary>A4 300dpi로 만들려면 몇 픽셀인가요?</summary>
+<p>2480 × 3508px입니다. 다만 이 도구의 직접 입력은 3000px까지라, A4는 세로 3000px에 맞춘 2121 × 3000(약 256dpi)을 권합니다. 가정용 프린터에서는 차이를 알아보기 어렵습니다.</p></details>
+
+<details><summary>3:4 비율이 목록에 없어요</summary>
+<p>기본 비율은 1:1 · 4:5 · 9:16 · 16:9 네 가지이고, 3:4는 직접 입력에서 1440 × 1920으로 넣으면 됩니다. 4:5(1440 × 1800)도 3:4와 비슷해 액자·사진첩에 무난합니다.</p></details>
+
+<details><summary>인쇄하면 가장자리가 잘려요</summary>
+<p>프린터가 지원하지 않는 최소 여백(3~5mm) 때문입니다. 인쇄 대화상자에서 배율을 100%로 두고 여백을 '없음/최소'로 바꾸거나, 프레임을 써서 여백을 디자인에 넣으면 해결됩니다.</p></details>
+
+<details><summary>JPEG로 저장할 수 있나요?</summary>
+<p>지금은 PNG로만 저장됩니다. PNG는 무손실이라 인쇄 품질에는 유리하고, 파일 크기만 조금 큽니다. 용량이 문제라면 판 수를 나누거나 비율을 1:1로 맞추세요.</p></details>
+
+<details><summary>인쇄물 색이 화면과 다릅니다</summary>
+<p>모니터는 빛으로, 프린터는 잉크로 색을 냅니다. 특히 어두운 사진은 인쇄에서 더 어둡게 나옵니다. 한 장을 먼저 시험 인쇄하고, 필요하면 밝은 사진 위주로 판을 다시 고르세요.</p></details>
+
+<div class="cta">
+  <div>
+    <b>인쇄용 크기로 바로 저장해 보세요</b>
+    <p>'직접 입력'에 2121 × 3000을 넣으면 A4 세로 기준으로 저장됩니다.</p>
+  </div>
+  <a class="btn" href="../index.html">자동 콜라주로 바로 만들기</a>
+</div>
+
+<section class="rel" aria-label="관련 가이드">
+  <h2 style="margin-top:0">관련 가이드</h2>
+  <div class="relgrid">
+    <a class="relcard" href="photo-merge.html"><b>사진 합치기 (기본)</b><span>여러 장을 한 장으로 — 처음이면 여기부터</span></a><a class="relcard" href="photo-4.html"><b>4장 콜라주</b><span>가장 무난한 네컷을 제대로 쓰는 법</span></a><a class="relcard" href="photo-6-9.html"><b>6장·9장 콜라주</b><span>사진이 많을 때 한 판으로 정리</span></a><a class="relcard" href="taekwondo.html"><b>태권도·도장 사진</b><span>승급심사·수련 사진 공지와 초상권</span></a>
+  </div>
+</section>
+
+<footer>
+  <a href="../index.html">자동 콜라주</a>
+  <a href="./">가이드 전체</a>
+  <a href="photo-merge.html">사진 합치기</a>
+  <a href="photo-4.html">4장 콜라주</a>
+  <a href="taekwondo.html">도장 사진</a>
+  <a href="print.html">인쇄용</a>
+  <a href="../terms.html">이용약관</a>
+  <a href="../privacy.html">개인정보처리방침</a>
+  <a href="../about.html">소개</a>
+  <a href="https://github.com/KURING-A/auto-collage/issues" rel="noopener">문의</a>
+  <span class="biz">© 2026 auto-collage · 사진은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</span>
+</footer>
+</div>
+</body>
+</html>
