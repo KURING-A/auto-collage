@@ -53,6 +53,7 @@
   .ad-slot .ad-tag{position:absolute;top:8px;left:11px;font-size:9.5px;letter-spacing:.14em;color:var(--muted);font-weight:700;line-height:1}
   .ad-box{min-height:64px;display:flex;align-items:center;justify-content:center}
   .ad-ph{margin:0;font-size:11.5px;color:var(--muted)}
+  .ad-slot:not(.is-filled){display:none}
   .ad-slot.is-filled{border:0;background:transparent;padding:0}
   .ad-slot.is-filled .ad-tag,.ad-slot.is-filled .ad-ph{display:none}
   footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
@@ -117,9 +118,7 @@
 </ul>
 
 <div class="ad-slot" aria-label="광고 영역">
-  <span class="ad-tag">AD</span>
   <div class="ad-box">
-    <p class="ad-ph">광고 영역 (준비 중)</p>
   </div>
 </div>
 
