@@ -92,8 +92,8 @@ v3의 겹침 0 검수 위에 '디자이너가 잡은 판' 느낌의 패밀리 �
 
 ## 광고 자리 넣는 방법
 
-`ad-slot` 클래스를 가진 `section` 이 광고 자리입니다. `index.html`(설정 패널 맨 아래), `guide.html`(본문 중간),
-`privacy.html`(쿠키 고지 아래)에 하나씩 있습니다. **광고 코드가 없을 때는 자리째 숨겨집니다**(`display:none`) — 빈 안내 문구나 점선 상자는 보이지 않습니다.
+`ad-slot` 클래스를 가진 `section` 이 광고 자리입니다. `guide.html`(본문 중간), `privacy.html`(쿠키 고지 아래)에 있습니다.
+심플 개편(2026-12-16)으로 `index.html` 의 광고 자리는 뺐습니다 — 다시 넣으려면 고급 설정 시트 맨 아래에 `section.ad-slot > .ad-box` 를 추가하고 같은 클래스 규칙을 씁니다. **광고 코드가 없을 때는 자리째 숨겨집니다**(`display:none`) — 빈 안내 문구나 점선 상자는 보이지 않습니다.
 
 1. Google AdSense 광고 단위 코드(`<ins class="adsbygoogle" …>` + push 스크립트) 또는 Kakao AdFit 코드(`<ins class="kakao_ad_area" …>` + `ba.min.js`)를 해당 `section` 안의 `.ad-box` 에 붙여넣습니다.
 2. 광고를 붙인 뒤에는 그 `section` 의 `class="ad-slot"` 을 `class="ad-slot is-filled"` 로 바꿉니다. 자리가 나타납니다.
@@ -129,7 +129,7 @@ v3의 겹침 0 검수 위에 '디자이너가 잡은 판' 느낌의 패밀리 �
 - 외부 CDN 의존성 없음: `vendor/fonts/*.woff2`(Jua·Nanum Pen Script·Nanum Myeongjo 700·Noto Sans KR 400/500/700)와 `vendor/face-api/`(face-api.js 0.22.2 + TinyFaceDetector 가중치)를 저장소에 자체 호스팅.
 - Playwright 네트워크 로그: 페이지 로드 → 샘플 → 얼굴 검출 → 저장까지 **외부 도메인 요청 0건**(모두 같은 출처).
 - 결과 JPG/PNG는 캔버스 재인코딩이라 원본의 EXIF·GPS가 남지 않음(EXIF/GPS 태그를 넣은 테스트 사진으로 확인).
-- 서비스 워커(`sw.js`, `ac-shell-v1.0.0`)는 앱 셸·vendor 글꼴만 캐시하고, 사진·blob·data URL은 캐시하지 않음. 오프라인 새로고침 확인.
+- 서비스 워커(`sw.js`, `ac-shell-v1.1.0`)는 앱 셸·vendor 글꼴만 캐시하고, 사진·blob·data URL은 캐시하지 않음. 오프라인 새로고침 확인.
 - 로컬 통계 훅 `window.__AC_STATS__`는 기본 `enabled:false`, 전송 없음, 숫자·불리언 외 값 폐기.
 
 ## 로컬에서 보기
