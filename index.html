@@ -761,6 +761,14 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   }
   body.is-empty .ctrlbar,body.is-empty .links{display:none}
 
+  /* 태블릿·가로 폰(600~899px): 판을 더 크게 */
+  @media (min-width:600px) and (max-width:899px){
+    body.simple .stage-card{height:min(62dvh,560px);min-height:260px}
+    body.simple .mchip{font-size:12.5px}
+    body.simple .ctrlbar{max-width:640px;margin:0 auto;width:100%}
+    body.simple .links{justify-content:center}
+  }
+
 </style>
 <script>
 /* __AC_SEO_DYNAMIC__ 도메인 이전 대비: 현재 페이지 주소 기준으로 canonical·hreflang·OG·JSON-LD를 절대 URL로 맞춘다 */
