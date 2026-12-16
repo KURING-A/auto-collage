@@ -522,6 +522,36 @@
     body.sheet-open .stage-card{position:sticky;height:min(44dvh,400px)}
     body.zoom.sheet-open .stage-card{position:static;height:min(44dvh,400px);margin-top:6px}
   }
+
+  /* ── 사진 정리(중복·흐림·정렬) ─────────────────────────────── */
+  .cleanup{margin:10px 12px 0;padding:10px 11px;border:1.5px solid rgba(55,197,164,.28);border-radius:13px;background:rgba(55,197,164,.055);font-size:11.5px}
+  .cl-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px}
+  .cl-head b{font-size:12px;color:var(--ink)}
+  .cl-head span{color:var(--muted);font-weight:700;font-size:10.5px;margin-left:auto;text-align:right}
+  .cl-sum{font-size:11px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.5}
+  .cl-bar{height:4px;border-radius:3px;background:rgba(55,197,164,.16);overflow:hidden;margin-top:6px}
+  .cl-bar[hidden]{display:none}
+  .cl-bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .12s}
+  .cl-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .cl-actions button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 9px;font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer;min-height:32px}
+  .cl-actions button[hidden]{display:none}
+  .cl-actions button:disabled{opacity:.4;cursor:default}
+  .cl-actions .cl-primary{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
+  .smartrow .dynbar{align-items:center}
+  .cl-list{display:grid;gap:6px;max-height:min(48dvh,360px);overflow:auto;padding:2px 1px 4px}
+  .cl-row{display:flex;align-items:center;gap:8px;padding:6px;border:1px solid var(--line);border-radius:11px;background:var(--soft)}
+  .cl-row img{width:48px;height:48px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#e8e1d5}
+  .cl-row .cl-info{flex:1 1 auto;min-width:0;font-size:11px;line-height:1.35}
+  .cl-row .cl-info b{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cl-row .cl-info span{color:var(--muted);font-weight:700}
+  .cl-row button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 10px;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;min-height:36px}
+  .cl-row button.cl-restore{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
+  .cl-empty{font-size:11.5px;color:var(--muted);font-weight:700;padding:10px 2px}
+  @media (max-width:899px){
+    .cleanup{margin:8px 0 0}
+    .cl-actions button{min-height:44px;font-size:11.5px}
+    .cl-row button{min-height:44px;padding:6px 14px}
+  }
 </style>
 </head>
 <body class="is-empty">
@@ -714,6 +744,14 @@
           </div>
         </div>
 
+        <div class="row smartrow">
+          <div class="lbl"><span>스마트 장수</span><b id="smartName">마지막 판 1장 방지</b></div>
+          <div class="dynbar">
+            <button class="switch" id="smartToggle" role="switch" aria-checked="true" aria-label="스마트 장수 재분배 켜기/끄기"><i></i><em>켜짐</em></button>
+            <span class="dynhint" id="smartHint">4장씩일 때 21장 → 4·4·4·4·5처럼 고르게 나눕니다</span>
+          </div>
+        </div>
+
         <!-- 자주 쓰지 않는 세부 수치는 접어 둔다 (데스크톱은 펼친 상태) -->
         <details class="adv" id="advDetails" open>
           <summary><span>세부 조정 <b>기울기 · 여백</b></span></summary>
@@ -814,8 +852,23 @@
 
       <!-- 사진(모바일 관리 탭) -->
       <section class="group" data-group="photo">
-        <!-- 모바일에서는 사진 관리 바(photobar)가 이 자리로 옮겨진다 -->
         <div id="photoMgrSlot" class="mgr-slot"></div>
+
+        <!-- 사진 정리: 중복·흐림·불량을 추천 제외하고 언제든 복구 -->
+        <section class="cleanup" id="cleanupBox" aria-label="사진 정리">
+          <div class="cl-head"><b>🧹 사진 정리</b><span id="anState">사진을 넣으면 중복·흐림을 자동으로 살펴봅니다</span></div>
+          <div class="cl-sum" id="cleanSummary">원본 0 · 사용 0 · 제외 0 · 완성 0</div>
+          <div class="cl-bar" id="anBar" hidden><i id="anBarFill"></i></div>
+          <div class="cl-actions">
+            <button class="cl-primary" id="clReview">검토하기</button>
+            <button id="clRestore">제외 모두 복구</button>
+            <button id="clReapply">추천 다시 적용</button>
+            <button id="clSort">촬영시간순 정렬</button>
+            <button id="anCancel" hidden>분석 멈추기</button>
+            <button id="retryFailed" hidden>실패 판 다시 저장</button>
+          </div>
+        </section>
+        <!-- 모바일에서는 사진 관리 바(photobar)가 이 자리로 옮겨진다 -->
         <div class="row" id="adjRow">
           <div class="lbl"><span>사진 위치·확대</span><b id="adjInfo">판에서 사진을 눌러 고르세요</b></div>
           <div class="adjgrid">
@@ -901,6 +954,17 @@
     <button class="stop" id="stopBtn">멈추기</button>
   </div>
 </div>
+<div class="sheet" id="cleanSheet" hidden role="dialog" aria-label="사진 정리 검토">
+  <div class="sheet-head">
+    <b id="cleanTitle">사진 정리 검토</b>
+    <button id="cleanClose">닫기 ✕</button>
+  </div>
+  <span class="sheet-hint" id="cleanHint">추천 제외된 사진입니다. 복구를 누르면 원본 그대로 다시 사용합니다.</span>
+  <div class="cl-list" id="cleanList"></div>
+  <div class="sheet-foot">
+    <button class="dynbtn primary-soft" id="cleanRestoreAll">제외 모두 복구</button>
+  </div>
+</div>
 <div class="sheet" id="repSheet" hidden role="dialog" aria-label="사진 바꾸기">
   <div class="sheet-head">
     <b id="repTitle">이 칸 바꾸기</b>
@@ -968,7 +1032,7 @@
   let swapMode = false, swapFrom = -1;   /* 교체 모드: 두 사진을 차례로 눌러 자리만 바꾸기 */
   let cfg = {per:4, ratio:'1:1', cw:1440, ch:1440, lay:'auto', tilt:50, gap:10, autoGap:1, bg:'grid',
              style:'round', deco:'soft', font:'sans', caption:1, cap:'', preset:'dynamic', dynamic:1,
-             faceCrop:1, outType:'png', quality:0.94};
+             faceCrop:1, outType:'png', quality:0.94, smartCount:1};
   const KEY = 'collage.cfg.v9';
   try{
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -980,6 +1044,7 @@
       cfg.outType = cfg.outType === 'jpeg' ? 'jpeg' : 'png';
       cfg.quality = Math.max(0.92, Math.min(1, Number(cfg.quality) || 0.94));
       cfg.faceCrop = Number(cfg.faceCrop) === 0 ? 0 : 1;
+      cfg.smartCount = Number(cfg.smartCount) === 0 ? 0 : 1;
       if(!s.preset) cfg.preset = null;
     }
   }catch(e){}
@@ -987,8 +1052,41 @@
   cwInput.value = cfg.cw || 1440;
   chInput.value = cfg.ch || 1440;
 
-  const pages = () => Math.max(1, Math.ceil(photos.length / cfg.per));
-  const curSlice = () => [page * cfg.per, Math.min(photos.length, page * cfg.per + cfg.per)];
+  /* ── 판 나누기: 스마트 장수 재분배 ─────────────────────────────
+     기본은 스마트 모드. 큰 묶음은 마지막 판이 1~2장으로 남지 않게 판 수를 줄여 고르게 나눕니다.
+     (21장/4 → 4·4·4·4·5, 22장/4 → 4·4·4·5·5, 17장/4 → 4·4·4·5)
+     작은 묶음(13장 미만)은 기존 판 수를 지켜 기존 동작·테스트와 호환하고, 마지막 1장만 고르게 폅니다.
+     고정 모드(cfg.smartCount=0)는 정확히 cfg.per장씩 나눕니다. */
+  let _rangesKey = '', _rangesCache = [{s:0,e:0}];
+  function pageRanges(){
+    const n = photos.length, per = cfg.per;
+    const key = n + '|' + per + '|' + cfg.smartCount;
+    if(key === _rangesKey) return _rangesCache;
+    if(!n){ _rangesKey = key; _rangesCache = [{s:0,e:0}]; return _rangesCache; }
+    let P = Math.max(1, Math.ceil(n / per));
+    if(cfg.smartCount && per >= 2){
+      if(n <= per + 1) P = 1;
+      else if(n >= 13){
+        const pf = Math.floor(n / per);
+        if(pf >= 1 && Math.ceil(n / pf) <= per + 1) P = pf;
+      } else if(P > 1 && n - (P - 1) * per === 1){
+        P = P;   /* 판 수 유지, 아래에서 균등 분배 → 9장/4 = 3·3·3 */
+      }
+    }
+    const base = Math.floor(n / P), rem = n % P;
+    const out = []; let s = 0;
+    for(let i = 0; i < P; i++){
+      const sz = base + (i >= P - rem ? 1 : 0);   /* 남는 장은 뒤쪽 판에 +1 */
+      out.push({s, e: s + sz}); s += sz;
+    }
+    _rangesKey = key; _rangesCache = out;
+    return out;
+  }
+  const pages = () => pageRanges().length;
+  const pageStart = i => { const r = pageRanges()[Math.max(0, Math.min(pageRanges().length - 1, i | 0))]; return r ? r.s : 0; };
+  const pageEnd = i => { const r = pageRanges()[Math.max(0, Math.min(pageRanges().length - 1, i | 0))]; return r ? r.e : 0; };
+  const pageSlice = i => { const a = pageStart(i), b = pageEnd(i); return photos.slice(a, b); };
+  const curSlice = () => { const a = pageStart(page), b = pageEnd(page); return [a, b]; };
 
   let toastTimer = 0;
   function hideToast(){ clearTimeout(toastTimer); toast.className = 'toast'; }
@@ -1039,6 +1137,9 @@
     const qw = $('#qWrap'); if(qw) qw.hidden = cfg.outType !== 'jpeg';
     const qr = $('#qRange'); if(qr){ qr.value = String(Math.round(cfg.quality * 100)); }
     const qv = $('#qVal'); if(qv) qv.textContent = Math.round(cfg.quality * 100);
+    const st = document.getElementById('smartToggle');
+    if(st){ st.setAttribute('aria-checked', cfg.smartCount ? 'true' : 'false'); const em = st.querySelector('em'); if(em) em.textContent = cfg.smartCount ? '켜짐' : '꺼짐'; }
+    const sn = document.getElementById('smartName'); if(sn) sn.textContent = cfg.smartCount ? '마지막 판 1장 방지' : '고정 장수';
     paintDyn();
     if(typeof paintAdjust === 'function') paintAdjust();
     if(typeof paintFaceStatus === 'function') paintFaceStatus();
@@ -1074,6 +1175,11 @@
   }
   document.querySelectorAll('.dynSw').forEach(sw => sw.addEventListener('click', toggleDynamic));
   document.querySelectorAll('.js-shuffle').forEach(b => b.addEventListener('click', shuffleDynamic));
+  const smartToggle = document.getElementById('smartToggle');
+  if(smartToggle) smartToggle.addEventListener('click', () => {
+    onControl('smartCount', cfg.smartCount ? 0 : 1);
+    showToast(cfg.smartCount ? '스마트 장수 켜짐 — 마지막 판이 1장으로 남지 않게 나눕니다' : '고정 장수 — 정확히 ' + cfg.per + '장씩 나눕니다', true);
+  });
 
   const isDarkBg = () => DARK_BGS.has(cfg.bg);
   const ink = () => isDarkBg() ? '#f4efe6' : '#1b1915';
@@ -1978,14 +2084,15 @@
     if(dyn) g = Math.round(g * seedRng.f(0.94, 1.06));
     if(!userScatter) g = Math.max(MIN_GAP_PX(W), g);
 
-    const slice = photos.slice(index * cfg.per, index * cfg.per + cfg.per);
+    const slice = pageSlice(index);
     const count = Math.max(1, slice.length);
     const reqs = slice.slice(0, count).map(p => faceFitReq(p));
-    const total = Math.max(1, Math.ceil(photos.length / cfg.per));
+    const total = pages();
+    const perNow = slice.length || cfg.per;
 
     let primary = null;
     if(dyn){
-      if(count === cfg.per) primary = deckFor(total, cfg.per, cfg.lay)[index] || null;
+      if(count === perNow) primary = deckFor(total, perNow, cfg.lay)[index] || null;
       else { const pp = poolFor(count, cfg.lay); primary = pp[Math.floor(seedRng() * pp.length) % pp.length]; }
     } else {
       const lay = cfg.lay === 'auto' ? 'grid' : cfg.lay;
@@ -2001,8 +2108,8 @@
     const rest = pool.slice();
     for(let i = rest.length - 1; i > 0; i--){ const j = Math.floor(ordRng() * (i + 1)); const t = rest[i]; rest[i] = rest[j]; rest[j] = t; }
     let nearFams = new Set();
-    if(dyn && count === cfg.per){
-      const deck = deckFor(total, cfg.per, cfg.lay);
+    if(dyn && count === perNow){
+      const deck = deckFor(total, perNow, cfg.lay);
       [index - 1, index + 1].forEach(ix => { if(deck[ix]) nearFams.add(deck[ix].fam); });
     }
     rest.filter(t => !nearFams.has(t.fam)).forEach(push);
@@ -2118,9 +2225,9 @@
   /* 판 계획 캐시 — 설정·사진이 그대로면 다시 계산하지 않는다 */
   const planCache = new Map();
   function planFor(index){
-    const s = photos.slice(index * cfg.per, index * cfg.per + cfg.per);
-    const key = [index, cfg.per, cfg.ratio, cfg.cw, cfg.ch, cfg.lay, cfg.style, cfg.gap,
-                 cfg.autoGap, cfg.caption, cfg.dynamic, cfg.faceCrop, dynSeed, photos.length,
+    const s = pageSlice(index);
+    const key = [index, cfg.per, cfg.smartCount, cfg.ratio, cfg.cw, cfg.ch, cfg.lay, cfg.style, cfg.gap,
+                 cfg.autoGap, cfg.caption, cfg.dynamic, cfg.faceCrop, dynSeed, photos.length, pageStart(index), pageEnd(index),
                  s.map(p => (p.rot || 0) + (p.ok === false ? 'x' : '.') +
                    (p.face ? (p.face.n + ':' + p.face.x.toFixed(3) + ':' + p.face.y.toFixed(3)) : '')).join(',')].join('|');
     let hit = null;
@@ -2492,7 +2599,8 @@
 
     const dyn = !!cfg.dynamic;
     const rng = dyn ? rngOf((dynSeed ^ Math.imul(index + 1, 2654435761)) >>> 0) : null;
-    const slice = photos.slice(index * cfg.per, index * cfg.per + cfg.per);
+    const slice = pageSlice(index);
+    const pStart = pageStart(index);
     const tiltFactor = (cfg.tilt / 100) * 0.085;
     const wob = (a, b) => (dyn && rng) ? rng.f(a, b) : 1;
 
@@ -2610,7 +2718,7 @@
         }
         x2.fillStyle = '#f0a05a';
         x2.font = '700 ' + Math.max(9, Math.round(pad * 0.42)) + 'px monospace';
-        x2.fillText(String(index * cfg.per + i + 1).padStart(2, '0') + 'A', box.x + pad, box.y + box.h - pad * 0.34);
+        x2.fillText(String(pStart + i + 1).padStart(2, '0') + 'A', box.x + pad, box.y + box.h - pad * 0.34);
         x2.restore();
 
       } else if(SHAPE_FRAMES[style]){
@@ -2640,7 +2748,7 @@
         const tapeH = Math.max(10, pad * 0.82);
         drawTape(x2, box.x + box.w * (dyn ? rng.f(0.32, 0.68) : 0.5), box.y + tapeH * 0.62 + 1,
                  box.w * (dyn ? rng.f(0.17, 0.25) : 0.21), tapeH,
-                 (i % 2 === 0 ? -1 : 1) * (dyn ? rng.f(0.025, 0.09) : 0.06), TAPES[(index * cfg.per + i) % TAPES.length]);
+                 (i % 2 === 0 ? -1 : 1) * (dyn ? rng.f(0.025, 0.09) : 0.06), TAPES[(pStart + i) % TAPES.length]);
         if(box.dateMark){
           const d0 = new Date();
           const ds = d0.getFullYear() + '.' + String(d0.getMonth() + 1).padStart(2, '0') + '.' + String(d0.getDate()).padStart(2, '0');
@@ -2659,7 +2767,7 @@
     if(!o.peek){
       /* 미리보기에서만: 지금 조정 중인 칸에 초록 점선 테두리 (저장 이미지에는 들어가지 않는다) */
       if(o.ui && typeof sel === 'number'){
-        const sCell = sel - index * cfg.per;
+        const sCell = sel - pStart;
         const sItem = slice[sCell];
         if(sCell >= 0 && sCell < boxes.length && sItem && sItem.ok !== false){
           const sb = boxes[sCell];
@@ -2687,7 +2795,7 @@
     const o = opt || {};
     const t0 = performance.now();
     const plan = planFor(index);
-    const slice = photos.slice(index * cfg.per, index * cfg.per + cfg.per);
+    const slice = pageSlice(index);
     const bmps = [];
     for(let i = 0; i < slice.length; i++){
       const item = slice[i];
@@ -2709,6 +2817,7 @@
   async function render(){
     const n = photos.length;
     document.body.classList.toggle('is-empty', n === 0);
+    if(typeof renderCleanup === 'function') renderCleanup();
     countEl.innerHTML = '<b>' + n + '</b>장';
     pcount.textContent = n;
     saveBtn.disabled = n === 0; saveOne.disabled = n === 0; addBtn.disabled = false;
@@ -2731,7 +2840,9 @@
     prev.disabled = page === 0; next.disabled = page >= P - 1;
     const EXT_LABEL = outExt().toUpperCase();
     saveBtn.textContent = P > 1 ? ('전체 저장 (' + P + '판)') : ('전체 저장 (' + EXT_LABEL + ')');
-    saveBtn.title = P > 1 ? P + '판을 ZIP 하나로 저장합니다' : EXT_LABEL + ' 한 장으로 저장합니다';
+    const vv=buildVerification();
+    saveBtn.title = '저장 전 요약 — 원본 '+vv.total+' / 사용 '+vv.used+' / 제외 '+vv.excluded+' / 완성 '+P+'\n'+(P > 1 ? P + '판을 ZIP으로 저장합니다(150판마다 자동 분할)' : EXT_LABEL + ' 한 장으로 저장합니다');
+    if(typeof renderCleanup === 'function') renderCleanup();
     const [a, b] = curSlice();
     gPhotoInfo.textContent = (a + 1) + '–' + b + '번 · ' + (b - a) + '장';
 
@@ -2795,7 +2906,7 @@
       liveRaf = 0;
       if(!photos.length || !cv || cv.hidden) return;
       const plan = planFor(page);
-      const slice = photos.slice(page * cfg.per, page * cfg.per + cfg.per);
+      const slice = pageSlice(page);
       const bmps = slice.map(p => previewOf(p));
       if(bmps.length && bmps.some(b => !b)){ scheduleRender(); return; }
       const t0 = performance.now();
@@ -3030,9 +3141,10 @@
   /* 두 칸의 자리만 맞바꾸기 (뒤 사진을 밀지 않는다) */
   function swapPhotos(a, b){
     if(a === b || a < 0 || b < 0 || a >= photos.length || b >= photos.length) return;
+    markOrderManual();
     const t = photos[a]; photos[a] = photos[b]; photos[b] = t;
     sel = b; swapFrom = -1;
-    renderStrip(); renderPlist(); requestRender();
+    renderStrip(); renderPlist(); requestRender(); renderCleanup();
     showToast((a + 1) + '번 ↔ ' + (b + 1) + '번 자리를 바꿨어요', true);
   }
   /* 교체 모드: 첫 번째 탭 = 기준, 두 번째 탭 = 맞바꿀 자리 */
@@ -3056,21 +3168,23 @@
   }
   function movePhoto(from, to){
     if(to < 0 || to >= photos.length || from === to) return;
+    markOrderManual();
     const [it] = photos.splice(from, 1);
     photos.splice(to, 0, it);
     sel = to; swapFrom = -1;
-    renderStrip(); renderPlist(); requestRender();
+    renderStrip(); renderPlist(); requestRender(); renderCleanup();
   }
   function deletePhoto(i){
     const p = photos[i]; if(!p) return;
+    if(p._id) removedIds.add(p._id);
     URL.revokeObjectURL(p.url);
     dropPreview(p);
     photos.splice(i, 1);
     if(sel >= photos.length) sel = -1;
     swapFrom = -1;
     const P = pages(); if(page > P - 1) page = P - 1;
-    renderStrip(); renderPlist(); requestRender();
-    showToast((i + 1) + '번 사진을 뺐어요');
+    renderStrip(); renderPlist(); requestRender(); renderCleanup();
+    showToast((i + 1) + '번 사진을 뺐어요 · 사진 정리에서 복구 안 됨(직접 뺌)');
   }
 
   function openPicker(){ file.click(); }
@@ -3079,23 +3193,427 @@
   empty.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(); } });
   file.addEventListener('change', e => { addFiles(e.target.files, ''); file.value = ''; });
 
+  /* ══════════════════════════════════════════════════════════════
+     대용량 사진 정리 — ① 중복/유사 ② 흐림·불량 ③ EXIF 촬영순 ④ 내부 ID 검증
+     · 원본 파일은 브라우저 밖으로 나가지 않는다. Worker에서 한 장씩 디코드→해시·지각해시·품질 측정 후 바로 해제.
+     · 완전 동일(해시 일치)·재압축 동일만 자동 제외, 유사·흐림은 '추천 제외'로만 분류하고 언제든 복구·검토.
+     · 같은 장소의 다른 사람 사진을 배제하지 않도록 지각거리 + 8×8 색상 격자 + 중심 영역 차이를 함께 본다(보수적).
+     ══════════════════════════════════════════════════════════════ */
+  const registry = new Map();       /* 내부 관리 ID → 원본 항목 (검증용) */
+  let parked = [];                  /* 제외(보관)된 원본 항목 — 파일은 그대로, 언제든 복구 */
+  const removedIds = new Set();     /* 사용자가 직접 뺀 항목 */
+  let idSeq = 0, seqSeq = 0, simSeq = 0;
+  let orderLocked = false;          /* 수동 순서 변경 플래그 — 자동 정렬이 덮어쓰지 않는다 */
+  let lastSaveFailures = [];
+  let saveResumeAt = -1, saveResumeMeta = '';
+
+  const ANALYSIS_WORKER = `
+  function exifDate(u8){
+    try{
+      if(u8[0]!==0xFF||u8[1]!==0xD8) return 0;
+      let o=2;
+      while(o+4<u8.length && o<220000){
+        if(u8[o]!==0xFF){ o++; continue; }
+        const m=u8[o+1]; if(m===0xDA||m===0xD9) break;
+        const len=(u8[o+2]<<8)|u8[o+3]; if(len<2) break;
+        if(m===0xE1 && u8[o+4]===0x45&&u8[o+5]===0x78&&u8[o+6]===0x69&&u8[o+7]===0x66){
+          const t=o+10; const le=u8[t]===0x49&&u8[t+1]===0x49;
+          const r16=p=>le?u8[p]|(u8[p+1]<<8):(u8[p]<<8)|u8[p+1];
+          const r32=p=>le?((u8[p]|u8[p+1]<<8|u8[p+2]<<16|u8[p+3]<<24)>>>0):((u8[p]<<24|u8[p+1]<<16|u8[p+2]<<8|u8[p+3])>>>0);
+          const str=(p,n)=>{ let s=''; for(let k=0;k<n&&p+k<u8.length&&u8[p+k];k++) s+=String.fromCharCode(u8[p+k]); return s; };
+          const ifd0=t+r32(t+4); let exifOff=0, dt=0;
+          const parseDT=(e)=>{
+            const cnt=r32(e+4), p=t+r32(e+8), strv=str(p,Math.min(cnt,20));
+            const mm=strv.match(/(\\d{4}):(\\d{2}):(\\d{2})[ T](\\d{2}):(\\d{2}):(\\d{2})/);
+            if(mm) return new Date(+mm[1],+mm[2]-1,+mm[3],+mm[4],+mm[5],+mm[6]).getTime();
+            return 0;
+          };
+          const n0=r16(ifd0);
+          for(let i=0;i<n0;i++){
+            const e=ifd0+2+i*12, tag=r16(e);
+            if(tag===0x8769) exifOff=t+r32(e+8);
+            if(tag===0x9003||tag===0x9004){ const v=parseDT(e); if(v && (tag===0x9003 || !dt)) dt=v; }
+          }
+          if(exifOff){
+            const ne=r16(exifOff);
+            for(let i=0;i<ne;i++){
+              const e=exifOff+2+i*12, tag=r16(e);
+              if(tag===0x9003||tag===0x9004){ const v=parseDT(e); if(v){ if(tag===0x9003){ dt=v; break; } if(!dt) dt=v; } }
+            }
+          }
+          return dt;
+        }
+        o+=2+len;
+      }
+    }catch(e){}
+    return 0;
+  }
+  const COS=[]; for(let u=0;u<8;u++){ COS[u]=[]; for(let x=0;x<32;x++) COS[u][x]=Math.cos((2*x+1)*u*Math.PI/64); }
+  self.onmessage=async e=>{
+    const {id,file}=e.data;
+    try{
+      const buf=await file.arrayBuffer(), u8=new Uint8Array(buf);
+      let hash='';
+      try{ const d=await crypto.subtle.digest('SHA-256',buf); hash=Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,'0')).join(''); }catch(_){}
+      if(!hash){ let h1=0x811c9dc5,h2=0x9747b28c; for(let i=0;i<u8.length;i++){ h1=Math.imul(h1^u8[i],16777619); h2=Math.imul(h2^(u8[i]+(i&255)),2246822519); } hash='fnv-'+((h1>>>0).toString(16))+'-'+((h2>>>0).toString(16)); }
+      let bmp;
+      try{ bmp=await createImageBitmap(file,{imageOrientation:'from-image'}); }catch(_){ bmp=await createImageBitmap(file); }
+      const w=bmp.width,h=bmp.height;
+      const N=96, c=new OffscreenCanvas(N,N), g=c.getContext('2d',{willReadFrequently:true});
+      g.drawImage(bmp,0,0,N,N); const d=g.getImageData(0,0,N,N).data;
+      const gray=new Float32Array(N*N); let sum=0,sum2=0;
+      for(let i=0;i<N*N;i++){ const v=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2]; gray[i]=v; sum+=v; sum2+=v*v; }
+      const mean=sum/(N*N), std=Math.sqrt(Math.max(0,sum2/(N*N)-mean*mean));
+      let ls=0,lc=0;
+      for(let y=1;y<N-1;y++) for(let x=1;x<N-1;x++){ const i=y*N+x; const l=gray[i]*4-gray[i-N]-gray[i+N]-gray[i-1]-gray[i+1]; ls+=l*l; lc++; }
+      const lap=ls/lc;
+      const canvasGray=(ww,hh)=>{ const cc=new OffscreenCanvas(ww,hh), gg=cc.getContext('2d',{willReadFrequently:true}); gg.drawImage(bmp,0,0,ww,hh); const dd=gg.getImageData(0,0,ww,hh).data; const o=new Float32Array(ww*hh); for(let i=0;i<ww*hh;i++) o[i]=0.299*dd[i*4]+0.587*dd[i*4+1]+0.114*dd[i*4+2]; return o; };
+      const dh=canvasGray(9,8); let dh1=0,dh2=0;
+      for(let y=0;y<8;y++) for(let x=0;x<8;x++){ const bit=dh[y*9+x]>dh[y*9+x+1]?1:0; const k=y*8+x; if(k<32) dh1=(dh1|(bit<<k))>>>0; else dh2=(dh2|(bit<<(k-32)))>>>0; }
+      const pg=canvasGray(32,32), co=[];
+      for(let v=0;v<8;v++) for(let u=0;u<8;u++){ let s=0; for(let y=0;y<32;y++){ const cy=COS[v][y]; for(let x=0;x<32;x++) s+=pg[y*32+x]*COS[u][x]*cy; } co.push(s); }
+      const srt=co.slice(1).sort((a,b)=>a-b), med=srt[srt.length>>1]; let ph1=0,ph2=0;
+      for(let k=0;k<64;k++){ const bit=co[k]>med?1:0; if(k<32) ph1=(ph1|(bit<<k))>>>0; else ph2=(ph2|(bit<<(k-32)))>>>0; }
+      const cg=new OffscreenCanvas(8,8), cgg=cg.getContext('2d',{willReadFrequently:true}); cgg.drawImage(bmp,0,0,8,8);
+      const cd=cgg.getImageData(0,0,8,8).data; const grid=new Array(192); for(let i=0;i<64;i++){ grid[i*3]=cd[i*4]; grid[i*3+1]=cd[i*4+1]; grid[i*3+2]=cd[i*4+2]; }
+      if(bmp.close) bmp.close();
+      self.postMessage({id,ok:true,metrics:{hash,w,h,mean,std,lap,dh1,dh2,ph1,ph2,grid,takenAt:exifDate(u8)}});
+    }catch(err){ self.postMessage({id,ok:false,err:String(err&&err.message||err)}); }
+  };`;
+
+  let anWorkers = [], anIdle = [], anSeq = 0, anInFlight = 0, anCallbacks = new Map();
+  const analysis = {total:0, done:0, pending:0, paused:false, batch:0};
+  const anQueue = [];
+  const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4;
+  const isMobileDev = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || '');
+  const AN_WORKERS = isMobileDev ? ((mem <= 4 || cores <= 4) ? 1 : 2) : ((cores <= 4 || mem <= 4) ? 2 : 3);
+  const anRefs = () => ({
+    state: document.getElementById('anState'), sum: document.getElementById('cleanSummary'), bar: document.getElementById('anBar'), fill: document.getElementById('anBarFill'),
+    cancel: document.getElementById('anCancel'), review: document.getElementById('clReview'), restore: document.getElementById('clRestore'),
+    reapply: document.getElementById('clReapply'), sort: document.getElementById('clSort'), retry: document.getElementById('retryFailed'),
+    sheet: document.getElementById('cleanSheet'), list: document.getElementById('cleanList'), title: document.getElementById('cleanTitle'),
+    hint: document.getElementById('cleanHint'), close: document.getElementById('cleanClose'), restoreAll: document.getElementById('cleanRestoreAll')
+  });
+  function popcount(x){ x=x-((x>>>1)&0x55555555); x=(x&0x33333333)+((x>>>2)&0x33333333); return (((x+(x>>>4))&0x0F0F0F0F)*0x01010101)>>>24; }
+  function hamming(a,b){ return popcount((a.dh1^b.dh1)>>>0)+popcount((a.dh2^b.dh2)>>>0); }
+  function phamming(a,b){ return popcount((a.ph1^b.ph1)>>>0)+popcount((a.ph2^b.ph2)>>>0); }
+  function gridDiff(a,b,centerOnly){
+    let s=0,n=0;
+    for(let y=0;y<8;y++) for(let x=0;x<8;x++){
+      if(centerOnly && (x<1||x>6||y<1||y>6)) continue;
+      for(let c=0;c<3;c++){ s+=Math.abs(a.grid[(y*8+x)*3+c]-b.grid[(y*8+x)*3+c]); n++; }
+    }
+    return n?s/n:0;
+  }
+  function metricsRelation(p,q){
+    if(!p.metrics || !q.metrics) return null;
+    const arp=p._iw/p._ih, arq=q._iw/q._ih;
+    if(Math.abs(arp-arq) > 0.055) return null;
+    const dh=hamming(p.metrics,q.metrics), ph=phamming(p.metrics,q.metrics);
+    const mae=gridDiff(p.metrics,q.metrics,false), cmae=gridDiff(p.metrics,q.metrics,true);
+    /* 같은 배경·다른 사람을 닮은 사진으로 오인하지 않도록 중심 영역 차이를 반드시 같이 본다 */
+    if(dh<=2 && ph<=4 && mae<=4.2 && cmae<=7.5) return {kind:'exact', dh, ph, mae, cmae};
+    if(dh<=6 && ph<=8 && mae<=8.5 && cmae<=9.8) return {kind:'similar', dh, ph, mae, cmae};
+    return null;
+  }
+  function qualityBad(m){
+    if(!m) return '';
+    if(m.mean < 14 || (m.std < 3 && m.mean < 48)) return '검은 화면';
+    if(m.mean > 247 && m.std < 22) return '너무 밝은 사진';
+    if(m.std > 5.5 && m.lap < 26) return '심한 흔들림·초점 이탈';
+    return '';
+  }
+  function qualityScore(p){
+    const m=p.metrics; if(!m) return 0;
+    return Math.min(m.lap,80)*1.5 + (1-Math.abs(m.mean-130)/130)*18 + Math.min(m.std,60)*0.35 + Math.min((m.w*m.h)/1e6,12)*0.7;
+  }
+  function makeFallbackWorker(){
+    try{
+      const url=URL.createObjectURL(new Blob([ANALYSIS_WORKER],{type:'text/javascript'}));
+      const w=new Worker(url);
+      w._url=url; return w;
+    }catch(e){ return null; }
+  }
+  function getAnWorker(){
+    if(anIdle.length) return anIdle.pop();
+    if(anWorkers.length < AN_WORKERS){ const w=makeFallbackWorker(); if(w){ anWorkers.push(w); return w; } }
+    return null;
+  }
+  /* Worker를 쓸 수 없는 환경용: 메인 스레드에서 같은 측정을 순서대로 */
+  async function fallbackAnalyze(p){
+    try{
+      const buf=await p.file.arrayBuffer(), u8=new Uint8Array(buf); let hash='';
+      try{ const d=await crypto.subtle.digest('SHA-256',buf); hash=Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,'0')).join(''); }catch(_){}
+      if(!hash){ let h1=0x811c9dc5,h2=0x9747b28c; for(let i=0;i<u8.length;i++){ h1=Math.imul(h1^u8[i],16777619); h2=Math.imul(h2^(u8[i]+(i&255)),2246822519); } hash='fnv-'+((h1>>>0).toString(16))+'-'+((h2>>>0).toString(16)); }
+      const bmp=await bitmapRaw(p), w=bmp.width,h=bmp.height;
+      const N=96,c=document.createElement('canvas'); c.width=c.height=N; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(bmp,0,0,N,N); const d=g.getImageData(0,0,N,N).data;
+      const gray=new Float32Array(N*N); let sum=0,sum2=0; for(let i=0;i<N*N;i++){ const v=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2]; gray[i]=v; sum+=v; sum2+=v*v; }
+      const mean=sum/(N*N), std=Math.sqrt(Math.max(0,sum2/(N*N)-mean*mean)); let ls=0,lc=0;
+      for(let y=1;y<N-1;y++) for(let x=1;x<N-1;x++){ const i=y*N+x,l=gray[i]*4-gray[i-N]-gray[i+N]-gray[i-1]-gray[i+1]; ls+=l*l; lc++; }
+      const cg=document.createElement('canvas'); cg.width=cg.height=8; const cgg=cg.getContext('2d',{willReadFrequently:true}); cgg.drawImage(bmp,0,0,8,8); const cd=cgg.getImageData(0,0,8,8).data; const grid=Array.from(cd).filter((_,i)=>i%4!==3);
+      if(bmp.close) bmp.close();
+      return {ok:true,metrics:{hash,w,h,mean,std,lap:ls/lc,dh1:0,dh2:0,ph1:0,ph2:0,grid,takenAt:0}};
+    }catch(err){ return {ok:false,err:String(err&&err.message||err)}; }
+  }
+  function analysisSchedule(){ scheduleCleanupRefresh(); }
+  function pumpAn(){
+    if(analysis.paused) return;
+    while(anQueue.length){
+      const w=getAnWorker(); if(!w) break;
+      const job=anQueue.shift(), p=job.p;
+      if(!p || p._analysed || !photos.includes(p) && !registry.has(p._id)){ analysis.pending=Math.max(0,analysis.pending-1); continue; }
+      const id=++anSeq; anInFlight++;
+      anCallbacks.set(id,{p,w});
+      w.onmessage=e=>{
+        const cb=anCallbacks.get(e.data.id); if(!cb) return; anCallbacks.delete(e.data.id); anInFlight--;
+        anIdle.push(cb.w); onAnalyzed(cb.p,e.data); pumpAn();
+      };
+      w.onerror=err=>{ w.onerror=null; };
+      try{ w.postMessage({id,file:p.file}); }catch(err){ anCallbacks.delete(id); anInFlight--; anIdle.push(w); onAnalyzed(p,{ok:false,err:String(err)}); pumpAn(); }
+    }
+    if(!anQueue.length && anInFlight===0 && analysis.pending===0){ finishAnalysis(); return; }
+    if(!getAnWorker() && anQueue.length && anInFlight===0 && !anWorkers.length){
+      /* Worker 자체를 만들 수 없을 때 */
+      const job=anQueue.shift(), p=job.p; analysis.paused=true; anInFlight++;
+      fallbackAnalyze(p).then(r=>{ anInFlight--; analysis.paused=false; onAnalyzed(p,r); pumpAn(); });
+    }
+  }
+  function classifyPhoto(p){
+    if(!p.metrics){ if(!p.ok) parkItem(p,'quality','열 수 없음'); return; }
+    /* 1) 파일 해시 완전 동일 (이름만 다른 동일 포함) */
+    for(const q of photos){
+      if(q===p || q._excl || !q.metrics || q.ok===false) continue;
+      if(q.metrics.hash === p.metrics.hash){ parkItem(p,'exact','완전 동일 (파일 해시 일치)'); return; }
+    }
+    /* 2) 지각적으로 같은 사진(재압축·크기만 다름) / 연속 촬영 유사 */
+    let best=null, bestRel=null;
+    for(const q of photos){
+      if(q===p || q._excl || !q.metrics || q.ok===false) continue;
+      const rel=metricsRelation(p,q); if(!rel) continue;
+      const d=rel.dh*2+rel.ph+rel.cmae;
+      if(!best || d<best.d) best={q, d, rel};
+    }
+    if(best){
+      if(best.rel.kind==='exact'){
+        if(!p._forceKeep){ parkItem(p,'exact','동일 (크기·압축률만 다름)', best.q._id); return; }
+      } else {
+        const gid = best.q._simGroup || ('sim' + (++simSeq)); best.q._simGroup = gid;
+        if(!p._forceKeep){
+          if(qualityScore(p) > qualityScore(best.q) + 3 && !best.q._forceKeep){
+            p._simGroup=gid; parkItem(best.q,'similar','유사 사진 추천 제외 (더 선명한 사진 유지)', gid); return;
+          }
+          p._simGroup=gid; parkItem(p,'similar','유사 사진 추천 제외', gid); return;
+        } else { p._simGroup=gid; }
+      }
+    }
+    /* 3) 흐림·불량 — 확신이 강한 것만 */
+    if(!p._forceKeep){
+      const why=qualityBad(p.metrics);
+      if(why){ parkItem(p,'quality',why); return; }
+    }
+  }
+  function onAnalyzed(p, r){
+    if(!p || p._analysed) return;
+    if(analysis.pending>0) analysis.pending--;
+    analysis.done++;
+    p._analysed=true;
+    if(r && r.ok && r.metrics){
+      p.ok=true; p.err=''; p.metrics=r.metrics; p._iw=r.metrics.w; p._ih=r.metrics.h; p.takenAt=r.metrics.takenAt||0;
+      classifyPhoto(p);
+    } else {
+      p.ok=false; p.err='open'; parkItem(p,'quality','열 수 없는 파일 (손상·HEIC)');
+    }
+    analysisSchedule();
+    if(analysis.pending<=0 && anInFlight<=0 && !anQueue.length) finishAnalysis();
+  }
+  function parkItem(p, kind, label, group){
+    if(!p || p._excl) return;
+    const i=photos.indexOf(p); if(i>=0) photos.splice(i,1);
+    p._excl={kind,label,group:group||''};
+    if(!parked.includes(p)) parked.push(p);
+    if(sel===p) sel=-1; else if(i>=0 && sel>i) sel--;
+    if(swapFrom===i) swapFrom=-1;
+    if(page>pages()-1) page=Math.max(0,pages()-1);
+    analysisSchedule();
+  }
+  function restoreItem(p, quiet){
+    if(!p) return false;
+    const k=parked.indexOf(p); if(k>=0) parked.splice(k,1);
+    p._excl=null; p._forceKeep=true;
+    if(!photos.includes(p)){
+      /* 원래 촬영·파일명 순서 자리 근처에 끼운다 */
+      let at=photos.length;
+      for(let i=0;i<photos.length;i++){ if((photos[i]._seq||0) > (p._seq||0)){ at=i; break; } }
+      photos.splice(at,0,p);
+    }
+    analysisSchedule();
+    if(!quiet) showToast((p.name||'사진')+' 복구 — 다시 사용합니다', true);
+    return true;
+  }
+  function restoreAllParked(){
+    if(!parked.length){ showToast('복구할 제외 사진이 없어요'); return; }
+    const n=parked.length;
+    const list=parked.slice(); parked=[];
+    list.forEach(p=>{ p._excl=null; p._forceKeep=true; if(!photos.includes(p)) photos.push(p); });
+    photos.sort((a,b)=>(a._seq||0)-(b._seq||0));
+    if(!orderLocked) sortActiveByTaken(false);
+    analysisSchedule();
+    renderStrip(); renderPlist(); requestRender(); renderCleanup();
+    showToast(n+'장 모두 복구했습니다 — 원본 그대로 사용합니다', true);
+  }
+  function reapplyRecommendations(){
+    const all=photos.concat(parked).sort((a,b)=>(a._seq||0)-(b._seq||0));
+    all.forEach(p=>{ p._excl=null; p._forceKeep=false; p._simGroup=''; });
+    parked=[]; photos=[]; sel=-1;
+    all.forEach(p=>{
+      photos.push(p);
+      if(p.ok===false || (p._analysed && !p.metrics)) parkItem(p,'quality','열 수 없는 파일 (손상·HEIC)');
+      else if(p._analysed) classifyPhoto(p);
+    });
+    if(!orderLocked) sortActiveByTaken(false);
+    analysisSchedule();
+    renderStrip(); renderPlist(); requestRender(); renderCleanup();
+    const c=exclusionCounts();
+    showToast('추천 다시 적용 — 동일 '+c.exact+' · 유사 '+c.similar+' · 흐림/불량 '+c.quality, true);
+  }
+  function exclusionCounts(){
+    const c={exact:0,similar:0,quality:0};
+    parked.forEach(p=>{ if(p._excl && c[p._excl.kind]!==undefined) c[p._excl.kind]++; });
+    return c;
+  }
+  function renderCleanup(){
+    const r=anRefs(); if(!r.sum) return;
+    const total=registry.size, active=photos.length, c=exclusionCounts();
+    const excluded=Math.max(0,total-active), pagesN=photos.length?pages():0;
+    const direct=Math.max(0,excluded-c.exact-c.similar-c.quality);
+    r.sum.innerHTML='원본 <b>'+total+'</b> · 사용 <b>'+active+'</b> · 제외 <b>'+excluded+'</b> <em>(동일 '+c.exact+' · 유사 '+c.similar+' · 흐림/불량 '+c.quality+(direct?' · 직접 뺌 '+direct:'')+')</em> · 완성 <b>'+pagesN+'</b>';
+    if(r.state){
+      if(analysis.pending>0 && !analysis.paused) r.state.textContent='중복·품질 확인 중 '+analysis.done+'/'+analysis.total;
+      else if(analysis.paused && analysis.pending>0) r.state.textContent='분석을 멈췄습니다 · '+analysis.pending+'장 남음';
+      else if(analysis.total) r.state.textContent='정리 완료 · 추천 제외는 언제든 복구할 수 있어요';
+      else r.state.textContent='사진을 넣으면 중복·흐림을 자동으로 살펴봅니다';
+    }
+    if(r.bar){ r.bar.hidden=!(analysis.total>0 && analysis.pending>0); const pct=analysis.total?Math.round(analysis.done/analysis.total*100):0; if(r.fill) r.fill.style.width=pct+'%'; }
+    if(r.cancel){ r.cancel.hidden=!(analysis.total>0 && analysis.pending>0); r.cancel.textContent=analysis.paused?'분석 이어하기':'분석 멈추기'; }
+    if(r.restore) r.restore.disabled=!parked.length;
+    if(r.review) r.review.disabled=!parked.length && !removedIds.size;
+    if(r.retry) r.retry.hidden=!lastSaveFailures.length;
+  }
+  let cleanupTimer=0;
+  function scheduleCleanupRefresh(){
+    if(cleanupTimer) return;
+    cleanupTimer=setTimeout(()=>{
+      cleanupTimer=0;
+      renderCleanup();
+      if(document.body.classList.contains('cleaning')){}
+      renderStrip(); renderPlist(); requestRender();
+      if(!anCallbacks.size && analysis.pending<=0) syncCleanSheet();
+    }, 140);
+  }
+  function finishAnalysis(){
+    if(analysis._finishedFlag) return; analysis._finishedFlag=true;
+    if(!orderLocked) sortActiveByTaken(false);
+    for(const p of photos) if(p.ok===true && cfg.faceCrop && !p.faceChecked && !faceQueue.includes(p)) faceQueue.push(p);
+    if(faceQueue.length) pumpFace();
+    analysis.total=0; analysis.done=0; analysis.pending=0;
+    renderStrip(); renderPlist(); requestRender(); renderCleanup();
+    syncCleanSheet();
+    const c=exclusionCounts();
+    if(c.exact+c.similar+c.quality>0) showToast('사진 정리 완료 — 동일 '+c.exact+' · 유사 '+c.similar+' · 흐림/불량 '+c.quality+' (검토·복구 가능)', true);
+  }
+  function enqueueAnalysis(items){
+    if(!items.length) return;
+    analysis._finishedFlag=false;
+    for(const p of items){
+      if(p._analysed) continue;
+      p._anQueued=true; analysis.total++; analysis.pending++; anQueue.push({p});
+    }
+    renderCleanup(); pumpAn();
+  }
+  /* EXIF 촬영 시간 우선 → 파일명 자연 정렬 → 선택 순서. 수동 순서가 있으면 자동 정렬하지 않는다 */
+  function natCmp(a,b){ try{ return String(a||'').localeCompare(String(b||''),'ko',{numeric:true,sensitivity:'base'}); }catch(e){ return String(a||'')<String(b||'')?-1:1; } }
+  function compareByTaken(a,b){
+    const ta=a.takenAt||0, tb=b.takenAt||0;
+    if(ta && tb) return ta-tb || natCmp(a.name,b.name) || (a._seq-b._seq);
+    if(ta) return -1; if(tb) return 1;
+    return natCmp(a.name,b.name) || (a._seq-b._seq);
+  }
+  function sortActiveByTaken(force){
+    if(orderLocked && !force) return false;
+    if(force) orderLocked=false;
+    photos.sort(compareByTaken); sel=-1;
+    return true;
+  }
+  function markOrderManual(){ orderLocked=true; }
+
+  /* Job 8: 최종 결과물 검증 — 누락·의도치 않은 중복·원본=사용+제외 */
+  function buildVerification(){
+    const total=registry.size;
+    const origInActive=new Set(), origDamagedActive=new Set(), seenIds=new Map(); let unintendedDup=0, used=0, damagedActive=0, damagedTotal=0;
+    for(const p of registry.values()) if(p.ok===false) damagedTotal++;
+    const allSlots=[];
+    for(let pi=0; pi<pages(); pi++){ for(const p of pageSlice(pi)) allSlots.push({p, page:pi}); }
+    for(const {p} of allSlots){
+      const oid=p._srcId||p._id;
+      if(oid) origInActive.add(oid);
+      if(p._id){ seenIds.set(p._id,(seenIds.get(p._id)||0)+1); }
+      if(p.ok===false){ damagedActive++; if(oid) origDamagedActive.add(oid); continue; }
+      used++;
+    }
+    for(const [id,n] of seenIds) if(n>1) unintendedDup += n-1;
+    let missing=0; const missingNames=[];
+    const accounted=new Set([...origInActive, ...removedIds, ...parked.map(p=>p._id)]);
+    for(const [id,p] of registry){ if(!accounted.has(id)){ missing++; if(missingNames.length<5) missingNames.push(p.name||id); } }
+    const excluded=total-origInActive.size;
+    const usedOrig=origInActive.size-origDamagedActive.size;
+    /* 원본 = 사용(정상 원본) + 제외 + (복구된 손상 파일) — 누락·의도치 않은 중복이 0이어야 정상 */
+    const ok = missing===0 && unintendedDup===0 && (usedOrig+origDamagedActive.size+excluded)===total;
+    return {total, normal:total-damagedTotal, used, usedOrig, damaged:damagedTotal, damagedActive, excluded, active:photos.length, parked:parked.length, removed:removedIds.size,
+            missing, missingNames, unintendedDup, collages:photos.length?pages():0, ok};
+  }
+  function syncCleanSheet(){
+    const r=anRefs(); if(!r.sheet || r.sheet.hidden) return;
+    renderCleanSheet();
+  }
+  function renderCleanSheet(){
+    const r=anRefs(); if(!r.list) return;
+    r.title.textContent='사진 정리 검토 · 제외 '+parked.length+'장';
+    r.list.innerHTML='';
+    if(!parked.length){ const d=document.createElement('div'); d.className='cl-empty'; d.textContent='추천 제외된 사진이 없습니다.'; r.list.appendChild(d); }
+    parked.forEach(p=>{
+      const row=document.createElement('div'); row.className='cl-row';
+      const im=document.createElement('img'); im.src=p.thumb||p.url; im.alt=''; im.loading='lazy'; row.appendChild(im);
+      const info=document.createElement('div'); info.className='cl-info';
+      const b=document.createElement('b'); b.textContent=p.name||'사진'; info.appendChild(b);
+      const sp=document.createElement('span'); sp.textContent=(p._excl&&p._excl.label)||'추천 제외'; info.appendChild(sp); row.appendChild(info);
+      const btn=document.createElement('button'); btn.className='cl-restore'; btn.textContent='복구';
+      btn.addEventListener('click',()=>{ restoreItem(p); renderStrip(); renderPlist(); requestRender(); renderCleanup(); renderCleanSheet(); });
+      row.appendChild(btn); r.list.appendChild(row);
+    });
+    if(r.restoreAll) r.restoreAll.hidden=!parked.length;
+  }
+  function openCleanSheet(){ const r=anRefs(); if(!r.sheet) return; renderCleanSheet(); r.sheet.hidden=false; r.sheet.classList.add('on'); document.body.classList.add('sheet-open'); }
+  function closeCleanSheet(){ const r=anRefs(); if(!r.sheet) return; r.sheet.hidden=true; r.sheet.classList.remove('on'); document.body.classList.remove('sheet-open'); }
+
+  /* ── 파일 받기 ─────────────────────────────────────────── */
   function addFiles(list, suffix){
     const raw = Array.from(list || []);
     if(!raw.length) return;
     const files = raw.filter(f => !f.type || f.type.startsWith('image/'));
     if(!files.length){ showToast('사진 파일이 아니에요 (JPG·PNG 등 사진 파일을 골라 주세요)'); return; }
-    const start = photos.length;
+    const added=[];
     files.forEach((f, k) => {
       let name = f.name;
       if(!name) { name = '붙여넣은사진'; try{ f = new File([f], name + '_' + (k + 1) + '.png', {type: f.type || 'image/png'}); }catch(e){} }
-      photos.push({file: f, url: URL.createObjectURL(f), rot: 0, name: name, ok: null, err: '',
-                   zoom: 1, ox: 0.5, oy: 0.5, face: null, faceChecked: false, adjUser: false});
+      const it={file:f, url:URL.createObjectURL(f), rot:0, name:name, ok:null, err:'', zoom:1, ox:0.5, oy:0.5,
+                face:null, faceChecked:false, adjUser:false, _id:'p'+(++idSeq), _seq:++seqSeq, _excl:null,
+                _analysed:false, metrics:null, takenAt:0};
+      registry.set(it._id,it); photos.push(it); added.push(it);
     });
-    sel = -1;
-    swapFrom = -1;
-    renderStrip(); renderPlist(); requestRender();
-    showToast(photos.length + '장 불러왔어요 · 프리셋을 골라 보세요', true);
-    verifyItems(photos.slice(start));
+    sel=-1; swapFrom=-1;
+    renderStrip(); renderPlist(); requestRender(); renderCleanup();
+    showToast(files.length+'장 추가 · 모두 '+photos.length+'장 · 자동으로 중복·흐림을 살펴요', true);
+    enqueueAnalysis(added);
     syncUndoBtn();
   }
 
@@ -3214,20 +3732,31 @@
           const res = await faceapi.detectAllFaces(c, opts);
           if(res && res.length){
             let best = null, bestScore = -1;
+            const boxes=[];
+            let minX=1,maxX=0,minY=1,maxY=0,sumH=0;
             for(const f of res){
               const bx = f.box || f._box || f;
               if(!bx || !bx.width) continue;
+              const nx=bx.x/c.width, ny=bx.y/c.height, nw=bx.width/c.width, nh=bx.height/c.height;
+              boxes.push({x:nx,y:ny,w:nw,h:nh});
+              minX=Math.min(minX,nx); maxX=Math.max(maxX,nx+nw); minY=Math.min(minY,ny); maxY=Math.max(maxY,ny+nh); sumH+=nh;
               const area = bx.width * bx.height;
               const cx = bx.x + bx.width / 2, cy = bx.y + bx.height / 2;
               const dist = Math.hypot(cx / c.width - 0.5, cy / c.height - 0.5);
               const sc = area * (1 - 0.35 * dist);     /* 가장 큰 얼굴 우선, 비슷하면 가운데 가까운 얼굴 */
               if(sc > bestScore){ bestScore = sc; best = bx; }
             }
-            if(best){
+            if(boxes.length >= 2){
+              /* 단체사진: 모든 얼굴을 감싸는 영역을 중심으로 잡고 머리 위 여유를 더한다 */
+              const avgH=sumH/boxes.length;
+              const fw=Math.max(0.05, maxX-minX), fh=Math.min(1, maxY-minY+avgH*0.35);
+              p.face={x:(minX+maxX)/2, y:Math.max(fh/2, Math.min(1-fh/2, (minY+maxY)/2-avgH*0.07)), w:fw, h:fh, n:boxes.length, group:true};
+            } else if(best){
               p.face = {x: (best.x + best.width / 2) / c.width, y: (best.y + best.height / 2) / c.height,
-                        w: best.width / c.width, h: best.height / c.height, n: res.length};
+                        w: best.width / c.width, h: best.height / c.height, n: boxes.length};
             } else p.face = null;
-          } else p.face = null;
+            p.faces=boxes;
+          } else { p.face = null; p.faces=null; }
           p.faceChecked = true;
           let changed = false;
           if(!p.adjUser){
@@ -3241,7 +3770,7 @@
           paintFaceStatus();
           /* 지금 보고 있는 판에 속한 사진이 바뀌었을 때만 다시 그린다 (다른 판은 넘길 때 반영) */
           const gi = photos.indexOf(p);
-          if(changed && gi >= page * cfg.per && gi < page * cfg.per + cfg.per) scheduleRender();
+          if(changed && gi >= pageStart(page) && gi < pageEnd(page)) scheduleRender();
         }catch(e){ p.faceChecked = true; paintFaceStatus(); }
         await new Promise(r => setTimeout(r, 0));
       }
@@ -3320,7 +3849,7 @@
     if(!curPageInfo || !repSheet) return;
     if(cell < 0 || cell >= curPageInfo.count) return;
     repCell = cell; selectedCell = cell;
-    const gi = page * cfg.per + cell;
+    const gi = pageStart(page) + cell;
     sel = gi;
     renderStrip(); renderPlist(); paintAdjust();
     repTitle.textContent = (gi + 1) + '번 사진 · 이 칸 바꾸기';
@@ -3343,44 +3872,53 @@
     const p = {file: src.file, url: src.url, rot: 0, name: src.name, ok: src.ok, err: src.err || '',
                zoom: 1, ox: 0.5, oy: 0.5, face: src.face || null,
                faceChecked: !!(src.face || src.faceChecked), adjUser: false, thumb: src.thumb || null,
-               _iw: src._iw, _ih: src._ih};
+               _iw: src._iw, _ih: src._ih, _id: 'slot' + (++idSeq), _srcId: src._srcId || src._id,
+               _seq: src._seq, _dupIntent: true, _analysed: true, metrics: src.metrics || null, takenAt: src.takenAt || 0};
     if(cfg.faceCrop && p.face){ p.ox = p.face.x; p.oy = p.face.y; }
     return p;
   }
   function replaceCellWithPhoto(cell, j){
     if(!curPageInfo || cell < 0 || !photos[j]) return;
-    const gi = page * cfg.per + cell;
+    const gi = pageStart(page) + cell;
     if(j === gi){ closeReplaceSheet(); return; }
     const prev = photos[gi];
+    if(prev && registry.has(prev._id)) removedIds.add(prev._id);
     photos[gi] = cloneForSlot(photos[j]);
     pushUndo(gi, prev);
     closeReplaceSheet();
-    renderStrip(); renderPlist(); requestRender();
+    renderStrip(); renderPlist(); requestRender(); renderCleanup();
     showToast((gi + 1) + '번 칸 사진을 바꿨어요 · ↩ 되돌리기 가능', true);
   }
   async function replaceCellWithFile(cell, f){
     if(!curPageInfo || cell < 0 || !f) return;
-    const gi = page * cfg.per + cell;
+    const gi = pageStart(page) + cell;
     const item = {file: f, url: URL.createObjectURL(f), rot: 0, name: f.name || '새 사진', ok: null, err: '',
-                  zoom: 1, ox: 0.5, oy: 0.5, face: null, faceChecked: false, adjUser: false};
+                  zoom: 1, ox: 0.5, oy: 0.5, face: null, faceChecked: false, adjUser: false,
+                  _id:'p'+(++idSeq), _seq:++seqSeq, _excl:null, _analysed:true, metrics:null, takenAt:0};
+    registry.set(item._id,item);
     await verifyItems([item]);
     if(item.ok === false){ showToast('열 수 없는 사진이에요 · ' + (item.name || '') + ' (HEIC는 JPG로 바꿔 주세요)'); return; }
     if(!curPageInfo || gi >= photos.length) return;
     const prev = photos[gi];
+    if(prev && registry.has(prev._id)) removedIds.add(prev._id);
     photos[gi] = item;
     pushUndo(gi, prev);
     closeReplaceSheet();
-    renderStrip(); renderPlist(); requestRender();
+    renderStrip(); renderPlist(); requestRender(); renderCleanup();
     showToast((gi + 1) + '번 칸을 새 사진으로 바꿨어요', true);
   }
   function undoReplace(){
     if(!replaceUndo) return;
     const {idx, prev} = replaceUndo;
     replaceUndo = null;
-    if(idx >= 0 && idx < photos.length){ photos[idx] = prev; }
+    if(idx >= 0 && idx < photos.length){
+      const cur=photos[idx];
+      photos[idx] = prev;
+      if(prev && prev._id) removedIds.delete(prev._id);
+    }
     syncUndoBtn();
     closeReplaceSheet();
-    renderStrip(); renderPlist(); requestRender();
+    renderStrip(); renderPlist(); requestRender(); renderCleanup();
     showToast((idx + 1) + '번 칸을 되돌렸어요', true);
   }
   if(repClose) repClose.addEventListener('click', closeReplaceSheet);
@@ -3388,7 +3926,7 @@
   if(undoBtn) undoBtn.addEventListener('click', undoReplace);
   if(repAdd) repAdd.addEventListener('click', () => { if(fileOne) fileOne.click(); });
   if(repAdjustBtn) repAdjustBtn.addEventListener('click', () => {
-    const gi = repCell >= 0 ? page * cfg.per + repCell : sel;
+    const gi = repCell >= 0 ? pageStart(page) + repCell : sel;
     closeReplaceSheet();
     if(gi >= 0){
       sel = gi;
@@ -3408,7 +3946,7 @@
   /* ── 사진 조정 UI (사진 탭): 확대 1~3배 · 좌우/상하 · 자동 맞춤 되돌리기 ── */
   function adjustBox(){
     if(!curPageInfo || sel < 0) return null;
-    const cell = sel - page * cfg.per;
+    const cell = sel - pageStart(page);
     if(cell < 0 || cell >= curPageInfo.count) return null;
     return curPageInfo.boxes[cell];
   }
@@ -3527,7 +4065,7 @@
     bumpInteract();
     if(activePts.size === 1){
       const cell = hitCellAt(pt);
-      dragState = {id: e.pointerId, cell, gi: cell >= 0 ? page * cfg.per + cell : -1,
+      dragState = {id: e.pointerId, cell, gi: cell >= 0 ? pageStart(page) + cell : -1,
                    sx: e.clientX, sy: e.clientY, lastX: e.clientX, lastY: e.clientY, moved: false,
                    rect: cv.getBoundingClientRect()};
       pinchState = null;
@@ -3535,7 +4073,7 @@
       const arr = Array.from(activePts.values());
       const d = Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
       let cell = hitCellAt(arr[0].pt); if(cell < 0) cell = hitCellAt(arr[1].pt);
-      const gi = cell >= 0 ? page * cfg.per + cell : sel;
+      const gi = cell >= 0 ? pageStart(page) + cell : sel;
       if(gi >= 0 && photos[gi] && photos[gi].ok !== false){
         sel = gi;
         pinchState = {d0: Math.max(1, d), z0: Number(photos[gi].zoom) || 1, gi};
@@ -3596,7 +4134,7 @@
     if(!curPageInfo || sel < 0) return;
     if(e.ctrlKey || Math.abs(e.deltaY) > 0){
       const pt = cvPoint(e);
-      if(hitCellAt(pt) !== sel - page * cfg.per) return;
+      if(hitCellAt(pt) !== sel - pageStart(page)) return;
       e.preventDefault();
       applyZoom((Number(photos[sel] && photos[sel].zoom) || 1) + (e.deltaY < 0 ? 0.08 : -0.08));
     }
@@ -3641,10 +4179,13 @@
     cfg.preset = null;
     if(k === 'per'){
       const nv = Number(v);
-      if(nv !== cfg.per) page = Math.floor((page * cfg.per) / nv);
-      cfg.per = nv;
-      if(page > pages() - 1) page = Math.max(0, pages() - 1);
+      const oldStart = pageStart(page);
+      cfg.per = nv; _rangesKey = '';
+      const rs = pageRanges();
+      let np = 0; for(let i = 0; i < rs.length; i++) if(oldStart >= rs[i].s) np = i;
+      page = Math.min(np, rs.length - 1);
     }
+    else if(k === 'smartCount'){ cfg.smartCount = Number(v) ? 1 : 0; _rangesKey = ''; page = Math.min(page, pages() - 1); }
     else if(k === 'caption' || k === 'autoGap' || k === 'faceCrop') cfg[k] = Number(v);
     else if(k === 'quality') cfg[k] = Math.max(0.92, Math.min(1, Number(v) / (Number(v) > 1 ? 100 : 1)));
     else cfg[k] = v;
@@ -3764,18 +4305,24 @@
   swapBtn.addEventListener('click', () => setSwapMode(!swapMode));
   swapBtn2.addEventListener('click', () => setSwapMode(!swapMode));
   $('#clearAll').addEventListener('click', () => {
-    if(!photos.length) return;
-    if(!confirm('넣은 사진 ' + photos.length + '장을 모두 지울까요? (기기에 있는 원본은 그대로입니다)')) return;
-    photos.forEach(p => { URL.revokeObjectURL(p.url); dropPreview(p); });
-    photos = []; sel = -1; page = 0;
-    renderStrip(); renderPlist(); requestRender();
-    showToast('사진을 모두 비웠어요');
+    const totalNow=photos.length+parked.length;
+    if(!totalNow) return;
+    if(!confirm('넣은 사진 ' + totalNow + '장을 모두 지울까요? (기기에 있는 원본은 그대로입니다)')) return;
+    registry.forEach(p=>{ p._analysed=true; p._cancelled=true; URL.revokeObjectURL(p.url); dropPreview(p); });
+    parked.forEach(p=>{ try{ URL.revokeObjectURL(p.url); dropPreview(p); }catch(e){} });
+    photos = []; parked = []; registry.clear(); removedIds.clear();
+    anQueue.length=0; sel = -1; page = 0; analysis.total=0; analysis.done=0; analysis.pending=0; analysis._finishedFlag=true;
+    orderLocked=false; lastSaveFailures=[];
+    renderStrip(); renderPlist(); requestRender(); renderCleanup(); syncCleanSheet();
+    showToast('사진을 모두 비웠어요 · 설정은 그대로입니다');
   });
 
   document.addEventListener('keydown', e => {
     const tag = (e.target && e.target.tagName) || '';
     if(tag === 'INPUT' || tag === 'TEXTAREA') return;
     if(e.key === 'Escape' && repSheet && !repSheet.hidden){ closeReplaceSheet(); return; }
+    const cs=document.getElementById('cleanSheet');
+    if(e.key === 'Escape' && cs && !cs.hidden){ closeCleanSheet(); return; }
     if(e.key === 'ArrowLeft' && page > 0){ page--; selectedCell = -1; renderStrip(); renderPlist(); requestRender(); }
     else if(e.key === 'ArrowRight' && page < pages() - 1){ page++; selectedCell = -1; renderStrip(); renderPlist(); requestRender(); }
   });
@@ -3791,14 +4338,25 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 15000);
   }
 
+  function dateBase(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function photoSignature(){ return photos.map(p=>[p._id,p.rot||0,+(p.zoom||1).toFixed(2),+(p.ox||.5).toFixed(3),+(p.oy||.5).toFixed(3),p.adjUser?1:0].join(':')).join('|')+'#'+JSON.stringify(cfg); }
+  function verifyForSave(){
+    const v=buildVerification();
+    if(!v.ok){
+      console.warn('collage verify failed',v);
+      showToast('저장 전 검증 실패 — 누락 '+v.missing+' · 중복 '+v.unintendedDup+' · 원본 '+v.total+' ≠ 사용 '+v.used+'+제외 '+v.excluded+'. 사진 정리를 확인해 주세요');
+      return false;
+    }
+    return true;
+  }
   saveOne.addEventListener('click', async () => {
     if(!photos.length) return;
-    if(!guardSave()) return;
+    if(!guardSave() || !verifyForSave()) return;
     const c = document.createElement('canvas');
     try{
       await drawPage(c, page);
       const b = await toBlob(c);
-      if(b){ download(b, '사진합치기_' + String(page + 1).padStart(3, '0') + '.' + outExt()); showToast((page + 1) + '번 판 저장 완료', true); }
+      if(b){ download(b, dateBase()+'_'+String(page+1).padStart(3,'0')+'.'+outExt()); showToast((page + 1) + '번 판 저장 완료', true); }
       else showToast('저장에 실패했습니다');
     }catch(err){ showToast('저장에 실패했습니다'); }
   });
@@ -3843,51 +4401,87 @@
     busyText.textContent = (label || '만드는 중…') + '\n' + done + ' / ' + total + '판';
   }
 
-  saveBtn.addEventListener('click', async () => {
-    if(!photos.length) return;
-    if(!guardSave()) return;
-    stopFlag = false;
-    const P = pages();
-    const c = document.createElement('canvas');
-    let made = 0;
+  /* 판 목록을 실제로 그려 저장한다. 실패한 판은 따로 모아 '실패 판 다시 저장'으로 재시도한다. */
+  async function savePageSet(indices, retryMode){
+    const fullSet=!indices && !retryMode;
+    const all=indices || pageRanges().map((_,i)=>i);
+    const P=all.length, c=document.createElement('canvas');
+    let made=0, fail=[], buf=[], part=1, lastDone=-1;
+    const parts=Math.ceil(P/ZIP_PER_FILE), base=dateBase();
+    stopFlag=false;
     try{
-      if(P === 1){
-        showBusy('만드는 중…'); setProgress(0, 1, 'PNG 만드는 중…');
-        await drawPage(c, 0);
-        const b = await toBlob(c);
-        setProgress(1, 1, 'PNG 만드는 중…');
-        if(b){ download(b, '사진합치기_001.' + outExt()); showToast('저장 완료', true); }
-        hideBusy();
-        return;
+      if(P===1 && !retryMode){
+        const v=buildVerification(); showBusy('저장 준비 중 · 원본 '+v.total+' / 사용 '+v.used+' / 제외 '+v.excluded+' / 완성 '+v.collages);
+        setProgress(0,1,'저장 준비 중');
+        await drawPage(c, all[0]); const b=await toBlob(c); setProgress(1,1,'저장 준비 중');
+        if(b){ download(b, base+'_'+String(all[0]+1).padStart(3,'0')+'.'+outExt()); showToast('저장 완료', true); }
+        else { lastSaveFailures=[all[0]]; renderCleanup(); showToast('저장에 실패했습니다 · 실패 판 다시 저장을 눌러 주세요'); }
+        hideBusy(); return;
       }
-      showBusy('만드는 중…');
-      let buf = [], part = 1;
-      const parts = Math.ceil(P / ZIP_PER_FILE);
-      for(let i = 0; i < P; i++){
+      showBusy('저장 준비 중…');
+      for(let k=0;k<P;k++){
         if(stopFlag) break;
-        setProgress(i, P, parts > 1 ? 'ZIP 만드는 중… (묶음 ' + part + '/' + parts + ')' : 'ZIP 만드는 중…');
-        await drawPage(c, i);
-        const b = await toBlob(c);
-        if(!b) continue;
-        const u8 = new Uint8Array(await b.arrayBuffer());
-        buf.push({name: '사진합치기_' + String(i + 1).padStart(3, '0') + '.' + outExt(), data: u8});
-        made++;
-        setProgress(i + 1, P, parts > 1 ? 'ZIP 만드는 중… (묶음 ' + part + '/' + parts + ')' : 'ZIP 만드는 중…');
-        if(buf.length === ZIP_PER_FILE || i === P - 1){
-          const name = parts > 1 ? '사진합치기_' + part + '묶음.zip' : '사진합치기_' + P + '장.zip';
-          download(zip(buf), name);
-          buf = []; part++;
-          await new Promise(r => setTimeout(r, 700));
+        const i=all[k];
+        lastDone=k;
+        const lbl=(parts>1?'저장 준비 중 · 묶음 '+part+'/'+parts:'저장 준비 중');
+        setProgress(k,P,lbl);
+        try{
+          await drawPage(c,i);
+          const b=await toBlob(c); if(!b) throw new Error('blob');
+          const u8=new Uint8Array(await b.arrayBuffer());
+          buf.push({name:base+'_'+String(i+1).padStart(3,'0')+'.'+outExt(),data:u8});
+          made++;
+        }catch(err){ fail.push(i); console.warn('page save failed',i,err); }
+        setProgress(k+1,P,lbl);
+        if(buf.length===ZIP_PER_FILE || k===P-1){
+          if(buf.length){
+            const first=all[Math.max(0,k-buf.length+1)]+1, last=all[k]+1;
+            const name=parts>1 ? base+'_콜라주_'+String(first).padStart(3,'0')+'-'+String(last).padStart(3,'0')+'.zip'
+                              : base+'_콜라주_'+String(first).padStart(3,'0')+'-'+String(last).padStart(3,'0')+'.zip';
+            download(zip(buf),name); buf=[]; part++;
+            await new Promise(r=>setTimeout(r,700));
+          }
         }
       }
+      if(stopFlag && buf.length){
+        const sIdx=all[Math.max(0,lastDone-buf.length+1)], eIdx=all[Math.max(0,lastDone)];
+        const first=base+'_부분_'+String(sIdx+1).padStart(3,'0')+'-'+String(eIdx+1).padStart(3,'0')+'.zip';
+        download(zip(buf), first); buf=[]; await new Promise(r=>setTimeout(r,500));
+      }
       hideBusy();
-      if(stopFlag) showToast(made + '판까지 만들어 저장했습니다');
-      else showToast(P + '판 ZIP 저장 완료', true);
+      lastSaveFailures=fail;
+      if(stopFlag && lastDone+1 < P){ saveResumeAt=all[lastDone+1]; saveResumeMeta=photoSignature(); }
+      else if(!stopFlag) { saveResumeAt=-1; saveResumeMeta=''; }
+      renderCleanup();
+      if(fail.length){
+        setTab('photo');
+        setTimeout(()=>{ const b=document.getElementById('retryFailed'); if(b && b.scrollIntoView) b.scrollIntoView({block:'nearest'}); }, 60);
+        showToast(made+'판 저장 · 실패 '+fail.length+'판은 사진 탭의 초록 버튼으로 다시 시도하세요');
+      }
+      else if(stopFlag) showToast(made+'판까지 만들어 저장했습니다 · 나머지 '+(P-lastDone-1)+'판은 전체 저장을 다시 누르면 이어서 만듭니다');
+      else showToast(P+'판 저장 완료 · '+base+'_###.'+outExt(), true);
     }catch(err){
-      busyText.textContent = '저장에 실패했습니다.\n장 수를 줄이거나 한 판당 장 수를 늘려 다시 해보세요.';
-      await new Promise(r => setTimeout(r, 2400));
-      hideBusy();
+      busyText.textContent='저장에 실패했습니다.\n장 수를 줄이거나 한 판당 장 수를 늘려 다시 해보세요.';
+      await new Promise(r=>setTimeout(r,2400)); hideBusy();
+      lastSaveFailures=fail; renderCleanup();
     }
+  }
+  async function retryFailedSaves(){
+    if(!lastSaveFailures.length) return;
+    if(!guardSave() || !verifyForSave()) return;
+    const list=lastSaveFailures.slice();
+    await savePageSet(list, true);
+  }
+  saveBtn.addEventListener('click', async () => {
+    if(!photos.length) return;
+    if(!guardSave() || !verifyForSave()) return;
+    const P=pages();
+    let indices=null;
+    if(saveResumeAt>=0 && saveResumeAt<P && saveResumeMeta===photoSignature()){
+      indices=[]; for(let i=saveResumeAt;i<P;i++) indices.push(i);
+      saveResumeAt=-1; saveResumeMeta='';
+    }
+    await savePageSet(indices, false);
   });
 
   /* 글꼴 준비되면 한 번 다시 그리기 (손글씨·명조가 캔버스에도 적용되도록) */
@@ -3936,14 +4530,31 @@
   const advDetails = document.getElementById('advDetails');
   if(advDetails && mqMobile.matches) advDetails.open = false;
 
+  /* 사진 정리 버튼 */
+  (function wireCleanup(){
+    const r=anRefs();
+    if(r.review) r.review.addEventListener('click',()=>{ if(!parked.length && !removedIds.size){ showToast('검토할 제외 사진이 없어요'); return; } openCleanSheet(); });
+    if(r.restore) r.restore.addEventListener('click', restoreAllParked);
+    if(r.restoreAll) r.restoreAll.addEventListener('click',()=>{ restoreAllParked(); closeCleanSheet(); });
+    if(r.reapply) r.reapply.addEventListener('click', reapplyRecommendations);
+    if(r.sort) r.sort.addEventListener('click',()=>{ markOrderManual(); orderLocked=false; sortActiveByTaken(true); sel=-1; renderStrip(); renderPlist(); requestRender(); showToast('EXIF 촬영시간순 → 없는 사진은 파일명순으로 정렬했습니다', true); });
+    if(r.cancel) r.cancel.addEventListener('click',()=>{ analysis.paused=!analysis.paused; if(!analysis.paused) pumpAn(); renderCleanup(); showToast(analysis.paused?'사진 분석을 멈췄습니다 · 이어서 할 수 있어요':'분석을 이어서 합니다'); });
+    if(r.close) r.close.addEventListener('click', closeCleanSheet);
+    if(r.sheet) r.sheet.addEventListener('click', e=>{ if(e.target===r.sheet) closeCleanSheet(); });
+    if(r.retry) r.retry.addEventListener('click',()=>{ if(lastSaveFailures.length) retryFailedSaves(); });
+  })();
   paintControls();
   setTab('frame');
-  renderStrip(); renderPlist();
+  renderStrip(); renderPlist(); renderCleanup();
   requestRender();
   window.__collage = {
     get photos(){ return photos; }, get cfg(){ return cfg; }, get page(){ return page; },
     addFiles, setTab, openReplaceSheet, closeReplaceSheet, replaceCellWithPhoto, undoReplace,
-    get undoable(){ return !!replaceUndo; },
+    get undoable(){ return !!replaceUndo; }, get parked(){ return parked; }, get registry(){ return registry; },
+    restoreItem(p){ restoreItem(p); renderStrip(); renderPlist(); requestRender(); renderCleanup(); },
+    restoreAllParked, reapplyRecommendations, buildVerification,
+    get analysis(){ return {total:analysis.total, done:analysis.done, pending:analysis.pending, paused:analysis.paused, workers:anWorkers.length, concurrency:AN_WORKERS}; },
+    get orderLocked(){ return orderLocked; },
     debug: {
       canvasSize,
       setConfig(c){
@@ -3970,7 +4581,7 @@
       gapPx(per){ const sz = canvasSize(); return Math.max(MIN_GAP_PX(sz.W), autoGapPx(sz.W, per, cfg.style)); },
       rng(seed){ return rngOf(seed); },
       validate(boxes, W, CH, g, count, mode){
-        const slice = photos.slice(page * cfg.per, page * cfg.per + count);
+        const slice = pageSlice(page).slice(0, count);
         return validateBoxes(boxes, W, CH, g, count, mode || 'none', slice.map(faceFitReq));
       },
       planForPage(index){
@@ -3979,6 +4590,9 @@
       },
       pageInfo(){ return curPageInfo; },
       busy(){ return !!(typeof renderBusy !== 'undefined' && (renderBusy || renderDirty)); },
+      verification(){ return buildVerification(); },
+      cleanup(){ return {counts:exclusionCounts(), summary:document.getElementById('cleanSummary')?.textContent||'', parked:parked.map(p=>({name:p.name, kind:p._excl&&p._excl.kind, label:p._excl&&p._excl.label, id:p._id}))}; },
+      pageRanges(){ return pageRanges(); },
       /* 조작 프레임 계측: kind별 페이지 수·평균·p50·최대(ms) */
       perf(reset){
         const g = {};
@@ -4022,12 +4636,12 @@
       },
       validatePlan(index){
         const p = computePagePlan(index);
-        const slice = photos.slice(index * cfg.per, index * cfg.per + cfg.per);
+        const slice = pageSlice(index);
         return validateBoxes(p.boxes, p.W, p.CH, p.g, p.count, p.mode || (p.allowOverlap ? 'free' : 'none'), slice.map(faceFitReq));
       },
       faceFitsOnPage(index){
         const p = computePagePlan(index);
-        const slice = photos.slice(index * cfg.per, index * cfg.per + cfg.per);
+        const slice = pageSlice(index);
         const out = [];
         for(let i = 0; i < p.count; i++){
           const req = faceFitReq(slice[i]);
