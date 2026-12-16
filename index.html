@@ -3471,10 +3471,16 @@
     paintAdjustSoon(); bumpInteract();
   }
   /* 조정 슬라이더·안내문은 조작 중 100ms에 한 번만 갱신한다(레이아웃 연산을 몰아서 한 번에) */
-  let adjSoonTimer = 0;
+  let adjSoonTimer = 0, adjFullAt = 0;
   function paintAdjustSoon(){
     if(adjSoonTimer) return;
-    adjSoonTimer = setTimeout(() => { adjSoonTimer = 0; paintAdjust(true); }, 90);
+    adjSoonTimer = setTimeout(() => {
+      adjSoonTimer = 0;
+      /* 조작 중에는 350ms에 한 번만 글자(배율·위치 안내)까지 갱신한다 */
+      const now = performance.now();
+      if(now - adjFullAt > 350){ adjFullAt = now; paintAdjust(); }
+      else paintAdjust(true);
+    }, 90);
   }
   (function wireAdjust(){
     const z = document.getElementById('adjZoom'), x = document.getElementById('adjX'), y = document.getElementById('adjY');
