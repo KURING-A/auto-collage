@@ -8,9 +8,9 @@
 <meta name="keywords" content="9장 콜라주,아홉컷 사진,6장 콜라주,9컷 사진,사진 9장 합치기,3x3 콜라주,12장 콜라주,행사 사진 정리">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="auto-collage">
-<link rel="canonical" href="https://kuring-a.github.io/auto-collage/guide/photo-6-9.html">
-  <link rel="alternate" hreflang="ko" href="https://kuring-a.github.io/auto-collage/guide/photo-6-9.html">
-  <link rel="alternate" hreflang="x-default" href="https://kuring-a.github.io/auto-collage/guide/photo-6-9.html">
+<link rel="canonical" href="photo-6-9.html">
+  <link rel="alternate" hreflang="ko" href="photo-6-9.html">
+  <link rel="alternate" hreflang="x-default" href="photo-6-9.html">
 <!-- GSC-VERIFY : Google Search Console 소유 확인 메타 태그를 아래에 붙여넣으세요.
      예) <meta name="google-site-verification" content="발급받은_문자열">
      지금은 주석 상태입니다. 태그를 넣은 뒤 이 주석 표시는 남겨 두세요. -->
@@ -20,9 +20,9 @@
 <meta property="og:site_name" content="자동 콜라주 · Auto Collage">
 <meta property="og:title" content="6장·9장 콜라주 — 아홉 컷 사진을 한 판에 담는 법 | 자동 콜라주">
 <meta property="og:description" content="6장·9장 콜라주 만드는 방법. 3×2·3×3 배치의 차이, 아홉 컷에 어울리는 사진 고르기, 칸당 해상도 계산과 인쇄 한계, 12장까지 늘릴 때 주의점을 정리했습니다.">
-<meta property="og:url" content="https://kuring-a.github.io/auto-collage/guide/photo-6-9.html">
+<meta property="og:url" content="photo-6-9.html">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://kuring-a.github.io/auto-collage/og-image.png">
+<meta property="og:image" content="../og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="6장·9장 콜라주 — 아홉 컷 사진을 한 판에 담는 법 | 자동 콜라주">
 <meta name="twitter:description" content="6장·9장 콜라주 만드는 방법. 3×2·3×3 배치의 차이, 아홉 컷에 어울리는 사진 고르기, 칸당 해상도 계산과 인쇄 한계, 12장까지 늘릴 때 주의점을 정리했습니다.">
@@ -85,19 +85,19 @@
       "@type": "ListItem",
       "position": 1,
       "name": "자동 콜라주",
-      "item": "https://kuring-a.github.io/auto-collage/"
+      "item": ".."
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "가이드",
-      "item": "https://kuring-a.github.io/auto-collage/guide/"
+      "item": "./"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "6장·9장 콜라주",
-      "item": "https://kuring-a.github.io/auto-collage/guide/photo-6-9.html"
+      "item": "photo-6-9.html"
     }
   ]
 }
@@ -189,6 +189,33 @@
     th,td{padding:9px 9px;font-size:12.8px}
   }
 </style>
+<script>
+/* __AC_SEO_DYNAMIC__ 도메인 이전 대비: 현재 페이지 주소 기준으로 canonical·hreflang·OG·JSON-LD를 절대 URL로 맞춘다 */
+(function(){
+  try{
+    var here = location.origin + location.pathname.replace(/index\.html$/, '');
+    var abs = function(u){ if(!u) return u; try{ return new URL(u, here).href; }catch(e){ return u; } };
+    var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute('href', here);
+    var ogu = document.querySelector('meta[property="og:url"]'); if(ogu) ogu.setAttribute('content', here);
+    var ogi = document.querySelector('meta[property="og:image"]'); if(ogi) ogi.setAttribute('content', abs(ogi.getAttribute('content')));
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function(l){ l.setAttribute('href', abs(l.getAttribute('href'))); });
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
+      try{
+        var fix = function(o){
+          if(!o) return;
+          if(Array.isArray(o)){ o.forEach(fix); return; }
+          if(typeof o === 'object'){
+            ['url','item','image'].forEach(function(k){ if(typeof o[k] === 'string') o[k] = abs(o[k]); });
+            Object.keys(o).forEach(function(k){ if(typeof o[k] === 'object') fix(o[k]); });
+          }
+        };
+        var j = JSON.parse(sc.textContent); fix(j); sc.textContent = JSON.stringify(j);
+      }catch(e){}
+    });
+    window.__AC_BASE__ = new URL('./', here).href;
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -270,7 +297,7 @@
   <p>설정을 하나씩 만지기 전에 <b>원클릭 스타일</b> 여섯 가지(기본 다이나믹 · 여행 감성 · 러블리 하트 · 도장·학원 안내 · 빈티지 필름 · 깔끔한 모음) 중 하나를 눌러 보세요. 배치·프레임·배경·꾸밈·글씨체가 한 번에 어울리게 맞춰집니다. 그 뒤 마음에 안 드는 부분만 탭에서 바꾸면 됩니다.</p>
 </div></div>
 <div class="step"><div class="n">5</div><div class="b"><b>저장하기</b>
-  <p>한 판이면 <b>PNG 한 장</b>, 여러 판이면 <b>전체 ZIP</b>으로 내려받습니다. 진행률과 남은 판 수가 표시되고 <b>멈추기</b>로 중간에 세울 수 있습니다. 마음에 드는 판만 다시 뽑고 싶으면 그 판에서 <b>이 판 PNG</b>를 누르면 됩니다.</p>
+  <p>한 판이면 <b>JPG 한 장</b>(기본 · 화질 92, 설정에서 PNG 선택), 여러 판이면 <b>전체 ZIP</b>으로 내려받습니다. 저장·공유 시트에서 <b>사진으로 저장 · 여러 장 바로 공유 · 개별 사진 저장</b>도 고를 수 있습니다. 진행률과 남은 판 수가 표시되고 <b>멈추기</b>로 중간에 세울 수 있습니다. 마음에 드는 판만 다시 뽑고 싶으면 그 판에서 <b>이 판 PNG</b>를 누르면 됩니다.</p>
 </div></div>
 
 

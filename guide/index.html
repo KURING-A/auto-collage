@@ -8,10 +8,10 @@
 <meta name="keywords" content="사진 콜라주 가이드,사진 합치기 방법,3장 콜라주,4장 콜라주,9장 콜라주,태권도 사진 합치기,사진 인쇄 A4,무료 콜라주 도구">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="auto-collage">
-<link rel="canonical" href="https://kuring-a.github.io/auto-collage/guide/">
-  <link rel="alternate" hreflang="ko" href="https://kuring-a.github.io/auto-collage/guide/">
-  <link rel="alternate" hreflang="en" href="https://kuring-a.github.io/auto-collage/en/guide/">
-  <link rel="alternate" hreflang="x-default" href="https://kuring-a.github.io/auto-collage/guide/">
+<link rel="canonical" href="./">
+  <link rel="alternate" hreflang="ko" href="./">
+  <link rel="alternate" hreflang="en" href="../en/guide">
+  <link rel="alternate" hreflang="x-default" href="./">
 <!-- GSC-VERIFY : Google Search Console 소유 확인 메타 태그를 아래에 붙여넣으세요.
      예) <meta name="google-site-verification" content="발급받은_문자열">
      지금은 주석 상태입니다. 태그를 넣은 뒤 이 주석 표시는 남겨 두세요. -->
@@ -21,9 +21,9 @@
 <meta property="og:site_name" content="자동 콜라주 · Auto Collage">
 <meta property="og:title" content="사진 콜라주 가이드 — 장수별·상황별 만드는 법 모음 | 자동 콜라주">
 <meta property="og:description" content="사진 합치기·3장·4장·6장·9장 콜라주와 태권도 도장 사진, A4 인쇄용까지 상황별로 고르는 법을 정리한 가이드 모음. 무료 도구로 바로 만드는 단계와 실수 해결까지 담았습니다.">
-<meta property="og:url" content="https://kuring-a.github.io/auto-collage/guide/">
+<meta property="og:url" content="./">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://kuring-a.github.io/auto-collage/og-image.png">
+<meta property="og:image" content="../og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="사진 콜라주 가이드 — 장수별·상황별 만드는 법 모음 | 자동 콜라주">
 <meta name="twitter:description" content="사진 합치기·3장·4장·6장·9장 콜라주와 태권도 도장 사진, A4 인쇄용까지 상황별로 고르는 법을 정리한 가이드 모음. 무료 도구로 바로 만드는 단계와 실수 해결까지 담았습니다.">
@@ -38,13 +38,13 @@
       "@type": "ListItem",
       "position": 1,
       "name": "자동 콜라주",
-      "item": "https://kuring-a.github.io/auto-collage/"
+      "item": ".."
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "가이드",
-      "item": "https://kuring-a.github.io/auto-collage/guide/"
+      "item": "./"
     }
   ]
 }
@@ -54,12 +54,12 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "자동 콜라주 가이드",
-  "url": "https://kuring-a.github.io/auto-collage/guide/",
+  "url": "./",
   "inLanguage": "ko",
   "isPartOf": {
     "@type": "WebSite",
     "name": "자동 콜라주",
-    "url": "https://kuring-a.github.io/auto-collage/"
+    "url": ".."
   }
 }
 </script>
@@ -150,6 +150,33 @@
     th,td{padding:9px 9px;font-size:12.8px}
   }
 </style>
+<script>
+/* __AC_SEO_DYNAMIC__ 도메인 이전 대비: 현재 페이지 주소 기준으로 canonical·hreflang·OG·JSON-LD를 절대 URL로 맞춘다 */
+(function(){
+  try{
+    var here = location.origin + location.pathname.replace(/index\.html$/, '');
+    var abs = function(u){ if(!u) return u; try{ return new URL(u, here).href; }catch(e){ return u; } };
+    var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute('href', here);
+    var ogu = document.querySelector('meta[property="og:url"]'); if(ogu) ogu.setAttribute('content', here);
+    var ogi = document.querySelector('meta[property="og:image"]'); if(ogi) ogi.setAttribute('content', abs(ogi.getAttribute('content')));
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function(l){ l.setAttribute('href', abs(l.getAttribute('href'))); });
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
+      try{
+        var fix = function(o){
+          if(!o) return;
+          if(Array.isArray(o)){ o.forEach(fix); return; }
+          if(typeof o === 'object'){
+            ['url','item','image'].forEach(function(k){ if(typeof o[k] === 'string') o[k] = abs(o[k]); });
+            Object.keys(o).forEach(function(k){ if(typeof o[k] === 'object') fix(o[k]); });
+          }
+        };
+        var j = JSON.parse(sc.textContent); fix(j); sc.textContent = JSON.stringify(j);
+      }catch(e){}
+    });
+    window.__AC_BASE__ = new URL('./', here).href;
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <div class="wrap">

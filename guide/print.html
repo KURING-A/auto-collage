@@ -8,10 +8,10 @@
 <meta name="keywords" content="사진 인쇄,콜라주 인쇄,A4 사진 인쇄,3x4 사진,증명사진 3x4,4x6 인화,사진 300dpi,인쇄용 사진 만들기,사진 출력">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="auto-collage">
-<link rel="canonical" href="https://kuring-a.github.io/auto-collage/guide/print.html">
-  <link rel="alternate" hreflang="ko" href="https://kuring-a.github.io/auto-collage/guide/print.html">
-  <link rel="alternate" hreflang="en" href="https://kuring-a.github.io/auto-collage/en/guide/print-ready.html">
-  <link rel="alternate" hreflang="x-default" href="https://kuring-a.github.io/auto-collage/guide/print.html">
+<link rel="canonical" href="print.html">
+  <link rel="alternate" hreflang="ko" href="print.html">
+  <link rel="alternate" hreflang="en" href="../en/guide/print-ready.html">
+  <link rel="alternate" hreflang="x-default" href="print.html">
 <!-- GSC-VERIFY : Google Search Console 소유 확인 메타 태그를 아래에 붙여넣으세요.
      예) <meta name="google-site-verification" content="발급받은_문자열">
      지금은 주석 상태입니다. 태그를 넣은 뒤 이 주석 표시는 남겨 두세요. -->
@@ -21,9 +21,9 @@
 <meta property="og:site_name" content="자동 콜라주 · Auto Collage">
 <meta property="og:title" content="사진 인쇄용 콜라주 — A4·3:4 비율 해상도와 여백 | 자동 콜라주">
 <meta property="og:description" content="사진 콜라주를 인쇄할 때 필요한 A4 300dpi 픽셀값, 3:4 비율(증명사진·4×6 인화) 맞추는 법, 프린터 여백과 잘림 대비, 3000px 상한에서 최대 화질 뽑는 방법을 정리했습니다.">
-<meta property="og:url" content="https://kuring-a.github.io/auto-collage/guide/print.html">
+<meta property="og:url" content="print.html">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://kuring-a.github.io/auto-collage/og-image.png">
+<meta property="og:image" content="../og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="사진 인쇄용 콜라주 — A4·3:4 비율 해상도와 여백 | 자동 콜라주">
 <meta name="twitter:description" content="사진 콜라주를 인쇄할 때 필요한 A4 300dpi 픽셀값, 3:4 비율(증명사진·4×6 인화) 맞추는 법, 프린터 여백과 잘림 대비, 3000px 상한에서 최대 화질 뽑는 방법을 정리했습니다.">
@@ -63,7 +63,7 @@
       "name": "JPEG로 저장할 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "지금은 PNG로만 저장됩니다. PNG는 무손실이라 인쇄 품질에는 유리하고, 파일 크기만 조금 큽니다. 용량이 문제라면 판 수를 나누거나 비율을 1:1로 맞추세요."
+        "text": "기본은 JPG(화질 92)이고, 설정 → 글씨·크기에서 PNG(무손실)를 고를 수 있습니다. 인쇄에는 무손실 PNG를 권하고, 파일 크기가 문제라면 JPG를 쓰세요. 용량이 문제라면 판 수를 나누거나 비율을 1:1로 맞추세요."
       }
     },
     {
@@ -86,19 +86,19 @@
       "@type": "ListItem",
       "position": 1,
       "name": "자동 콜라주",
-      "item": "https://kuring-a.github.io/auto-collage/"
+      "item": ".."
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "가이드",
-      "item": "https://kuring-a.github.io/auto-collage/guide/"
+      "item": "./"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "인쇄·출력용 (A4·3:4)",
-      "item": "https://kuring-a.github.io/auto-collage/guide/print.html"
+      "item": "print.html"
     }
   ]
 }
@@ -190,6 +190,33 @@
     th,td{padding:9px 9px;font-size:12.8px}
   }
 </style>
+<script>
+/* __AC_SEO_DYNAMIC__ 도메인 이전 대비: 현재 페이지 주소 기준으로 canonical·hreflang·OG·JSON-LD를 절대 URL로 맞춘다 */
+(function(){
+  try{
+    var here = location.origin + location.pathname.replace(/index\.html$/, '');
+    var abs = function(u){ if(!u) return u; try{ return new URL(u, here).href; }catch(e){ return u; } };
+    var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute('href', here);
+    var ogu = document.querySelector('meta[property="og:url"]'); if(ogu) ogu.setAttribute('content', here);
+    var ogi = document.querySelector('meta[property="og:image"]'); if(ogi) ogi.setAttribute('content', abs(ogi.getAttribute('content')));
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function(l){ l.setAttribute('href', abs(l.getAttribute('href'))); });
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
+      try{
+        var fix = function(o){
+          if(!o) return;
+          if(Array.isArray(o)){ o.forEach(fix); return; }
+          if(typeof o === 'object'){
+            ['url','item','image'].forEach(function(k){ if(typeof o[k] === 'string') o[k] = abs(o[k]); });
+            Object.keys(o).forEach(function(k){ if(typeof o[k] === 'object') fix(o[k]); });
+          }
+        };
+        var j = JSON.parse(sc.textContent); fix(j); sc.textContent = JSON.stringify(j);
+      }catch(e){}
+    });
+    window.__AC_BASE__ = new URL('./', here).href;
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -245,7 +272,7 @@
   <li><b>대비책 2 — 문구를 안쪽으로</b> — 아래 문구가 너무 아래에 붙으면 잘립니다. 문구는 짧게, 사진은 가운데로 모으세요.</li>
   <li><b>대비책 3 — 100% 크기로 인쇄</b> — 인쇄 대화상자에서 '페이지에 맞추기'가 켜져 있으면 확대되어 잘립니다. 배율을 100%로 두고, 용지는 A4, 여백은 '없음' 또는 '최소'로 지정하세요.</li>
 </ul>
-<div class="tip"><b>저장은 PNG로</b> — 이 도구는 결과를 PNG로 내려받습니다. PNG는 다시 압축 손실이 없어 인쇄에 유리합니다. 저장한 파일을 사진 앱이나 문서 프로그램에 넣어 인쇄하거나, 브라우저에서 이미지를 열어 인쇄하면 됩니다.</div>
+<div class="tip"><b>저장은 PNG로</b> — 인쇄용은 설정 → 글씨·크기에서 PNG(무손실)를 고르세요. 기본 JPG(화질 92)도 확대해 글씨가 선명하지만, 인쇄에는 무손실 PNG가 더 유리합니다. 저장한 파일을 사진 앱이나 문서 프로그램에 넣어 인쇄하거나, 브라우저에서 이미지를 열어 인쇄하면 됩니다.</div>
 
 <h2 id="quality">4. 품질을 지키는 세 가지 습관</h2>
 <ul>
@@ -259,7 +286,7 @@
 <div class="step"><div class="n">1</div><div class="b"><b>종이 크기로 픽셀 계산</b><p>위 표에서 용도에 맞는 픽셀을 고릅니다. A4면 2121 × 3000, 3:4면 1440 × 1920, 4×6 인화면 1200 × 1800입니다.</p></div></div>
 <div class="step"><div class="n">2</div><div class="b"><b>사진 넣고 판 나누기</b><p>사진을 넣고 '한 판에 몇 장'을 정합니다. 인쇄는 얼굴이 보여야 하므로 4~6장이 적당합니다.</p></div></div>
 <div class="step"><div class="n">3</div><div class="b"><b>배경·프레임을 인쇄에 맞게</b><p>배경은 흰색·크림, 프레임은 둥근 액자, 꾸밈은 '없음'으로 두면 잉크와 잘림 모두 유리합니다.</p></div></div>
-<div class="step"><div class="n">4</div><div class="b"><b>PNG로 저장</b><p>한 판은 '이 판 PNG', 여러 판은 '전체 저장'. 인쇄용은 60판 이하로 나눠 저장하세요.</p></div></div>
+<div class="step"><div class="n">4</div><div class="b"><b>PNG로 저장</b><p>형식을 PNG로 고른 뒤 한 판은 '이 판 저장', 여러 판은 '전체 저장'. 인쇄용은 60판 이하로 나눠 저장하세요.</p></div></div>
 <div class="step"><div class="n">5</div><div class="b"><b>인쇄 설정 확인</b><p>용지 A4, 배율 100%, 여백 없음(또는 최소), 품질 '사진' 또는 '고품질'로 인쇄합니다. 첫 장은 흑백이나 일반 품질로 시험해 보면 잉크를 아낄 수 있습니다.</p></div></div>
 
 <h2 id="mistakes">6. 자주 하는 실수</h2>
@@ -289,7 +316,7 @@
 <p>프린터가 지원하지 않는 최소 여백(3~5mm) 때문입니다. 인쇄 대화상자에서 배율을 100%로 두고 여백을 '없음/최소'로 바꾸거나, 프레임을 써서 여백을 디자인에 넣으면 해결됩니다.</p></details>
 
 <details><summary>JPEG로 저장할 수 있나요?</summary>
-<p>지금은 PNG로만 저장됩니다. PNG는 무손실이라 인쇄 품질에는 유리하고, 파일 크기만 조금 큽니다. 용량이 문제라면 판 수를 나누거나 비율을 1:1로 맞추세요.</p></details>
+<p>기본은 JPG(화질 92)이고, 설정 → 글씨·크기에서 PNG(무손실)를 고를 수 있습니다. 인쇄에는 무손실 PNG를 권하고, 파일 크기가 문제라면 JPG를 쓰세요. 용량이 문제라면 판 수를 나누거나 비율을 1:1로 맞추세요.</p></details>
 
 <details><summary>인쇄물 색이 화면과 다릅니다</summary>
 <p>모니터는 빛으로, 프린터는 잉크로 색을 냅니다. 특히 어두운 사진은 인쇄에서 더 어둡게 나옵니다. 한 장을 먼저 시험 인쇄하고, 필요하면 밝은 사진 위주로 판을 다시 고르세요.</p></details>
