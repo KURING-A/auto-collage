@@ -35,7 +35,7 @@
   "inLanguage": "ko",
   "description": "여러 장의 사진을 4컷·5컷 콜라주로 자동으로 묶어 주는 무료 웹 도구. 여행·모임·학원·도장·어린이집 사진 수백 장을 한 판씩 정리해 공유·공지에 바로 올릴 수 있고, 사진은 브라우저 안에서만 처리됩니다.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-  "featureList": ["여러 장 한 번에 불러오기", "원클릭 스타일 프리셋 6종", "4·5·6·9·12컷 자동 배치", "1:1 / 4:5 / 9:16 / 16:9 및 직접 입력", "프레임 14종·배경 12종", "사진 회전·순서 변경", "전체 ZIP 일괄 저장"]
+  "featureList": ["여러 장 한 번에 불러오기", "원클릭 스타일 프리셋 6종", "3·4·5·6·9·12컷 자동 배치", "판마다 배치가 달라지는 다이나믹 틀", "1:1 / 4:5 / 9:16 / 16:9 및 직접 입력", "프레임 14종·배경 12종", "사진 회전·순서 변경·자리 맞바꾸기", "전체 ZIP 일괄 저장"]
 }
 </script>
 <style>
@@ -116,8 +116,9 @@
   .pbhead{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);font-weight:800;min-height:24px}
   .pbhead b{color:var(--ink);font-size:12px}
   .pbhead .chip{font-size:11px;font-weight:800;color:#0d6b55;background:rgba(55,197,164,.13);border:1px solid rgba(55,197,164,.32);
-    border-radius:999px;padding:4px 9px;cursor:pointer;line-height:1.1}
+    border-radius:999px;padding:4px 9px;cursor:pointer;line-height:1.1;flex:0 0 auto;white-space:nowrap}
   .pbhead .chip[hidden]{display:none}
+  .pbhead .chip[aria-pressed="true"]{background:var(--mint);color:var(--mint-ink);border-color:var(--mint)}
   .strip{display:flex;gap:7px;overflow-x:auto;padding:8px 1px 2px;scrollbar-width:thin;min-height:0}
   .strip::-webkit-scrollbar{height:6px}
   .strip::-webkit-scrollbar-thumb{background:#ddd4c5;border-radius:3px}
@@ -125,6 +126,8 @@
   .thumb:hover{transform:translateY(-1px)}
   .thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
   .thumb.sel{border-color:var(--mint);box-shadow:0 0 0 3px rgba(55,197,164,.16)}
+  .thumb.swapfrom{border-color:#e76f51;box-shadow:0 0 0 3px rgba(231,111,81,.24)}
+  .strip.swapmode .thumb{cursor:copy}
   .thumb.drag{opacity:.4}
   .thumb .ti{position:absolute;left:3px;bottom:3px;font-size:9.5px;font-weight:800;background:rgba(0,0,0,.58);color:#fff;border-radius:5px;padding:1px 4px;line-height:1.3;font-variant-numeric:tabular-nums}
   .thumb .x{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border:0;font-size:11px;line-height:18px;text-align:center;padding:0;cursor:pointer;opacity:.9}
@@ -184,6 +187,23 @@
   #segStyle{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
   #segStyle button{min-width:0;padding:8px 2px;font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
   #segPer button{min-width:0}
+
+  /* ── 다이나믹 배치 스위치 ─────────────────────────────────── */
+  .dynbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .switch{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border:1.5px solid var(--line);background:var(--card);
+    border-radius:999px;cursor:pointer;font-family:inherit;color:var(--ink);transition:.12s}
+  .switch i{width:34px;height:20px;border-radius:999px;background:#d5cdc0;position:relative;transition:background .16s;flex:0 0 auto}
+  .switch i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .16s}
+  .switch em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--muted);min-width:24px}
+  .switch[aria-checked="true"]{border-color:var(--mint);background:rgba(55,197,164,.10)}
+  .switch[aria-checked="true"] i{background:var(--mint)}
+  .switch[aria-checked="true"] i::after{transform:translateX(14px)}
+  .switch[aria-checked="true"] em{color:var(--ink)}
+  .dynbtn{padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.12s}
+  .dynbtn:hover:not(:disabled){border-color:var(--mint);color:var(--mint)}
+  .dynbtn:disabled{opacity:.45;cursor:default}
+  .dynhint{display:block;margin-top:7px;font-size:10.5px;color:var(--muted);line-height:1.45}
   .bgs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
   .bgbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);
     color:var(--ink);font-family:inherit;font-size:10.5px;font-weight:700;cursor:pointer;line-height:1.1;transition:.1s}
@@ -203,6 +223,7 @@
   .plist{display:grid;gap:6px;max-height:none}
   .prow{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 7px}
   .prow.sel{border-color:var(--mint);box-shadow:0 0 0 2px rgba(55,197,164,.15)}
+  .prow.swapfrom{border-color:#e76f51;box-shadow:0 0 0 2px rgba(231,111,81,.22)}
   .prow img{width:38px;height:38px;border-radius:7px;object-fit:cover;background:#e8e1d5;flex:0 0 auto}
   .prow .nm{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .prow .nm b{color:var(--ink)}
@@ -349,6 +370,7 @@
       <div class="pbhead">
         <span>사진 <b id="pcount">0</b>장</span>
         <button class="chip" id="stripToggle" hidden>전체 보기</button>
+        <button class="chip" id="swapBtn" aria-pressed="false" title="켜 두고 사진 두 장을 차례로 누르면 두 칸의 자리만 맞바뀝니다">🔁 교체 모드</button>
         <div class="ptacts">
           <button data-act="left" title="앞으로 이동" aria-label="앞으로 이동">◀</button>
           <button data-act="right" title="뒤로 이동" aria-label="뒤로 이동">▶</button>
@@ -357,7 +379,7 @@
         </div>
       </div>
       <div class="strip" id="strip"></div>
-      <div class="ptname" id="ptname">사진을 누르면 순서·회전 변경</div>
+      <div class="ptname" id="ptname">사진을 누르면 고르기 · 끌어서 자리 맞바꾸기</div>
     </div>
 
     <div class="actions">
@@ -391,6 +413,15 @@
     <div class="panels" id="panels">
       <!-- 틀·배치 -->
       <section class="group on" data-group="frame">
+        <div class="row">
+          <div class="lbl"><span>다이나믹 배치</span><b id="dynName">판마다 틀 바뀜</b></div>
+          <div class="dynbar">
+            <button class="switch" id="dynToggle" role="switch" aria-checked="true" aria-label="다이나믹 배치 켜기/끄기"><i></i><em>켜짐</em></button>
+            <button class="dynbtn" id="dynShuffle" title="지금까지 나온 틀을 버리고 새로 섞습니다">🎲 배치 다시 섞기</button>
+          </div>
+          <span class="dynhint" id="dynHint">판마다 틀·칸 비율·여백·기울기가 조금씩 달라집니다</span>
+        </div>
+
         <div class="row">
           <div class="lbl"><span>배치 모양</span><b id="layDesc">크기 다르게</b></div>
           <div class="seg" id="segLay">
@@ -426,6 +457,7 @@
           <div class="seg" id="segPer">
             <button data-k="per" data-v="1" aria-pressed="false">1</button>
             <button data-k="per" data-v="2" aria-pressed="false">2</button>
+            <button data-k="per" data-v="3" aria-pressed="false">3</button>
             <button data-k="per" data-v="4" aria-pressed="true">4</button>
             <button data-k="per" data-v="5" aria-pressed="false">5</button>
             <button data-k="per" data-v="6" aria-pressed="false">6</button>
@@ -519,6 +551,11 @@
           <div class="plist" id="plist"></div>
           <button class="mini" id="clearAll">사진 모두 지우기</button>
         </div>
+        <div class="row">
+          <div class="lbl"><span>자리 맞바꾸기</span><b id="swapInfo">꺼짐</b></div>
+          <button class="dynbtn" id="swapBtn2">🔁 교체 모드 켜기</button>
+          <span class="dynhint">켜 두고 사진 두 장을 차례로 누르면 그 두 칸의 자리만 바뀝니다. PC에서는 드래그해 겹쳐 놓아도 같습니다.</span>
+        </div>
       </section>
 
       <!-- 광고 자리 -->
@@ -576,9 +613,10 @@
   const perInfo = $('#perInfo'), decoName = $('#decoName'), ptname = $('#ptname'), ptacts = $('.ptacts');
   const stripToggle = $('#stripToggle'), plist = $('#plist'), gPhotoInfo = $('#gPhotoInfo'), toast = $('#toast');
   const dropmask = $('#dropmask'), zoomBtn = $('#zoomBtn');
+  const swapBtn = $('#swapBtn'), swapBtn2 = $('#swapBtn2'), swapInfo = $('#swapInfo');
 
   const RATIO = {'1:1':1, '4:5':0.8, '9:16':0.5625, '16:9':1.7778};
-  const LAYOUT = {1:[1,1], 2:[2,1], 3:[2,2], 4:[2,2], 5:[3,2], 6:[3,2], 9:[3,3], 12:[4,3]};
+  const LAYOUT = {1:[1,1], 2:[2,1], 3:[3,1], 4:[2,2], 5:[3,2], 6:[3,2], 9:[3,3], 12:[4,3]};
   const BG_LABEL = {grid:'모눈노트', gingham:'체크', dot:'도트', terrazzo:'테라조', sunset:'노을', sky:'하늘', lavender:'라벤더', night:'밤하늘', white:'흰색', cream:'크림', pink:'핑크', black:'블랙'};
   const LAY_LABEL = {bento:'크기 다르게', scatter:'자유롭게 겹침', stagger:'리듬 지그재그', grid:'반듯하게'};
   const FRAME_LABEL = {round:'둥근 액자', polaroid:'폴라로이드', arch:'아치 창문', circle:'동그라미', stamp:'우표', film:'필름', heart:'하트', star:'별', cloud:'구름', scallop:'꽃잎 테두리', hex:'육각형', octagon:'팔각형', ticket:'티켓', torn:'찢긴 종이'};
@@ -599,8 +637,9 @@
 
   let photos = [];
   let sel = -1, page = 0, stopFlag = false, stripAll = false, tab = 'frame';
+  let swapMode = false, swapFrom = -1;   /* 교체 모드: 두 사진을 차례로 눌러 자리만 바꾸기 */
   let cfg = {per:4, ratio:'1:1', cw:1440, ch:1440, lay:'bento', tilt:50, gap:10, autoGap:1, bg:'grid',
-             style:'round', deco:'soft', font:'sans', caption:1, cap:'', preset:'dynamic'};
+             style:'round', deco:'soft', font:'sans', caption:1, cap:'', preset:'dynamic', dynamic:1};
   const KEY = 'collage.cfg.v8';
   try{
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -654,8 +693,22 @@
     gapEl.value = cfg.gap; gapVal.textContent = cfg.autoGap ? '자동' : cfg.gap;
     capVal.textContent = cfg.caption ? '켜짐' : '꺼짐';
     perInfo.textContent = cfg.per + '장씩';
+    paintDyn();
   }
   function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(cfg)); }catch(e){} }
+
+  /* ── 다이나믹 배치 스위치 ─────────────────────────────────── */
+  const dynToggle = $('#dynToggle'), dynShuffle = $('#dynShuffle'), dynName = $('#dynName'), dynHint = $('#dynHint');
+  function paintDyn(){
+    const on = !!cfg.dynamic;
+    dynToggle.setAttribute('aria-checked', String(on));
+    dynToggle.querySelector('em').textContent = on ? '켜짐' : '꺼짐';
+    dynName.textContent = on ? '판마다 틀 바뀜' : '한 가지 틀 고정';
+    dynHint.textContent = on
+      ? '판마다 틀·칸 비율·여백·기울기가 조금씩 달라집니다'
+      : '지금 고른 배치 모양 한 가지로만 나갑니다 (예전과 같은 결과)';
+    dynShuffle.disabled = !on;
+  }
 
   const isDarkBg = () => DARK_BGS.has(cfg.bg);
   const ink = () => isDarkBg() ? '#f4efe6' : '#1b1915';
@@ -926,7 +979,241 @@
     }
   }
 
-  // 비대칭 다이나믹 / 자유 흩뿌리기 / 지그재그 / 격자
+  /* ══ 다이나믹 배치 엔진 ══════════════════════════════════════════════
+     장수별로 여러 틀(TPL)을 두고, 판마다 다른 틀을 뽑은 뒤 같은 틀이 다시
+     나와도 칸 비율·여백·기울기·테이프가 조금씩 달라지게 흔든다. 모든 틀은
+     여백(g)을 지키며 화면을 빈틈없이 나누는 사각형 묶음이라, 사진끼리
+     겹치거나 잘리지 않고 원하는 만큼 판마다 표정이 바뀐다.            */
+  function mulberry32(a){
+    a = a >>> 0;
+    return function(){
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  /* 판 하나에 쓰는 난수기: f(최소,최대) 실수, b(확률) 참/거짓 */
+  function rngOf(seed){
+    const f = mulberry32(seed);
+    f.f = (a, b) => a + (b - a) * f();
+    f.b = (p) => f() < (p === undefined ? 0.5 : p);
+    return f;
+  }
+  /* 칸 비율 만들기: 균등 1에 ±amp만큼 흔들어 크기 편차를 준다 */
+  const jw = (r, n, amp) => Array.from({length: n}, () => 1 + r.f(-amp, amp));
+
+  /* 열·행 비율과 span(차지 칸) 목록으로 사각형 묶음을 만든다 — 여백 g 유지 */
+  function tile(W, H, g, colW, rowH, spans, gm){
+    const nC = colW.length, nR = rowH.length;
+    if(gm) g = Math.round(g * gm);        /* gm: 이 틀만 여백을 넓게 */
+    const sC = colW.reduce((a, b) => a + b, 0) || 1;
+    const sR = rowH.reduce((a, b) => a + b, 0) || 1;
+    const IW = W - g * (nC + 1), IH = H - g * (nR + 1);
+    const cw = colW.map(w => w / sC * IW), rh = rowH.map(h => h / sR * IH);
+    const cx = [], cy = [];
+    let acc = g; cw.forEach(w => { cx.push(acc); acc += w + g; });
+    acc = g;    rh.forEach(h => { cy.push(acc); acc += h + g; });
+    return spans.map(s => {
+      let w = g * (s.cs - 1), h = g * (s.rs - 1);
+      for(let i = 0; i < s.cs; i++) w += cw[s.c + i] || 0;
+      for(let i = 0; i < s.rs; i++) h += rh[s.r + i] || 0;
+      return {x: cx[s.c], y: cy[s.r], w, h};
+    });
+  }
+  const singles = (cols, rows) => {
+    const out = [];
+    for(let r = 0; r < rows; r++) for(let c = 0; c < cols; c++) out.push({c, r, cs:1, rs:1});
+    return out;
+  };
+
+  /* 임의 장수용 자유 분할: 가장 큰 칸을 비율을 흔들어 계속 쪼갠다 */
+  function splitFill(W, H, g, n, r, amp){
+    const a = amp === undefined ? 0.13 : amp;
+    const boxes = [{x: g, y: g, w: W - 2*g, h: H - 2*g}];
+    let guard = 0;
+    while(boxes.length < n && guard++ < 200){
+      let bi = 0;
+      for(let i = 1; i < boxes.length; i++) if(boxes[i].w * boxes[i].h > boxes[bi].w * boxes[bi].h) bi = i;
+      const b = boxes[bi];
+      const vert = b.w >= b.h ? true : (b.h > b.w * 1.15 ? false : r.b());
+      const k = r.f(0.5 - a, 0.5 + a);
+      if(vert){
+        let s1 = (b.w - g) * k, s2 = b.w - g - s1;
+        if(s1 < 18 || s2 < 18){ s1 = (b.w - g) / 2; s2 = s1; }
+        boxes.splice(bi, 1, {x: b.x, y: b.y, w: s1, h: b.h}, {x: b.x + s1 + g, y: b.y, w: s2, h: b.h});
+      } else {
+        let s1 = (b.h - g) * k, s2 = b.h - g - s1;
+        if(s1 < 18 || s2 < 18){ s1 = (b.h - g) / 2; s2 = s1; }
+        boxes.splice(bi, 1, {x: b.x, y: b.y, w: b.w, h: s1}, {x: b.x, y: b.y + s1 + g, w: b.w, h: s2});
+      }
+    }
+    return boxes;
+  }
+
+  /* 장수별 배치 틀 — fam:'grid'는 반듯, 'bento'는 크기 다른 비대칭 */
+  const TPL = {
+    1: [
+      {id:'full1',  fam:'grid',  name:'한 장 가득',        build:(W,H,g,r) => tile(W,H,g, [1], [1], [{c:0,r:0,cs:1,rs:1}])},
+      {id:'inset1', fam:'grid',  name:'여백 두고',         build:(W,H,g,r) => {
+          const IW = W - 2*g, IH = H - 2*g, k = r.f(0.94, 0.985), w = IW*k, h = IH*k;
+          return [{x: g + (IW-w) * r.f(0.12, 0.88), y: g + (IH-h) * r.f(0.12, 0.88), w, h}];
+        }}
+    ],
+    2: [
+      {id:'lr2', fam:'grid', name:'좌우로 나누기',    build:(W,H,g,r) => tile(W,H,g, jw(r,2,0.14), [1], singles(2,1))},
+      {id:'tb2', fam:'grid', name:'위아래로 나누기',  build:(W,H,g,r) => tile(W,H,g, [1], jw(r,2,0.14), singles(1,2))},
+      {id:'lr2b', fam:'bento', name:'여백 넓힌 좌우',  build:(W,H,g,r) => tile(W,H,g, jw(r,2,0.16), [1], singles(2,1), 1.7)},
+      {id:'tb2b', fam:'bento', name:'여백 넓힌 위아래', build:(W,H,g,r) => tile(W,H,g, [1], jw(r,2,0.16), singles(1,2), 1.7)}
+    ],
+    3: [
+      {id:'row3',  fam:'grid',  name:'가로 3분할',      build:(W,H,g,r) => tile(W,H,g, jw(r,3,0.16), [1], singles(3,1))},
+      {id:'col3',  fam:'grid',  name:'세로 3단',        build:(W,H,g,r) => tile(W,H,g, [1], jw(r,3,0.16), singles(1,3))},
+      {id:'hero3', fam:'bento', name:'큰 1 + 작은 2',   build:(W,H,g,r) => tile(W,H,g, jw(r,2,0.12), jw(r,2,0.12),
+          [{c:0,r:0,cs:1,rs:2},{c:1,r:0,cs:1,rs:1},{c:1,r:1,cs:1,rs:1}])},
+      {id:'stair3', fam:'bento', name:'엇갈린 1 + 2',   build:(W,H,g,r) => tile(W,H,g, jw(r,2,0.14), jw(r,2,0.12),
+          [{c:0,r:0,cs:2,rs:1},{c:0,r:1,cs:1,rs:1},{c:1,r:1,cs:1,rs:1}])},
+      {id:'mix3',  fam:'bento', name:'세로 큰 1 + 2',   build:(W,H,g,r) => tile(W,H,g, jw(r,2,0.12), jw(r,3,0.12),
+          [{c:0,r:0,cs:1,rs:3},{c:1,r:0,cs:1,rs:2},{c:1,r:2,cs:1,rs:1}])}
+    ],
+    4: [
+      {id:'quad4', fam:'grid',  name:'네 칸',           build:(W,H,g,r) => tile(W,H,g, jw(r,2,0.16), jw(r,2,0.16), singles(2,2))},
+      {id:'hero4', fam:'bento', name:'큰 1 + 작은 3',    build:(W,H,g,r) => tile(W,H,g, jw(r,2,0.12), jw(r,3,0.14),
+          [{c:0,r:0,cs:1,rs:3},{c:1,r:0,cs:1,rs:1},{c:1,r:1,cs:1,rs:1},{c:1,r:2,cs:1,rs:1}])},
+      {id:'row4',  fam:'grid',  name:'가로 4분할',       build:(W,H,g,r) => tile(W,H,g, jw(r,4,0.14), [1], singles(4,1))},
+      {id:'col4',  fam:'grid',  name:'세로 4단',         build:(W,H,g,r) => tile(W,H,g, [1], jw(r,4,0.14), singles(1,4))},
+      {id:'zig4',  fam:'bento', name:'엇갈린 2 + 2',     build:(W,H,g,r) => tile(W,H,g, jw(r,4,0.14), jw(r,2,0.10),
+          [{c:0,r:0,cs:2,rs:1},{c:2,r:0,cs:2,rs:1},{c:0,r:1,cs:1,rs:1},{c:1,r:1,cs:3,rs:1}])},
+      {id:'wide4', fam:'bento', name:'위 큰 1 + 아래 3', build:(W,H,g,r) => tile(W,H,g, jw(r,3,0.12), jw(r,2,0.12),
+          [{c:0,r:0,cs:3,rs:1},{c:0,r:1,cs:1,rs:1},{c:1,r:1,cs:1,rs:1},{c:2,r:1,cs:1,rs:1}])}
+    ],
+    5: [
+      {id:'hero5',  fam:'bento', name:'큰 1 + 네 칸',   build:(W,H,g,r) => tile(W,H,g, jw(r,3,0.14), jw(r,2,0.14),
+          [{c:0,r:0,cs:1,rs:2},{c:1,r:0,cs:1,rs:1},{c:2,r:0,cs:1,rs:1},{c:1,r:1,cs:1,rs:1},{c:2,r:1,cs:1,rs:1}])},
+      {id:'band5a', fam:'grid',  name:'위 2 + 아래 3',  build:(W,H,g,r) => tile(W,H,g, jw(r,6,0.12), jw(r,2,0.12),
+          [{c:0,r:0,cs:3,rs:1},{c:3,r:0,cs:3,rs:1},{c:0,r:1,cs:2,rs:1},{c:2,r:1,cs:2,rs:1},{c:4,r:1,cs:2,rs:1}])},
+      {id:'band5b', fam:'grid',  name:'위 3 + 아래 2',  build:(W,H,g,r) => tile(W,H,g, jw(r,6,0.12), jw(r,2,0.12),
+          [{c:0,r:0,cs:2,rs:1},{c:2,r:0,cs:2,rs:1},{c:4,r:0,cs:2,rs:1},{c:0,r:1,cs:3,rs:1},{c:3,r:1,cs:3,rs:1}])},
+      {id:'stair5', fam:'bento', name:'엇갈린 2 + 3',   build:(W,H,g,r) => tile(W,H,g, jw(r,6,0.12), jw(r,2,0.12),
+          [{c:0,r:0,cs:2,rs:1},{c:2,r:0,cs:4,rs:1},{c:0,r:1,cs:4,rs:1},{c:4,r:1,cs:1,rs:1},{c:5,r:1,cs:1,rs:1}])}
+    ],
+    6: [
+      {id:'grid3x2', fam:'grid',  name:'가로 3 × 2단',   build:(W,H,g,r) => tile(W,H,g, jw(r,3,0.12), jw(r,2,0.12), singles(3,2))},
+      {id:'grid2x3', fam:'grid',  name:'2열 × 3단',      build:(W,H,g,r) => tile(W,H,g, jw(r,2,0.12), jw(r,3,0.12), singles(2,3))},
+      {id:'hero6',   fam:'bento', name:'큰 1 + 다섯 칸', build:(W,H,g,r) => tile(W,H,g, jw(r,3,0.10), jw(r,3,0.10),
+          [{c:0,r:0,cs:2,rs:2},{c:2,r:0,cs:1,rs:1},{c:2,r:1,cs:1,rs:1},
+           {c:0,r:2,cs:1,rs:1},{c:1,r:2,cs:1,rs:1},{c:2,r:2,cs:1,rs:1}])},
+      {id:'band6',   fam:'grid',  name:'위 2 + 아래 4',  build:(W,H,g,r) => tile(W,H,g, jw(r,4,0.12), jw(r,2,0.10),
+          [{c:0,r:0,cs:2,rs:1},{c:2,r:0,cs:2,rs:1},
+           {c:0,r:1,cs:1,rs:1},{c:1,r:1,cs:1,rs:1},{c:2,r:1,cs:1,rs:1},{c:3,r:1,cs:1,rs:1}])}
+    ],
+    9: [
+      {id:'grid3x3', fam:'grid',  name:'3 × 3',         build:(W,H,g,r) => tile(W,H,g, jw(r,3,0.10), jw(r,3,0.10), singles(3,3))},
+      {id:'hero9',   fam:'bento', name:'큰 1 + 여덟 칸', build:(W,H,g,r) => tile(W,H,g, jw(r,3,0.10), jw(r,4,0.10),
+          [{c:0,r:0,cs:2,rs:2},{c:2,r:0,cs:1,rs:1},{c:2,r:1,cs:1,rs:1},
+           {c:0,r:2,cs:1,rs:1},{c:1,r:2,cs:1,rs:1},{c:2,r:2,cs:1,rs:1},
+           {c:0,r:3,cs:1,rs:1},{c:1,r:3,cs:1,rs:1},{c:2,r:3,cs:1,rs:1}])},
+      {id:'wedge9',  fam:'grid',  name:'위 4 + 중간 3 + 아래 2', build:(W,H,g,r) => tile(W,H,g, jw(r,12,0.10), jw(r,3,0.10),
+          [{c:0,r:0,cs:3,rs:1},{c:3,r:0,cs:3,rs:1},{c:6,r:0,cs:3,rs:1},{c:9,r:0,cs:3,rs:1},
+           {c:0,r:1,cs:4,rs:1},{c:4,r:1,cs:4,rs:1},{c:8,r:1,cs:4,rs:1},
+           {c:0,r:2,cs:6,rs:1},{c:6,r:2,cs:6,rs:1}])}
+    ],
+    12: [
+      {id:'grid4x3', fam:'grid',  name:'가로 4 × 3단',   build:(W,H,g,r) => tile(W,H,g, jw(r,4,0.10), jw(r,3,0.10), singles(4,3))},
+      {id:'grid3x4', fam:'grid',  name:'3열 × 4단',      build:(W,H,g,r) => tile(W,H,g, jw(r,3,0.10), jw(r,4,0.10), singles(3,4))},
+      {id:'hero12',  fam:'bento', name:'큰 1 + 열한 칸', build:(W,H,g,r) => {
+          const sp = [{c:0,r:0,cs:2,rs:2}];
+          for(let rr = 0; rr < 3; rr++) for(let cc = 0; cc < 5; cc++) if(!(rr < 2 && cc < 2)) sp.push({c:cc,r:rr,cs:1,rs:1});
+          return tile(W,H,g, jw(r,5,0.10), jw(r,3,0.10), sp);
+        }},
+      {id:'band12',  fam:'grid',  name:'위 2 + 아래 5 + 5',  build:(W,H,g,r) => {
+          const sp = [{c:0,r:0,cs:10,rs:1},{c:10,r:0,cs:10,rs:1}];
+          for(let c = 0; c < 20; c += 4) sp.push({c, r:1, cs:4, rs:1});
+          for(let c = 0; c < 20; c += 4) sp.push({c, r:2, cs:4, rs:1});
+          return tile(W,H,g, jw(r,20,0.08), jw(r,3,0.10), sp);
+        }}
+    ]
+  };
+  /* 모든 장수에 '자유 분할' 틀을 하나씩 더 (유기적인 비대칭) */
+  [3,4,5,6,9,12].forEach(nn => {
+    TPL[nn].push({id:'split' + nn, fam:'bento', name:'자유 분할',
+      build:(W,H,g,r) => splitFill(W,H,g,nn,r,0.13)});
+  });
+
+  let dynSeed = (Math.random() * 4294967296) >>> 0;
+  let deckKey = '', deckCache = [];
+  function reshuffle(){ dynSeed = (Math.random() * 4294967296) >>> 0; deckKey = ''; deckCache = []; }
+
+  /* 배치 모양이 '반듯 격자'면 반듯한 틀만 (두 가지 미만이면 전체) */
+  function poolFor(per){
+    const all = TPL[per];
+    if(!all) return null;
+    if(cfg.lay === 'grid'){
+      const tidy = all.filter(t => t.fam === 'grid');
+      if(tidy.length >= 2) return tidy;
+    }
+    return all;
+  }
+  /* 판 순서대로 틀을 뽑되 이웃한 판이 같은 틀이 되지 않게 섞는다 */
+  function deckFor(n, per){
+    const key = dynSeed + '|' + per + '|' + n + '|' + cfg.lay;
+    if(key === deckKey) return deckCache;
+    const pool = poolFor(per) || TPL[4];
+    const r = rngOf((dynSeed ^ Math.imul(per, 7919) ^ Math.imul(n, 104729)) >>> 0);
+    const out = [];
+    let prev = '';
+    while(out.length < n){
+      const bag = pool.slice();
+      for(let i = bag.length - 1; i > 0; i--){
+        const j = Math.floor(r() * (i + 1));
+        const t = bag[i]; bag[i] = bag[j]; bag[j] = t;
+      }
+      if(bag.length > 1 && bag[0].id === prev){ const t = bag[0]; bag[0] = bag[1]; bag[1] = t; }
+      for(let i = 0; i < bag.length && out.length < n; i++){ out.push(bag[i]); prev = bag[i].id; }
+    }
+    deckKey = key; deckCache = out;
+    return out;
+  }
+  function templateFor(index, count, total){
+    if(count === cfg.per){
+      const deck = deckFor(total, cfg.per);
+      return deck[index] || (poolFor(cfg.per) || TPL[4])[index % (poolFor(cfg.per) || TPL[4]).length];
+    }
+    /* 마지막 판에 남은 장수가 모자라면 그 장수에 맞는 틀로 화면을 채운다 */
+    const pool = poolFor(count);
+    if(!pool) return null;                      /* 7·8·10·11장은 자유 분할로 */
+    const r = rngOf((dynSeed ^ Math.imul(index + 3, 2246822519) ^ Math.imul(count, 3266489917)) >>> 0);
+    return pool[Math.floor(r() * pool.length) % pool.length];
+  }
+
+  /* 판 하나의 배치 계획 — 틀 + 칸 + 배치 모양 변형 */
+  function layoutPlan(index, W, H, g, count, r){
+    const total = Math.max(1, Math.ceil(photos.length / cfg.per));
+    const tpl = templateFor(index, count, total);
+    let boxes = null;
+    if(tpl){
+      try{ boxes = tpl.build(W, H, g, r); }catch(e){ boxes = null; }
+    }
+    if(!boxes || boxes.length < count) boxes = splitFill(W, H, g, count, r, 0.13);
+    boxes = boxes.slice(0, count);
+
+    if(cfg.lay === 'stagger'){
+      boxes.forEach((b, i) => {
+        const sh = (i % 2 ? 1 : -1) * Math.min(g * 0.5, b.h * 0.055);
+        b.y = Math.max(2, Math.min(H - b.h - 2, b.y + sh));
+      });
+    } else if(cfg.lay === 'scatter'){
+      boxes.forEach(b => {
+        const sc = r.f(1.05, 1.15), nw = b.w * sc, nh = b.h * sc;
+        b.x -= (nw - b.w) * 0.5 + r.f(-1, 1) * g * 0.35;
+        b.y -= (nh - b.h) * 0.5 + r.f(-1, 1) * g * 0.35;
+        b.w = nw; b.h = nh;
+      });
+    }
+    return {boxes, tpl};
+  }
+
+  // 비대칭 다이나믹 / 자유 흩뿌리기 / 지그재그 / 격자 (다이나믹 배치 끈 상태의 고정 틀)
   function cells(W, H, g, nInPage){
     const per = Math.min(cfg.per, Math.max(1, nInPage));
     const [cols, rows] = LAYOUT[cfg.per] || [2,2];
@@ -1013,9 +1300,12 @@
     x2.restore();
   }
 
-  function drawStickers(x2, W, CH, mode){
+  function drawStickers(x2, W, CH, mode, rng){
     if(mode === 'none') return;
     const dark = isDarkBg();
+    /* 판마다 스티커를 조금씩 다른 자리에 붙인다 */
+    const fx = v => rng ? v + rng.f(-0.022, 0.022) : v;
+    const fs = (v, a, b) => rng ? v * rng.f(a, b) : v;
     const sparkle = (x, y, s, col) => {
       x2.save(); x2.translate(x, y); x2.fillStyle = col; x2.globalAlpha = 0.88;
       x2.beginPath();
@@ -1032,14 +1322,14 @@
       x2.fill(); x2.restore();
     };
     const s1 = W * 0.017;
-    sparkle(W * 0.045, CH * 0.055, s1, dark ? '#ffe082' : '#f4a261');
-    sparkle(W * 0.955, CH * 0.94, s1 * 0.85, dark ? '#80cbc4' : '#37c5a4');
+    sparkle(W * fx(0.045), CH * fx(0.055), fs(s1, 0.85, 1.22), dark ? '#ffe082' : '#f4a261');
+    sparkle(W * fx(0.955), CH * fx(0.94), fs(s1 * 0.85, 0.85, 1.22), dark ? '#80cbc4' : '#37c5a4');
     if(mode === 'cute'){
-      heart(W * 0.94, CH * 0.06, s1 * 1.15, 0.25, '#f28482');
-      heart(W * 0.06, CH * 0.93, s1 * 0.95, -0.2, '#f6bd60');
-      sparkle(W * 0.5, CH * 0.032, s1 * 0.72, dark ? '#f48fb1' : '#e76f51');
-      sparkle(W * 0.03, CH * 0.5, s1 * 0.65, '#8ecae6');
-      sparkle(W * 0.97, CH * 0.48, s1 * 0.65, '#b5e48c');
+      heart(W * fx(0.94), CH * fx(0.06), fs(s1 * 1.15, 0.88, 1.18), rng ? rng.f(-0.4, 0.4) : 0.25, '#f28482');
+      heart(W * fx(0.06), CH * fx(0.93), fs(s1 * 0.95, 0.88, 1.18), rng ? rng.f(-0.4, 0.4) : -0.2, '#f6bd60');
+      sparkle(W * fx(0.5), CH * fx(0.032), fs(s1 * 0.72, 0.85, 1.25), dark ? '#f48fb1' : '#e76f51');
+      sparkle(W * fx(0.03), CH * fx(0.5), fs(s1 * 0.65, 0.85, 1.25), '#8ecae6');
+      sparkle(W * fx(0.97), CH * fx(0.48), fs(s1 * 0.65, 0.85, 1.25), '#b5e48c');
     }
   }
 
@@ -1080,7 +1370,10 @@
   async function drawPage(c, index){
     const sz = canvasSize();
     const W = sz.W, H = sz.H;
-    const g = cfg.autoGap ? autoGapPx(W, cfg.per, cfg.style) : Math.round(cfg.gap * 3.2);
+    const dyn = !!cfg.dynamic;
+    const rng = dyn ? rngOf((dynSeed ^ Math.imul(index + 1, 2654435761)) >>> 0) : null;
+    let g = cfg.autoGap ? autoGapPx(W, cfg.per, cfg.style) : Math.round(cfg.gap * 3.2);
+    if(dyn) g = Math.max(3, Math.round(g * rng.f(0.9, 1.1)));   /* 판마다 여백도 미세하게 */
     const capH = cfg.caption ? Math.round(H * 0.085) : 0;
     const CH = H - capH;
     c.width = W; c.height = H;
@@ -1088,8 +1381,11 @@
     drawBackground(x2, W, H);
 
     const slice = photos.slice(index * cfg.per, index * cfg.per + cfg.per);
-    const boxes = cells(W, CH, g, slice.length);
+    const boxes = dyn ? layoutPlan(index, W, CH, g, slice.length, rng).boxes
+                      : cells(W, CH, g, slice.length);
     const tiltFactor = (cfg.tilt / 100) * 0.085;
+    /* 프레임 여백도 판마다 조금씩 (다이나믹일 때만) */
+    const wob = (a, b) => dyn ? rng.f(a, b) : 1;
 
     for(let i = 0; i < slice.length && i < boxes.length; i++){
       const box = Object.assign({}, boxes[i]);
@@ -1097,13 +1393,14 @@
       try{ bmp = await bitmap(slice[i]); }catch(e){ continue; }
 
       const cxp = box.x + box.w / 2, cyp = box.y + box.h / 2;
-      const baseRot = cfg.lay === 'grid' && cfg.tilt === 0 ? 0 : (((i * 37) % 7 - 3) / 3) * tiltFactor;
+      const rotR = dyn ? rng.f(-1, 1) : ((i * 37) % 7 - 3) / 3;
+      const baseRot = cfg.lay === 'grid' && cfg.tilt === 0 ? 0 : rotR * tiltFactor;
 
       x2.save();
       x2.translate(cxp, cyp); x2.rotate(baseRot); x2.translate(-cxp, -cyp);
 
       if(cfg.style === 'round'){
-        const pad = Math.min(box.w, box.h) * 0.036;
+        const pad = Math.min(box.w, box.h) * 0.036 * wob(0.82, 1.18);
         const r = Math.min(box.w, box.h) * 0.16;
         x2.save();
         x2.shadowColor = 'rgba(0,0,0,.18)'; x2.shadowBlur = Math.max(8, box.w * 0.024); x2.shadowOffsetY = Math.max(3, box.w * 0.008);
@@ -1112,7 +1409,7 @@
         drawInFrame(x2, bmp, box.x + pad, box.y + pad, box.w - pad * 2, box.h - pad * 2, r * 0.78);
 
       } else if(cfg.style === 'arch'){
-        const pad = Math.min(box.w, box.h) * 0.032;
+        const pad = Math.min(box.w, box.h) * 0.032 * wob(0.8, 1.2);
         x2.save();
         x2.shadowColor = 'rgba(0,0,0,.18)'; x2.shadowBlur = Math.max(8, box.w * 0.024); x2.shadowOffsetY = Math.max(3, box.w * 0.008);
         x2.fillStyle = '#fffefb'; archPath(x2, box.x, box.y, box.w, box.h); x2.fill();
@@ -1133,7 +1430,7 @@
         x2.restore();
 
       } else if(cfg.style === 'stamp'){
-        const pad = Math.min(box.w, box.h) * 0.065;
+        const pad = Math.min(box.w, box.h) * 0.065 * wob(0.85, 1.15);
         const tooth = Math.max(6, Math.min(box.w, box.h) * 0.036);
         x2.save();
         x2.shadowColor = 'rgba(0,0,0,.18)'; x2.shadowBlur = Math.max(8, box.w * 0.024); x2.shadowOffsetY = Math.max(3, box.w * 0.008);
@@ -1155,7 +1452,7 @@
 
       } else if(cfg.style === 'film'){
         const r = Math.min(box.w, box.h) * 0.028;
-        const pad = Math.min(box.w, box.h) * 0.062;
+        const pad = Math.min(box.w, box.h) * 0.062 * wob(0.85, 1.15);
         x2.save();
         x2.fillStyle = '#141414';
         rr(x2, box.x, box.y, box.w, box.h, r); x2.fill();
@@ -1176,7 +1473,7 @@
       } else if(SHAPE_FRAMES[cfg.style]){
         const S = SHAPE_FRAMES[cfg.style];
         const m = Math.min(box.w, box.h);
-        const pad = m * S.pad;
+        const pad = m * S.pad * wob(0.85, 1.15);
         const seed = index * 11 + i * 5 + 3;
         x2.save();
         x2.shadowColor = 'rgba(0,0,0,.18)'; x2.shadowBlur = Math.max(8, box.w * 0.024); x2.shadowOffsetY = Math.max(3, box.w * 0.008);
@@ -1189,8 +1486,8 @@
         x2.restore();
 
       } else { // polaroid + masking tape
-        const pad = Math.min(box.w, box.h) * 0.055;
-        const bottom = Math.min(box.w, box.h) * 0.20;
+        const pad = Math.min(box.w, box.h) * 0.055 * wob(0.85, 1.15);
+        const bottom = Math.min(box.w, box.h) * 0.20 * wob(0.8, 1.22);
         const r = Math.min(box.w, box.h) * 0.035;
         x2.save();
         x2.shadowColor = 'rgba(0,0,0,.22)'; x2.shadowBlur = Math.max(9, box.w * 0.032); x2.shadowOffsetY = Math.max(4, box.w * 0.009);
@@ -1198,13 +1495,15 @@
         rr(x2, box.x, box.y, box.w, box.h, r); x2.fill();
         x2.restore();
         drawInFrame(x2, bmp, box.x + pad, box.y + pad, box.w - pad * 2, box.h - pad - bottom, r * 0.5);
-        drawTape(x2, box.x + box.w * 0.5, box.y + pad * 0.15, box.w * 0.24, Math.max(10, pad * 0.85), ((i % 2 === 0 ? -1 : 1) * 0.08), TAPES[(index * cfg.per + i) % TAPES.length]);
+        drawTape(x2, box.x + box.w * (dyn ? rng.f(0.32, 0.68) : 0.5), box.y + pad * 0.15,
+                 box.w * (dyn ? rng.f(0.2, 0.3) : 0.24), Math.max(10, pad * 0.85),
+                 (i % 2 === 0 ? -1 : 1) * (dyn ? rng.f(0.03, 0.13) : 0.08), TAPES[(index * cfg.per + i) % TAPES.length]);
       }
 
       x2.restore();
       if(bmp.close) bmp.close();
     }
-    drawStickers(x2, W, CH, cfg.deco);
+    drawStickers(x2, W, CH, cfg.deco, rng);
     drawCaption(x2, W, H, capH);
   }
 
@@ -1292,7 +1591,7 @@
   function thumbEl(i, withHandle){
     const p = photos[i];
     const d = document.createElement('div');
-    d.className = 'thumb' + (i === sel ? ' sel' : '');
+    d.className = 'thumb' + (i === sel ? ' sel' : '') + (swapMode && i === swapFrom ? ' swapfrom' : '');
     d.dataset.i = String(i);
     d.draggable = true;
     d.setAttribute('role', 'button');
@@ -1303,7 +1602,10 @@
     const t = document.createElement('span');
     t.className = 'ti'; t.textContent = String(i + 1);
     d.appendChild(im); d.appendChild(t);
-    d.addEventListener('click', () => selectPhoto(i === sel ? -1 : i));
+    d.addEventListener('click', () => {
+      if(swapMode){ tapSwap(i); return; }
+      selectPhoto(i === sel ? -1 : i);
+    });
     d.addEventListener('dragstart', e => {
       e.dataTransfer.effectAllowed = 'move';
       try{ e.dataTransfer.setData('text/plain', String(i)); }catch(_){}
@@ -1314,7 +1616,9 @@
     d.addEventListener('drop', e => {
       if(dragFrom < 0) return;
       e.preventDefault(); e.stopPropagation();
-      movePhoto(dragFrom, i); dragFrom = -1;
+      const from = dragFrom; dragFrom = -1;
+      /* 두 장을 겹쳐 놓으면 뒷사진을 밀지 않고 자리만 맞바꾼다 */
+      if(from !== i) swapPhotos(from, i);
     });
     if(withHandle){
       const x = document.createElement('button');
@@ -1334,7 +1638,7 @@
       add.className = 'thumb add'; add.textContent = '＋'; add.setAttribute('aria-label', '사진 추가');
       add.addEventListener('click', openPicker);
       strip.appendChild(add);
-      ptname.textContent = '사진을 누르면 순서·회전 변경';
+      ptname.textContent = '사진을 누르면 고르기 · 끌어서 자리 맞바꾸기';
       setTools(-1);
       return;
     }
@@ -1359,16 +1663,31 @@
     const add = document.createElement('button');
     add.className = 'thumb add'; add.textContent = '＋'; add.setAttribute('aria-label', '사진 추가');
     add.addEventListener('click', openPicker);
+    /* 더하기 칸으로 끌어다 놓으면 그 자리로 옮긴다(끝으로 보내기) */
+    add.addEventListener('dragover', e => { if(dragFrom >= 0){ e.preventDefault(); e.dataTransfer.dropEffect = 'move'; } });
+    add.addEventListener('drop', e => {
+      if(dragFrom < 0) return;
+      e.preventDefault(); e.stopPropagation();
+      const from = dragFrom; dragFrom = -1;
+      movePhoto(from, photos.length - 1);
+    });
     strip.appendChild(add);
 
     setTools(sel);
     syncStripToggle();
+    strip.classList.toggle('swapmode', swapMode);
   }
 
   function setTools(i){
     const p = photos[i];
-    ptname.textContent = p ? ((i + 1) + '번 사진 · 끌어서 순서 변경') :
-      (photos.length > 60 && !stripAll ? '이 판 사진만 표시 중' : '사진을 누르면 순서·회전 변경');
+    if(swapMode){
+      ptname.textContent = swapFrom >= 0
+        ? (swapFrom + 1) + '번 선택됨 · 바꿀 다른 사진을 누르세요'
+        : '교체 모드 · 두 사진을 차례로 누르세요';
+    } else {
+      ptname.textContent = p ? ((i + 1) + '번 사진 · 끌어서 자리 맞바꾸기') :
+        (photos.length > 60 && !stripAll ? '이 판 사진만 표시 중' : '사진을 누르면 고르기 · 끌어서 자리 맞바꾸기');
+    }
     const has = !!p;
     ptacts.querySelectorAll('button').forEach(b => {
       if(!has){ b.disabled = true; return; }
@@ -1391,7 +1710,7 @@
     for(let i = a; i < b; i++){
       const p = photos[i];
       const row = document.createElement('div');
-      row.className = 'prow' + (i === sel ? ' sel' : '');
+      row.className = 'prow' + (i === sel ? ' sel' : '') + (swapMode && i === swapFrom ? ' swapfrom' : '');
       const im = document.createElement('img'); im.src = p.thumb || p.url; im.alt = ''; im.dataset.i = String(i);
       queueThumb(i);
       const nm = document.createElement('span'); nm.className = 'nm'; nm.innerHTML = '<b>' + (i + 1) + '번</b> · ' + (p.rot ? '회전 ' + p.rot + '°' : '원본');
@@ -1406,7 +1725,11 @@
       acts.appendChild(mk('↻', '90도 회전', false, () => rotatePhoto(i)));
       acts.appendChild(mk('✕', '빼기', false, () => deletePhoto(i)));
       row.appendChild(im); row.appendChild(nm); row.appendChild(acts);
-      row.addEventListener('click', e => { if(e.target.tagName !== 'BUTTON') selectPhoto(i === sel ? -1 : i); });
+      row.addEventListener('click', e => {
+        if(e.target.tagName === 'BUTTON') return;
+        if(swapMode){ tapSwap(i); return; }
+        selectPhoto(i === sel ? -1 : i);
+      });
       plist.appendChild(row);
     }
   }
@@ -1421,11 +1744,36 @@
     sel = i;
     renderStrip(); renderPlist();
   }
+  /* 두 칸의 자리만 맞바꾸기 (뒤 사진을 밀지 않는다) */
+  function swapPhotos(a, b){
+    if(a === b || a < 0 || b < 0 || a >= photos.length || b >= photos.length) return;
+    const t = photos[a]; photos[a] = photos[b]; photos[b] = t;
+    sel = b; swapFrom = -1;
+    renderStrip(); renderPlist(); requestRender();
+    showToast((a + 1) + '번 ↔ ' + (b + 1) + '번 자리를 바꿨습니다', true);
+  }
+  /* 교체 모드: 첫 번째 탭 = 기준, 두 번째 탭 = 맞바꿀 자리 */
+  function tapSwap(i){
+    if(swapFrom < 0){ swapFrom = i; sel = i; renderStrip(); renderPlist(); showToast((i + 1) + '번 사진 선택 · 바꿀 다른 사진을 누르세요'); return; }
+    if(swapFrom === i){ swapFrom = -1; sel = -1; renderStrip(); renderPlist(); return; }
+    const a = swapFrom; swapFrom = -1;
+    swapPhotos(a, i);
+  }
+  function setSwapMode(on){
+    swapMode = !!on; swapFrom = -1;
+    if(swapMode) sel = -1;
+    swapBtn.setAttribute('aria-pressed', String(swapMode));
+    swapBtn2.setAttribute('aria-pressed', String(swapMode));
+    swapBtn2.textContent = swapMode ? '🔁 교체 모드 끄기' : '🔁 교체 모드 켜기';
+    swapInfo.textContent = swapMode ? '켜짐 · 두 장을 차례로' : '꺼짐';
+    renderStrip(); renderPlist();
+    if(swapMode) showToast('교체 모드 — 사진 두 장을 차례로 누르면 자리만 바뀝니다', true);
+  }
   function movePhoto(from, to){
     if(to < 0 || to >= photos.length || from === to) return;
     const [it] = photos.splice(from, 1);
     photos.splice(to, 0, it);
-    sel = to;
+    sel = to; swapFrom = -1;
     renderStrip(); renderPlist(); requestRender();
   }
   function rotatePhoto(i){
@@ -1440,6 +1788,7 @@
     URL.revokeObjectURL(p.url);
     photos.splice(i, 1);
     if(sel >= photos.length) sel = -1;
+    swapFrom = -1;
     const P = pages(); if(page > P - 1) page = P - 1;
     renderStrip(); renderPlist(); requestRender();
     showToast((i + 1) + '번 사진을 뺐습니다');
@@ -1461,6 +1810,7 @@
       photos.push({file: f, url: URL.createObjectURL(f), rot: 0, name: name});
     });
     sel = -1;
+    swapFrom = -1;
     renderStrip(); renderPlist(); requestRender();
     showToast(photos.length + '장 준비됨 · 프리셋을 눌러 보세요', true);
   }
@@ -1547,6 +1897,20 @@
     });
   });
 
+  dynToggle.addEventListener('click', () => {
+    cfg.dynamic = cfg.dynamic ? 0 : 1;
+    cfg.preset = null;
+    paintDyn(); persist(); requestRender();
+    showToast(cfg.dynamic ? '다이나믹 배치 켜짐 — 판마다 틀과 여백이 달라집니다'
+                          : '다이나믹 배치 꺼짐 — 한 가지 틀로만 나갑니다', true);
+  });
+  dynShuffle.addEventListener('click', () => {
+    if(!cfg.dynamic) return;
+    reshuffle();
+    requestRender();
+    showToast('배치를 다시 섞었습니다', true);
+  });
+
   tiltEl.addEventListener('input', () => {
     cfg.tilt = Number(tiltEl.value); cfg.preset = null;
     tiltVal.textContent = cfg.tilt + '%'; persist(); requestRender();
@@ -1599,6 +1963,8 @@
     stripAll = !stripAll;
     syncStripToggle(); renderStrip();
   });
+  swapBtn.addEventListener('click', () => setSwapMode(!swapMode));
+  swapBtn2.addEventListener('click', () => setSwapMode(!swapMode));
   $('#clearAll').addEventListener('click', () => {
     if(!photos.length) return;
     if(!confirm('넣은 사진 ' + photos.length + '장을 모두 지울까요? (기기에 있는 원본은 그대로입니다)')) return;
