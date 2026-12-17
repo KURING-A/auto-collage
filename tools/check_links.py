@@ -69,9 +69,15 @@ def main() -> int:
 
             if path in ("", "./", "."):
                 target = f
+            elif path.startswith("/"):
+                # 사이트 루트 기준 절대경로('/guide/', '/en/' 등) — 저장소 루트가 곧 사이트 루트다
+                target = (ROOT / path.lstrip("/")).resolve()
+                if target.is_dir() or path.endswith("/"):
+                    target = target / "index.html"
+                elif target.suffix == "" and (target.parent / (target.name + ".html")).exists():
+                    target = target.parent / (target.name + ".html")
             else:
-                rel = path.lstrip("/") if path.startswith("/") else path
-                target = (f.parent / rel).resolve()
+                target = (f.parent / path).resolve()
                 if target.is_dir() or path.endswith("/"):
                     target = target / "index.html"
                 elif target.suffix == "" and (target.parent / (target.name + ".html")).exists():
@@ -103,6 +109,9 @@ def main() -> int:
                 target = ROOT / rel if rel else ROOT
                 if str(target).endswith("/") or rel == "" or target.is_dir():
                     target = target / "index.html"
+                elif target.suffix == "" and (target.parent / (target.name + ".html")).exists():
+                    # Cloudflare Pages 의 확장자 없는 pretty URL(/guide/photo-merge → guide/photo-merge.html)
+                    target = target.parent / (target.name + ".html")
                 if not Path(target).exists():
                     problems.append(f"sitemap.xml: 없는 페이지 → {loc}")
 
@@ -112,7 +121,7 @@ def main() -> int:
         for p in problems:
             print("  ✗", p)
         return 1
-    print("문제 0건 — 모든 내부 링크·자산·앵커가 실제 파일로 이어집니다(루트·하위 경로 배포 공통).")
+    print("문제 0건 — 모든 내부 링크·자산·앵커가 실제 파일로 이어집니다(절대경로 '/'는 사이트 루트 기준).")
     return 0
 
 
