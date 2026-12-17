@@ -103,19 +103,18 @@
     "en",
     "ko"
   ],
-  "description": "A free browser-based photo collage tool that merges 1–12 photos per sheet at 1:1, 4:5, 9:16, 16:9 or custom sizes. Photos are processed locally and never uploaded.",
+  "description": "A free browser-based photo collage tool that merges 2, 3, 4, 6 or 9 photos per sheet (1, 5 and 12 in advanced settings) at 1:1, 4:5 or 9:16, with automatic and manual face mosaics. Photos are processed locally and never uploaded.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
   },
   "featureList": [
-    "1–12 photos per sheet",
-    "15 frames",
-    "12 backgrounds",
-    "4 layouts",
-    "11 one-click presets",
-    "JPG (default) / PNG and ZIP export",
+    "2, 3, 4, 6 or 9 photos per sheet (1, 5, 12 in advanced settings)",
+    "1:1, 4:5 and 9:16 ratios (3:4, 16:9, A4, custom in advanced settings)",
+    "Automatic face mosaic, per-face toggle, drag-to-mosaic — baked into the saved file",
+    "6 layouts, 6 frames, 6 backgrounds in advanced settings",
+    "JPG (default) / PNG export, share several, ZIP, save this sheet",
     "Share straight to chat apps on mobile",
     "Duplicate and blurry photo cleanup",
     "No upload, client-side only"
@@ -262,21 +261,21 @@
 <h2 id="what">What it does</h2>
 <p>Most "merge photos" pages work like this: you upload pictures to someone else's server, arrange them in a drag-and-drop editor, and download the result. This one skips the middle step — and the server. You add photos, choose a photos-per-sheet count, and the tool lays out every sheet for you, dividing your batch automatically.</p>
 <ul>
-  <li><b>Photos per sheet:</b> 1, 2, 3, 4, 5, 6, 9 or 12 — smart distribution on by default avoids a lonely 1-photo last sheet (21 photos at 4/sheet → 4·4·4·4·5); switch it off for exact fixed counts.</li>
-  <li><b>Automatic photo cleanup:</b> exact duplicates (SHA-256) and recompressed copies are excluded automatically and restorably; consecutive or near-identical shots are suggested for exclusion using dHash + pHash + colour grid + centre difference. Severe blur, black frames, overexposure and unreadable files are suggested too, while intentional subject motion blur is kept. Same-background photos of different people stay. Review, restore one/all, or reapply suggestions from the Photo tab.</li>
-  <li><b>Time order and files:</b> EXIF DateTimeOriginal sort first, natural filename order when EXIF is missing; manual reordering locks your order. Files are named like 2026-12-16_자동콜라주_001.jpg. A 300–1000 photo batch is analysed in Web Workers with a pre-save check that originals = used + excluded, with no missing or accidental duplicates.</li>
-  <li><b>Sheet size:</b> 1:1, 4:5, 9:16, 16:9, or custom pixels (400–3000 per side).</li>
-  <li><b>Looks:</b> 15 frames (print, rounded, polaroid, arch, circle, stamp, film, heart, star, cloud, scallop, hexagon, octagon, ticket, torn paper), 12 backgrounds, 8 layouts (including mixed frames, editorial, scrapbook and film strip), three levels of decoration, tilt and gap sliders, optional caption, three typefaces.</li>
-  <li><b>Eleven one-click presets</b> — default dynamic, travel, lovely, school &amp; studio notice, vintage film, clean grid, print A4, gallery mix, editorial, film strip, scrapbook.</li>
+  <li><b>Photos per sheet:</b> 2, 3, 4, 6 or 9 on the main screen (1, 5 and 12 in advanced settings) — smart distribution on by default avoids a lonely 1-photo last sheet (21 photos at 4/sheet → 4·4·4·4·5); switch it off for exact fixed counts.</li>
+  <li><b>Automatic photo cleanup:</b> exact duplicates (SHA-256) and recompressed copies are excluded automatically and restorably; consecutive or near-identical shots are suggested for exclusion using dHash + pHash + colour grid + centre difference. Severe blur, black frames, overexposure and unreadable files are suggested too, while intentional subject motion blur is kept. Same-background photos of different people stay. Review, restore one/all, or reapply suggestions from the Photo management sheet.</li>
+  <li><b>Time order and files:</b> EXIF DateTimeOriginal sort first, natural filename order when EXIF is missing; manual reordering locks your order. Files are named like 2026-12-17_자동콜라주_001.jpg. A 300–1000 photo batch is analysed in Web Workers with a pre-save check that originals = used + excluded, with no missing or accidental duplicates.</li>
+  <li><b>Sheet size:</b> 1:1, 4:5, 9:16 on the main screen; 3:4, 16:9, A4 or custom pixels (400–3000 per side) in advanced settings. Sheets are rendered at 2000 px on the long edge.</li>
+  <li><b>Looks (advanced settings):</b> 6 frames (print, rounded, polaroid, film, circle, stamp), 6 backgrounds (grid, dot, white, cream, sky, pink), 6 layouts (auto, grid, magazine, hero, free, mixed), decoration on/off, tilt and gap sliders, optional caption, three typefaces.</li>
+  <li><b>Face mosaic:</b> automatic detection covers every face with pixel blocks; in mosaic mode tap a face to unmask only that one (keep your own child, hide everyone else). Drag to add a manual rectangle, tap it to remove. The mosaic is baked into the JPG, PNG and ZIP you save — detection runs on your device only.</li>
   <li><b>Dynamic layout (on by default)</b> — every sheet varies slightly in frame, cell size, margin and tilt, with a shuffle button and an off switch.</li>
   <li><b>Editing:</b> rotate 90°, reorder, swap positions, delete, drag and drop, paste with Ctrl+V, settings remembered between visits.</li>
-  <li><b>Output:</b> JPG by default (quality 92) or PNG, one image per sheet, or a ZIP for a batch (split every 150 sheets), dated sequential names like 2026-12-16_자동콜라주_001.jpg, a progress bar you can stop, retry for failed sheets, and a Save &amp; Share sheet (save as photos, share several, ZIP, save this sheet).</li>
+  <li><b>Output:</b> JPG by default (quality 92) or PNG, save as photos, share several through the OS share sheet (split at 10 sheets or 60 MB), a ZIP for a batch (split every 150 sheets), or save this sheet only. Dated sequential names like 2026-12-17_자동콜라주_001.jpg, a progress bar you can stop, and retry for failed sheets. Sheets above 60 are rendered at 84% and above 200 at 72% of full size.</li>
 </ul>
 
 <h2 id="privacy">Why "no upload" is the point</h2>
 <p>Photo collages tend to contain the things people least want on a stranger's server: children, classrooms, homes, documents. Uploading them to a free tool means trusting that the files are deleted, that the backup is deleted, and that nobody trained a model on them in between.</p>
-<p>Auto Collage avoids the question entirely. The page is static HTML and JavaScript; there is no upload endpoint to send a photo to. The browser decodes each file in memory, draws it to a canvas, and hands the result back as a download. Close the tab and nothing remains. The only outbound request the page makes is for web fonts — you can verify all of this in your browser's network panel while a collage is being made.</p>
-<div class="tip"><b>Your photos stay on your device.</b> Auto Collage is a static web page with no server that receives images. Files are decoded in browser memory, drawn to a canvas, and handed back to you as a download. Close the tab and nothing is left behind. The only outbound request the page makes is for its web fonts.</div>
+<p>Auto Collage avoids the question entirely. The page is static HTML and JavaScript; there is no upload endpoint to send a photo to. The browser decodes each file in memory, draws it to a canvas, and hands the result back as a download. Close the tab and nothing remains. Fonts and the face-detection model are self-hosted, so the page makes no outbound requests at all — you can verify that in your browser's network panel while a collage is being made.</p>
+<div class="tip"><b>Your photos stay on your device.</b> Auto Collage is a static web page with no server that receives images. Files are decoded in browser memory, drawn to a canvas, and handed back to you as a download. Close the tab and nothing is left behind. Fonts and the face-detection model are served from the same site, so there are no outbound requests at all.</div>
 
 
 <h2 id="how">How to use it</h2>
@@ -284,16 +283,16 @@
   <p>Click the empty area or the add button and select several photos at once. On a computer you can also drag files onto the page or press <b>Ctrl+V</b>. Nothing leaves your device — the browser reads the files straight into memory.</p>
 </div></div>
 <div class="step"><div class="n">2</div><div class="b"><b>Choose photos per sheet</b>
-  <p>Pick 1, 2, 3, 4, 5, 6, 9 or 12. With smart distribution (default), leftovers are balanced so no sheet ends up with a single photo; turn it off in the Frame tab for exact fixed counts. Photos are sorted by EXIF capture time (or natural filename), and you can step through sheets with the previous/next arrows under the preview.</p>
+  <p>Pick 2, 3, 4, 6 or 9 in the <b>장수</b> row (1, 5 and 12 live in advanced settings). With smart distribution (default), leftovers are balanced so no sheet ends up with a single photo; turn it off in advanced settings for exact fixed counts. Photos are sorted by EXIF capture time (or natural filename), and you can step through sheets with the arrows under the sheet.</p>
 </div></div>
 <div class="step"><div class="n">3</div><div class="b"><b>Pick a size</b>
-  <p>1:1 for chat apps and square posts, 4:5 for Instagram, 9:16 for stories, 16:9 for a blog header — or type your own width and height (400–3000 px each).</p>
+  <p>1:1 for chat apps and square posts, 4:5 for Instagram, 9:16 for stories. In advanced settings you also get 3:4, 16:9, A4 or your own width and height (400–3000 px each).</p>
 </div></div>
-<div class="step"><div class="n">4</div><div class="b"><b>Pick a look</b>
-  <p>Eleven one-click presets (default dynamic, travel, lovely, school &amp; studio notice, vintage film, clean grid, print A4, gallery mix, editorial, film strip, scrapbook) set layout, frame, background, decorations and typeface together. Then change only what you dislike, tab by tab.</p>
+<div class="step"><div class="n">4</div><div class="b"><b>Hide faces (optional)</b>
+  <p><b>😶 얼굴 자동 모자이크</b> finds every face and covers it with a pixel mosaic; tap a face in mosaic mode to unmask just that one. <b>🖌 직접 모자이크</b> lets you drag a rectangle over anything else — a name tag, a car plate — and tap it to remove. Mosaics are baked into the saved file. Frames, backgrounds, captions and layouts are optional and live in <b>고급 설정</b>.</p>
 </div></div>
 <div class="step"><div class="n">5</div><div class="b"><b>Save</b>
-  <p>One sheet saves as a single JPG (quality 92 by default; PNG optional in the format setting); several sheets download as a ZIP (split every 150 sheets). The Save & Share sheet also offers Save as photos, Share several images, and Save this sheet. Files are named like 2026-12-16_자동콜라주_001.jpg and checked before saving so no original photo is missed. A progress bar shows the count, you can stop half-way, and failed sheets can be retried. If you only like some of the sheets, save those one at a time.</p>
+  <p><b>📥 저장·공유</b> offers four ways: save as photos (one file per sheet), share several at once through the OS share sheet (split at 10 sheets or 60 MB), download everything as a ZIP (split every 150 sheets), or save only the sheet you are looking at. JPG is the default (quality 92); PNG is in advanced settings. Files are named like 2026-12-17_자동콜라주_001.jpg and checked before saving so no original photo is missed. A progress bar shows the count, you can stop half-way, and failed sheets can be retried.</p>
 </div></div>
 
 
@@ -305,13 +304,15 @@
   <thead><tr><th>Label on screen</th><th>What it does</th></tr></thead>
   <tbody>
     <tr><td>사진 추가</td><td>Add photos — or just drop files anywhere, or press Ctrl+V</td></tr>
-    <tr><td>한 판에 몇 장</td><td>How many photos per sheet: 1 · 2 · 3 · 4 · 5 · 6 · 9 · 12</td></tr>
-    <tr><td>비율</td><td>Sheet ratio: 1:1, 4:5, 9:16, 16:9, or custom pixels</td></tr>
-    <tr><td>틀 / 배치</td><td>Frame · layout (even grid, mixed sizes, stagger, scattered)</td></tr>
-    <tr><td>배경 / 꾸밈</td><td>Background · decorations (subtle, full, none)</td></tr>
-    <tr><td>아래 문구</td><td>Caption printed under the photos</td></tr>
-    <tr><td>이 판 JPG</td><td>Save this sheet (JPG by default, PNG if selected)</td></tr>
-    <tr><td>전체 저장</td><td>Save every sheet — one JPG, or a ZIP when there are several</td></tr>
+    <tr><td>장수</td><td>Photos per sheet: 2 · 3 · 4 · 6 · 9</td></tr>
+    <tr><td>합치기 🧩</td><td>Merge — put <em>every</em> photo on one single sheet (17, 36, 64 … all of them), grid auto-fitted to the sheet ratio</td></tr>
+    <tr><td>비율</td><td>Sheet ratio: 1:1 · 4:5 · 9:16</td></tr>
+    <tr><td>얼굴 자동 모자이크</td><td>Automatic face mosaic — finds every face and covers it</td></tr>
+    <tr><td>직접 모자이크</td><td>Manual mosaic — drag a rectangle over anything you want to hide</td></tr>
+    <tr><td>저장·공유</td><td>Save &amp; share sheet: save as photos, share several, ZIP, save this sheet</td></tr>
+    <tr><td>전체 저장</td><td>Save every sheet at once</td></tr>
+    <tr><td>고급 설정</td><td>Advanced settings: layout, frame, background, caption, sheet size, format</td></tr>
+    <tr><td>사진 관리</td><td>Photo management: reorder, rotate, delete, zoom, swap, clear all</td></tr>
   </tbody>
 </table>
 </div>
