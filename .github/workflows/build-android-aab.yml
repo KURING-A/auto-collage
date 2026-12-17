@@ -18,9 +18,9 @@ on:
   workflow_dispatch:
     inputs:
       version_name:
-        description: 'versionName (예: 1.0.0)'
+        description: 'versionName (예: 1.1.0)'
         required: false
-        default: '1.0.0'
+        default: '1.1.0'
   push:
     paths:
       - 'index.html'
@@ -46,7 +46,7 @@ jobs:
     timeout-minutes: 40
     env:
       APP_ID: io.github.kuring_a.collage
-      VERSION_NAME: ${{ github.event.inputs.version_name || '1.0.0' }}
+      VERSION_NAME: ${{ github.event.inputs.version_name || '1.1.0' }}
     steps:
       - name: 저장소 가져오기
         uses: actions/checkout@v4
@@ -85,6 +85,17 @@ jobs:
           yes | "$SM" --sdk_root="$SDK" --licenses > /dev/null || true
           "$SM" --sdk_root="$SDK" --install "platform-tools" "platforms;android-35" "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0" < /dev/null
           "$SM" --sdk_root="$SDK" --list_installed | head -40
+
+      # HEIC 변환기(vendor/heic/heic2any.min.js, 1.35MB)가 저장소에 없으면 npm 배포본(0.0.4)에서 받는다.
+      # 공식 배포본과 바이트 동일(sha256 0963cfa5…8164)임을 해시로 확인한다.
+      - name: HEIC 변환기 보충 (저장소에 없을 때)
+        run: |
+          if [ ! -f vendor/heic/heic2any.min.js ]; then
+            mkdir -p vendor/heic
+            curl -fsSL --retry 3 https://unpkg.com/heic2any@0.0.4/dist/heic2any.min.js -o vendor/heic/heic2any.min.js
+            echo "0963cfa50e9e1e7e6af929a40a81e3e898a673f1270eafa6917dd137e4968164  vendor/heic/heic2any.min.js" | sha256sum -c -
+          fi
+          ls -lh vendor/heic/heic2any.min.js
 
       - name: 웹 자산을 www/ 로 모으기
         run: python3 tools/build_www.py
