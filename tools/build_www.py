@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""자동 콜라주 — Capacitor 앱이 담을 www/ 를 만든다.
+
+저장소 루트가 그대로 GitHub Pages 가 서비스하는 정적 사이트다. 앱(.aab)에는 그중
+배포에 필요한 파일만 골라 www/ 로 복사한다. 빌드 산출물(www/, android/)은 저장소에 두지 않는다(.gitignore).
+
+사용법
+  python3 tools/build_www.py            # www/ 새로 만들기
+  npm run build:android                 # www/ 만들고 android 프로젝트에 sync
+"""
+import os
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WWW = os.path.join(ROOT, 'www')
+
+# 루트에서 그대로 복사할 파일 — 여기 없는 파일은 앱에 들어가지 않는다
+FILES = [
+    'index.html',          # 앱 화면
+    'native-bridge.js',    # 저장·공유 브리지 (없으면 앱 저장이 동작하지 않는다)
+    'about.html', 'guide.html', 'privacy.html', 'terms.html',
+    'manifest.json', 'sw.js', 'robots.txt', 'sitemap.xml', 'og-image.png', '.nojekyll',
+    'aec315a39b67b089b8c8998520063fd5.txt',
+]
+DIRS = ['icons', 'vendor', 'en', 'guide', 'testers']
+
+# 앱이 실제로 부르는 것 — 빠지면 빌드를 실패시킨다
+REQUIRED = [
+    'index.html', 'native-bridge.js', 'sw.js', 'manifest.json',
+    'icons/icon-512.png', 'vendor/face-api/face-api.min.js', 'vendor/fonts.css',
+]
+
+
+def main():
+    if os.path.isdir(WWW):
+        shutil.rmtree(WWW)
+    os.makedirs(WWW)
+
+    missing = []
+    for name in FILES:
+        src = os.path.join(ROOT, name)
+        if os.path.isfile(src):
+            shutil.copy2(src, os.path.join(WWW, name))
+        else:
+            missing.append(name)
+    for name in DIRS:
+        src = os.path.join(ROOT, name)
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(WWW, name))
+        else:
+            missing.append(name + '/')
+
+    bad = [p for p in REQUIRED if not os.path.isfile(os.path.join(WWW, p))]
+    total = 0
+    for base, _dirs, files in os.walk(WWW):
+        total += sum(os.path.getsize(os.path.join(base, f)) for f in files)
+
+    print('www/ 구성 파일 %d개 · %.1f MB' % (
+        sum(len(f) for _, _, f in os.walk(WWW)), total / 1048576))
+    if missing:
+        print('건너뜀(없음): ' + ', '.join(missing))
+    if bad:
+        print('필수 파일 누락: ' + ', '.join(bad), file=sys.stderr)
+        return 1
+    print('필수 파일 확인 OK: ' + ', '.join(REQUIRED))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
