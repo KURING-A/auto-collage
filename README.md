@@ -157,6 +157,16 @@
 - 권한: 카메라·저장소 권한을 **요구하지 않는다**. 사진 선택은 시스템 피커(`<input type=file>`), 쓰기는 앱 캐시/문서 폴더, 공유는 FileProvider 경유. `AndroidManifest.xml` 에 추가한 권한은 없다.
 - 검증: `work/auto-collage-ux-test/native_bridge_test.py` — Capacitor 를 모킹해(플러그인 JS 경로·브리지 직접 경로 두 갈래) 저장이 다운로드가 아니라 `writeFile`→`Share.share` 로 가는지, 파일 이름·base64 가 실제 JPEG 인지, 10판 묶음 공유, ZIP 미사용, 브라우저에서는 예전 다운로드 그대로인지 확인한다.
 
+## 인앱 브라우저(앱 안의 웹뷰) 다운로드 보강 — 2026-12-17
+
+카카오톡·네이버·인스타·페이스북·라인·밴드·앱 웹뷰(피클 앱 포함)는 Android WebView 라 `blob:` 내려받기(`a.download`)를 처리하지 못한다. 2026-12-17 제보("뭐 이상한거 뜨고 다운이라는게 안돼") 뒤 넣은 처리:
+
+- **감지** `inAppBrowser()`: UA 의 `; wv)`(Android WebView 전반)·`KAKAOTALK`·`NAVER(`·`FBAN`/`FBAV`·`Instagram`·`Line/`·`DaumApps`·`everytimeApp`·`BAND/`·`MicroMessenger`·`Snapchat`·`Pinterest`. **우리 APK(Capacitor)는 `acNative()` 로 제외** — 저장 브리지가 있다.
+- **배너** `#appTip`: 상단 한 줄 «📥 사진 저장을 위해 크롬에서 열어 주세요» + `[크롬으로 열기]`(`intent://<host><path>#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=<지금 주소>;end`) + 닫기(세션 기억). 아이폰 인앱은 크롬 버튼 없이 «Safari에서 열어 주세요 — 오른쪽 위 ⋯ 메뉴».
+- **저장** `saveInApp()`: 인앱에서는 `blob:` 다운로드를 실행하지 않는다(빈 에러 화면·페이지 이탈 방지). `navigator.share({files})` 가 되면 공유 시트로 저장하고, 안 되면 배너 문구를 결론으로 바꾸고 «인앱 브라우저에서는 저장이 막혀요 — [크롬으로 열기]를 눌러 주세요» 토스트. 원클릭 저장·이 판만·사진으로 저장·전체 ZIP 네 경로 모두 이 가드를 탄다.
+- **일반 모바일 브라우저**: `download()` 가 `a` 를 `document.body` 에 붙인 뒤 클릭하고 15초 뒤 제거·`revokeObjectURL` — 문서에 없는 `a.click()` 을 무시하는 브라우저(삼성 인터넷 등) 대비.
+- 검증: `work/auto-collage-ux-test/test_inapp_browser.py`(로컬 137개 — UA 13종 감지, APK 제외, 배너·intent, 인앱 저장 4경로 가드, 공유 가능 시 파일 전송, 크롬 회귀, `a` DOM 부착) · `live_inapp_check.py`(라이브 23개).
+
 ## 안드로이드 앱(.aab) 자동 빌드 — Capacitor + GitHub Actions
 
 최종 방향은 **웹 + Play 스토어 안드로이드 앱**입니다. 앱은 웹 자산을 Capacitor 로 감싸 만들고, 빌드는 GitHub Actions 가 맡습니다.

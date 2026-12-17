@@ -31,8 +31,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="자동 콜라주">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<!-- iOS 홈 화면 아이콘: 180×180(아이폰)·167(아이패드 프로)·152(아이패드). 알파 없는 불투명 PNG -->
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-152.png">
+<link rel="icon" sizes="192x192" href="icons/icon-192.png">
 <!-- 외부 CDN 대신 저장소 안 vendor/ 에서 불러옵니다 (외부 통신 0) -->
 <link rel="stylesheet" href="vendor/fonts.css">
 <script>
@@ -708,6 +713,41 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   .ctrlbar .seg{flex:1 1 auto;min-width:0;gap:4px}
   .ctrlbar .seg button{min-width:36px;padding:9px 4px;font-size:12.5px;border-radius:10px}
   .ctlrow.mosrow{gap:7px}
+  /* 모자이크 스타일 칩 — 얼굴 자동 모자이크를 켜면 한 줄 더 (픽셀·소프트·스마일·별) */
+  .ctlrow.mosstyle{gap:5px;padding-top:1px}
+  .ctlrow.mosstyle[hidden]{display:none}
+  .mchip.sm{min-height:34px;padding:6px 4px;font-size:11px;border-radius:999px;flex:1 1 auto}
+  .mchip.sm .ico{font-size:12px;line-height:1}
+  .cturow{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .cturow .ctllbl{font-size:10.5px}
+  .mchip.tiny{flex:0 0 auto;min-height:30px;padding:5px 9px;font-size:10.5px;border-radius:999px;gap:4px}
+  .mchip.tiny[aria-pressed="true"]{background:rgba(55,197,164,.16);border-color:rgba(55,197,164,.55);color:#0d6b55;box-shadow:none}
+  /* iOS Safari 한 줄 설치 팁 (홈 화면에 추가) */
+  .iostip{display:none;max-width:900px;margin:0 auto 8px;padding:0 14px}
+  .iostip.on{display:block}
+  .iostip .box{display:flex;align-items:center;gap:8px;background:rgba(55,197,164,.10);border:1px solid rgba(55,197,164,.40);
+    border-radius:12px;padding:8px 10px;font-size:11.5px;font-weight:800;color:#0d6b55;line-height:1.35;word-break:keep-all}
+  .iostip .box span{flex:1 1 auto}
+  .iostip b{color:var(--ink)}
+  .iostip .x{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.65);color:#0d6b55;
+    font-family:inherit;font-size:13px;font-weight:800;line-height:1;cursor:pointer;padding:0}
+  body.standalone .iostip{display:none!important}
+  /* 인앱 브라우저(앱 안의 웹뷰) 한 줄 안내 — blob: 다운로드가 막혀 크롬으로 넘긴다 (2026-12-17) */
+  .apptip{display:none;max-width:900px;margin:0 auto 8px;padding:0 14px}
+  .apptip.on{display:block}
+  .apptip .box{display:flex;align-items:center;gap:7px;background:rgba(255,170,40,.14);border:1px solid rgba(224,143,18,.48);
+    border-radius:12px;padding:7px 9px;font-size:11.5px;font-weight:800;color:#8a4b00;line-height:1.3;word-break:keep-all}
+  html[data-theme="dark"] .apptip .box{background:rgba(255,170,40,.16);color:#ffd9a0;border-color:rgba(224,143,18,.6)}
+  .apptip .box .tx{flex:1 1 auto;min-width:0}
+  .apptip b{color:var(--ink)}
+  html[data-theme="dark"] .apptip b{color:#fff3df}
+  .apptip .go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:32px;border:0;border-radius:999px;
+    padding:7px 12px;background:#1a73e8;color:#fff!important;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1.1;
+    text-decoration:none!important;white-space:nowrap;cursor:pointer}
+  .apptip .x{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:#8a4b00;
+    font-family:inherit;font-size:13px;font-weight:800;line-height:1;cursor:pointer;padding:0}
+  .apptip.pulse .box{animation:apptipPulse 1.1s ease 2}
+  @keyframes apptipPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,143,18,0)}50%{box-shadow:0 0 0 5px rgba(224,143,18,.30)}}
   .mchip{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:10px 6px;
     border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;
     font-size:12px;font-weight:800;cursor:pointer;line-height:1.15;word-break:keep-all}
@@ -759,6 +799,13 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     body.simple .actions{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
     body.simple .actions .btn{min-height:48px}
     body.simple .mchip{font-size:11.5px;min-height:46px}
+    .mchip.sm{min-height:32px;font-size:10.5px}
+    .mchip.tiny{min-height:28px;font-size:10px}
+    .iostip{margin-bottom:6px}
+    .iostip .box{font-size:11px;padding:7px 8px}
+    .apptip{margin-bottom:6px}
+    .apptip .box{font-size:11px;padding:6px 7px;gap:5px}
+    .apptip .go{padding:7px 10px;font-size:11px;min-height:30px}
     .ctrlbar{padding:9px 10px 10px;gap:7px}
     body.simple .links{gap:2px}
     .sheet.wide{width:calc(100vw - 12px);max-height:88vh}
@@ -835,6 +882,22 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   <div class="meta"><span id="count"><b>0</b>장</span></div>
 </header>
 
+<div class="iostip" id="iosTip" role="note">
+  <div class="box">
+    <span>📲 <b>공유 → 홈 화면에 추가</b> 하면 앱처럼 열려요.</span>
+    <button class="x" id="iosTipClose" type="button" aria-label="설치 팁 닫기">✕</button>
+  </div>
+</div>
+
+<!-- 인앱 브라우저(카톡·네이버·인스타·앱 웹뷰) — 저장이 막히므로 크롬으로 열게 한다 -->
+<div class="apptip" id="appTip" role="note" aria-label="앱 안의 브라우저 안내">
+  <div class="box">
+    <span class="tx" id="appTipTx">📥 <b>사진 저장을 위해 크롬에서 열어 주세요</b></span>
+    <a class="go" id="appTipGo" href="#" role="button">크롬으로 열기</a>
+    <button class="x" id="appTipClose" type="button" aria-label="안내 닫기">✕</button>
+  </div>
+</div>
+
 <main class="app">
   <section class="work" aria-label="콜라주 작업">
     <div class="stage-col">
@@ -886,6 +949,13 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         <button class="mchip" id="faceMosToggle" type="button" aria-pressed="false"><span aria-hidden="true">😶</span> 얼굴 자동 모자이크</button>
         <button class="mchip" id="mosModeBtn" type="button" aria-pressed="false"><span aria-hidden="true">🖌</span> 직접 모자이크</button>
       </div>
+      <div class="ctlrow mosstyle" id="mosStyleRow" role="group" aria-label="모자이크 스타일" hidden>
+        <button class="mchip sm" type="button" data-mos="pixel" aria-pressed="true"><span class="ico" aria-hidden="true">▦</span>픽셀</button>
+        <button class="mchip sm" type="button" data-mos="soft" aria-pressed="false"><span class="ico" aria-hidden="true">◕</span>부드럽게</button>
+        <button class="mchip sm" type="button" data-mos="smile" aria-pressed="false"><span class="ico" aria-hidden="true">🙂</span>스마일</button>
+        <button class="mchip sm" type="button" data-mos="star" aria-pressed="false"><span class="ico" aria-hidden="true">★</span>별</button>
+        <button class="mchip tiny" id="tinyFaceToggle" type="button" aria-pressed="true" title="단체사진에서 작은 얼굴까지 찾습니다 (사진이 많으면 느려질 수 있음)"><span class="ico" aria-hidden="true">🔍</span> 작은 얼굴까지</button>
+      </div>
       <div class="sumline">
         <span id="sumShort">사진 0장</span>
         <button class="linkbtn" id="sumReview" type="button" hidden>검토 ›</button>
@@ -918,8 +988,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   <h3>이렇게 씁니다</h3>
   <ol>
     <li><b>사진 넣기</b> — <b>📷 사진 한 번에 선택하기</b>로 여러 장을 고르면 판이 자동으로 나뉩니다.</li>
-    <li><b>맞추기</b> — 장수(2·3·4·6·9)와 비율(1:1·4:5·9:16)을 고르고, 얼굴은 <b>😶 얼굴 자동 모자이크</b>로 한 번에 가립니다. 더 가릴 곳은 <b>🖌 직접 모자이크</b>로 칠하면 됩니다.</li>
-    <li><b>저장하기</b> — <b>저장·공유</b>에서 JPG로 내려받거나, 만든 판을 카톡·밴드로 한 번에 보냅니다. PC에서는 전체 ZIP으로 받아 정리하기 좋습니다.</li>
+    <li><b>맞추기</b> — 장수(2·3·4·6·9)와 비율(1:1·4:5·9:16)을 고르고, 얼굴은 <b>😶 얼굴 자동 모자이크</b>로 한 번에 가립니다. 단체사진은 작은 얼굴까지 찾고, 가리는 모양(픽셀·부드럽게·스마일·별)을 고를 수 있습니다. 더 가릴 곳은 <b>🖌 직접 모자이크</b>로 칠하면 됩니다.</li>
+    <li><b>저장하기</b> — 휴대폰에서는 <b>저장</b> 버튼 한 번이면 판 전체가 바로 저장됩니다(안드로이드는 다운로드 폴더 → 갤러리의 ‘다운로드’, 아이폰은 공유 화면에서 ‘이미지 저장’). <b>더보기</b>에서 전체 ZIP·카톡·밴드 공유·이 판만 저장을 고를 수 있고, PC는 전체 ZIP으로 받아 정리하기 좋습니다.</li>
   </ol>
 
   <h3>이런 때 씁니다</h3>
@@ -937,9 +1007,9 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   <details><summary>정말 무료인가요?</summary><p>무료입니다. 회원가입도 결제 화면도 없습니다. 운영 비용은 화면 여백에 붙는 광고로 충당합니다. 광고가 안 보여도 콜라주 만드는 기능은 그대로 쓸 수 있습니다.</p></details>
   <details><summary>워터마크가 붙나요?</summary><p>붙지 않습니다. 저장한 JPG·PNG에 사이트 이름이나 로고를 넣지 않습니다.</p></details>
   <details><summary>화질은 얼마나 되나요?</summary><p>기본 저장은 2000×2000px JPG(화질 0.92)이고, PNG 무손실을 고를 수도 있습니다. 폰에서 바로 보거나 인쇄할 때 충분한 크기입니다.</p></details>
-  <details><summary>아이폰 사진(HEIC)도 되나요?</summary><p>브라우저가 읽을 수 있는 형식이면 됩니다. 아이폰에서 사진을 고르면 자동으로 변환되어 들어가고, 읽지 못한 파일은 빈 판으로 저장하지 않고 실패 목록에 따로 표시합니다.</p></details>
+  <details><summary>아이폰 사진(HEIC)도 되나요?</summary><p>됩니다. 아이폰 기본 사진(HEIC·HEIF)을 고르면 기기 안에서 자동으로 JPG로 바꿔 넣습니다(변환기도 서버로 보내지 않습니다). 읽지 못한 파일은 빈 판으로 저장하지 않고 실패 목록에 따로 표시합니다.</p></details>
   <details><summary>사진을 서버에 올리나요?</summary><p>올리지 않습니다. 사진은 기기 안에서만 처리되고 어떤 파일도 외부로 전송되지 않습니다. 네트워크를 끊고도 사용할 수 있습니다(오프라인 설치 지원).</p></details>
-  <details><summary>얼굴 모자이크는 어떻게 하나요?</summary><p><b>😶 얼굴 자동 모자이크</b>를 켜면 사진마다 얼굴을 찾아 12칸 픽셀 모자이크를 넣습니다. 얼굴을 눌러 하나씩 끄고 켤 수 있고, <b>🖌 직접 모자이크</b>로 손으로 문질러 더 가릴 수도 있습니다. 저장한 이미지에도 그대로 반영됩니다.</p></details>
+  <details><summary>얼굴 모자이크는 어떻게 하나요?</summary><p><b>😶 얼굴 자동 모자이크</b>를 켜면 사진마다 얼굴을 찾아 가립니다. 단체사진은 사진을 잘게 나눠 <b>작은 얼굴까지</b> 찾고(‘작은 얼굴까지’ 칩으로 끄고 켜기), 얼굴을 눌러 하나씩 끄고 켤 수 있으며, <b>🖌 직접 모자이크</b>로 손으로 문질러 더 가릴 수도 있습니다. 가리는 모양은 <b>픽셀 · 부드럽게 · 스마일 스티커 · 별 스티커</b> 가운데 고를 수 있고, 저장한 이미지에도 그대로 반영됩니다.</p></details>
   <details><summary>몇 장까지 되나요?</summary><p>1,000장 안팎까지 시험했습니다. 완전히 같은 사진은 자동으로 걸러지고, 흐리거나 비슷한 사진은 후보로만 알려 드린 뒤 직접 고릅니다.</p></details>
 
   <h3>더 읽어 보기</h3>
@@ -1203,7 +1273,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     <button class="dynbtn primary-soft" id="repAdjust">✋ 이 칸 위치·확대 조정</button>
   </div>
 </div>
-<input id="fileOne" type="file" accept="image/*" hidden>
+<input id="fileOne" type="file" accept="image/*,.heic,.heif,image/heic,image/heif,image/jpg,image/jpeg,image/png,image/webp" hidden>
 
 <!-- ══ 저장·공유 시트 ══ -->
 <div class="sheet" id="saveSheet" hidden role="dialog" aria-label="저장·공유 방식">
@@ -1244,7 +1314,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   </div>
 </div>
 
-<label class="picker" hidden aria-hidden="true"><input id="file" type="file" accept="image/*" multiple></label>
+<label class="picker" hidden aria-hidden="true"><input id="file" type="file" accept="image/*,.heic,.heif,image/heic,image/heif,image/jpg,image/jpeg,image/png,image/webp" multiple></label>
 
 <div class="dropmask" id="dropmask"><b>여기에 놓으면 사진이 들어갑니다</b></div>
 
@@ -1316,7 +1386,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   let swapMode = false, swapFrom = -1;   /* 교체 모드: 두 사진을 차례로 눌러 자리만 바꾸기 */
   let cfg = {per:4, ratio:'1:1', cw:1440, ch:1440, lay:'auto', tilt:50, gap:10, autoGap:1, bg:'grid',
              style:'round', deco:'soft', font:'sans', caption:1, cap:'', preset:'dynamic', dynamic:1,
-             faceCrop:1, outType:'jpeg', quality:0.92, smartCount:1};
+             faceCrop:1, outType:'jpeg', quality:0.92, smartCount:1,
+             mosStyle:'pixel', faceTiny:1};
   const KEY = 'collage.cfg.v9';
   try{
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -1330,6 +1401,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       cfg.quality = Math.max(0.92, Math.min(1, Number(cfg.quality) || 0.92));
       cfg.faceCrop = Number(cfg.faceCrop) === 0 ? 0 : 1;
       cfg.smartCount = Number(cfg.smartCount) === 0 ? 0 : 1;
+      cfg.faceTiny = Number(cfg.faceTiny) === 0 ? 0 : 1;
+      if(['pixel','soft','smile','star'].indexOf(cfg.mosStyle) < 0) cfg.mosStyle = 'pixel';
       if(!s.preset) cfg.preset = null;
     }
   }catch(e){}
@@ -1381,11 +1454,11 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
 
   let toastTimer = 0;
   function hideToast(){ clearTimeout(toastTimer); toast.className = 'toast'; }
-  function showToast(msg, ok){
+  function showToast(msg, ok, ms){
     toast.textContent = msg;
     toast.className = 'toast on' + (ok ? ' ok' : '');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toast.className = 'toast'; }, 2200);
+    toastTimer = setTimeout(() => { toast.className = 'toast'; }, ms || 2200);
   }
   /* 탭하면 즉시 닫힘 — 캔버스 뒤에 누적되지 않는다 */
   toast.addEventListener('click', hideToast);
@@ -3221,7 +3294,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
 
     if(!n){
       cv.hidden = true; empty.hidden = false; pager.hidden = true; zoomBtn.hidden = true;
-      saveBtn.innerHTML = '<span class="lf">전체 저장</span><span class="sf">저장</span>';
+      saveBtn.innerHTML = oneTapSaveView() ? '<span class="lf">저장 방식 고르기</span><span class="sf">더보기</span>'
+                                            : '<span class="lf">전체 저장</span><span class="sf">저장</span>';
       gPhotoInfo.textContent = '—';
       curPageInfo = null;
       const pk = document.getElementById('peekWrap'); if(pk) pk.hidden = true;
@@ -3236,8 +3310,10 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     prev.disabled = page === 0; next.disabled = page >= P - 1;
     const EXT_LABEL = outExt().toUpperCase();
     if(saveOne) saveOne.innerHTML = '<span class="lf">이 판 ' + EXT_LABEL + '</span><span class="sf">이 판</span>';
-    saveBtn.innerHTML = P > 1 ? ('<span class="lf">전체 저장 (' + P + '판)</span><span class="sf">저장 ' + P + '판</span>')
-                             : ('<span class="lf">전체 저장 (' + EXT_LABEL + ')</span><span class="sf">저장 ' + EXT_LABEL + '</span>');
+    saveBtn.innerHTML = oneTapSaveView()
+      ? '<span class="lf">저장 방식 고르기 (ZIP·공유·이 판)</span><span class="sf">더보기</span>'
+      : (P > 1 ? ('<span class="lf">전체 저장 (' + P + '판)</span><span class="sf">저장 ' + P + '판</span>')
+               : ('<span class="lf">전체 저장 (' + EXT_LABEL + ')</span><span class="sf">저장 ' + EXT_LABEL + '</span>'));
     const vv=buildVerification();
     saveBtn.title = '저장 전 요약 — 원본 '+vv.input+' / 사용 '+vv.active+' / 자동 제외 '+vv.autoExcluded+' / 완성 '+P+' ('+EXT_LABEL+')' + '\n'+(P > 1 ? P + '판을 ZIP으로 저장합니다(150판마다 자동 분할)' : EXT_LABEL + ' 한 장으로 저장합니다');
     if(typeof renderCleanup === 'function') renderCleanup();
@@ -4214,6 +4290,96 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
      지원: JPG·PNG·WebP·HEIC(HEIF)·AVIF·GIF·BMP — 열 수 없는 파일(HEIC·손상)·미지원 형식·사진이 아닌 파일은
      조용히 버리지 않고 무엇이 왜 빠졌는지 반드시 안내한다. 같은 파일명은 내부 ID로 따로 관리한다. */
   let lastAddNotices = [];
+
+  /* ══════════════════════════════════════════════════════════════════════
+     HEIC / HEIF (아이폰 기본 사진) — 2026-12-17
+     · 아이폰 사진 앱에서 '원본 유지'로 고른 사진은 브라우저가 못 여는 HEIC 로 들어온다.
+     · 그때만 vendor/heic/heic2any.min.js(MIT·로컬 번들)을 불러와 JPG 로 바꿔 넣는다 — 외부 전송 0.
+     · HEIC 가 없는 사람은 이 1.3MB 를 내려받지 않는다(지연 로드) → 첫 화면·일반 JPG 는 지금과 같은 속도.
+     · 사파리가 HEIC 를 직접 읽는 기기(iOS 최신·macOS)에서는 변환 없이 그대로 쓴다.
+     ══════════════════════════════════════════════════════════════════════ */
+  const heicState = {lib:'idle', loading:null, running:false, queue:[], converted:0};
+  function heicExtOf(name){ const s = String(name || '').toLowerCase(); const i = s.lastIndexOf('.'); return i < 0 ? '' : s.slice(i + 1); }
+  function isHeicFile(f){
+    if(!f) return false;
+    const tp = (f.type || '').toLowerCase(), ext = heicExtOf(f.name);
+    if(tp === 'image/heic' || tp === 'image/heif') return true;
+    if(/^image\/(jpeg|png|webp|gif|bmp|avif)$/.test(tp)) return false;
+    return ext === 'heic' || ext === 'heif';
+  }
+  function loadHeicLib(){
+    if(heicState.lib === 'ready') return Promise.resolve(true);
+    if(heicState.loading) return heicState.loading;
+    if(location.protocol === 'file:'){ heicState.lib = 'fail'; return Promise.resolve(false); }
+    heicState.lib = 'loading';
+    heicState.loading = new Promise(resolve => {
+      let done = false;
+      const finish = ok => { if(done) return; done = true; heicState.lib = ok ? 'ready' : 'fail'; if(!ok) heicState.loading = null; resolve(ok); };
+      try{
+        const sc = document.createElement('script');
+        sc.src = new URL('vendor/heic/heic2any.min.js', document.baseURI).href;
+        sc.async = true;
+        sc.onload = () => finish(!!(window.heic2any));
+        sc.onerror = () => finish(false);
+        document.head.appendChild(sc);
+        setTimeout(() => finish(!!(window.heic2any)), 25000);
+      }catch(e){ finish(false); }
+    });
+    return heicState.loading;
+  }
+  /* 브라우저가 HEIC 를 직접 읽을 수 있는지 먼저 본다 (읽힐 때 1.3MB 변환기를 안 받는다) */
+  async function heicNativeOk(file){
+    try{
+      if(typeof createImageBitmap !== 'function') return false;
+      let b = null;
+      try{ b = await createImageBitmap(file, {imageOrientation:'from-image'}); }
+      catch(e){ b = await createImageBitmap(file); }
+      const ok = !!(b && b.width > 0 && b.height > 0);
+      if(b && b.close) b.close();
+      return ok;
+    }catch(e){ return false; }
+  }
+  async function convertHeicItem(p){
+    if(!p || !p.file) return false;
+    if(await heicNativeOk(p.file)){ p.heicNative = true; p.heicPending = false; return true; }
+    const ok = await loadHeicLib();
+    if(!ok) return false;
+    const out = await window.heic2any({blob: p.file, toType: 'image/jpeg', quality: 0.92, multiple: false});
+    const blob = Array.isArray(out) ? out[0] : out;
+    if(!blob || !blob.size) return false;
+    const base = String(p.name || 'iphone').replace(/\.(heic|heif)$/i, '');
+    const nf = new File([blob], base + '.jpg', {type: 'image/jpeg'});
+    try{ URL.revokeObjectURL(p.url); }catch(e){}
+    p.file = nf; p.url = URL.createObjectURL(nf); p.name = base + '.jpg';
+    p.heicConverted = true; p.heicPending = false;
+    p.ok = null; p._analysed = false; p.metrics = null; p._failed = false; p.faceChecked = false;
+    return true;
+  }
+  async function pumpHeic(){
+    if(heicState.running) return;
+    heicState.running = true;
+    const failed = [];
+    while(heicState.queue.length){
+      const p = heicState.queue.shift();
+      if(!p) continue;
+      try{
+        if(await convertHeicItem(p)){ heicState.converted++; enqueueAnalysis([p]); }
+        else failed.push(p);
+      }catch(e){ console.warn('heic convert failed', e); failed.push(p); }
+      renderStrip(); requestRender();
+      await new Promise(r => setTimeout(r, 0));   /* 변환 중에도 화면이 멈추지 않게 */
+    }
+    heicState.running = false;
+    if(failed.length){
+      failed.forEach(p => { p.heicPending = false; p.ok = false; p.err = 'open'; p._failed = true; parkItem(p, 'damaged', 'HEIC 변환 실패'); });
+      showToast('HEIC ' + failed.length + '장을 변환하지 못했어요 · 사진 앱에서 JPG(호환성 우선)로 내보내 다시 넣어 주세요');
+      renderStrip(); renderPlist(); requestRender(); renderCleanup();
+    } else if(heicState.converted){
+      showToast('아이폰 HEIC ' + heicState.converted + '장을 JPG로 바꿔 넣었어요 — 그대로 쓰면 됩니다', true);
+      paintFaceStatus();
+    }
+  }
+
   const IMG_OK_EXT = ['jpg','jpeg','png','webp','heic','heif','avif','gif','bmp'];
   const IMG_OK_MIME = ['image/jpeg','image/png','image/webp','image/heic','image/heif','image/avif','image/gif','image/bmp'];
   function addFiles(list, suffix){
@@ -4251,17 +4417,23 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
                 _analysed:false, metrics:null, takenAt:0};
       registry.set(it._id,it); photos.push(it); added.push(it);
     });
+    /* 아이폰 HEIC/HEIF — 브라우저가 못 읽으므로 분석 전에 JPG 로 바꾼다 */
+    let heicPending = 0;
+    added.forEach(p => {
+      if(isHeicFile(p.file)){ p.heic = true; p.heicPending = true; heicPending++; heicState.queue.push(p); }
+    });
     sel=-1; swapFrom=-1;
     renderStrip(); renderPlist(); requestRender(); renderCleanup();
     const notes = [];
     if(skipped.length) notes.push('사진 파일 아님 '+skipped.length+'장 건너뜀');
     if(unsupported.length) notes.push('지원 안 하는 형식 '+unsupported.length+'장 건너뜀 ('+unsupported.slice(0,1).join(',')+')');
-    if(heics.length) notes.push('HEIC/HEIF '+heics.length+'장 — 아이폰 HEIC는 사진 앱에서 JPG로 내보내 주세요');
+    if(heics.length) notes.push('HEIC/HEIF '+heics.length+'장 — 아이폰 HEIC는 자동으로 JPG로 바꿔 넣어요');
     if(dupNames.length) notes.push('같은 파일명 '+dupNames.length+'장은 내부 ID로 따로 관리');
     lastAddNotices = notes;
     showToast(files.length+'장 추가 · 모두 '+photos.length+'장 · 자동으로 중복·흐림을 살펴요' + (notes.length ? ' · ' + notes.join(' · ') : ''), true);
     acTrack('photos_added', {count: files.length});
-    enqueueAnalysis(added);
+    if(heicPending){ showToast('아이폰 HEIC ' + heicPending + '장을 JPG로 바꾸는 중…', true); pumpHeic(); }
+    if(added.length > heicPending) enqueueAnalysis(added.filter(p => !p.heicPending));
     syncUndoBtn();
   }
 
@@ -4362,6 +4534,149 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     el.textContent = '확인 ' + all.length + '장 · 얼굴 찾음 ' + found + '장' +
       (found ? ' · 인물 중심 자동 크롭' : ' · 얼굴이 없어 가운데 크롭');
   }
+  /* ── 검출 결과(픽셀 상자)를 사진 기준 0~1 좌표로 옮긴다 ── */
+  function faceBoxesFrom(res, cv, ox, oy, sw, sh, W, H){
+    const out = [];
+    if(!res) return out;
+    for(const f of res){
+      const b = f.box || f._box || f;
+      if(!b || !b.width || !b.height) continue;
+      out.push({x: (ox + b.x / cv.width * sw) / W,
+                y: (oy + b.y / cv.height * sh) / H,
+                w: (b.width / cv.width * sw) / W,
+                h: (b.height / cv.height * sh) / H});
+    }
+    return out;
+  }
+  /* 같은 얼굴이 여러 타일에서 두 번 잡히면 하나만 남긴다 (큰 상자부터, 겹치면 버림) */
+  function mergeFaceBoxes(list){
+    const out = [];
+    const sorted = (list || []).slice().sort((a, b) => (b.w * b.h) - (a.w * a.h));
+    for(const b of sorted){
+      if(!b || !(b.w > 0.004 && b.h > 0.004)) continue;
+      if(b.w > 0.75 || b.h > 0.92) continue;             /* 사진 전체를 덮는 오검출은 버린다 */
+      if(b.w / b.h > 2.4 || b.h / b.w > 2.4) continue;   /* 얼굴 비율이 아닌 상자는 버린다 */
+      let dup = false;
+      for(const q of out){
+        const ix = Math.max(0, Math.min(b.x + b.w, q.x + q.w) - Math.max(b.x, q.x));
+        const iy = Math.max(0, Math.min(b.y + b.h, q.y + q.h) - Math.max(b.y, q.y));
+        const inter = ix * iy, uni = b.w * b.h + q.w * q.h - inter;
+        const iou = uni > 0 ? inter / uni : 0;
+        const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+        const inside = cx > q.x + q.w * 0.18 && cx < q.x + q.w * 0.82 && cy > q.y + q.h * 0.18 && cy < q.y + q.h * 0.82;
+        if(iou > 0.32 || inside){ dup = true; break; }
+      }
+      if(!dup) out.push(b);
+    }
+    return out;
+  }
+  /* 단체사진용 타일 검출 — 사진을 바둑판으로 잘라 그 조각만 키워 다시 찾는다.
+     작은 얼굴(단체·도장·어린이집)은 640 한 판에서 20~30px 로 줄어 놓치기 때문이다.
+     preview: 미리보기 캔버스(긴 변 900) · 돌려주는 값: 사진 기준 0~1 상자 배열 */
+  let faceTileProgress = null;
+  async function detectTiled(preview){
+    if(!preview || !preview.width) return [];
+    const PW = preview.width, PH = preview.height;
+    const cols = Math.max(2, Math.min(6, Math.round(PW / 160)));
+    const rows = Math.max(1, Math.min(4, Math.round(PH / 160)));
+    const tw = PW / cols, th = PH / rows, ov = 0.12;
+    const boxes = [];
+    const tile = document.createElement('canvas');
+    const probe = document.createElement('canvas');
+    probe.width = probe.height = 64;
+    const pg2 = probe.getContext('2d', {willReadFrequently: true});
+    /* 무늬가 거의 없는 조각(바닥·벽·하늘)은 얼굴이 있을 수 없으니 건너뛴다 — 시간을 40% 아낀다 */
+    const busyTile = cv => {
+      try{
+        pg2.drawImage(cv, 0, 0, 64, 64);
+        const d = pg2.getImageData(0, 0, 64, 64).data;
+        const g = new Uint8ClampedArray(64 * 64);
+        for(let i = 0; i < 64 * 64; i++) g[i] = (d[i*4] * 77 + d[i*4+1] * 150 + d[i*4+2] * 29) >> 8;
+        let strong = 0;
+        for(let y = 1; y < 63; y++) for(let x = 1; x < 63; x++){
+          const i = y * 64 + x;
+          const gx = Math.abs(g[i+1] - g[i-1]), gy = Math.abs(g[i+64] - g[i-64]);
+          if(gx + gy > 22) strong++;
+        }
+        return strong / (62 * 62) > 0.012;
+      }catch(e){ return true; }
+    };
+    const opts = new faceapi.TinyFaceDetectorOptions({inputSize: 320, scoreThreshold: 0.28});
+    let done = 0;
+    const stats = {tiles: 0, skipped: 0, ms: 0, boxes: 0};
+    const t0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    for(let ry = 0; ry < rows; ry++){
+      for(let rx = 0; rx < cols; rx++){
+        const x0 = Math.max(0, rx * tw - tw * ov), y0 = Math.max(0, ry * th - th * ov);
+        const x1 = Math.min(PW, (rx + 1) * tw + tw * ov), y1 = Math.min(PH, (ry + 1) * th + th * ov);
+        const sw = x1 - x0, sh = y1 - y0;
+        if(sw < 32 || sh < 32) continue;
+        const k = Math.min(2.6, Math.max(1, 320 / Math.max(sw, sh)));
+        tile.width = Math.max(1, Math.round(sw * k));
+        tile.height = Math.max(1, Math.round(sh * k));
+        const g = tile.getContext('2d');
+        g.clearRect(0, 0, tile.width, tile.height);
+        g.imageSmoothingEnabled = true;
+        g.imageSmoothingQuality = 'high';
+        try{ g.drawImage(preview, x0, y0, sw, sh, 0, 0, tile.width, tile.height); }catch(e){ continue; }
+        stats.tiles++;
+        if(!busyTile(tile)){ stats.skipped++; done++; await new Promise(r => setTimeout(r, 0)); continue; }
+        let res = null;
+        try{ res = await faceapi.detectAllFaces(tile, opts); }catch(e){ res = null; }
+        /* 한 조각에서 너무 큰 상자는 얼굴이 아니라 바닥·벽 같은 무늬다 — 단체사진에서 걸러 낸다 */
+        faceBoxesFrom(res, tile, x0, y0, sw, sh, PW, PH).forEach(b => {
+          if(b.w > 0.30 || b.h > 0.32 || b.w * b.h > 0.055) return;
+          boxes.push(b);
+        });
+        done++;
+        if(faceTileProgress && done % 2 === 0) faceTileProgress();
+        await new Promise(r => setTimeout(r, 0));      /* 타일 사이사이 화면이 멈추지 않게 */
+      }
+    }
+    tile.width = tile.height = 1;
+    stats.ms = Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0);
+    stats.boxes = boxes.length;
+    window.__TILED_STATS__ = window.__TILED_STATS__ || [];
+    window.__TILED_STATS__.push(stats);
+    if(window.__TILED_STATS__.length > 50) window.__TILED_STATS__.shift();
+    return boxes;
+  }
+  /* 상자들 → 크롭 중심(p.face). 여러 명이면 전원이 들어오는 영역을 중심으로 */
+  function faceFromBoxes(boxes){
+    if(!boxes || !boxes.length) return null;
+    if(boxes.length >= 2){
+      let minX=1,maxX=0,minY=1,maxY=0,sumH=0;
+      for(const b of boxes){
+        minX=Math.min(minX,b.x); maxX=Math.max(maxX,b.x+b.w);
+        minY=Math.min(minY,b.y); maxY=Math.max(maxY,b.y+b.h); sumH+=b.h;
+      }
+      const avgH = sumH / boxes.length;
+      const fw0 = Math.max(0.05, maxX - minX), fh0 = Math.min(1, maxY - minY + avgH * 0.35);
+      const fw = Math.min(1, fw0 + avgH * 0.55), fh = Math.min(1, fh0 + avgH * 0.25);
+      const cx = (minX + maxX) / 2, cy = Math.max(fh / 2, Math.min(1 - fh / 2, (minY + maxY) / 2 - avgH * 0.10));
+      return {x: cx, y: cy, w: fw, h: fh, n: boxes.length, group: true, targetY: cy};
+    }
+    const b = boxes[0];
+    const fx = b.x + b.w / 2, fy = b.y + b.h / 2;
+    /* 얼굴이 작고 위쪽에 있으면 전신(발차기·달리기·점프) 사진으로 보고 아래쪽까지 담기게 크롭 중심을 내린다 */
+    const body = (b.h < 0.22 && fy < 0.62);
+    const ty = body ? Math.min(0.86, Math.max(fy, (fy - b.h / 2 + 1) / 2)) : fy;
+    return {x: fx, y: fy, w: b.w, h: b.h, n: 1, body: body, targetY: ty};
+  }
+  /* 모자이크를 켰을 때만 '작은 얼굴까지' 타일 검출을 한 번 더 한다.
+     · 인물 한 명짜리 사진(큰 얼굴 1개)은 이미 충분하므로 건너뛴다 → 일반 사진은 느려지지 않는다
+     · 대량(80장 초과)은 속도를 위해 큰 얼굴만 찾고, 직접 모자이크로 보완한다 */
+  function needDeepFaces(p){
+    if(!p || !cfg.faceMosaic) return false;
+    if(cfg.faceTiny === 0) return false;
+    if(p.faceDeep) return false;
+    if(photos.length > 40) return false;
+    if(!p.faceChecked) return true;
+    const fs = p.faces || [];
+    if(!fs.length) return true;
+    if(fs.length === 1 && fs[0].h >= 0.14) return false;
+    return true;
+  }
   async function pumpFace(){
     if(!cfg.faceCrop && !cfg.faceMosaic) return;
     if(faceState.running) return;
@@ -4370,52 +4685,54 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     try{
       const ok = await loadFaceLib();
       if(!ok){ paintFaceStatus(); return; }
-      const opts = new faceapi.TinyFaceDetectorOptions({inputSize: 320, scoreThreshold: 0.35});
+      const coarseOpts = new faceapi.TinyFaceDetectorOptions({inputSize: 320, scoreThreshold: 0.35});
       while(faceQueue.length){
         const p = faceQueue.shift();
-        if(!p || p.ok !== true || p.faceChecked) continue;
+        if(!p || p.ok !== true) continue;
+        if(p.faceChecked && !needDeepFaces(p)) continue;
         try{
-          const src = previewOf(p) || await ensurePreview(p) || await bitmap(p);
-          const k = Math.min(1, 640 / Math.max(src.width, src.height));
-          const c = document.createElement('canvas');
-          c.width = Math.max(1, Math.round(src.width * k));
-          c.height = Math.max(1, Math.round(src.height * k));
-          c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
-          if(src !== previewOf(p) && src.close) src.close();
-          const res = await faceapi.detectAllFaces(c, opts);
-          if(res && res.length){
-            let best = null, bestScore = -1;
-            const boxes=[];
-            let minX=1,maxX=0,minY=1,maxY=0,sumH=0;
-            for(const f of res){
-              const bx = f.box || f._box || f;
-              if(!bx || !bx.width) continue;
-              const nx=bx.x/c.width, ny=bx.y/c.height, nw=bx.width/c.width, nh=bx.height/c.height;
-              boxes.push({x:nx,y:ny,w:nw,h:nh});
-              minX=Math.min(minX,nx); maxX=Math.max(maxX,nx+nw); minY=Math.min(minY,ny); maxY=Math.max(maxY,ny+nh); sumH+=nh;
-              const area = bx.width * bx.height;
-              const cx = bx.x + bx.width / 2, cy = bx.y + bx.height / 2;
-              const dist = Math.hypot(cx / c.width - 0.5, cy / c.height - 0.5);
-              const sc = area * (1 - 0.35 * dist);     /* 가장 큰 얼굴 우선, 비슷하면 가운데 가까운 얼굴 */
-              if(sc > bestScore){ bestScore = sc; best = bx; }
-            }
-            if(boxes.length >= 2){
-              /* 단체사진: 모든 얼굴을 감싸는 영역(+머리 위·가로 여유)을 중심으로 — 전체 인물이 최대한 다 들어오게 */
-              const avgH=sumH/boxes.length;
-              const fw0=Math.max(0.05, maxX-minX), fh0=Math.min(1, maxY-minY+avgH*0.35);
-              const fw=Math.min(1, fw0 + avgH*0.55), fh=Math.min(1, fh0 + avgH*0.25);
-              const cx=(minX+maxX)/2, cy=Math.max(fh/2, Math.min(1-fh/2, (minY+maxY)/2-avgH*0.10));
-              p.face={x:cx, y:cy, w:fw, h:fh, n:boxes.length, group:true, targetY:cy};
-            } else if(best){
-              const fx=(best.x + best.width / 2) / c.width, fy=(best.y + best.height / 2) / c.height;
-              const fw=best.width / c.width, fh=best.height / c.height;
-              /* 얼굴이 작고 위쪽에 있으면 전신(발차기·달리기·점프) 사진으로 보고 아래쪽까지 담기게 크롭 중심을 내린다 */
-              const body = (fh < 0.22 && fy < 0.62);
-              const ty = body ? Math.min(0.86, Math.max(fy, (fy - fh/2 + 1) / 2)) : fy;
-              p.face = {x: fx, y: fy, w: fw, h: fh, n: boxes.length, body: body, targetY: ty};
-            } else p.face = null;
-            p.faces=boxes;
-          } else { p.face = null; p.faces=null; }
+          const prev = previewOf(p) || await ensurePreview(p) || null;
+          let boxes = p.faceChecked ? (p.faces || []).slice() : [];
+          if(!p.faceChecked || !boxes.length){
+            /* ① 큰 얼굴·인물 한 명: 지금까지의 방식(긴 변 640 한 판) */
+            const src = prev || await bitmap(p);
+            const k = Math.min(1, 640 / Math.max(src.width, src.height));
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(src.width * k));
+            c.height = Math.max(1, Math.round(src.height * k));
+            const g = c.getContext('2d');
+            g.imageSmoothingEnabled = true;
+            g.imageSmoothingQuality = 'high';
+            g.drawImage(src, 0, 0, c.width, c.height);
+            if(src !== prev && src.close) src.close();
+            let res = null;
+            try{ res = await faceapi.detectAllFaces(c, coarseOpts); }catch(e){ res = null; }
+            boxes = faceBoxesFrom(res, c, 0, 0, c.width, c.height, c.width, c.height);
+            c.width = c.height = 1;
+          }
+          /* ② 모자이크를 켰고, 큰 얼굴 한 개짜리 인물사진이 아니면 타일로 작은 얼굴까지 찾는다 */
+          const singleBig = (boxes.length === 1 && boxes[0].h >= 0.14);
+          if(prev && !p.faceDeep && cfg.faceMosaic && cfg.faceTiny !== 0 && photos.length <= 40 && !singleBig){
+            const tiles = await detectTiled(prev);
+            /* 640 한 판에서만 잡힌 작은 상자(물결·돌무늬 오검출)는 타일에서도 확인된 것만 남긴다.
+               큰 얼굴(h≥0.14)은 타일에서 놓칠 수 있으므로 그대로 둔다. */
+            const confirmed = boxes.filter(b => {
+              if(b.h >= 0.14) return true;
+              for(const t of tiles){
+                const ix = Math.max(0, Math.min(b.x + b.w, t.x + t.w) - Math.max(b.x, t.x));
+                const iy = Math.max(0, Math.min(b.y + b.h, t.y + t.h) - Math.max(b.y, t.y));
+                const inter = ix * iy, uni = b.w * b.h + t.w * t.h - inter;
+                if(uni > 0 && inter / uni > 0.2) return true;
+                const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+                if(cx > t.x && cx < t.x + t.w && cy > t.y && cy < t.y + t.h) return true;
+              }
+              return false;
+            });
+            boxes = mergeFaceBoxes(confirmed.concat(tiles));
+            p.faceDeep = true;
+          }
+          p.faces = boxes.length ? boxes : null;
+          p.face = faceFromBoxes(boxes);
           p.faceChecked = true;
           let changed = false;
           if(!p.adjUser){
@@ -4431,6 +4748,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
           const gi = photos.indexOf(p);
           if(changed && gi >= pageStart(page) && gi < pageEnd(page)) scheduleRender();
         }catch(e){ p.faceChecked = true; paintFaceStatus(); }
+        if(typeof paintMosaicUI === 'function') paintMosaicUI();
         await new Promise(r => setTimeout(r, 0));
       }
     }catch(e){ /* 얼굴 검출이 실패해도 사진은 반드시 그대로 그려진다 */ }
@@ -5085,10 +5403,15 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     return new Promise(res => c.toBlob(res, jpeg ? 'image/jpeg' : 'image/png',
       jpeg ? Math.max(0.92, Math.min(1, Number(cfg.quality) || 0.94)) : undefined));
   }
+  /* blob: 다운로드 — a 엘리먼트를 문서에 붙인 뒤 눌러야 삼성 인터넷 등 일부 모바일 브라우저가 처리한다.
+     (문서에 없는 a.click() 은 조용히 무시될 수 있다) */
   function download(blob, name){
     const a = document.createElement('a');
-    a.download = name; a.href = URL.createObjectURL(blob); a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 15000);
+    a.download = name; a.href = URL.createObjectURL(blob); a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { try{ a.remove(); }catch(e){} URL.revokeObjectURL(a.href); }, 15000);
   }
 
   function dateBase(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
@@ -5143,6 +5466,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   }
   async function saveCurrentPage(){
     if(!photos.length) return;
+    if(inAppBrowser()){ return saveInApp({only: 'page'}); }   /* 인앱 브라우저: 이 판만 공유로 */
     if(!guardSave() || !verifyForSave()) return;
     const N = acNative();
     const c = document.createElement('canvas');
@@ -5158,6 +5482,32 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     finally{ try{ c.width = 0; c.height = 0; }catch(e){} }
   }
   saveOne.addEventListener('click', saveCurrentPage);
+
+  /* iOS 사파리: 한 판 저장 = 공유 시트(‘이미지 저장’으로 사진 앱에). 공유가 막히면 다운로드로 물러난다 */
+  async function shareCurrentPageIOS(){
+    if(!photos.length) return;
+    if(!guardSave() || !verifyForSave()) return;
+    const c = document.createElement('canvas');
+    try{
+      await drawPage(c, page);
+      const b = await toBlob(c);
+      if(!b){ showToast('저장에 실패했습니다'); return; }
+      const name = outName(page);
+      let shared = false;
+      try{
+        const f = new File([b], name, {type: b.type || 'image/jpeg'});
+        if(navigator.canShare && !navigator.canShare({files: [f]})) shared = false;
+        else { await navigator.share({files: [f], title: '자동 콜라주'}); shared = true; }
+      }catch(err){
+        if(isShareCancel(err)){ showToast('공유를 취소했어요 — 사진은 그대로 있습니다'); return; }
+        shared = false;
+      }
+      if(shared) showToast((page + 1) + '번 판을 공유 화면으로 보냈어요 · ‘이미지 저장’을 누르면 사진 앱에 들어갑니다', true);
+      else { download(b, name); showToast((page + 1) + '번 판을 파일 앱 > 다운로드에 저장했어요', true); }
+      acTrack('save', {pages: 1, format: outExt() === 'jpg' ? 1 : 2});
+    }catch(err){ showToast('저장에 실패했습니다'); }
+    finally{ try{ c.width = 0; c.height = 0; }catch(e){} }
+  }
 
   const CRC = (() => { const t = new Uint32Array(256); for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; } return t; })();
   function crc32(u8){ let c = 0xFFFFFFFF; for(let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
@@ -5204,6 +5554,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     /* 앱에는 ZIP 을 내려받을 다운로드 매니저가 없다 — 판 이미지를 써서 공유 시트로 내보낸다 */
     const N = acNative();
     if(N) return nativeSavePages(N, indices ? indices.slice() : null);
+    if(inAppBrowser()){ return saveInApp(); }   /* 인앱 브라우저는 ZIP 다운로드도 막힌다 → 공유·안내 */
     const fullSet=!indices && !retryMode;
     const all=indices || pageRanges().map((_,i)=>i);
     const P=all.length, c=document.createElement('canvas');
@@ -5301,7 +5652,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     }
     await savePageSet(indices, false);
   }
-  saveBtn.addEventListener('click', startSaveAll);
+  /* 넓은 화면: 전체 저장 = 바로 ZIP(기존 그대로) · 모바일: 주 버튼이 바로 저장이므로 이 버튼은 방식 고르기(더보기) */
+  saveBtn.addEventListener('click', () => { if(oneTapSaveView()){ openSaveSheet(); return; } startSaveAll(); });
 
   /* ══════════════════════════════════════════════════════════════
      저장·공유 시트 — 폰에서 ZIP을 풀지 않고 바로 쓰는 세 갈래
@@ -5323,6 +5675,167 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   let shareState = null;
 
   function phoneView(){ return window.matchMedia('(max-width:899px)').matches; }
+  /* iOS(아이폰·아이패드) 판별 — 사파리의 저장·공유 동선이 달라 따로 안내한다 */
+  function isIOSDevice(){
+    const ua = navigator.userAgent || '';
+    if(/iPad|iPhone|iPod/.test(ua)) return true;
+    return (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);   /* iPadOS 13+ */
+  }
+  function isStandaloneApp(){
+    try{ if(navigator.standalone === true) return true; }catch(e){}
+    return !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  }
+  function isIOSSafari(){ return isIOSDevice() && !isStandaloneApp(); }
+  function isAndroidDevice(){ return /Android/i.test(navigator.userAgent || ''); }
+
+  /* ── 인앱 브라우저(앱 안의 웹뷰) 판별 — 2026-12-17 ─────────────────────────
+     태영 님 제보: 안드로이드에서 사진을 넣고 저장을 누르면 "뭐 이상한거 뜨고 다운이라는게 안돼".
+     카톡·네이버·인스타·앱 웹뷰는 Android WebView 라 blob: 내려받기(a.download)를 처리하지 못하고
+     ERR_UNKNOWN_URL_SCHEME 같은 번 페이지가 뜨거나 아무 일도 일어나지 않는다.
+     그래서 감지되면 ① 상단 한 줄 배너로 [크롬으로 열기]를 안내하고
+               ② 저장을 누를 때는 깨진 blob: 다운로드 대신 공유 시트를 먼저 시도하고, 그것도 막히면 안내한다.
+     · '; wv)' = Android WebView 전반(피클 앱 웹뷰·많은 인앱 브라우저)
+     · 앱 토큰(카톡·네이버·인스타…)이 붙는 경우도 같이 잡는다.
+     · 우리 APK(Capacitor)도 WebView 지만 파일 쓰기·공유 브리지가 있으므로 제외한다(acNative). */
+  const IN_APP_TESTS = [
+    [/;\s*wv\)/i, 'webview'],
+    [/KAKAOTALK/i, 'kakao'],
+    [/\bNAVER[\/ (]/i, 'naver'],
+    [/\bFBAN\b|\bFBAV\b|FB_IAB/i, 'facebook'],
+    [/Instagram/i, 'instagram'],
+    [/\bLine\//i, 'line'],
+    [/\bDaumApps\b/i, 'daum'],
+    [/everytimeApp/i, 'everytime'],
+    [/\bBAND\//i, 'band'],
+    [/MicroMessenger/i, 'wechat'],
+    [/\bSnapchat\b/i, 'snapchat'],
+    [/\bPinterest\b/i, 'pinterest']
+  ];
+  function inAppBrowser(){
+    if(acNative()) return null;                    /* 우리 앱은 저장 브리지가 있어 해당 없음 */
+    const ua = navigator.userAgent || '';
+    if(!ua) return null;
+    for(let i = 0; i < IN_APP_TESTS.length; i++){
+      if(IN_APP_TESTS[i][0].test(ua)) return {app: IN_APP_TESTS[i][1], android: /Android/i.test(ua)};
+    }
+    return null;
+  }
+  /* [크롬으로 열기] intent 주소 — 지금 주소 그대로 크롬으로 넘긴다(Android 전용 스킴).
+     크롬이 없으면 S.browser_fallback_url 로 지금 주소를 넘겨 기본 브라우저가 받는다. */
+  function chromeIntentUrl(){
+    const host = location.host || 'xn--ok0b99otthjtir2a69pbzb8xw.kr';
+    const path = (location.pathname || '/') + (location.search || '');
+    const scheme = location.protocol === 'https:' ? 'https' : 'http';
+    return 'intent://' + host + path + '#Intent;scheme=' + scheme + ';package=com.android.chrome;' +
+      'S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+  }
+  /* 아이폰 인앱 브라우저(인스타·라인 등)에는 Chrome intent 가 없으므로 ⋯ 메뉴로 Safari 를 안내한다 */
+  function inAppIsAndroid(){
+    const st = inAppBrowser();
+    return !!(st && st.android);
+  }
+  function showAppTip(scroll){
+    const tip = document.getElementById('appTip'), go = document.getElementById('appTipGo'), tx = document.getElementById('appTipTx');
+    if(!tip) return;
+    const android = inAppIsAndroid();
+    if(!android && tx) tx.innerHTML = '📥 <b>사진 저장을 위해 Safari에서 열어 주세요</b> — 오른쪽 위 ⋯ 메뉴';
+    if(go) go.style.display = android ? '' : 'none';
+    tip.classList.add('on');
+    if(go && android) go.setAttribute('href', chromeIntentUrl());
+    if(scroll){
+      try{ tip.scrollIntoView({block: 'center'}); }catch(e){ try{ tip.scrollIntoView(); }catch(e2){} }
+      tip.classList.remove('pulse');
+      void tip.offsetWidth;                        /* 애니메이션 다시 시작 */
+      tip.classList.add('pulse');
+      setTimeout(() => tip.classList.remove('pulse'), 2600);
+    }
+  }
+  /* 저장이 막혔을 때의 안내 — 배너 문구를 결론으로 바꿔 띄우고(화면 밖이면 끌어온다) 짧게 알린다.
+     토스트가 배너 위를 잠깐 덮으므로 결론은 배너에, 토스트는 한 줄로 짧게. */
+  function inAppHint(){
+    const tx = document.getElementById('appTipTx'), android = inAppIsAndroid();
+    if(tx) tx.innerHTML = android
+      ? '📥 <b>인앱 브라우저에서는 저장이 막혀요 — [크롬으로 열기]를 눌러 주세요</b>'
+      : '📥 <b>인앱 브라우저에서는 저장이 막혀요 — ⋯ 메뉴에서 Safari로 열어 주세요</b>';
+    showAppTip(true);
+    showToast(android ? '인앱 브라우저에서는 저장이 막혀요 — 크롬에서 열어 주세요'
+                      : '인앱 브라우저에서는 저장이 막혀요 — Safari로 열어 주세요', true, 3200);
+  }
+  /* 인앱 브라우저 저장 — 깨진 blob: 다운로드를 실행하지 않는다.
+     공유 시트(navigator.share + files)가 되면 그쪽으로 저장하고, 안 되면 크롬 안내로 끝낸다. */
+  async function saveInApp(opts){
+    if(!photos.length) return;
+    const only = !!(opts && opts.only === 'page');
+    const list = only ? [page] : pageRanges().map(function(_, i){ return i; });
+    if(!guardSave() || !verifyForSave()) return;
+    showAppTip(false);
+    if(!canShareFiles() || list.length > SHARE_CHUNK){ inAppHint(); return; }
+    const type = cfg.outType === 'jpeg' ? 'image/jpeg' : 'image/png';
+    const c = document.createElement('canvas'), files = [];
+    showBusy('공유할 사진 만드는 중…'); setProgress(0, list.length, '공유 준비');
+    try{
+      for(let k = 0; k < list.length; k++){
+        if(stopFlag) break;
+        try{
+          await drawPage(c, list[k]);
+          const b = await toBlob(c);
+          if(b) files.push(new File([b], outName(list[k]), {type: type}));
+        }catch(err){ console.warn('inapp build failed', list[k], err); }
+        setProgress(k + 1, list.length, '공유 준비');
+      }
+    }finally{ hideBusy(); try{ c.width = 0; c.height = 0; }catch(e){} }
+    if(!files.length){ inAppHint(); return; }
+    let shareable = true;
+    try{ if(navigator.canShare) shareable = !!navigator.canShare({files: files}); }catch(e){ shareable = false; }
+    if(!shareable){ inAppHint(); return; }
+    try{
+      await navigator.share({files: files, title: '자동 콜라주', text: '자동 콜라주 ' + files.length + '판'});
+      acTrack('share', {result: 1});
+      showToast(files.length + '판을 공유 화면으로 보냈어요 · 저장할 앱(갤러리·드라이브·카톡)을 고르세요', true, 5000);
+    }catch(err){
+      if(isShareCancel(err)){ showToast('공유를 취소했어요 — 사진은 그대로 있습니다'); return; }
+      console.warn('inapp share failed', err);
+      inAppHint();
+    }
+  }
+  function initAppTip(){
+    try{
+      const st = inAppBrowser();
+      if(!st) return;
+      document.body.classList.add('inapp');
+      document.body.setAttribute('data-inapp', st.app);
+      let off = false;
+      try{ off = sessionStorage.getItem('collage.apptip.v1') === 'off'; }catch(e){}
+      if(!off) showAppTip(false);
+      const go = document.getElementById('appTipGo'), x = document.getElementById('appTipClose');
+      if(go){
+        go.setAttribute('href', chromeIntentUrl());
+        go.addEventListener('click', function(){
+          /* 크롬이 없거나 웹뷰가 intent: 를 막으면 그대로 남는다 → ⋮ 메뉴 안내로 이어 준다 */
+          setTimeout(function(){
+            if(document.visibilityState === 'visible'){
+              showToast('크롬이 열리지 않으면 오른쪽 위 ⋮ 메뉴에서 ‘브라우저에서 열기’를 눌러 주세요', true, 6500);
+            }
+          }, 1600);
+        });
+      }
+      if(x) x.addEventListener('click', function(){
+        const tip = document.getElementById('appTip');
+        if(tip) tip.classList.remove('on');
+        try{ sessionStorage.setItem('collage.apptip.v1', 'off'); }catch(e){}
+      });
+    }catch(e){}
+  }
+  /* 모바일에서 저장 버튼 한 번이면 중간 시트 없이 바로 저장까지 가는 화면인지.
+     넓은 화면(PC·좁은 데스크톱 창)은 예전처럼 시트에서 방식을 고른다. */
+  function oneTapSaveView(){
+    if(!phoneView()) return false;
+    if(acNative() || isIOSDevice() || isAndroidDevice()) return true;
+    try{
+      if((navigator.maxTouchPoints || 0) > 0 && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true;
+    }catch(e){}
+    return false;
+  }
   function canShareFiles(){
     if(acNative()) return true;   /* 앱은 Capacitor Share 플러그인으로 보낸다(공유 시트) */
     try{
@@ -5338,27 +5851,112 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(!saveOptsEl) return;
     const nat = !!acNative();
     const mob = phoneView();
+    const ios = isIOSDevice() && !nat;
+    const inApp = !!inAppBrowser();
     const hasFolder = typeof window.showDirectoryPicker === 'function' && !mob;
     /* 앱에는 다운로드 매니저가 없어 ZIP 이 의미가 없다 — 줄 자체를 감춰 헷갈리지 않게 한다 */
     if(optZip) optZip.style.display = nat ? 'none' : '';
+    /* 아이폰 사파리: 다운로드는 '파일' 앱으로만 가므로 [공유 → 이미지 저장]을 첫 번째로 둔다.
+       인앱 브라우저: 다운로드가 막혀 공유 시트만 실제로 동작한다 → 공유를 첫 번째로. */
+    const canShare = inApp ? canShareFiles() : false;
     const order = nat ? [optImages, optShare, optOne]
-                      : (mob ? [optImages, optShare, optZip, optOne] : [optZip, optImages, optShare, optOne]);
+                      : (inApp ? (canShare ? [optShare, optImages, optOne, optZip] : [optImages, optShare, optOne, optZip])
+                      : (ios ? [optShare, optImages, optOne, optZip]
+                             : (mob ? [optImages, optShare, optZip, optOne] : [optZip, optImages, optShare, optOne])));
     order.forEach(el => { if(el) saveOptsEl.appendChild(el); });
     [optImages, optShare, optZip, optOne].forEach(el => { if(el) el.classList.remove('primary'); });
-    const first = (nat || mob) ? optImages : optZip;
+    const first = nat ? optImages : (inApp ? (canShare ? optShare : optImages) : (ios ? optShare : (mob ? optImages : optZip)));
     if(first) first.classList.add('primary');
     const psub = document.getElementById('optPhotosSub');
-    if(psub) psub.textContent = nat
+    if(psub) psub.textContent = inApp
+      ? '앱 안의 브라우저에서는 파일 저장이 막혀요 · 공유 시트로 저장하거나 위 안내로 브라우저를 열어 주세요'
+      : (nat
       ? '판마다 사진으로 만든 뒤 공유 화면에서 저장할 앱(갤러리·드라이브·카톡)을 고릅니다'
-      : (mob
-        ? '휴대폰 다운로드 폴더에 판마다 차례로 저장합니다 · 여러 파일 저장을 물으면 ‘허용’을 누르세요'
-        : (hasFolder ? '한 장씩 다운로드하거나, 아래 ‘폴더를 골라 저장’으로 한 폴더에 모아 저장합니다' : '판마다 차례로 다운로드 폴더에 저장합니다'));
+      : (ios
+        ? '아이폰은 파일 앱의 ‘다운로드’에 저장됩니다 · 사진 앱에 넣으려면 [공유]에서 ‘이미지 저장’'
+        : (mob
+          ? '휴대폰 다운로드 폴더에 판마다 차례로 저장합니다 · 여러 파일 저장을 물으면 ‘허용’을 누르세요'
+          : (hasFolder ? '한 장씩 다운로드하거나, 아래 ‘폴더를 골라 저장’으로 한 폴더에 모아 저장합니다' : '판마다 차례로 다운로드 폴더에 저장합니다'))));
   }
   function resetShareStep(){
     shareState = null;
     if(shareStep) shareStep.hidden = true;
     if(saveOptsEl) saveOptsEl.hidden = false;
     if(shareNowBtn) shareNowBtn.disabled = false;
+  }
+
+  /* ── 원클릭 저장 (2026-12-17) — 모바일 주 버튼은 중간 시트를 건너뛰고 바로 저장까지 간다
+     · 안드로이드 웹: 판마다 JPG를 내려받아 다운로드 폴더로 → 갤러리 앱의 '다운로드'에 보인다
+     · 아이폰 사파리: 공유 시트를 바로 띄운다('이미지 저장' 한 번이면 사진 앱) — 10판 초과·공유 불가면 시트 폴백
+     · 앱(Capacitor): nativeSavePages 로 갤러리에 바로 저장
+     · PC·넓은 화면: 예전처럼 시트에서 방식을 고른다(ZIP·공유·이 판만) */
+  function paintSaveShareLabel(){
+    if(!saveShareBtn) return;
+    const ic = '<span aria-hidden="true">📥</span> ';
+    const oneTap = oneTapSaveView();
+    const inApp = !!inAppBrowser();
+    /* 인앱 브라우저에서는 '갤러리에 저장'이 사실이 아니다 — 공유/크롬 안내로 가므로 중립 라벨을 쓴다 */
+    saveShareBtn.innerHTML = ic + (oneTap && !isIOSDevice() && !inApp ? '갤러리에 저장' : '저장·공유');
+    saveShareBtn.title = inApp
+      ? (inAppIsAndroid() ? '앱 안의 브라우저에서는 파일 저장이 막혀요 — 공유로 저장하거나 위 [크롬으로 열기]를 누르세요'
+                          : '앱 안의 브라우저에서는 파일 저장이 막혀요 — 공유로 저장하거나 ⋯ 메뉴에서 Safari로 열어 주세요')
+      : (oneTap
+        ? (isIOSDevice() ? '한 번 누르면 공유 화면이 열립니다 — ‘이미지 저장’을 누르면 사진 앱에 저장'
+                         : '한 번 누르면 판 전체를 내려받아 갤러리(다운로드)에 저장합니다')
+        : '저장 방식을 고릅니다 — 사진으로 저장 · 공유 · 전체 ZIP');
+  }
+  /* 자동 공유가 막혔을 때(제스처 만료 등) — 이미 만든 사진은 그대로 두고 버튼 한 번만 더 누르게 한다 */
+  function openShareStepWith(files, P, end, bytes){
+    openSaveSheet();
+    resetShareStep();
+    shareState = {P: P, end: end, files: files, chunkNo: 1, bytes: bytes || 0};
+    if(saveOptsEl) saveOptsEl.hidden = true;
+    if(shareStep) shareStep.hidden = false;
+    if(shareNowBtn){ shareNowBtn.disabled = false; shareNowBtn.textContent = '📤 공유하기 (' + files.length + '판)'; }
+    if(saveSheetHint) saveSheetHint.textContent = '한 번 더 누르면 공유 화면이 열립니다 · ‘이미지 저장’으로 사진 앱에';
+  }
+  async function shareAllIOSDirect(){
+    if(!photos.length){ showToast('먼저 사진을 넣어 주세요'); return; }
+    const P = pages();
+    if(P > SHARE_CHUNK || !canShareFiles()){ openSaveSheet(); return; }   /* 10판 초과·공유 불가 → 기존 시트 */
+    if(!guardSave() || !verifyForSave()) return;
+    shareState = {P: P, end: 0, files: [], chunkNo: 1, bytes: 0};
+    await buildShareChunk(0);
+    const files = (shareState && shareState.files) || [];
+    if(!files.length){ shareState = null; openSaveSheet(); return; }
+    try{
+      await navigator.share({files: files, title: '자동 콜라주', text: '자동 콜라주 ' + files.length + '판'});
+      acTrack('share', {result: 1});
+      showToast(files.length + '판을 공유 화면으로 보냈어요 · ‘이미지 저장’을 누르면 사진 앱에 들어갑니다', true);
+      shareState = null;
+    }catch(err){
+      if(isShareCancel(err)){
+        acTrack('share', {result: 2});
+        showToast('공유를 취소했어요 — 사진은 그대로 있습니다');
+        shareState = null;
+        return;
+      }
+      acTrack('share', {result: 3});
+      const st = shareState;
+      if(st && files.length) openShareStepWith(files, st.P, st.end, st.bytes);
+      else { shareState = null; openSaveSheet(); }
+      showToast('공유 화면을 열려면 아래 버튼을 한 번 더 눌러 주세요');
+    }
+  }
+  let oneTapSaving = false;
+  async function saveShareOneTap(){
+    if(!photos.length){ showToast('먼저 사진을 넣어 주세요'); return; }
+    /* 연타로 같은 판을 여러 번 저장하지 않게 — 저장·만들기 작업 중이면 한 번만 알린다 */
+    if(oneTapSaving || busy.getAttribute('data-on') === '1'){ showToast('저장하는 중이에요 — 끝나면 다시 눌러 주세요'); return; }
+    if(!oneTapSaveView()){ openSaveSheet(); return; }    /* PC·넓은 화면은 기존 시트 */
+    oneTapSaving = true;
+    try{
+      const N = acNative();
+      if(N){ await nativeSavePages(N, null); return; }        /* 앱: 갤러리에 바로 저장 */
+      if(inAppBrowser()){ await saveInApp(); return; }         /* 인앱 브라우저: 공유 시트 → 아니면 크롬 안내 */
+      if(isIOSDevice()){ await shareAllIOSDirect(); return; } /* 아이폰: 공유 시트 직행('이미지 저장') */
+      await saveImagesOneByOne();                             /* 안드로이드 웹: 다운로드 폴더 = 갤러리 다운로드 */
+    } finally { oneTapSaving = false; }
   }
   function openSaveSheet(){
     if(!photos.length){ showToast('먼저 사진을 넣어 주세요'); return; }
@@ -5368,21 +5966,33 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(optShare){
       optShare.disabled = !can;
       const nat = !!acNative();
+      const ios = isIOSDevice() && !nat;
       if(optShareSub){
         optShareSub.classList.toggle('share-warn', !can);
         optShareSub.textContent = can
           ? (nat
             ? (P > SHARE_CHUNK ? '압축 없이 사진 그대로 · 최대 ' + SHARE_CHUNK + '판씩 나눠 공유 화면으로 보냅니다' : '압축 없이 사진 그대로 · 공유 화면으로 바로 보냅니다')
-            : (P > SHARE_CHUNK ? '압축 없이 사진 그대로 · 최대 ' + SHARE_CHUNK + '판/60MB씩 나눠 보냅니다' : '압축 없이 사진 그대로 · 카톡·밴드·에어드롭'))
+            : (ios
+              ? (P > SHARE_CHUNK ? '공유 화면에서 ‘이미지 저장’을 누르면 사진 앱에 · 최대 ' + SHARE_CHUNK + '판씩 나눠 보냅니다' : '공유 화면에서 ‘이미지 저장’을 누르면 사진 앱에 바로 저장됩니다')
+              : (P > SHARE_CHUNK ? '압축 없이 사진 그대로 · 최대 ' + SHARE_CHUNK + '판/60MB씩 나눠 보냅니다' : '압축 없이 사진 그대로 · 카톡·밴드·에어드롭')))
           : '이 브라우저는 여러 장 바로 공유를 지원하지 않아요 — 사진으로 저장 또는 전체 ZIP을 쓰세요';
       }
     }
     if(optOneSub) optOneSub.textContent = acNative()
       ? (page + 1) + '번 판 한 장을 ' + EXT + '로 만들어 공유 화면으로 보냅니다'
-      : (page + 1) + '번 판 한 장만 ' + EXT + '로 저장합니다';
+      : (isIOSSafari()
+        ? (page + 1) + '번 판 한 장을 공유 화면으로 보냅니다 — ‘이미지 저장’으로 사진 앱에'
+        : (page + 1) + '번 판 한 장만 ' + EXT + '로 저장합니다');
     if(saveNotice){
-      if(!can) { saveNotice.hidden = false; saveNotice.textContent = '이 브라우저·앱은 파일 공유를 지원하지 않습니다. 갤러리로 직접 저장하는 기능은 없어요 — [사진으로 저장]으로 다운로드 폴더에 저장한 뒤 카톡·밴드에 첨부해 주세요.'; }
-      else saveNotice.hidden = true;
+      if(inAppBrowser()){
+        saveNotice.hidden = false;
+        saveNotice.textContent = '앱 안의 브라우저(카카오톡·네이버·인스타·앱 웹뷰)에서는 파일 저장이 막혀 있어요 — 공유 시트로 저장하거나 크롬·Safari에서 열어 주세요.';
+      } else if(!can){
+        saveNotice.hidden = false;
+        saveNotice.textContent = isIOSDevice()
+          ? '이 화면에서는 바로 공유를 쓸 수 없습니다 — [사진으로 저장]은 파일 앱의 ‘다운로드’에 저장됩니다. 사진 앱에 넣으려면 사진 앱에서 직접 열어 주세요.'
+          : '이 브라우저·앱은 파일 공유를 지원하지 않습니다. 갤러리로 직접 저장하는 기능은 없어요 — [사진으로 저장]으로 다운로드 폴더에 저장한 뒤 카톡·밴드에 첨부해 주세요.';
+      } else saveNotice.hidden = true;
     }
     const hasFolder = typeof window.showDirectoryPicker === 'function' && !phoneView();
     if(folderRow) folderRow.hidden = !hasFolder;
@@ -5404,6 +6014,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   }
   async function saveImagesOneByOne(indices){
     if(!photos.length) return;
+    if(inAppBrowser()){ return saveInApp(); }    /* 인앱 브라우저는 blob: 다운로드가 막힌다 */
     if(!guardSave() || !verifyForSave()) return;
     const nb = acNative();
     if(nb) return nativeSavePages(nb, (indices && indices.length) ? indices.slice() : null);
@@ -5437,7 +6048,9 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     lastSaveFailures = fail; renderCleanup();
     if(fail.length) showToast(made + '판 저장 · ' + fail.length + '판은 실패했어요 · 사진 관리 시트의 ‘실패 판 다시 저장’ 버튼으로 다시 시도');
     else { acTrack('save', {pages: made, format: outExt() === 'jpg' ? 1 : 2});
-      showToast(made + '판 저장 완료' + (dir ? ' · 골라 둔 폴더에 넣었어요' : (phoneView() ? ' · 다운로드 폴더에 저장했어요 — 갤러리 앱의 다운로드에서 확인하세요' : ' · 브라우저가 여러 파일 저장을 물으면 허용을 눌러 주세요')), true); }
+      showToast(made + '판 저장 완료' + (dir ? ' · 골라 둔 폴더에 넣었어요'
+        : (isIOSDevice() ? ' · 파일 앱 > 다운로드에 저장했어요 (사진 앱에 넣으려면 [공유] → 이미지 저장)'
+          : (phoneView() ? ' · 다운로드 폴더에 저장했어요 — 갤러리 앱의 다운로드에서 확인하세요' : ' · 브라우저가 여러 파일 저장을 물으면 허용을 눌러 주세요'))), true); }
   }
 
   /* ② 여러 장 바로 공유 — 준비가 끝난 뒤 누를 때마다 최대 10판/60MB씩 보낸다(사용자 동작 필요) */
@@ -5529,13 +6142,13 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       }
     }
   }
-  if(saveShareBtn) saveShareBtn.addEventListener('click', openSaveSheet);
+  if(saveShareBtn) saveShareBtn.addEventListener('click', saveShareOneTap);
   const saveCloseBtn = document.getElementById('saveClose');
   if(saveCloseBtn) saveCloseBtn.addEventListener('click', closeSaveSheet);
   if(saveSheetEl) saveSheetEl.addEventListener('click', e => { if(e.target === saveSheetEl) closeSaveSheet(); });
   if(optZip) optZip.addEventListener('click', () => { closeSaveSheet(); startSaveAll(); });
   if(optImages) optImages.addEventListener('click', () => { closeSaveSheet(); saveImagesOneByOne(); });
-  if(optOne) optOne.addEventListener('click', () => { closeSaveSheet(); saveCurrentPage(); });
+  if(optOne) optOne.addEventListener('click', () => { closeSaveSheet(); if(isIOSSafari()) shareCurrentPageIOS(); else saveCurrentPage(); });
   if(optShare) optShare.addEventListener('click', prepareShare);
   if(shareNowBtn) shareNowBtn.addEventListener('click', doShare);
   if(shareCancelBtn) shareCancelBtn.addEventListener('click', resetShareStep);
@@ -5564,9 +6177,12 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   let resizeTimer = 0;
   window.addEventListener('resize', () => {
     liveScaleCache.key = '';
+    paintSaveShareLabel();
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => scheduleRender(), 180);
   });
+  paintSaveShareLabel();
+  initAppTip();       /* 인앱 브라우저(카톡·네이버·인스타·앱 웹뷰)면 상단에 [크롬으로 열기] 한 줄 */
 
   /* ── 모바일 배치: 사진 관리 바를 '사진' 탭 안으로 옮기고, 세부 조정은 접어 둔다 ── */
   const mqMobile = window.matchMedia('(max-width:899px)');
@@ -5646,9 +6262,9 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     return false;
   }
   /* 픽셀 모자이크 한 칸 — 원본에서 작게 줄인 판을 만들어 캐시하고, 확대해 붙인다 */
-  function mosTile(bmp, sx, sy, sw, sh){
-    const bh = Math.max(2, MOS_BLOCKS);
-    const bw = Math.max(2, Math.round(MOS_BLOCKS));
+  function mosTile(bmp, sx, sy, sw, sh, blocks){
+    const n = Math.max(2, Math.round(blocks || MOS_BLOCKS));
+    const bh = Math.max(2, n), bw = Math.max(2, n);
     const key = mosBmpKey(bmp) + '|' + Math.round(sx) + ',' + Math.round(sy) + ',' + Math.round(sw) + ',' + Math.round(sh) + '|' + bw + 'x' + bh;
     let t = MOS_CACHE.get(key);
     if(t) return t;
@@ -5662,18 +6278,89 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(MOS_CACHE.size > 320){ try{ MOS_CACHE.delete(MOS_CACHE.keys().next().value); }catch(e){} }
     return t;
   }
-  function mosDrawBox(x2, bmp, box, left, top, dw, dh){
+  /* 모자이크 스타일: pixel(12칸 픽셀) · soft(부드러운 뭉갬) · smile·star(스티커로 가리기)
+     · 직접 모자이크로 칠한 영역은 스티커가 어색하므로 soft 로 칠한다 */
+  function mosStyleFor(kind){
+    const s = cfg.mosStyle || 'pixel';
+    if(kind === 'rect') return s === 'pixel' ? 'pixel' : 'soft';
+    return (s === 'soft' || s === 'smile' || s === 'star') ? s : 'pixel';
+  }
+  function mosStarPath(x2, cx, cy, rOut, rIn, points){
+    const n = points || 5;
+    x2.beginPath();
+    for(let i = 0; i < n * 2; i++){
+      const r = i % 2 ? rIn : rOut;
+      const a = -Math.PI / 2 + i * Math.PI / n;
+      const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
+      if(i === 0) x2.moveTo(px, py); else x2.lineTo(px, py);
+    }
+    x2.closePath();
+  }
+  /* 스티커(스마일·별) — 얼굴 전체를 덮도록 상자보다 조금 크게, 그 아래에 뭉갠 판을 한 번 깔아 빈틈을 없앤다 */
+  /* ① 스티커 아래 깔개 — 상자 전체를 부드럽게 뭉갠다 (스티커 사이로 얼굴이 비치지 않게) */
+  function mosSoftCover(x2, bmp, box, left, top, dw, dh, alpha){
     const iw = bmp.width, ih = bmp.height;
     const sx = box.x * iw, sy = box.y * ih, sw = box.w * iw, sh = box.h * ih;
     if(sw < 3 || sh < 3) return;
-    const t = mosTile(bmp, sx, sy, sw, sh);
+    const t = mosTile(bmp, sx, sy, sw, sh, 8);
     if(!t) return;
     x2.save();
-    x2.imageSmoothingEnabled = false;
+    x2.beginPath(); x2.rect(left, top, dw, dh); x2.clip();   /* 사진 밖으로 넘치지 않게 */
+    x2.imageSmoothingEnabled = true;
+    x2.imageSmoothingQuality = 'high';
+    if(alpha !== undefined) x2.globalAlpha = alpha;
     x2.drawImage(t, left + box.x * dw, top + box.y * dh, box.w * dw, box.h * dh);
     x2.restore();
   }
-  /* 사진을 그린 그 자리(자르기·확대·회전·프레임 클립 안)에서 모자이크를 덧그린다 */
+  /* ② 스티커 모양(스마일·별) — 얼굴 상자 안에 들어오는 크기로 그리고 사진 안에서만 그린다 */
+  function mosStickerShape(x2, box, left, top, dw, dh, style){
+    const x = left + box.x * dw, y = top + box.y * dh, w = box.w * dw, h = box.h * dh;
+    if(w < 3 || h < 3) return;
+    const cx = x + w / 2, cy = y + h / 2;
+    const r = Math.max(2, Math.min(w, h) * 0.56);
+    x2.save();
+    x2.beginPath(); x2.rect(left, top, dw, dh); x2.clip();
+    x2.shadowColor = 'rgba(0,0,0,.16)';
+    x2.shadowBlur = Math.max(1, r * 0.12);
+    x2.shadowOffsetY = Math.max(1, r * 0.05);
+    if(style === 'star') mosStarPath(x2, cx, cy, r * 1.02, r * 0.46);
+    else { x2.beginPath(); x2.arc(cx, cy, r, 0, Math.PI * 2); }
+    x2.fillStyle = style === 'star' ? '#ffd76a' : '#fff3e0';
+    x2.fill();
+    x2.shadowColor = 'transparent'; x2.shadowBlur = 0; x2.shadowOffsetY = 0;
+    x2.lineWidth = Math.max(1, r * 0.075);
+    x2.strokeStyle = style === 'star' ? '#eeb02a' : '#f0d3a8';
+    x2.stroke();
+    /* 눈·입 — 가려진 얼굴로 보이게 하는 익숙한 표정 */
+    const eyeR = Math.max(1, r * 0.082), eyeDx = r * 0.34, eyeY = cy - r * 0.16;
+    x2.fillStyle = '#5b4630';
+    x2.beginPath(); x2.arc(cx - eyeDx, eyeY, eyeR, 0, Math.PI * 2); x2.fill();
+    x2.beginPath(); x2.arc(cx + eyeDx, eyeY, eyeR, 0, Math.PI * 2); x2.fill();
+    x2.beginPath();
+    x2.lineWidth = Math.max(1, r * 0.09);
+    x2.strokeStyle = '#5b4630';
+    x2.lineCap = 'round';
+    x2.arc(cx, cy + r * 0.02, r * 0.34, Math.PI * 0.18, Math.PI * 0.82, false);
+    x2.stroke();
+    x2.restore();
+  }
+  function mosDrawBox(x2, bmp, box, left, top, dw, dh, style){
+    const iw = bmp.width, ih = bmp.height;
+    const sx = box.x * iw, sy = box.y * ih, sw = box.w * iw, sh = box.h * ih;
+    if(sw < 3 || sh < 3) return;
+    const st = style || 'pixel';
+    if(st === 'smile' || st === 'star'){ mosSoftCover(x2, bmp, box, left, top, dw, dh, 0.96); mosStickerShape(x2, box, left, top, dw, dh, st); return; }
+    /* soft: 6칸으로 줄였다가 부드럽게 확대 — 경계가 뭉개진 블러 느낌 (ctx.filter 없는 기기에서도 동작) */
+    const t = mosTile(bmp, sx, sy, sw, sh, st === 'soft' ? 6 : MOS_BLOCKS);
+    if(!t) return;
+    x2.save();
+    x2.imageSmoothingEnabled = st === 'soft';
+    if(st === 'soft') x2.imageSmoothingQuality = 'high';
+    x2.drawImage(t, left + box.x * dw, top + box.y * dh, box.w * dw, box.h * dh);
+    x2.restore();
+  }
+  /* 사진을 그린 그 자리(자르기·확대·회전·프레임 클립 안)에서 모자이크를 덧그린다.
+     스티커 스타일은 '깔개 먼저 → 스티커 나중' 두 번에 나눠 그려야 이웃 스티커를 덮지 않는다. */
   function mosPaint(x2, item, bmp, left, top, dw, dh){
     if(!item || !bmp || !bmp.width) return;
     const m = x2.getTransform();
@@ -5681,17 +6368,25 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(gi >= 0) mosGeom.set(gi, {left, top, dw, dh, m: {a: m.a, b: m.b, c: m.c, d: m.d, e: m.e, f: m.f}});
     const faces = item.faces || [], rects = item.rects || [];
     if(!faces.length && !rects.length) return;
+    const style = mosStyleFor('face');
+    const sticker = (style === 'smile' || style === 'star');
+    const boxes = [];
     for(let i = 0; i < faces.length; i++){
       const on = mosFaceOn(item, i);
-      if(!on && !MOS_UI) continue;
       const box = mosFaceBox(faces[i]);
-      if(on) mosDrawBox(x2, bmp, box, left, top, dw, dh);
+      boxes.push({i, on, box});
       if(gi >= 0) mosRecord(gi, i, 'face', box, m, left, top, dw, dh, on);
+    }
+    if(sticker){
+      for(const b of boxes) if(b.on) mosSoftCover(x2, bmp, b.box, left, top, dw, dh, 0.96);
+      for(const b of boxes) if(b.on) mosStickerShape(x2, b.box, left, top, dw, dh, style);
+    } else {
+      for(const b of boxes) if(b.on) mosDrawBox(x2, bmp, b.box, left, top, dw, dh, style);
     }
     for(let i = 0; i < rects.length; i++){
       const box = mosClipRect(rects[i]);
       if(!box) continue;
-      mosDrawBox(x2, bmp, box, left, top, dw, dh);
+      mosDrawBox(x2, bmp, box, left, top, dw, dh, mosStyleFor('rect'));
       if(gi >= 0) mosRecord(gi, i, 'rect', box, m, left, top, dw, dh, true);
     }
   }
@@ -5817,7 +6512,9 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   function ensureFaces(){
     let added = 0;
     for(const p of photos){
-      if(p.ok === true && !p.faceChecked && faceQueue.indexOf(p) < 0){ faceQueue.push(p); added++; }
+      if(p.ok !== true) continue;
+      if(faceQueue.indexOf(p) >= 0) continue;
+      if(!p.faceChecked || needDeepFaces(p)){ faceQueue.push(p); added++; }
     }
     if(added && typeof pumpFace === 'function') pumpFace();
     return added;
@@ -5829,7 +6526,12 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(typeof paintControls === 'function') paintControls();
     persist();
     requestRender();
-    showToast(cfg.faceMosaic ? '얼굴 자동 모자이크 켜짐' : '얼굴 자동 모자이크 꺼짐', !!cfg.faceMosaic);
+    if(cfg.faceMosaic){
+      const n = photos.filter(p => p.ok !== false).length;
+      showToast(n > 40
+        ? '얼굴 자동 모자이크 켜짐 · 사진이 많아 큰 얼굴부터 찾습니다 (빠진 곳은 직접 모자이크로)'
+        : '얼굴 자동 모자이크 켜짐 — 작은 얼굴까지 찾는 중…', true);
+    } else showToast('얼굴 자동 모자이크 꺼짐');
   }
   function toggleMosMode(force){
     mosMode = (typeof force === 'boolean') ? !!force : !mosMode;
@@ -5843,15 +6545,66 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     requestRender();
     if(!mosMode) showToast('직접 모자이크 꺼짐');
   }
+  /* 모자이크 스타일 바꾸기 — 미리보기·저장 파일에 바로 반영 */
+  const MOS_STYLE_NAME = {pixel:'픽셀', soft:'부드럽게', smile:'스마일 스티커', star:'별 스티커'};
+  function setMosStyle(v){
+    const s = ['pixel','soft','smile','star'].indexOf(v) >= 0 ? v : 'pixel';
+    if(cfg.mosStyle === s){ paintMosaicUI(); return; }
+    cfg.mosStyle = s;
+    paintMosaicUI();
+    persist();
+    requestRender();
+    showToast('모자이크 ' + (MOS_STYLE_NAME[s] || s) + '로 바꿨어요', true);
+  }
+  function toggleTinyFaces(force){
+    cfg.faceTiny = (typeof force === 'boolean') ? (force ? 1 : 0) : (cfg.faceTiny === 0 ? 1 : 0);
+    paintMosaicUI();
+    persist();
+    if(cfg.faceTiny){
+      ensureFaces();
+      showToast('작은 얼굴까지 다시 찾습니다 — 단체사진에서 한 명씩 더 잡아요', true);
+    } else showToast('큰 얼굴만 빨리 찾습니다', true);
+  }
+  function faceProgressText(){
+    const all = photos.filter(p => p.ok !== false).length;
+    if(!all) return '';
+    const done = photos.filter(p => p.ok !== false && p.faceDeep).length;
+    return done + '/' + all;
+  }
+  function paintFaceProgress(){
+    if(!cfg.faceMosaic) return;
+    const fm = document.getElementById('faceMosToggle');
+    if(!fm || !(faceState.running || faceQueue.length)) return;
+    const t = faceProgressText();
+    if(t) fm.innerHTML = '<span aria-hidden="true">😶</span> 얼굴 찾는 중 ' + t;
+  }
   function paintMosaicUI(){
     const fm = document.getElementById('faceMosToggle');
-    if(fm) fm.setAttribute('aria-pressed', cfg.faceMosaic ? 'true' : 'false');
+    if(fm){
+      fm.setAttribute('aria-pressed', cfg.faceMosaic ? 'true' : 'false');
+      const busy = cfg.faceMosaic && (faceState.running || faceQueue.length);
+      fm.innerHTML = busy
+        ? '<span aria-hidden="true">😶</span> 얼굴 찾는 중 ' + (faceProgressText() || '')
+        : '<span aria-hidden="true">😶</span> 얼굴 자동 모자이크';
+    }
     const mm = document.getElementById('mosModeBtn');
     if(mm) mm.setAttribute('aria-pressed', mosMode ? 'true' : 'false');
+    /* 스타일 칩 줄은 모자이크(자동/직접)를 쓸 때만 보인다 — 기본 화면은 지금처럼 단순하게 */
+    const row = document.getElementById('mosStyleRow');
+    if(row){
+      row.hidden = !(cfg.faceMosaic || mosMode);
+      row.querySelectorAll('[data-mos]').forEach(b => {
+        b.setAttribute('aria-pressed', (b.getAttribute('data-mos') === (cfg.mosStyle || 'pixel')) ? 'true' : 'false');
+      });
+      const tf = document.getElementById('tinyFaceToggle');
+      if(tf) tf.setAttribute('aria-pressed', cfg.faceTiny === 0 ? 'false' : 'true');
+    }
     const hud = document.getElementById('mosHud');
     if(hud){
       hud.hidden = !mosMode;
-      if(mosMode) hud.textContent = '얼굴 탭 = 그 얼굴만 · 끌기 = 네모 영역';
+      if(mosMode) hud.textContent = (cfg.mosStyle === 'smile' || cfg.mosStyle === 'star')
+        ? '얼굴 탭 = 그 얼굴만 · 끌기 = 네모 영역'
+        : '얼굴 탭 = 그 얼굴만 · 끌기 = 네모 영역';
     }
     document.body.classList.toggle('mosmode', mosMode);
   }
@@ -5897,6 +6650,11 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     on('clearAll3', 'click', clearAllPhotos);
     on('faceMosToggle', 'click', function(){ toggleFaceMosaic(); });
     on('mosModeBtn', 'click', function(){ toggleMosMode(); });
+    document.querySelectorAll('#mosStyleRow [data-mos]').forEach(function(btn){
+      btn.addEventListener('click', function(){ setMosStyle(btn.getAttribute('data-mos')); });
+    });
+    on('tinyFaceToggle', 'click', function(){ toggleTinyFaces(); });
+    faceTileProgress = paintFaceProgress;
     /* 합치기 — 올린 사진 전부를 한 판에. 다시 누르면 콜라주(4장)로 돌아간다 */
     on('mergeBtn', 'click', function(){
       if(cfg.per === MERGE){ onControl('per', 4); showToast('콜라주 — 한 판에 4장씩 나뉩니다', true); }
@@ -5935,9 +6693,11 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     get photos(){ return photos; }, get cfg(){ return cfg; }, get page(){ return page; },
     addFiles, setTab, openReplaceSheet, closeReplaceSheet, replaceCellWithPhoto, undoReplace,
     enterSample, openSaveSheet, closeSaveSheet, saveImagesOneByOne, prepareShare, startSaveAll, saveCurrentPage,
+    saveShareOneTap, paintSaveShareLabel, get oneTapSave(){ return oneTapSaveView(); },
     layoutSaveOpts, clearAllPhotos, applyRecommendations, retryFailedFiles, candidateCounts, exclusionCounts,
     pagesForCount, outName, dateBase, zipOutName, savePageSet,
     get canShareFiles(){ return canShareFiles(); }, get native(){ return !!acNative(); }, get shareState(){ return shareState ? {P:shareState.P, end:shareState.end, files:shareState.files.length, bytes:shareState.bytes||0} : null; },
+    get inApp(){ return inAppBrowser(); }, chromeIntent: chromeIntentUrl, saveInApp, showAppTip,
     get undoable(){ return !!replaceUndo; }, get parked(){ return parked; }, get registry(){ return registry; },
     get lastAddNotices(){ return lastAddNotices; },
     restoreItem(p){ restoreItem(p); renderStrip(); renderPlist(); requestRender(); renderCleanup(); },
@@ -6074,6 +6834,29 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       }
     }
   };
+})();
+</script>
+<script>
+/* iOS Safari 한 줄 설치 팁 — 홈 화면에 추가하면 앱처럼 열린다.
+   iOS + 사파리(설치 전)에서만 뜨고, 닫으면 기억한다. 다른 기기·앱 모드에서는 아예 그리지 않는다. */
+(function(){
+  try{
+    var ua = navigator.userAgent || '';
+    var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+    var standalone = false;
+    try{ standalone = navigator.standalone === true; }catch(e){}
+    if(!standalone && window.matchMedia) standalone = window.matchMedia('(display-mode: standalone)').matches;
+    if(standalone) document.body.classList.add('standalone');
+    if(!ios || standalone) return;
+    if(!/Safari/.test(ua) || /CriOS|FxiOS|EdgiOS|OPiOS|Whale|NAVER/.test(ua)) return;   /* 사파리만 안내 */
+    var KEY = 'collage.iostip.v1';
+    var done = false;
+    try{ done = localStorage.getItem(KEY) === 'done'; }catch(e){}
+    var tip = document.getElementById('iosTip'), x = document.getElementById('iosTipClose');
+    if(!tip || done) return;
+    tip.classList.add('on');
+    if(x) x.addEventListener('click', function(){ tip.classList.remove('on'); try{ localStorage.setItem(KEY, 'done'); }catch(e){} });
+  }catch(e){}
 })();
 </script>
 <script>
