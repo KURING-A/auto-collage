@@ -45,6 +45,12 @@
     <button data-cap="4">문구 4 · 저장</button>
   </div>
   <h3 style="margin-top:10px">앱 조작 (iframe 안)</h3>
+  <button data-app="pick">📷 사진 넣기 (파일 선택)</button>
+  <button data-app="clear">🗑 사진 전체 삭제</button>
+  <div class="row2">
+    <button data-app="prev">‹ 이전 판</button>
+    <button data-app="next">다음 판 ›</button>
+  </div>
   <div class="row2">
     <button data-app="per2">2장</button>
     <button data-app="per4">4장</button>
@@ -88,6 +94,10 @@
     var a = b.getAttribute('data-app'); if(!a) return;
     var d = doc(); if(!d){ setHint('iframe 문서에 접근 실패'); return; }
     var q = function(s){ return d.querySelector(s); };
+    if (a === 'pick') { var f = d.getElementById('file'); f.value=''; f.click(); setHint('파일 선택창 열림'); return; }
+    if (a === 'clear') q('#clearAll3').click();
+    if (a === 'prev') q('#prev').click();
+    if (a === 'next') q('#next').click();
     if (a === 'per2') q('[data-k="per"][data-v="2"]').click();
     if (a === 'per4') q('[data-k="per"][data-v="4"]').click();
     if (a === 'per6') q('[data-k="per"][data-v="6"]').click();
