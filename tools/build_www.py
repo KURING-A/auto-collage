@@ -37,7 +37,7 @@ ADSENSE_RE = re.compile(r'\n?\s*<script[^>]*pagead2\.googlesyndication\.com[^>]*
 
 
 def strip_adsense(path):
-    """복사해 온 앱용 HTML 에서 애드센스 로더 스크립트만 걷어 낸다."""
+    """복사해 온 앱용 HTML(모든 페이지)에서 애드센스 로더 스크립트만 걷어 낸다."""
     try:
         with open(path, encoding='utf-8') as f:
             html = f.read()
@@ -73,7 +73,10 @@ def main():
     #  · AdSense 광고는 웹 페이지에 붙이는 것이고, WebView 앱에 그대로 싣는 것은 애드센스 정책에 어긋난다.
     #  · 앱에는 광고가 없다고 Play 스토어에 신고하므로(광고 포함 = 아니오) 실제로도 없어야 한다.
     #  · 웹(GitHub Pages·사진합치기콜라주.kr)에 나가는 index.html 은 그대로 둔다 — 여기서 복사본만 손본다.
-    strip_adsense(os.path.join(WWW, 'index.html'))
+    for base, _dirs, files in os.walk(WWW):
+        for name in files:
+            if name.endswith('.html'):
+                strip_adsense(os.path.join(base, name))
 
     bad = [p for p in REQUIRED if not os.path.isfile(os.path.join(WWW, p))]
     total = 0
