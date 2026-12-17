@@ -1,0 +1,19 @@
+{
+  "name": "auto-collage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "자동 콜라주 — 사진 모자이크·콜라주 웹앱(정적)과 안드로이드(Capacitor) 껍데기",
+  "scripts": {
+    "build:www": "python3 tools/build_www.py",
+    "build:android": "python3 tools/build_www.py && npx cap add android && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.0",
+    "@capacitor/share": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

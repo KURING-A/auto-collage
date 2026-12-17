@@ -1,0 +1,182 @@
+/*! 자동 콜라주 — 앱(안드로이드 WebView) 저장·공유 브리지
+ *  ─────────────────────────────────────────────────────────────
+ *  · 브라우저에서는 아무 것도 바뀌지 않는다. CollageNative.isNative() 가 false 면
+ *    앱(index.html)은 기존 a.download / navigator.share / showDirectoryPicker 경로를 그대로 탄다.
+ *  · 앱(Capacitor) 안에서는 다운로드 매니저도 Web Share API 도 없어서 a.download·navigator.share 가
+ *    조용히 실패한다. 그래서 이 파일이 @capacitor/filesystem 으로 파일을 쓰고
+ *    @capacitor/share 로 안드로이드 공유 시트를 띄운다.
+ *  · 플러그인 JS 래퍼를 쓰지 않고 window.Capacitor 의 브리지(nativePromise/nativeCallback)를
+ *    직접 부른다 — 이 앱은 번들러 없이 정적 파일로 배포되기 때문이다.
+ *  · 파일 이름은 공유용(캐시)과 보관용(문서)을 나눈다.
+ *    안드로이드 Share 플러그인은 파일 URL 의 확장자로 MIME 을 정하는데(MimeTypeMap),
+ *    한글 파일명은 확장자를 못 읽어 * / * 가 되고 그러면 공유 시트에서 갤러리·사진 앱이 빠진다.
+ *    → 공유하는 파일은 ASCII 이름(collage_001.jpg)을 쓴다.
+ *  · 공유는 캐시(CACHE)에서만 기본 허용된다(Capacitor FileProvider 기본 경로).
+ *    문서(DOCUMENTS)는 보관용 사본을 남기는 best-effort 이고, 실패해도 저장은 성공으로 본다.
+ *  ───────────────────────────────────────────────────────────── */
+(function (win) {
+  'use strict';
+
+  var VERSION = '1.0.0';
+  var CACHE_FOLDER = 'auto-collage';       /* 캐시 안 하위 폴더 — 공유용 */
+  var DOC_FOLDER = '자동 콜라주';           /* 문서 안 하위 폴더 — 보관용 사본 */
+  var WRITE_TIMEOUT = 90000;                /* 큰 판(수 MB)도 base64 로 넘어간다 */
+  var SHARE_TIMEOUT = 240000;               /* 사용자가 공유 화면에서 고를 때까지 기다린다 */
+  var TRACE_MAX = 40;
+
+  var trace = [];
+
+  function cap() { return win.Capacitor || null; }
+
+  function platform() {
+    var c = cap();
+    try { if (c && typeof c.getPlatform === 'function') return String(c.getPlatform() || 'web'); } catch (e) {}
+    return 'web';
+  }
+
+  /* 앱(안드로이드·iOS)에서 도는가 — 브라우저면 항상 false */
+  function isNative() {
+    var c = cap();
+    if (!c) return false;
+    try { if (typeof c.isNativePlatform === 'function') return !!c.isNativePlatform(); } catch (e) {}
+    var p = platform();
+    return p === 'android' || p === 'ios';
+  }
+
+  function notes(pluginId, method, payload) {
+    var brief = null;
+    if (payload) {
+      brief = {};
+      for (var k in payload) {
+        if (!Object.prototype.hasOwnProperty.call(payload, k)) continue;
+        /* base64 이미지 원본은 남기지 않는다(메모리) — 길이만 */
+        brief[k] = (k === 'data') ? 'len:' + String(payload[k] || '').length : payload[k];
+      }
+    }
+    trace.push({ plugin: pluginId, method: method, at: Date.now(), payload: brief });
+    if (trace.length > TRACE_MAX) trace.shift();
+  }
+
+  function capError(message, code) {
+    var e = new Error(message || 'capacitor-error');
+    e.code = code || 'CAP-ERROR';
+    return e;
+  }
+
+  /* 플러그인 한 메서드 호출 — JS 래퍼가 등록돼 있으면 그걸, 없으면 브리지를 직접 쓴다. */
+  function call(pluginId, method, options) {
+    var c = cap();
+    if (!c) return Promise.reject(capError('capacitor-missing', 'NOT-NATIVE'));
+    notes(pluginId, method, options);
+    var plugins = c.Plugins;
+    var plug = plugins ? plugins[pluginId] : null;
+    if (plug && typeof plug[method] === 'function') {
+      try { return Promise.resolve(plug[method](options)); } catch (e) { return Promise.reject(e); }
+    }
+    if (typeof c.nativePromise === 'function') {
+      try { return Promise.resolve(c.nativePromise(pluginId, method, options)); } catch (e) { return Promise.reject(e); }
+    }
+    if (typeof c.nativeCallback === 'function') {
+      return new Promise(function (res, rej) {
+        try { c.nativeCallback(pluginId, method, options, res, rej); } catch (e) { rej(e); }
+      });
+    }
+    return Promise.reject(capError('bridge-missing:' + pluginId + '.' + method, 'NO-BRIDGE'));
+  }
+
+  function withTimeout(promise, ms, label) {
+    return new Promise(function (res, rej) {
+      var done = false;
+      var t = setTimeout(function () {
+        if (done) return;
+        done = true;
+        rej(capError(label + ' 시간 초과', 'TIMEOUT'));
+      }, ms);
+      Promise.resolve(promise).then(function (v) {
+        if (done) return; done = true; clearTimeout(t); res(v);
+      }, function (e) {
+        if (done) return; done = true; clearTimeout(t); rej(e);
+      });
+    });
+  }
+
+  /* Blob → base64 (data URL 접두사 제거). Filesystem 은 base64 문자열만 받는다. */
+  function toBase64(blob) {
+    return new Promise(function (res, rej) {
+      try {
+        var r = new FileReader();
+        r.onload = function () {
+          var s = String(r.result || '');
+          var i = s.indexOf(',');
+          if (i < 0) { rej(capError('base64-encode-failed', 'ENCODE')); return; }
+          res(s.slice(i + 1));
+        };
+        r.onerror = function () { rej(capError('base64-encode-failed', 'ENCODE')); };
+        r.readAsDataURL(blob);
+      } catch (e) { rej(e); }
+    });
+  }
+
+  function writeBase64(b64, path, directory) {
+    return withTimeout(call('Filesystem', 'writeFile', {
+      path: path,
+      data: b64,
+      directory: directory,
+      recursive: true
+    }), WRITE_TIMEOUT, 'Filesystem.writeFile(' + directory + ')').then(function (r) {
+      if (!r || !r.uri) throw capError('write-no-uri:' + directory, 'WRITE');
+      return { uri: r.uri, directory: directory };
+    });
+  }
+
+  /* 결과 이미지 한 장을 캐시에 쓴다 → 공유 시트에 바로 쓸 수 있는 file:// URI */
+  function writeImage(blob, name) {
+    if (!isNative()) return Promise.reject(capError('not-native', 'NOT-NATIVE'));
+    if (!blob) return Promise.reject(capError('empty-blob', 'BLOCK'));
+    var safe = String(name || 'collage.jpg').replace(/[\\/:*?"<>|]/g, '_');
+    return toBase64(blob).then(function (b64) {
+      return writeBase64(b64, CACHE_FOLDER + '/' + safe, 'CACHE');
+    }).then(function (r) { r.name = safe; return r; });
+  }
+
+  /* 보관용 사본 — 문서 폴더에 남긴다. 안 되는 기기(안드로이드 11+ 권한 정책 등)에서는 조용히 넘어간다. */
+  function persistImage(blob, name) {
+    if (!isNative()) return Promise.resolve(null);
+    var safe = String(name || 'collage.jpg').replace(/[\\/:*?"<>|]/g, '_');
+    return toBase64(blob).then(function (b64) {
+      return writeBase64(b64, DOC_FOLDER + '/' + safe, 'DOCUMENTS');
+    }).catch(function () { return null; });
+  }
+
+  /* 공유 시트 — file:// URI 목록을 그대로 넘긴다(2장 이상이면 ACTION_SEND_MULTIPLE). */
+  function shareFiles(files, opts) {
+    if (!isNative()) return Promise.reject(capError('not-native', 'NOT-NATIVE'));
+    var list = (files || []).filter(function (u) { return typeof u === 'string' && u.indexOf('file:') === 0; });
+    if (!list.length) return Promise.reject(capError('no-files', 'NO-FILES'));
+    var o = opts || {};
+    var payload = {
+      title: o.title || '자동 콜라주',
+      dialogTitle: o.dialogTitle || '자동 콜라주 보내기',
+      files: list
+    };
+    if (o.text) payload.text = o.text;
+    return withTimeout(call('Share', 'share', payload), SHARE_TIMEOUT, 'Share.share');
+  }
+
+  /* 공유 취소(Share 플러그인이 'Share canceled' 로 거절)인지 */
+  function isShareCancel(err) {
+    var m = (err && (err.message || err.error || '')) + '';
+    return /cancel/i.test(m);
+  }
+
+  win.CollageNative = {
+    version: VERSION,
+    isNative: isNative,
+    platform: platform,
+    writeImage: writeImage,
+    persistImage: persistImage,
+    shareFiles: shareFiles,
+    isShareCancel: isShareCancel,
+    trace: function () { return trace.slice(); }
+  };
+})(window);
