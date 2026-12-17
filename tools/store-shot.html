@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>스토어 스크린샷 스테이지 (1080×1920)</title>
+<link rel="stylesheet" href="../vendor/fonts.css">
+<style>
+  html,body{margin:0;padding:0;background:#cfc9bd;font-family:'Noto Sans KR',system-ui,sans-serif}
+  /* 스테이지 = 실제 캡처 대상 (1080×1920) */
+  #shotstage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;
+    background:radial-gradient(120% 80% at 50% 0%,#fffdf8 0%,#F7F4EE 46%,#eee7da 100%)}
+  #shotstage .cap{position:absolute;left:0;top:0;width:1080px;height:296px;box-sizing:border-box;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 84px}
+  #shotstage .cap h1{font-family:'Jua',sans-serif;font-weight:400;font-size:82px;line-height:1.16;margin:0 0 16px;color:#1f2f29;letter-spacing:-.5px}
+  #shotstage .cap p{font-size:38px;font-weight:500;color:#6b7a71;margin:0;letter-spacing:-.2px}
+  #shotstage .brand{position:absolute;right:56px;top:40px;font-family:'Jua',sans-serif;font-size:34px;color:#7e8b83}
+  #shotstage .phone{position:absolute;left:40px;top:296px;width:1000px;height:1564px;border-radius:58px;
+    overflow:hidden;background:#fff;box-shadow:0 46px 90px rgba(38,48,42,.22),0 0 0 10px #2b2f2c,0 0 0 12px #4a4f4b}
+  #shotstage .phone iframe{display:block;width:398px;height:622.5px;border:0;transform:scale(2.51256);transform-origin:top left;background:#F7F4EE}
+  /* 개발용 조작판 — 스테이지(0~1080px) 바깥 오른쪽에 둔다. 캡처에 들어가지 않는다. */
+  #panel{position:fixed;right:16px;top:16px;width:300px;background:#1f2320;color:#e8e4da;border-radius:14px;
+    padding:12px;font-size:13px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  #panel h3{margin:0 0 8px;font-size:13px;color:#9fd8c0;letter-spacing:.4px}
+  #panel button{display:block;width:100%;margin:4px 0;padding:7px 8px;border:0;border-radius:8px;
+    background:#333a35;color:#eee;font-size:12.5px;cursor:pointer;text-align:left}
+  #panel button:hover{background:#3f4a43}
+  #panel .row2{display:flex;gap:6px}
+  #panel .row2 button{margin:4px 0}
+  #panel .hint{color:#8b948d;font-size:11px;line-height:1.5;margin-top:8px}
+  #panel .ok{color:#8ee0b6}
+</style>
+</head>
+<body>
+
+<div id="panel">
+  <h3>스크린샷 조작판</h3>
+  <div class="row2">
+    <button data-cap="1">문구 1 · 300장</button>
+    <button data-cap="2">문구 2 · 4컷</button>
+  </div>
+  <div class="row2">
+    <button data-cap="3">문구 3 · 모자이크</button>
+    <button data-cap="4">문구 4 · 저장</button>
+  </div>
+  <h3 style="margin-top:10px">앱 조작 (iframe 안)</h3>
+  <div class="row2">
+    <button data-app="per2">2장</button>
+    <button data-app="per4">4장</button>
+    <button data-app="per6">6장</button>
+    <button data-app="per9">9장</button>
+  </div>
+  <button data-app="merge">🧩 합치기 (전체 1판)</button>
+  <button data-app="face">😶 얼굴 자동 모자이크 켜기/끄기</button>
+  <button data-app="saveSheet">📥 저장·공유 시트 열기/닫기</button>
+  <button data-app="advSheet">고급 설정 (참고)</button>
+  <div class="hint" id="hint">사진은 iframe 안 &lt;input type=file id=file&gt; 로 넣는다.</div>
+</div>
+
+<div id="shotstage">
+  <div class="brand">자동 콜라주</div>
+  <div class="cap"><h1 id="capH">사진 300장, 한 번에 75장으로</h1><p id="capP">4컷 기준 · 브라우저에서만 처리 · 무료</p></div>
+  <div class="phone"><iframe id="app" src="../" title="자동 콜라주 앱 화면"></iframe></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var CAPS = {
+    '1': ['사진 300장, 한 번에 75장으로', '4컷 기준 · 브라우저에서만 처리 · 무료'],
+    '2': ['4컷·6컷·9컷, 알아서 묶어요', '판마다 다른 배치로 지루하지 않게'],
+    '3': ['얼굴은 자동으로 모자이크', '모자이크도 사진처럼 저장 · 기기 안에서만'],
+    '4': ['저장·공유는 한 번에', '카톡·밴드로 바로 보내기 · ZIP·JPG']
+  };
+  var frame = document.getElementById('app');
+  function doc(){ try { return frame.contentDocument; } catch(e){ return null; } }
+
+  document.getElementById('panel').addEventListener('click', function(ev){
+    var b = ev.target.closest('button'); if(!b) return;
+    var cap = b.getAttribute('data-cap');
+    if (cap) {
+      document.getElementById('capH').textContent = CAPS[cap][0];
+      document.getElementById('capP').textContent = CAPS[cap][1];
+      setHint('문구 ' + cap);
+      return;
+    }
+    var a = b.getAttribute('data-app'); if(!a) return;
+    var d = doc(); if(!d){ setHint('iframe 문서에 접근 실패'); return; }
+    var q = function(s){ return d.querySelector(s); };
+    if (a === 'per2') q('[data-k="per"][data-v="2"]').click();
+    if (a === 'per4') q('[data-k="per"][data-v="4"]').click();
+    if (a === 'per6') q('[data-k="per"][data-v="6"]').click();
+    if (a === 'per9') q('[data-k="per"][data-v="9"]').click();
+    if (a === 'merge') q('#mergeBtn').click();
+    if (a === 'face') q('#faceMosToggle').click();
+    if (a === 'saveSheet') q('#saveShare').click();
+    if (a === 'advSheet') q('#openAdvSheet').click();
+    setHint('앱: ' + a + ' → ' + (q('#sumShort') ? q('#sumShort').textContent : ''));
+  });
+
+  function setHint(t){ document.getElementById('hint').textContent = t; }
+})();
+</script>
+</body>
+</html>
