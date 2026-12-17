@@ -107,8 +107,10 @@ jobs:
           F=$(find android -name capacitor.plugins.json | head -1)
           echo "플러그인 목록: $F"
           cat "$F"
-          grep -q '"Filesystem"' "$F"
-          grep -q '"Share"' "$F"
+          # capacitor.plugins.json 의 항목은 "pkg": "@capacitor/filesystem" 형태다.
+          # 예전 검사는 '"Filesystem"' 처럼 클래스 이름만 따옴표로 찾아 늘 실패했다(run 49987881860).
+          grep -q '@capacitor/filesystem' "$F"
+          grep -q '@capacitor/share' "$F"
           echo "Filesystem · Share 등록 OK"
 
       - name: versionCode·versionName 넣기
