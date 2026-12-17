@@ -1,0 +1,19 @@
+{
+  "appId": "io.github.kuring_a.collage",
+  "appName": "자동 콜라주",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#F7F4EE"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "backgroundColor": "#F7F4EE",
+      "showSpinner": false
+    }
+  }
+}
