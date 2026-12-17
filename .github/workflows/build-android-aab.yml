@@ -139,6 +139,15 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon bundleRelease
 
+      # 서명 키 Secret 이 없는 동안에도 쓸 수 있게, 서명 전 원본을 함께 보관한다.
+      # 로컬에서 jarsigner -keystore ~/.secrets/auto-collage-upload.jks 로 서명하면
+      # Play 업로드용 .aab 가 된다(README·next-steps 참고).
+      - name: 서명 전 .aab 보관
+        run: |
+          AAB=$(find android/app/build/outputs/bundle/release -name '*.aab' | head -1)
+          cp "$AAB" "auto-collage-${GITHUB_RUN_NUMBER}-unsigned.aab"
+          ls -lh "auto-collage-${GITHUB_RUN_NUMBER}-unsigned.aab"
+
       - name: 서명 키 준비
         id: key
         env:
@@ -182,6 +191,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: auto-collage-aab-${{ github.run_number }}
-          path: ${{ env.OUT }}
+          path: auto-collage-${{ github.run_number }}-*.aab
           if-no-files-found: error
           retention-days: 30
