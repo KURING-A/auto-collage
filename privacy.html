@@ -87,6 +87,7 @@
   }catch(e){}
 })();
 </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4513068625729485" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="wrap">
@@ -97,7 +98,7 @@
 </nav>
 
 <h1>개인정보처리방침</h1>
-<p class="sub">시행일: 2026년 12월 16일 · 서비스: 자동 콜라주 (auto-collage)</p>
+<p class="sub">시행일: 2026년 12월 17일 (2026년 12월 17일 개정 — 광고 게재 도입에 따른 제4·6·7항 및 제3자 처리 표 반영) · 서비스: 자동 콜라주 (auto-collage)</p>
 
 <div class="core">
   <b>핵심 한 줄 — 선택한 사진은 외부 서버로 전송·저장되지 않고, 사용자의 브라우저(기기) 안에서만 100% 처리됩니다.</b>
@@ -140,18 +141,18 @@
 </ul>
 
 <h2>4. 외부 요청과 서비스 워커</h2>
-<p>서비스는 <b>외부 CDN·광고·분석 도구를 불러오지 않습니다.</b> 화면 글꼴과 인물 얼굴 검출(face-api.js, TinyFaceDetector 모델)은 모두 같은 사이트의 <code>vendor/</code> 폴더에 자체 호스팅한 파일에서만 내려받습니다. 얼굴 검출은 브라우저(기기) 안에서만 실행되며 얼굴 특징이나 사진은 어디에도 전송되지 않습니다.</p>
+<p>화면 글꼴과 인물 얼굴 검출(face-api.js, TinyFaceDetector 모델)은 모두 같은 사이트의 <code>vendor/</code> 폴더에 자체 호스팅한 파일에서만 내려받고, <b>이용자의 사진이나 편집 내용을 외부로 보내는 요청은 하지 않습니다.</b> 외부로 나가는 요청은 광고 게재를 위한 Google AdSense 스크립트 하나뿐이며(6항), 그 스크립트도 사진 데이터에는 접근하지 않습니다. 얼굴 검출은 브라우저(기기) 안에서만 실행되며 얼굴 특징이나 사진은 어디에도 전송되지 않습니다.</p>
 <ul>
   <li>오프라인 실행(PWA)을 위해 서비스 워커(<code>sw.js</code>)가 앱 셸 HTML·아이콘·글꼴·얼굴 검출 모델 파일만 캐시합니다.</li>
   <li><b>사진 원본·썸네일·사용자 작업 데이터는 캐시하지 않습니다</b>(사진은 blob: 메모리 URL로만 다루며 서비스 워커가 가로채지 않습니다).</li>
-  <li>페이지를 열 때 발생하는 요청은 같은 출처(site)의 정적 파일 요청뿐입니다. (호스팅 사업자의 접속 로그는 5항 참고)</li>
+  <li>페이지를 열 때 발생하는 요청은 같은 출처(site)의 정적 파일 요청과 광고 스크립트(Google AdSense)뿐입니다. (호스팅 사업자의 접속 로그는 5항 참고)</li>
 </ul>
 
 <h2>5. 로컬 통계 훅</h2>
 <p>서비스에는 향후 익명 사용 현황을 집계할 수 있도록 <code>window.__AC_STATS__</code>라는 <b>로컬 통계 훅</b>이 들어 있습니다. 기본값은 <code>enabled:false</code>이며 어떤 값도 외부로 전송하지 않습니다. 켜더라도 이벤트 이름과 건수 같은 수치만 다루고, 파일명·사진 내용·얼굴·위치 등 개인정보는 담지 않도록 코드에서 숫자·불리언 외의 값은 버립니다. 실제 외부 전송을 도입할 때는 그 전에 본 방침을 갱신합니다.</p>
 
 <h2>6. 쿠키 및 광고</h2>
-<p>현재 서비스에는 광고가 게재되지 않으며, 운영자가 직접 설정하는 쿠키는 사용하지 않습니다. 다만 서비스 운영을 위해 <b>향후 Google AdSense 또는 Kakao AdFit 등 제3자 광고를 도입할 수 있으며</b>, 도입 시 아래 내용이 적용됩니다.</p>
+<p>서비스 운영 비용을 위해 <b>Google AdSense 광고를 게재합니다.</b> 운영자가 직접 설정하는 쿠키는 사용하지 않으며, 광고 사업자가 광고 게재를 위해 쿠키를 사용할 수 있습니다.</p>
 <ul>
   <li><b>광고 사업자</b>는 이용자의 브라우저에 쿠키를 저장하고, 이전 방문 기록 등을 바탕으로 맞춤형 광고를 표시할 수 있습니다.</li>
   <li><b>Google AdSense</b>의 경우 Google 및 파트너가 쿠키를 사용해 이용자의 이전 사이트 방문 기록에 기반한 광고를 게재합니다. Google의 광고 쿠키 사용에 대한 자세한 내용과 맞춤 광고를 끄는 방법은 Google 광고 설정(<a href="https://adssettings.google.com" rel="noopener nofollow" target="_blank">adssettings.google.com</a>) 및 Google 개인정보처리방침(<a href="https://policies.google.com/technologies/ads" rel="noopener nofollow" target="_blank">policies.google.com/technologies/ads</a>)에서 확인할 수 있습니다. 맞춤 광고를 원하지 않으면 <a href="https://www.aboutads.info" rel="noopener nofollow" target="_blank">aboutads.info</a>에서 제3자 광고 쿠키를 거부할 수 있습니다.</li>
@@ -172,7 +173,7 @@
   <thead><tr><th>구분</th><th>사업자</th><th>처리 내용</th></tr></thead>
   <tbody>
     <tr><td>웹 호스팅</td><td>GitHub, Inc. (GitHub Pages) — 전용 도메인 이전 후 Cloudflare, Inc. (Cloudflare Pages)</td><td>페이지 전송을 위한 접속 IP·브라우저 정보·요청 시각의 서버 로그</td></tr>
-    <tr><td>광고(도입 시)</td><td>Google LLC / Kakao Corp.</td><td>광고 게재를 위한 쿠키 및 기기·브라우저 정보</td></tr>
+    <tr><td>광고</td><td>Google LLC (Google AdSense)</td><td>광고 게재를 위한 쿠키 및 기기·브라우저 정보</td></tr>
   </tbody>
 </table>
 </div>
@@ -195,7 +196,7 @@
 <ul>
   <li>사진 처리를 서버로 보내지 않는 구조 자체가 유출 위험을 줄입니다(설계상의 최소 수집).</li>
   <li>페이지는 HTTPS로 제공됩니다.</li>
-  <li>광고 등 외부 스크립트는 도입 시 해당 사업자의 보안 정책을 따르며, 사진 데이터에 접근하지 않습니다.</li>
+  <li>광고 스크립트(Google AdSense)는 해당 사업자의 보안 정책을 따르며, 사진 데이터에 접근하지 않습니다.</li>
 </ul>
 
 <h2>12. 방침의 변경</h2>

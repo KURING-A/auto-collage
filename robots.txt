@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # 자동 콜라주 (auto-collage) — 사진 여러 장 한 번에 묶기
-Sitemap: https://kuring-a.github.io/auto-collage/sitemap.xml
+Sitemap: https://xn--ok0b99otthjtir2a69pbzb8xw.kr/sitemap.xml

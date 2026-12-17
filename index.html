@@ -738,8 +738,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   .sheet .mgr-slot:empty{display:none}
   .sheet .photobar{padding:0}
   @media (min-width:900px){
-    body.simple{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
-    body.simple .app{flex:1 1 auto;min-height:0;max-width:1200px;width:100%;display:block;padding:0 20px 14px}
+    body.simple{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;overflow:visible}
+    body.simple .app{flex:0 0 auto;height:calc(100vh - 46px);height:calc(100dvh - 46px);min-height:480px;max-width:1200px;width:100%;display:block;padding:0 20px 14px}
     body.simple .work{display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:14px;height:100%;align-items:stretch}
     body.simple .stage-col{display:flex;min-height:0}
     body.simple .stage-card{flex:1 1 auto;height:auto;min-height:0;border-radius:18px}
@@ -755,6 +755,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     body.simple .stage-col,body.simple .side-col{display:contents}
     body.simple .app{padding:0 10px calc(86px + env(safe-area-inset-bottom,0px))}
     body.simple .stage-card{height:min(46dvh,420px);min-height:170px}
+    body.simple.is-empty .app{padding-bottom:16px}
     body.simple .actions{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
     body.simple .actions .btn{min-height:48px}
     body.simple .mchip{font-size:11.5px;min-height:46px}
@@ -771,6 +772,27 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     body.simple .ctrlbar{max-width:640px;margin:0 auto;width:100%}
     body.simple .links{justify-content:center}
   }
+  /* ── 도구 아래 안내 글 · 푸터 (심사·검색용 본문, 화면 조작 요소 아님) ── */
+  .site-info{max-width:860px;margin:26px auto 0;padding:0 16px;font-size:13.5px;line-height:1.78;color:var(--ink);text-align:left}
+  .site-info h2{font-size:17px;line-height:1.4;margin:0 0 10px;letter-spacing:-.01em}
+  .site-info h3{font-size:13.5px;margin:20px 0 6px;color:var(--ink)}
+  .site-info p{margin:0 0 10px;color:var(--muted);word-break:keep-all}
+  .site-info ol,.site-info ul{margin:0 0 10px;padding-left:20px;color:var(--muted)}
+  .site-info li{margin:3px 0;word-break:keep-all}
+  .site-info b{color:var(--ink)}
+  .site-info a{color:var(--ink)}
+  .site-info details{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:10px 13px;margin:7px 0}
+  .site-info summary{cursor:pointer;font-weight:800;font-size:13px;color:var(--ink);list-style:none}
+  .site-info summary::-webkit-details-marker{display:none}
+  .site-info summary::after{content:' +'}
+  .site-info details[open] summary::after{content:' –'}
+  .site-info details p{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+  .site-info .guidelist{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none;margin:6px 0 0}
+  .site-info .guidelist a{display:inline-block;padding:7px 11px;border:1.5px solid var(--line);border-radius:999px;font-size:12px;font-weight:800;color:var(--ink);text-decoration:none;background:var(--soft)}
+  .site-foot{max-width:860px;margin:22px auto 0;padding:14px 16px calc(18px + var(--bar-h,0px));border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+  .site-foot a{color:var(--muted);text-decoration:none;font-weight:800}
+  .site-foot a:hover{color:var(--ink)}
+  .site-foot .biz{flex:1 0 100%;font-size:11px;line-height:1.6;color:var(--muted);font-weight:700}
 
 </style>
 <script>
@@ -800,6 +822,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   }catch(e){}
 })();
 </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4513068625729485" crossorigin="anonymous"></script>
 </head>
 <body class="is-empty simple">
 
@@ -887,6 +910,60 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     </div>
   </section>
 </main>
+
+<section class="site-info" aria-label="서비스 소개와 자주 묻는 질문">
+  <h2>자동 콜라주 — 사진을 여러 장 넣으면 한 판씩, 모자이크까지</h2>
+  <p><b>자동 콜라주</b>는 휴대폰에 쌓인 사진을 한 번에 골라 넣고, 2·3·4·6·9장씩 한 판으로 묶어 주는 무료 웹 도구입니다. 사진 300장을 넣으면 4장씩 75판으로 나뉘고, 판마다 틀과 여백이 조금씩 달라져 같은 모양이 반복되지 않습니다. 올린 사진 전부를 한 판에 담는 <b>합치기</b>도 있습니다. 회원가입·설치·워터마크가 없고, 사진은 서버로 보내지 않고 쓰는 기기(브라우저) 안에서만 처리합니다.</p>
+
+  <h3>이렇게 씁니다</h3>
+  <ol>
+    <li><b>사진 넣기</b> — <b>📷 사진 한 번에 선택하기</b>로 여러 장을 고르면 판이 자동으로 나뉩니다.</li>
+    <li><b>맞추기</b> — 장수(2·3·4·6·9)와 비율(1:1·4:5·9:16)을 고르고, 얼굴은 <b>😶 얼굴 자동 모자이크</b>로 한 번에 가립니다. 더 가릴 곳은 <b>🖌 직접 모자이크</b>로 칠하면 됩니다.</li>
+    <li><b>저장하기</b> — <b>저장·공유</b>에서 JPG로 내려받거나, 만든 판을 카톡·밴드로 한 번에 보냅니다. PC에서는 전체 ZIP으로 받아 정리하기 좋습니다.</li>
+  </ol>
+
+  <h3>이런 때 씁니다</h3>
+  <ul>
+    <li>도장·학원·교회에서 단체 사진을 공지용으로 묶어 올릴 때 (얼굴 모자이크 포함)</li>
+    <li>모임·행사·수련회 사진을 밴드나 단톡방에 올릴 판으로 정리할 때</li>
+    <li>여행 사진 수백 장을 촬영 순서대로 4컷·9컷으로 접어 보관할 때</li>
+    <li>인쇄해서 나눠 줄 사진을 4:5·A4 비율로 만들 때</li>
+  </ul>
+
+  <h3>사진은 어디로 갑니까</h3>
+  <p>어디로도 가지 않습니다. 사진을 읽고 합성하는 일은 모두 브라우저 안에서 일어나며, 서버에 올리는 단계가 아예 없습니다. 저장한 이미지에는 원본의 촬영 위치(GPS)와 EXIF 정보가 들어가지 않습니다. 브라우저에는 편집 설정값만 저장되고, 탭을 닫으면 사진은 메모리에서 사라집니다. 쓰는 방식이 궁금하면 <a href="about.html">소개</a>와 <a href="privacy.html">개인정보처리방침</a>에 같은 기준으로 적어 두었습니다.</p>
+
+  <h3>자주 묻는 질문</h3>
+  <details><summary>정말 무료인가요?</summary><p>무료입니다. 회원가입도 결제 화면도 없습니다. 운영 비용은 화면 여백에 붙는 광고로 충당합니다. 광고가 안 보여도 콜라주 만드는 기능은 그대로 쓸 수 있습니다.</p></details>
+  <details><summary>워터마크가 붙나요?</summary><p>붙지 않습니다. 저장한 JPG·PNG에 사이트 이름이나 로고를 넣지 않습니다.</p></details>
+  <details><summary>화질은 얼마나 되나요?</summary><p>기본 저장은 2000×2000px JPG(화질 0.92)이고, PNG 무손실을 고를 수도 있습니다. 폰에서 바로 보거나 인쇄할 때 충분한 크기입니다.</p></details>
+  <details><summary>아이폰 사진(HEIC)도 되나요?</summary><p>브라우저가 읽을 수 있는 형식이면 됩니다. 아이폰에서 사진을 고르면 자동으로 변환되어 들어가고, 읽지 못한 파일은 빈 판으로 저장하지 않고 실패 목록에 따로 표시합니다.</p></details>
+  <details><summary>사진을 서버에 올리나요?</summary><p>올리지 않습니다. 사진은 기기 안에서만 처리되고 어떤 파일도 외부로 전송되지 않습니다. 네트워크를 끊고도 사용할 수 있습니다(오프라인 설치 지원).</p></details>
+  <details><summary>얼굴 모자이크는 어떻게 하나요?</summary><p><b>😶 얼굴 자동 모자이크</b>를 켜면 사진마다 얼굴을 찾아 12칸 픽셀 모자이크를 넣습니다. 얼굴을 눌러 하나씩 끄고 켤 수 있고, <b>🖌 직접 모자이크</b>로 손으로 문질러 더 가릴 수도 있습니다. 저장한 이미지에도 그대로 반영됩니다.</p></details>
+  <details><summary>몇 장까지 되나요?</summary><p>1,000장 안팎까지 시험했습니다. 완전히 같은 사진은 자동으로 걸러지고, 흐리거나 비슷한 사진은 후보로만 알려 드린 뒤 직접 고릅니다.</p></details>
+
+  <h3>더 읽어 보기</h3>
+  <ul class="guidelist">
+    <li><a href="guide/photo-merge.html">사진 합치기</a></li>
+    <li><a href="guide/photo-3.html">3장 콜라주</a></li>
+    <li><a href="guide/photo-4.html">4장 콜라주</a></li>
+    <li><a href="guide/photo-6-9.html">6·9장 콜라주</a></li>
+    <li><a href="guide/taekwondo.html">도장·학원 사진</a></li>
+    <li><a href="guide/print.html">인쇄용 사이즈</a></li>
+    <li><a href="guide/">가이드 전체</a></li>
+  </ul>
+</section>
+
+<footer class="site-foot">
+  <a href="./">자동 콜라주</a>
+  <a href="guide/">가이드</a>
+  <a href="about.html">소개</a>
+  <a href="terms.html">이용약관</a>
+  <a href="privacy.html">개인정보처리방침</a>
+  <a href="https://github.com/KURING-A/auto-collage/issues" rel="noopener">문의</a>
+  <a href="en/">English</a>
+  <span class="biz">© 2026 auto-collage · 사진은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</span>
+</footer>
 
 <!-- ══ 사진 관리 시트 ══ -->
 <div class="sheet wide" id="photoSheet" hidden role="dialog" aria-label="사진 관리">
