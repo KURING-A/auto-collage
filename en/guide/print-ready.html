@@ -47,7 +47,7 @@
       "name": "3:4 is not in the ratio list",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Enter it as a custom size: 1440 × 1920. The four preset ratios are 1:1, 4:5, 9:16 and 16:9."
+        "text": "Pick 3:4 in advanced settings, or enter a custom size: 1440 × 1920."
       }
     },
     {
@@ -231,7 +231,7 @@
 <p class="date">Last updated: December 16, 2026</p>
 
 <h2 id="diff">Screen and print are measured differently</h2>
-<p>A screen shows pixels one for one. A printer lays down ink dots, and how many per inch (DPI) decides how sharp the result looks. The same 1440 px image is about 12 cm wide at 300 DPI and about 24 cm at 150 DPI — stretching the same pixels over a bigger sheet is what makes a print look soft.</p>
+<p>A screen shows pixels one for one. A printer lays down ink dots, and how many per inch (DPI) decides how sharp the result looks. The same 2000 px image is about 17 cm wide at 300 DPI and about 34 cm at 150 DPI — stretching the same pixels over a bigger sheet is what makes a print look soft.</p>
 <p>So work backwards: choose the paper, decide the DPI, calculate the pixels, and enter those numbers as a custom size. A4 portrait at 300 DPI needs 2480 × 3508 px; A5 needs 1748 × 2480; a 3:4 sheet at 300 DPI is 1440 × 1920.</p>
 <div class="tw">
 <table>
@@ -247,7 +247,7 @@
 </table>
 </div>
 <p><b>About the 3000 px limit:</b> custom sizes accept 400–3000 px per side. A4 at a full 300 DPI needs 3508 px in height, so the practical maximum here is 2121 × 3000 — about 256 DPI. On a home inkjet printer that difference is invisible; on a professional press it is not, so for commercial printing this tool is best used for layout, not for the final file.</p>
-<div class="tip"><b>Your photos stay on your device.</b> Auto Collage is a static web page with no server that receives images. Files are decoded in browser memory, drawn to a canvas, and handed back to you as a download. Close the tab and nothing is left behind. The only outbound request the page makes is for its web fonts.</div>
+<div class="tip"><b>Your photos stay on your device.</b> Auto Collage is a static web page with no server that receives images. Files are decoded in browser memory, drawn to a canvas, and handed back to you as a download. Close the tab and nothing is left behind. Fonts and the face-detection model are served from the same site, so there are no outbound requests at all.</div>
 
 <div class="cta">
   <div>
@@ -261,7 +261,7 @@
 </div>
 
 <h2 id="ratio34">Hitting 3:4 — ID photos and photo paper</h2>
-<p>3:4 is the tall ratio used for ID photos (3 × 4 cm), passport-style prints and many picture frames. The tool's ratio buttons are 1:1, 4:5, 9:16 and 16:9, so 3:4 is made with a custom size: <b>1440 × 1920</b> for a 122 × 163 mm print, or any multiple that stays under 3000 px.</p>
+<p>3:4 is the tall ratio used for ID photos (3 × 4 cm), passport-style prints and many picture frames. The main screen's ratio buttons are 1:1, 4:5 and 9:16; advanced settings add <b>3:4</b>, 16:9 and A4. You can also enter a custom size of <b>1440 × 1920</b> for a 122 × 163 mm print, or any multiple that stays under 3000 px.</p>
 <ul>
   <li><b>ID photos</b> — one 3×4 cm photo is only 354 × 472 px at 300 DPI. Put six on a 3:4 sheet, print once, and cut them apart; that is far cheaper than ordering singles.</li>
   <li><b>4×6 photo paper</b> — this is 2:3, not 3:4. A 3:4 collage printed on 4×6 paper loses its top and bottom. Use a custom 1200 × 1800 for that paper.</li>
@@ -283,20 +283,20 @@
   <li><b>Keep batches under 60 sheets</b> — above 60 sheets the tool scales output to 84% (72% above 200) to protect browser memory. For print, save in batches of 10–60.</li>
   <li><b>Proof one sheet first</b> — print a single sheet before the batch. Screens are brighter than paper, and dark photos print darker still.</li>
 </ul>
-<p><b>Ink matters too.</b> Night-sky and black backgrounds drink ink and show every streak. White or cream is the safe choice for print; grid and check patterns use more ink than they appear to.</p>
+<p><b>Ink matters too.</b> Dark backgrounds drink ink and show every streak. White or cream is the safe choice for print; grid and dot patterns use more ink than they appear to.</p>
 
 <h2 id="steps">From photos to paper</h2>
 <div class="step"><div class="n">1</div><div class="b"><b>Add your photos</b>
   <p>Click the empty area or the add button and select several photos at once. On a computer you can also drag files onto the page or press <b>Ctrl+V</b>. Nothing leaves your device — the browser reads the files straight into memory.</p>
 </div></div>
 <div class="step"><div class="n">2</div><div class="b"><b>Choose photos per sheet</b>
-  <p>Pick 1, 2, 3, 4, 5, 6, 9 or 12. The tool splits your photos into sheets automatically and keeps the last sheet for whatever is left over. Step through them with the previous/next arrows under the preview.</p>
+  <p>Pick 2, 3, 4, 6 or 9 in the 장수 row (1, 5 and 12 live in advanced settings). The tool splits your photos into sheets automatically and keeps the last sheet for whatever is left over. Step through them with the previous/next arrows under the preview.</p>
 </div></div>
 <div class="step"><div class="n">3</div><div class="b"><b>Pick a size</b>
-  <p>1:1 for chat apps and square posts, 4:5 for Instagram, 9:16 for stories, 16:9 for a blog header — or type your own width and height (400–3000 px each).</p>
+  <p>1:1 for chat apps and square posts, 4:5 for Instagram, 9:16 for stories. Advanced settings add 3:4, 16:9, A4 and custom width and height (400–3000 px each).</p>
 </div></div>
 <div class="step"><div class="n">4</div><div class="b"><b>Pick a look</b>
-  <p>Six one-click presets (default dynamic, travel, lovely, school &amp; studio notice, vintage film, clean grid) set layout, frame, background, decorations and typeface together. Then change only what you dislike, tab by tab.</p>
+  <p>The main screen only asks for photo count, ratio and mosaics. Frames, backgrounds, captions and layouts live in <b>고급 설정</b> (advanced settings) for when you want them.</p>
 </div></div>
 <div class="step"><div class="n">5</div><div class="b"><b>Save</b>
   <p>One sheet saves as a single JPG (quality 92 by default; PNG optional in the format setting); several sheets download as a ZIP (split every 150 sheets). The Save & Share sheet also offers Save as photos, Share several images, and Save this sheet. A progress bar shows the count and you can stop half-way. If you only like some of the sheets, save those one at a time.</p>
@@ -324,7 +324,7 @@
 <p>2480 × 3508. This tool caps custom sizes at 3000 px, so use 2121 × 3000 (about 256 DPI) for A4. On a home printer the difference is not visible.</p></details>
 
 <details><summary>3:4 is not in the ratio list</summary>
-<p>Enter it as a custom size: 1440 × 1920. The four preset ratios are 1:1, 4:5, 9:16 and 16:9.</p></details>
+<p>Pick <b>3:4</b> in advanced settings' sheet ratio, or enter a custom size of 1440 × 1920.</p></details>
 
 <details><summary>My print has white edges or a cropped border</summary>
 <p>The printer cannot reach the paper edge. Set margins to none or minimum in the print dialog, keep scale at 100%, and use a frame so the crop falls on the border rather than the content.</p></details>

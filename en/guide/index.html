@@ -234,7 +234,7 @@
     <li><b>Instagram feed</b> → 4 photos, 4:5</li>
     <li><b>Before / during / after</b> → 3 photos, 4:5</li>
     <li><b>Summarising an event</b> → 9 photos, 1:1, even grid</li>
-    <li><b>Printing on A4</b> → custom 2121 × 3000, white background</li>
+    <li><b>Printing on A4</b> → custom 2121 × 3000 in advanced settings, white background</li>
   </ul>
 </div>
 
@@ -245,7 +245,7 @@
 
 <h2>How a collage actually gets built</h2>
 <p>There is no drag-and-drop canvas to arrange by hand. You add photos, choose how many should share a sheet, and the tool lays out every sheet for you. Ten photos with four per sheet become three sheets: 4 + 4 + 2. The leftover always lands on the last sheet, and the preview lets you step through them one at a time.</p>
-<p>Each sheet is drawn at 1440 pixels on its long side by default, which is roughly 12 cm at 300 DPI — comfortable for messaging and social, tight for anything larger than an A5 print. Custom sizes go up to 3000 pixels per side. Two things scale output down automatically: above 60 sheets it renders at 84%, and above 200 sheets at 72%, so a phone browser does not run out of memory while generating a large batch. If you are making something to print, save in batches of 60 or fewer.</p>
+<p>Each sheet is drawn at 2000 pixels on its long side by default, which is roughly 17 cm at 300 DPI — comfortable for messaging and social, tight for anything larger than an A5 print. Custom sizes go up to 3000 pixels per side. Two things scale output down automatically: above 60 sheets it renders at 84%, and above 200 sheets at 72%, so a phone browser does not run out of memory while generating a large batch. If you are making something to print, save in batches of 60 or fewer.</p>
 <p>Export is JPG by default (quality 92) and PNG is available in the format setting. A single sheet downloads as one file; several sheets download as a ZIP that is split every 150 sheets. PNG is lossless, which keeps captions and frame edges crisp on paper, at the cost of larger files.</p>
 
 <h2>Sizes at a glance</h2>
@@ -254,10 +254,10 @@
   <caption class="sr">Ratios and where they are used</caption>
   <thead><tr><th>Ratio</th><th>Pixels</th><th>Used for</th></tr></thead>
   <tbody>
-    <tr><td>1:1</td><td>1440 × 1440</td><td>Chat groups, square social posts, the safest default</td></tr>
-    <tr><td>4:5</td><td>1440 × 1800</td><td>Instagram feed; the friendliest ratio for portrait photos</td></tr>
-    <tr><td>9:16</td><td>1440 × 2560</td><td>Stories and Reels covers</td></tr>
-    <tr><td>16:9</td><td>1440 × 810</td><td>Blog and website headers</td></tr>
+    <tr><td>1:1</td><td>2000 × 2000</td><td>Chat groups, square social posts, the safest default</td></tr>
+    <tr><td>4:5</td><td>1600 × 2000</td><td>Instagram feed; the friendliest ratio for portrait photos</td></tr>
+    <tr><td>9:16</td><td>1125 × 2000</td><td>Stories and Reels covers</td></tr>
+    <tr><td>16:9</td><td>2000 × 1125</td><td>Blog and website headers</td></tr>
     <tr><td>Custom</td><td>400–3000 px each side</td><td>A4 print (2121 × 3000), 4×6 print (1200 × 1800), 3:4 (1440 × 1920)</td></tr>
   </tbody>
 </table>
@@ -266,17 +266,17 @@
 <h2>What the tool does, in one list</h2>
 <ul>
   <li><b>Photos per sheet:</b> 1, 2, 3, 4, 5, 6, 9 or 12</li>
-  <li><b>Frames:</b> 14 — rounded, polaroid, arch, circle, stamp, film, heart, star, cloud, scallop, hexagon, octagon, ticket, torn paper</li>
+  <li><b>Frames:</b> 6 — print, rounded, polaroid, film, circle, stamp (advanced settings)</li>
   <li><b>Backgrounds:</b> 12 — grid, gingham, dot, terrazzo, sunset, sky, lavender, night, white, cream, pink, black</li>
   <li><b>Layouts:</b> 4 — even grid, dynamic (mixed sizes), zigzag, scatter</li>
-  <li><b>One-click presets:</b> 6 — default, travel, lovely, school &amp; studio notice, vintage film, clean grid</li>
+  <li><b>Layouts:</b> 6 — auto, grid, magazine, hero, free, mixed (advanced settings)</li>
   <li><b>Dynamic layout (on by default):</b> each sheet gets a slightly different frame, cell ratio, margin and tilt, so ten sheets never look like one photocopied template. Shuffle them again with one button, or switch it off for a single fixed layout.</li>
   <li><b>Editing:</b> rotate 90°, reorder, swap two photos, delete, drag and drop, paste with Ctrl+V, caption, three typefaces</li>
   <li><b>Saving:</b> JPG (default) or PNG per sheet, or ZIP for a batch, with a progress bar you can stop</li>
 </ul>
 
 <h2>What it will not do</h2>
-<p>Being explicit saves you a wasted afternoon: there is no background removal, no video, no logo upload, no per-photo frames, and no automatic colour correction. Decoration is limited to three intensity levels rather than free placement of stickers. Anything described in these guides is in the tool; anything not described here probably is not.</p>
+<p>Being explicit saves you a wasted afternoon: there is no background removal, no video, no logo upload, no per-photo frames, and no automatic colour correction. Decoration is a single on/off level rather than free placement of stickers. Anything described in these guides is in the tool; anything not described here probably is not.</p>
 
 <h2>Privacy, in one paragraph</h2>
 <p>Auto Collage is a static page with no backend. Your photos are decoded in browser memory and drawn to a canvas; nothing is uploaded, and closing the tab leaves nothing behind. There is no account and no tracking cookie, and the only outbound request is for web fonts. The full policy is published in Korean on the <a href="../../privacy.html">privacy page</a>.</p>

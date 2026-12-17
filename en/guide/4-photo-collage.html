@@ -47,7 +47,7 @@
       "name": "Can I make a tall four-photo strip like a photo booth?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Set 9:16 and the sheet becomes tall with four tall cells. There is no dedicated vertical four-row layout yet, but at 9:16 the result reads as a strip."
+        "text": "Set 9:16 and the sheet becomes tall with four tall cells; the grid layout also offers four stacked cells in advanced settings."
       }
     },
     {
@@ -63,7 +63,7 @@
       "name": "Can each photo have a different frame?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No — one frame applies to the whole sheet. The four layouts vary cell size, but not frame style per photo."
+        "text": "Not directly — one frame choice applies to the whole sheet. The mixed layout does vary frame shape per cell automatically."
       }
     },
     {
@@ -234,16 +234,16 @@
 <p>Four photos solve two problems at once. First, <b>faces stay big enough to recognise</b> without zooming. Split a square sheet into nine cells and each face shrinks to a thumbnail; split it into four and everyone is still identifiable. Second, <b>the sheet count stays sane</b>. Forty photos become ten sheets — enough to tell the story, few enough that nobody swipes past.</p>
 <p>It is also the most forgiving layout. The 2×2 grid holds photos of almost any composition because each cell is close to square, and the eye reads it as a unit rather than as four separate pictures.</p>
 
-<h2 id="layouts">The four layouts</h2>
+<h2 id="layouts">The layouts</h2>
 <div class="tw">
 <table>
   <caption class="sr">Four-photo layouts compared</caption>
   <thead><tr><th>Layout</th><th>Shape</th><th>Best for</th></tr></thead>
   <tbody>
-    <tr><td>Even grid (반듯 격자)</td><td>2 × 2 square cells</td><td>Photos from one location; notices and records. The most stable option</td></tr>
-    <tr><td>Dynamic (다이나믹)</td><td>One large photo, three small</td><td>Days with a standout shot — put the best photo in the large cell</td></tr>
-    <tr><td>Zigzag (지그재그)</td><td>Offset cell heights</td><td>Travel and everyday snapshots, a relaxed feel</td></tr>
-    <tr><td>Scatter (자유 흩뿌리기)</td><td>Tilted, overlapping photos</td><td>Polaroid and film album styles, personal keepsakes</td></tr>
+    <tr><td>Grid (격자)</td><td>2 × 2 square cells, four in a row or four stacked</td><td>Photos from one location; notices and records. The most stable option</td></tr>
+    <tr><td>Hero (히어로)</td><td>One large photo, three small</td><td>Days with a standout shot — put the best photo in the large cell</td></tr>
+    <tr><td>Magazine (매거진)</td><td>Two staggered pairs, or one large cell over a strip of three</td><td>Mixing a hero shot with supporting photos</td></tr>
+    <tr><td>Free (자유)</td><td>Cells of different sizes, split freely</td><td>Travel and everyday snapshots, a relaxed feel</td></tr>
   </tbody>
 </table>
 </div>
@@ -255,16 +255,16 @@
   <caption class="sr">Ratios for four-photo sheets</caption>
   <thead><tr><th>Where it goes</th><th>Ratio</th><th>Pixels</th></tr></thead>
   <tbody>
-    <tr><td>Chat apps, square posts</td><td>1:1</td><td>1440 × 1440</td></tr>
-    <tr><td>Instagram feed</td><td>4:5</td><td>1440 × 1800</td></tr>
-    <tr><td>Stories</td><td>9:16</td><td>1440 × 2560</td></tr>
+    <tr><td>Chat apps, square posts</td><td>1:1</td><td>2000 × 2000</td></tr>
+    <tr><td>Instagram feed</td><td>4:5</td><td>1600 × 2000</td></tr>
+    <tr><td>Stories</td><td>9:16</td><td>1125 × 2000</td></tr>
     <tr><td>4×6 inch print</td><td>2:3 (custom)</td><td>1200 × 1800</td></tr>
     <tr><td>3:4 portrait, A4 print</td><td>Custom</td><td>1440 × 1920 / 2121 × 3000</td></tr>
   </tbody>
 </table>
 </div>
 <p>Print ratios deserve a second look. A standard 4×6 inch photo print is <b>2:3</b>, not 3:4. Send a square or 4:5 collage to a 4×6 print and the machine crops the edges. Enter 1200 × 1800 as a custom size and the sheet matches the paper exactly. For A4, 2121 × 3000 keeps you inside the tool's 3000 px limit at roughly 256 DPI — enough for a home printer.</p>
-<div class="tip"><b>Your photos stay on your device.</b> Auto Collage is a static web page with no server that receives images. Files are decoded in browser memory, drawn to a canvas, and handed back to you as a download. Close the tab and nothing is left behind. The only outbound request the page makes is for its web fonts.</div>
+<div class="tip"><b>Your photos stay on your device.</b> Auto Collage is a static web page with no server that receives images. Files are decoded in browser memory, drawn to a canvas, and handed back to you as a download. Close the tab and nothing is left behind. Fonts and the face-detection model are served from the same site, so there are no outbound requests at all.</div>
 
 <div class="cta">
   <div>
@@ -288,7 +288,7 @@
 </ul>
 
 <h2 id="look">Making it look like a photo booth strip</h2>
-<p>Polaroid, film and stamp frames with a cream or black background produce the strip-from-the-photo-booth look. The <b>vintage film</b> preset sets this combination for you: film frame, cream background, mixed sizes, caption on. Add a short caption — a date, a place, a name — and the sheet becomes something people keep rather than scroll past.</p>
+<p>Polaroid, film and stamp frames with a cream background produce the strip-from-the-photo-booth look. Choose the film frame and cream background in advanced settings, add a short caption — a date, a place, a name — and the sheet becomes something people keep rather than scroll past.</p>
 
 <h2 id="mistakes">Common problems and fixes</h2>
 <div class="tw">
@@ -312,13 +312,13 @@
 <p>No. A four-photo sheet with three photos leaves an empty cell. Set photos per sheet to 3 instead, and the sheet fills properly.</p></details>
 
 <details><summary>Can I make a tall four-photo strip like a photo booth?</summary>
-<p>Set 9:16 and the sheet becomes tall with four tall cells. There is no dedicated vertical four-row layout yet, but at 9:16 the result reads as a strip.</p></details>
+<p>Set 9:16 and the sheet becomes tall with four tall cells; the grid layout also offers four stacked cells in advanced settings.</p></details>
 
 <details><summary>Why are my prints cropped?</summary>
 <p>Almost always a ratio mismatch. 4×6 inch paper is 2:3, while 1:1 and 4:5 collages are not. Create the sheet at a custom 1200 × 1800 and it will print without cropping.</p></details>
 
 <details><summary>Can each photo have a different frame?</summary>
-<p>No — one frame applies to the whole sheet. The four layouts vary cell size, but not frame style per photo.</p></details>
+<p>Not directly — one frame choice applies to the whole sheet. The mixed layout varies frame shape per cell automatically.</p></details>
 
 <details><summary>Can I print a four-photo collage on A4?</summary>
 <p>Yes. Use a custom size of 2121 × 3000 (A4 portrait, about 256 DPI), keep the background white or cream, and save fewer than 60 sheets per run so the output is not scaled down automatically.</p></details>

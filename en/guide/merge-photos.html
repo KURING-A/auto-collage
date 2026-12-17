@@ -247,13 +247,13 @@
 <ul>
   <li><b>Photos per sheet:</b> 1, 2, 3, 4, 5, 6, 9 or 12. Sheets are split automatically; the last one holds the remainder.</li>
   <li><b>Sheet size:</b> 1:1, 4:5, 9:16, 16:9, or a custom pixel size from 400 to 3000 px on each side.</li>
-  <li><b>Looks:</b> 14 frames, 12 backgrounds, 4 layouts (even grid, dynamic, zigzag, scatter), three levels of decoration, a tilt and gap slider, an optional caption, and three typefaces.</li>
-  <li><b>Six one-click presets</b> that set the whole look at once — useful when you do not want to think about design.</li>
+  <li><b>Looks (advanced settings):</b> 6 frames (print, rounded, polaroid, film, circle, stamp), 6 backgrounds, 6 layouts (auto, grid, magazine, hero, free, mixed), decoration on/off, a tilt and gap slider, an optional caption and three typefaces.</li>
+  <li><b>Face mosaic:</b> automatic detection covers every face; tap a face in mosaic mode to unmask only that one, or drag a rectangle to hide anything else. The mosaic is baked into the saved file.</li>
   <li><b>Photo handling:</b> rotate 90°, reorder, delete, clear all, drag and drop, paste with Ctrl+V.</li>
   <li><b>Saving:</b> one JPG (default) or PNG for a single sheet, a ZIP when you generate several (split into 150-sheet files).</li>
   <li><b>No account, no watermark, no upload.</b> The page is static; there is no backend to receive your images.</li>
 </ul>
-<div class="tip"><b>Your photos stay on your device.</b> Auto Collage is a static web page with no server that receives images. Files are decoded in browser memory, drawn to a canvas, and handed back to you as a download. Close the tab and nothing is left behind. The only outbound request the page makes is for its web fonts.</div>
+<div class="tip"><b>Your photos stay on your device.</b> Auto Collage is a static web page with no server that receives images. Files are decoded in browser memory, drawn to a canvas, and handed back to you as a download. Close the tab and nothing is left behind. Fonts and the face-detection model are served from the same site, so there are no outbound requests at all.</div>
 
 <div class="cta">
   <div>
@@ -271,13 +271,13 @@
   <p>Click the empty area or the add button and select several photos at once. On a computer you can also drag files onto the page or press <b>Ctrl+V</b>. Nothing leaves your device — the browser reads the files straight into memory.</p>
 </div></div>
 <div class="step"><div class="n">2</div><div class="b"><b>Choose photos per sheet</b>
-  <p>Pick 1, 2, 3, 4, 5, 6, 9 or 12. The tool splits your photos into sheets automatically and keeps the last sheet for whatever is left over. Step through them with the previous/next arrows under the preview.</p>
+  <p>Pick 2, 3, 4, 6 or 9 in the 장수 row (1, 5 and 12 live in advanced settings). The tool splits your photos into sheets automatically and keeps the last sheet for whatever is left over. Step through them with the previous/next arrows under the preview.</p>
 </div></div>
 <div class="step"><div class="n">3</div><div class="b"><b>Pick a size</b>
-  <p>1:1 for chat apps and square posts, 4:5 for Instagram, 9:16 for stories, 16:9 for a blog header — or type your own width and height (400–3000 px each).</p>
+  <p>1:1 for chat apps and square posts, 4:5 for Instagram, 9:16 for stories. Advanced settings add 3:4, 16:9, A4 and custom width and height (400–3000 px each).</p>
 </div></div>
 <div class="step"><div class="n">4</div><div class="b"><b>Pick a look</b>
-  <p>Six one-click presets (default dynamic, travel, lovely, school &amp; studio notice, vintage film, clean grid) set layout, frame, background, decorations and typeface together. Then change only what you dislike, tab by tab.</p>
+  <p>The main screen only asks for photo count, ratio and mosaics. Frames, backgrounds, captions and layouts live in <b>고급 설정</b> (advanced settings) for when you want them.</p>
 </div></div>
 <div class="step"><div class="n">5</div><div class="b"><b>Save</b>
   <p>One sheet saves as a single JPG (quality 92 by default; PNG optional in the format setting); several sheets download as a ZIP (split every 150 sheets). The Save & Share sheet also offers Save as photos, Share several images, and Save this sheet. A progress bar shows the count and you can stop half-way. If you only like some of the sheets, save those one at a time.</p>
@@ -290,15 +290,15 @@
   <caption class="sr">Recommended sizes by destination</caption>
   <thead><tr><th>Destination</th><th>Ratio</th><th>Pixels</th><th>Note</th></tr></thead>
   <tbody>
-    <tr><td>WhatsApp, KakaoTalk, Messenger groups</td><td>1:1</td><td>1440 × 1440</td><td>Safest default; nothing gets cropped in previews</td></tr>
-    <tr><td>Instagram feed</td><td>4:5</td><td>1440 × 1800</td><td>Uses the most vertical space</td></tr>
-    <tr><td>Stories, Reels cover</td><td>9:16</td><td>1440 × 2560</td><td>Keep faces away from the top and bottom edges</td></tr>
-    <tr><td>Blog or website header</td><td>16:9</td><td>1440 × 810</td><td>Wide banner for the top of an article</td></tr>
+    <tr><td>WhatsApp, KakaoTalk, Messenger groups</td><td>1:1</td><td>2000 × 2000</td><td>Safest default; nothing gets cropped in previews</td></tr>
+    <tr><td>Instagram feed</td><td>4:5</td><td>1600 × 2000</td><td>Uses the most vertical space</td></tr>
+    <tr><td>Stories, Reels cover</td><td>9:16</td><td>1125 × 2000</td><td>Keep faces away from the top and bottom edges</td></tr>
+    <tr><td>Blog or website header</td><td>16:9</td><td>2000 × 1125</td><td>Wide banner for the top of an article</td></tr>
     <tr><td>Printing (A4 portrait)</td><td>Custom</td><td>2121 × 3000</td><td>About 256 DPI — see the print guide</td></tr>
   </tbody>
 </table>
 </div>
-<p>The default canvas is 1440 px on its long side, which is roughly 12 cm at 300 DPI — plenty for messaging and social, tight for A4. If you generate more than 60 sheets in one go, the output is scaled down automatically (84% above 60, 72% above 200) so the browser does not run out of memory. For print jobs, save in batches of 60 or fewer.</p>
+<p>The default canvas is 2000 px on its long side, which is roughly 17 cm at 300 DPI — plenty for messaging and social, tight for A4. If you generate more than 60 sheets in one go, the output is scaled down automatically (84% above 60, 72% above 200) so the browser does not run out of memory. For print jobs, save in batches of 60 or fewer.</p>
 
 <h2 id="pick">How many photos belong on one sheet?</h2>
 <p>Ask what the viewer will do with it. On a phone, faces below about 8% of the screen height stop being recognisable, and most people do not pinch to zoom a chat image. That puts the practical ceiling at six photos when people matter, and nine to twelve when the point is the event rather than the individuals.</p>
@@ -319,17 +319,17 @@
 <h2 id="frames">Frames, briefly</h2>
 <div class="tw">
 <table>
-  <caption class="sr">The 14 frames and when to use them</caption>
+  <caption class="sr">The 6 frames and when to use them</caption>
   <thead><tr><th>Group</th><th>Frames</th><th>Best for</th></tr></thead>
   <tbody>
-    <tr><td>Clean frames</td><td>Rounded · Arch · Hexagon · Octagon</td><td>Notices, records, anything you do not want to decorate</td></tr>
-    <tr><td>Album looks</td><td>Polaroid · Stamp · Film · Scallop · Torn paper</td><td>Trips, family, everyday photos where mood matters</td></tr>
-    <tr><td>Cut-outs</td><td>Circle · Heart · Star · Cloud · Ticket</td><td>One to four large photos, faces and people</td></tr>
+    <tr><td>Clean frames</td><td>Print · Rounded</td><td>Notices, records, anything you do not want to decorate</td></tr>
+    <tr><td>Album looks</td><td>Polaroid · Stamp · Film</td><td>Trips, family, everyday photos where mood matters</td></tr>
+    <tr><td>Cut-outs</td><td>Circle</td><td>One to four large photos, faces and people</td></tr>
   </tbody>
 </table>
 </div>
 
-<p>For anything that reads as a notice, pick a clean frame and a white or cream background: the photos stay legible and printing uses far less ink. Album frames — polaroid, film, stamp, torn paper — suit trips and family photos, and cut-out frames look best when a sheet holds only one to four photos.</p>
+<p>For anything that reads as a notice, pick a clean frame and a white or cream background: the photos stay legible and printing uses far less ink. Album frames — polaroid, film, stamp — suit trips and family photos, and the circle cut-out looks best when a sheet holds only two or three photos.</p>
 
 <h2 id="mistakes">Common problems and fixes</h2>
 <div class="tw">
