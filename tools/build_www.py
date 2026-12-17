@@ -9,6 +9,7 @@
   npm run build:android                 # www/ 만들고 android 프로젝트에 sync
 """
 import os
+import re
 import shutil
 import sys
 
@@ -32,6 +33,23 @@ REQUIRED = [
 ]
 
 
+ADSENSE_RE = re.compile(r'\n?\s*<script[^>]*pagead2\.googlesyndication\.com[^>]*>\s*</script>', re.I)
+
+
+def strip_adsense(path):
+    """복사해 온 앱용 HTML 에서 애드센스 로더 스크립트만 걷어 낸다."""
+    try:
+        with open(path, encoding='utf-8') as f:
+            html = f.read()
+    except OSError:
+        return
+    new, n = ADSENSE_RE.subn('', html)
+    if n:
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(new)
+        print('앱용 사본에서 애드센스 로더 %d개 제거: %s' % (n, os.path.relpath(path, ROOT)))
+
+
 def main():
     if os.path.isdir(WWW):
         shutil.rmtree(WWW)
@@ -50,6 +68,12 @@ def main():
             shutil.copytree(src, os.path.join(WWW, name))
         else:
             missing.append(name + '/')
+
+    # 앱(.aab) 안에는 AdSense 로더를 넣지 않는다.
+    #  · AdSense 광고는 웹 페이지에 붙이는 것이고, WebView 앱에 그대로 싣는 것은 애드센스 정책에 어긋난다.
+    #  · 앱에는 광고가 없다고 Play 스토어에 신고하므로(광고 포함 = 아니오) 실제로도 없어야 한다.
+    #  · 웹(GitHub Pages·사진합치기콜라주.kr)에 나가는 index.html 은 그대로 둔다 — 여기서 복사본만 손본다.
+    strip_adsense(os.path.join(WWW, 'index.html'))
 
     bad = [p for p in REQUIRED if not os.path.isfile(os.path.join(WWW, p))]
     total = 0
