@@ -2,7 +2,7 @@
    · 사진 원본·썸네일·사용자 작업 데이터는 절대 캐시하지 않는다 (앱은 사진을 네트워크로 보내지 않고, blob:/data: 요청도 다루지 않는다).
    · 외부 출처 요청은 가로채지 않는다.
    · 캐시 버전은 VERSION 하나로 관리하고 활성화할 때 이전 ac-shell-* 캐시를 지운다. */
-const VERSION = 'ac-shell-v1.5.1';  // 2026-12-18: 자리 바꾸기(판 위 탭·다른 판 넘겨 바꾸기·번호로 이동·100장 전체 목록) · 셸 캐시 갱신
+const VERSION = 'ac-shell-v1.5.2';  // 2026-12-19: 자주 쓰는 스타일(배경·틀·액자·아래 문구·배치 다시 섞기) 메인 칩+인라인 서랍 · 저장 속도 개선(병렬 디코드·파이프라인·그림자 층) · 셸 캐시 갱신
 const SHELL = [
   './', './index.html', './native-bridge.js', './about.html', './guide.html', './privacy.html', './terms.html',
   './manifest.json', './og-image.png', './icons/icon-192.png', './icons/icon-512.png',

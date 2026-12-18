@@ -109,7 +109,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   "inLanguage": "ko",
   "description": "여러 장의 사진을 2·3·4·6·9장 콜라주로 자동으로 묶고, 올린 사진 전부를 한 판에 담는 합치기와 얼굴 모자이크까지 해 주는 무료 웹 도구. 여행·모임·학원·도장·어린이집 사진 수백 장을 한 판씩 정리해 공유·공지에 바로 올릴 수 있고, 사진은 브라우저 안에서만 처리됩니다.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-  "featureList": ["여러 장 한 번에 불러오기", "한 판에 2·3·4·6·9장 콜라주(고급 설정에서 1·5·12장)", "합치기 — 올린 사진 전부(6·17·36·64장…)를 한 판에 빠짐없이", "1:1 / 4:5 / 9:16 비율(고급 설정에서 3:4·16:9·A4·직접 입력)", "얼굴 자동 모자이크·얼굴별 끄기·직접 모자이크(저장 파일에 반영)", "판마다 배치가 달라지는 다이나믹 틀과 배치 다시 섞기", "중복·흐린 사진 정리(완전 동일만 자동 제외, 후보는 추천)", "사진 위치·확대 조정, 회전·순서 변경·자리 맞바꾸기", "JPG·PNG 저장, 폰에서 카톡·밴드로 바로 공유, 전체 ZIP", "사진은 기기 안에서만 처리(외부 전송 0)", "오프라인(PWA) 지원"]
+  "featureList": ["여러 장 한 번에 불러오기", "한 판에 2·3·4·6·9장 콜라주(세부 설정에서 1·5·12장)", "합치기 — 올린 사진 전부(6·17·36·64장…)를 한 판에 빠짐없이", "1:1 / 4:5 / 9:16 비율(세부 설정에서 3:4·16:9·A4·직접 입력)", "얼굴 자동 모자이크·얼굴별 끄기·직접 모자이크(저장 파일에 반영)", "메인 스타일 칩(배경·틀·액자·아래 문구)과 1탭 배치 다시 섞기", "중복·흐린 사진 정리(완전 동일만 자동 제외, 후보는 추천)", "사진 위치·확대 조정, 회전·순서 변경·자리 맞바꾸기", "JPG·PNG 저장, 폰에서 카톡·밴드로 바로 공유, 전체 ZIP", "사진은 기기 안에서만 처리(외부 전송 0)", "오프라인(PWA) 지원"]
 }
 </script>
 <style>
@@ -856,7 +856,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   @media (max-width:899px){
     body.simple .stage-col,body.simple .side-col{display:contents}
     body.simple .app{padding:0 10px calc(86px + env(safe-area-inset-bottom,0px))}
-    body.simple .stage-card{height:min(46dvh,420px);min-height:170px}
+    body.simple .stage-card{height:min(44dvh,420px);min-height:170px}
     body.simple.is-empty .app{padding-bottom:16px}
     body.simple .actions{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
     body.simple .actions .btn{min-height:48px}
@@ -902,6 +902,65 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   .site-foot a{color:var(--muted);text-decoration:none;font-weight:800}
   .site-foot a:hover{color:var(--ink)}
   .site-foot .biz{flex:1 0 100%;font-size:11px;line-height:1.6;color:var(--muted);font-weight:700}
+
+  /* ══ 2026-12-19 메인 직관화: 자주 쓰는 스타일(배경·틀·문구·배치 섞기)을 메인 칩으로 · 탭하면 그 자리에서 고르는 인라인 서랍 ══ */
+  .stylechips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .stylechip{display:flex;align-items:center;gap:7px;min-width:0;min-height:48px;padding:7px 9px 7px 10px;
+    border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    font-family:inherit;text-align:left;cursor:pointer;line-height:1.15;transition:border-color .12s,background .12s}
+  .stylechip:hover{border-color:#cfc7b8}
+  .stylechip .sc-ico{flex:0 0 auto;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;
+    border-radius:9px;background:var(--soft);border:1px solid var(--line);font-size:14px;line-height:1}
+  .stylechip .sc-dot{width:22px;height:22px;border-radius:7px;border:1px solid rgba(0,0,0,.16);flex:0 0 auto;background:#fbf8f2;margin:0 3px}
+  .stylechip .sc-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .stylechip .sc-k{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.01em}
+  .stylechip .sc-v{display:block;font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stylechip .sc-cv{flex:0 0 auto;font-size:11px;color:var(--muted);transition:transform .15s}
+  .stylechip[aria-expanded="true"]{border-color:var(--mint);background:rgba(55,197,164,.10);box-shadow:inset 0 0 0 1px var(--mint)}
+  .stylechip[aria-expanded="true"] .sc-cv{transform:rotate(180deg);color:var(--mint)}
+  .stylechip[aria-expanded="true"] .sc-ico{background:var(--card);border-color:rgba(55,197,164,.5)}
+  .stylechip.shuffle .sc-ico{background:rgba(55,197,164,.12);border-color:rgba(55,197,164,.4)}
+  .stylechip.shuffle:active{transform:scale(.985)}
+  .sdrawer{padding:10px 10px 11px;border:1.5px solid rgba(55,197,164,.45);border-radius:14px;
+    background:rgba(55,197,164,.055);display:flex;flex-direction:column;gap:9px}
+  .sdrawer[hidden]{display:none}
+  .sdrawer .row{border:0;background:transparent;padding:0}
+  .sdrawer .lbl{margin-bottom:6px}
+  .sdrawer .bgs{grid-template-columns:repeat(6,1fr);gap:5px}
+  .sdrawer .bgbtn{min-height:54px;padding:5px 1px;font-size:10.5px}
+  .sdrawer .bgdot{width:28px;height:28px}
+  .sdrawer #segStyle{grid-template-columns:repeat(3,1fr);gap:5px}
+  .sdrawer #segStyle button{min-width:0;min-height:38px;padding:7px 2px;font-size:12px}
+  .sdrawer #segLay{grid-template-columns:repeat(3,1fr);gap:5px}
+  .sdrawer #segLay button{min-width:0;min-height:38px;padding:6px 2px;font-size:12px}
+  .sdrawer .seg button{min-height:38px;font-size:12.5px;padding:7px 5px}
+  .sdrawer .caprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sdrawer .caprow .lbl{flex:0 0 auto;margin:0}
+  .sdrawer .caprow .seg{flex:1 1 120px;min-width:0}
+  .sdrawer .caprow .seg button{min-height:36px;padding:6px 4px;font-size:12px}
+  .sdrawer #capText{min-height:42px;font-size:13.5px}
+  .sdrawer .dynline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sdrawer .dynline .switch{min-height:36px}
+  .sdrawer .dynhint{flex:1 1 100%;margin-top:0;font-size:10.5px}
+  @media (max-width:899px){
+    /* 스타일 칩 두 줄이 생겨도 요약 줄(🔁 자리 바꾸기)이 하단 저장 버튼 위에 그대로 보이도록 높이·간격을 줄인다 */
+    .ctrlbar{padding:8px 10px 8px;gap:4px}
+    .stylechip{min-height:44px;padding:5px 8px 5px 9px}
+    .stylechip .sc-v{font-size:13px}
+    .stylechip .sc-dot{width:20px;height:20px;margin:0 2px}
+    .stylechip .sc-ico{width:26px;height:26px;font-size:13px}
+    .sdrawer{padding:9px 9px 10px;gap:8px}
+    .sdrawer .lbl{margin-bottom:5px}
+    .sdrawer .bgbtn{min-height:58px}
+    .sdrawer .seg button{min-height:42px}
+    .sdrawer #segStyle button,.sdrawer #segLay button{min-height:42px;font-size:12.5px}
+    .sdrawer .caprow .seg button{min-height:40px}
+    .sdrawer .dynhint{display:none}
+  }
+  @media (min-width:900px){
+    .sdrawer .bgdot{width:24px;height:24px}
+    .sdrawer .bgbtn{min-height:50px}
+  }
 
 </style>
 <script>
@@ -1040,6 +1099,88 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         <button class="mchip sm" type="button" data-mos="star" aria-pressed="false"><span class="ico" aria-hidden="true">★</span>별</button>
         <button class="mchip tiny" id="tinyFaceToggle" type="button" aria-pressed="true" title="단체사진에서 작은 얼굴까지 찾습니다 (사진이 많으면 느려질 수 있음)"><span class="ico" aria-hidden="true">🔍</span> 작은 얼굴까지</button>
       </div>
+      <!-- 2026-12-19 — 자주 쓰는 설정(배경·틀·액자·아래 문구·배치 다시 섞기)을 메인에: 현재 값이 보이는 칩, 누르면 바로 아래 인라인 서랍 -->
+      <div class="stylechips" id="styleChips" role="group" aria-label="스타일 — 배경·틀·액자·아래 문구·배치 섞기">
+        <button class="stylechip" id="chipBg" type="button" aria-expanded="false" aria-controls="drawerBg">
+          <span class="sc-dot" id="chipBgDot" aria-hidden="true"></span>
+          <span class="sc-tx"><span class="sc-k">배경</span><span class="sc-v" id="chipBgVal">모눈</span></span>
+          <span class="sc-cv" aria-hidden="true">▾</span>
+        </button>
+        <button class="stylechip" id="chipFrame" type="button" aria-expanded="false" aria-controls="drawerFrame">
+          <span class="sc-ico" aria-hidden="true">🖼️</span>
+          <span class="sc-tx"><span class="sc-k">틀·액자</span><span class="sc-v" id="chipFrameVal">자동 · 둥근 액자</span></span>
+          <span class="sc-cv" aria-hidden="true">▾</span>
+        </button>
+        <button class="stylechip" id="chipCap" type="button" aria-expanded="false" aria-controls="drawerCap">
+          <span class="sc-ico" aria-hidden="true">✏️</span>
+          <span class="sc-tx"><span class="sc-k">아래 문구</span><span class="sc-v" id="chipCapVal">켜짐</span></span>
+          <span class="sc-cv" aria-hidden="true">▾</span>
+        </button>
+        <button class="stylechip shuffle" id="chipShuffle" type="button" title="판마다 배치를 바로 새로 섞습니다">
+          <span class="sc-ico" aria-hidden="true">🎲</span>
+          <span class="sc-tx"><span class="sc-k">배치</span><span class="sc-v">다시 섞기</span></span>
+        </button>
+      </div>
+      <div class="sdrawer" id="drawerBg" hidden role="region" aria-label="배경 고르기">
+        <div class="row">
+          <div class="lbl"><span>배경</span><b id="bgName">모눈노트</b></div>
+          <div class="bgs" id="bgGrid">
+            <button class="bgbtn" data-k="bg" data-v="grid" aria-pressed="true"><span class="bgdot" style="background:linear-gradient(90deg,rgba(140,125,105,.18) 1px,transparent 1px),linear-gradient(rgba(140,125,105,.18) 1px,transparent 1px),#fbf8f2;background-size:8px 8px"></span>모눈</button>
+            <button class="bgbtn" data-k="bg" data-v="dot" aria-pressed="false"><span class="bgdot" style="background:radial-gradient(#37c5a4 1.6px,transparent 1.6px),#f4fbf9;background-size:9px 9px"></span>도트</button>
+            <button class="bgbtn" data-k="bg" data-v="white" aria-pressed="false"><span class="bgdot" style="background:#ffffff"></span>흰색</button>
+            <button class="bgbtn" data-k="bg" data-v="cream" aria-pressed="false"><span class="bgdot" style="background:#f3eadc"></span>크림</button>
+            <button class="bgbtn" data-k="bg" data-v="sky" aria-pressed="false"><span class="bgdot" style="background:linear-gradient(135deg,#cce7ff,#d7f7ee)"></span>하늘</button>
+            <button class="bgbtn" data-k="bg" data-v="pink" aria-pressed="false"><span class="bgdot" style="background:#f7e1e6"></span>핑크</button>
+          </div>
+        </div>
+      </div>
+      <div class="sdrawer" id="drawerFrame" hidden role="region" aria-label="틀·액자 고르기">
+        <div class="row">
+          <div class="lbl"><span>틀 고르기</span><b id="layDesc">자동 (판마다 섞임)</b></div>
+          <div class="seg" id="segLay">
+            <button data-k="lay" data-v="auto" aria-pressed="true">자동</button>
+            <button data-k="lay" data-v="grid" aria-pressed="false">격자</button>
+            <button data-k="lay" data-v="magazine" aria-pressed="false">매거진</button>
+            <button data-k="lay" data-v="hero" aria-pressed="false">히어로</button>
+            <button data-k="lay" data-v="free" aria-pressed="false">자유</button>
+            <button data-k="lay" data-v="mixed" aria-pressed="false">혼합</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="lbl"><span>사진 프레임</span><b id="frameName">둥근 액자</b></div>
+          <div class="seg" id="segStyle">
+            <button data-k="style" data-v="sharp" aria-pressed="false">인쇄</button>
+            <button data-k="style" data-v="round" aria-pressed="true">둥근 액자</button>
+            <button data-k="style" data-v="polaroid" aria-pressed="false">폴라로이드</button>
+            <button data-k="style" data-v="film" aria-pressed="false">필름</button>
+            <button data-k="style" data-v="circle" aria-pressed="false">동그라미</button>
+            <button data-k="style" data-v="stamp" aria-pressed="false">우표</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="lbl"><span>판마다 틀 바꾸기</span><b id="dynName">판마다 틀 바뀜</b></div>
+          <div class="dynline">
+            <button class="switch dynSw" id="dynToggle" role="switch" aria-checked="true" aria-label="다이나믹 배치 켜기/끄기"><i></i><em>켜짐</em></button>
+            <span class="dynhint" id="dynHint">판마다 틀·칸 비율·여백이 조금씩 달라집니다</span>
+            <button class="dynbtn js-shuffle" id="dynShuffle" type="button" hidden>🎲 배치 다시 섞기</button>
+          </div>
+        </div>
+      </div>
+      <div class="sdrawer" id="drawerCap" hidden role="region" aria-label="아래 문구 설정">
+        <div class="caprow">
+          <div class="lbl"><span>아래 문구</span><b id="capVal">켜짐</b></div>
+          <div class="seg" id="segCap">
+            <button data-k="caption" data-v="1" aria-pressed="true">켜기</button>
+            <button data-k="caption" data-v="0" aria-pressed="false">끄기</button>
+          </div>
+        </div>
+        <div class="seg" id="segFont" role="group" aria-label="문구 글씨체">
+          <button data-k="font" data-v="sans" aria-pressed="true">고딕</button>
+          <button data-k="font" data-v="pen" aria-pressed="false">손글씨</button>
+          <button data-k="font" data-v="serif" aria-pressed="false">명조</button>
+        </div>
+        <input id="capText" type="text" placeholder="예: 2026 여름 여행 · 제주 (비우면 오늘 날짜)" maxlength="28" aria-label="아래 문구">
+      </div>
       <div class="sumline">
         <span id="sumShort">사진 0장</span>
         <button class="linkbtn swapentry" id="swapEntry" type="button" aria-pressed="false" title="두 사진의 자리만 맞바꾸거나 번호를 넣어 바로 그 자리로 옮깁니다">🔁 자리 바꾸기</button>
@@ -1058,7 +1199,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       <span class="dot">·</span>
       <button class="linkbtn" id="openPhotoSheet" type="button">사진 관리 <b id="pcount">0</b>장</button>
       <span class="dot">·</span>
-      <button class="linkbtn" id="openAdvSheet" type="button">고급 설정</button>
+      <button class="linkbtn" id="openAdvSheet" type="button">⚙️ 세부 설정</button>
       <span class="dot">·</span>
       <button class="linkbtn" id="clearAll3" type="button">🗑 사진 전체 삭제</button>
     </div>
@@ -1176,64 +1317,11 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   </div>
 </div>
 
-<!-- ══ 고급 설정 시트 (기본 화면에는 보이지 않음) ══ -->
-<div class="sheet wide" id="advSheet" hidden role="dialog" aria-label="고급 설정">
-  <div class="sheet-head"><b>고급 설정</b><button type="button" id="advSheetClose">닫기 ✕</button></div>
+<!-- ══ 세부 설정 시트 (기본 화면에는 보이지 않음) — 자주 쓰는 배경·틀·문구는 메인 칩에 있고, 여기에는 세부 옵션만 ══ -->
+<div class="sheet wide" id="advSheet" hidden role="dialog" aria-label="세부 설정">
+  <div class="sheet-head"><b>⚙️ 세부 설정</b><button type="button" id="advSheetClose">닫기 ✕</button></div>
   <details class="adv" id="advDetails" open>
-    <summary><span>틀 · 배경 <b>기본값 그대로 써도 좋아요</b></span></summary>
-    <div class="advbody">
-      <div class="row">
-        <div class="lbl"><span>다이나믹 배치</span><b id="dynName">판마다 틀 바뀜</b></div>
-        <div class="dynbar">
-          <button class="switch dynSw" id="dynToggle" role="switch" aria-checked="true" aria-label="다이나믹 배치 켜기/끄기"><i></i><em>켜짐</em></button>
-          <button class="dynbtn js-shuffle" id="dynShuffle" type="button">🎲 배치 다시 섞기</button>
-        </div>
-        <span class="dynhint" id="dynHint">판마다 틀·칸 비율·여백이 조금씩 달라집니다</span>
-      </div>
-      <div class="row">
-        <div class="lbl"><span>틀 고르기</span><b id="layDesc">자동 (판마다 섞임)</b></div>
-        <div class="seg" id="segLay">
-          <button data-k="lay" data-v="auto" aria-pressed="true">자동</button>
-          <button data-k="lay" data-v="grid" aria-pressed="false">격자</button>
-          <button data-k="lay" data-v="magazine" aria-pressed="false">매거진</button>
-          <button data-k="lay" data-v="hero" aria-pressed="false">히어로</button>
-          <button data-k="lay" data-v="free" aria-pressed="false">자유</button>
-          <button data-k="lay" data-v="mixed" aria-pressed="false">혼합</button>
-        </div>
-      </div>
-      <div class="row">
-        <div class="lbl"><span>사진 프레임</span><b id="frameName">둥근 액자</b></div>
-        <div class="seg" id="segStyle">
-          <button data-k="style" data-v="sharp" aria-pressed="false">인쇄</button>
-          <button data-k="style" data-v="round" aria-pressed="true">둥근 액자</button>
-          <button data-k="style" data-v="polaroid" aria-pressed="false">폴라로이드</button>
-          <button data-k="style" data-v="film" aria-pressed="false">필름</button>
-          <button data-k="style" data-v="circle" aria-pressed="false">동그라미</button>
-          <button data-k="style" data-v="stamp" aria-pressed="false">우표</button>
-        </div>
-      </div>
-      <div class="row">
-        <div class="lbl"><span>배경</span><b id="bgName">모눈노트</b></div>
-        <div class="bgs" id="bgGrid">
-          <button class="bgbtn" data-k="bg" data-v="grid" aria-pressed="true"><span class="bgdot" style="background:linear-gradient(90deg,rgba(140,125,105,.18) 1px,transparent 1px),linear-gradient(rgba(140,125,105,.18) 1px,transparent 1px),#fbf8f2;background-size:8px 8px"></span>모눈</button>
-          <button class="bgbtn" data-k="bg" data-v="dot" aria-pressed="false"><span class="bgdot" style="background:radial-gradient(#37c5a4 1.6px,transparent 1.6px),#f4fbf9;background-size:9px 9px"></span>도트</button>
-          <button class="bgbtn" data-k="bg" data-v="white" aria-pressed="false"><span class="bgdot" style="background:#ffffff"></span>흰색</button>
-          <button class="bgbtn" data-k="bg" data-v="cream" aria-pressed="false"><span class="bgdot" style="background:#f3eadc"></span>크림</button>
-          <button class="bgbtn" data-k="bg" data-v="sky" aria-pressed="false"><span class="bgdot" style="background:linear-gradient(135deg,#cce7ff,#d7f7ee)"></span>하늘</button>
-          <button class="bgbtn" data-k="bg" data-v="pink" aria-pressed="false"><span class="bgdot" style="background:#f7e1e6"></span>핑크</button>
-        </div>
-      </div>
-      <div class="row">
-        <div class="lbl"><span>스티커 장식</span><b id="decoName">은은하게</b></div>
-        <div class="seg" id="segDeco">
-          <button data-k="deco" data-v="soft" aria-pressed="true">은은하게</button>
-          <button data-k="deco" data-v="none" aria-pressed="false">없음</button>
-        </div>
-      </div>
-    </div>
-  </details>
-  <details class="adv">
-    <summary><span>판 크기 · 저장 형식</span></summary>
+    <summary><span>판 크기 · 장수 · 여백 <b>인쇄·특수 크기</b></span></summary>
     <div class="advbody">
       <div class="row">
         <div class="lbl"><span>판 비율</span><b id="dimInfo" class="js-diminfo">2000 × 2000 px</b></div>
@@ -1252,7 +1340,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
           <input id="chInput" type="number" min="400" max="3000" step="10" value="1440" aria-label="세로 픽셀">
           <span>px</span>
         </div>
-      </div>
+        </div>
       <div class="row">
         <div class="lbl"><span>한 판에 몇 장</span><b id="perInfo" class="js-perinfo">4장씩</b></div>
         <div class="seg" id="segPer">
@@ -1265,14 +1353,14 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
           <button data-k="per" data-v="9" aria-pressed="false">9</button>
           <button data-k="per" data-v="12" aria-pressed="false">12</button>
         </div>
-      </div>
+        </div>
       <div class="row smartrow">
         <div class="lbl"><span>스마트 장수</span><b id="smartName">마지막 판 1장 방지</b></div>
         <div class="dynbar">
           <button class="switch" id="smartToggle" role="switch" aria-checked="true" aria-label="스마트 장수 재분배 켜기/끄기"><i></i><em>켜짐</em></button>
           <span class="dynhint" id="smartHint">21장 → 4·4·4·4·5처럼 고르게 나눕니다</span>
         </div>
-      </div>
+        </div>
       <div class="row duo">
         <div class="half">
           <div class="lbl"><span>사진 기울기</span><b id="tiltVal">50%</b></div>
@@ -1286,7 +1374,12 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
           </div>
           <input id="gap" type="range" min="0" max="30" step="1" value="10" class="rng" aria-label="여백 직접 조절">
         </div>
-      </div>
+        </div>
+    </div>
+  </details>
+  <details class="adv" id="advDetails2" open>
+    <summary><span>저장 · 꾸밈 <b>JPG/PNG · 스티커</b></span></summary>
+    <div class="advbody">
       <div class="row">
         <div class="lbl"><span>저장 형식</span><b id="outInfo">JPG · 화질 92</b></div>
         <div class="seg" id="segOut">
@@ -1297,20 +1390,14 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
           <div class="lbl" style="margin-top:8px"><span>JPG 화질 (0.92 이상)</span><b id="qVal">92</b></div>
           <input id="qRange" type="range" min="92" max="100" step="1" value="92" aria-label="JPG 화질">
         </div>
-      </div>
+        </div>
       <div class="row">
-        <div class="lbl"><span>아래 문구</span><b id="capVal">켜짐</b></div>
-        <div class="seg" id="segCap" style="margin-bottom:8px">
-          <button data-k="caption" data-v="1" aria-pressed="true">켜기</button>
-          <button data-k="caption" data-v="0" aria-pressed="false">끄기</button>
+        <div class="lbl"><span>스티커 장식</span><b id="decoName">은은하게</b></div>
+        <div class="seg" id="segDeco">
+          <button data-k="deco" data-v="soft" aria-pressed="true">은은하게</button>
+          <button data-k="deco" data-v="none" aria-pressed="false">없음</button>
         </div>
-        <div class="seg" id="segFont" style="margin-bottom:8px">
-          <button data-k="font" data-v="sans" aria-pressed="true">고딕</button>
-          <button data-k="font" data-v="pen" aria-pressed="false">손글씨</button>
-          <button data-k="font" data-v="serif" aria-pressed="false">명조</button>
         </div>
-        <input id="capText" type="text" placeholder="예: 2026 여름 여행 · 제주" maxlength="28" aria-label="아래 문구">
-      </div>
     </div>
   </details>
 </div>
@@ -1656,6 +1743,26 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     return {W: Math.round(rawW * scale), H: Math.round(rawH * scale), rawW, rawH};
   }
 
+  /* ── 2026-12-19 메인 스타일 칩 — 배경·틀·액자·아래 문구의 지금 값을 한눈에 ── */
+  const BG_SHORT = {grid:'모눈', gingham:'체크', dot:'도트', terrazzo:'테라조', sunset:'노을', sky:'하늘', lavender:'라벤더', night:'밤하늘', white:'흰색', cream:'크림', pink:'핑크', black:'블랙'};
+  const LAY_SHORT = {auto:'자동', grid:'격자', magazine:'매거진', hero:'히어로', free:'자유', stagger:'지그재그', scatter:'흩뿌리기', mixed:'혼합', editorial:'에디토리얼', scrapbook:'스크랩북', filmstrip:'필름'};
+  const FRAME_SHORT = {sharp:'인쇄', round:'둥근 액자', polaroid:'폴라로이드', film:'필름', circle:'동그라미', stamp:'우표', arch:'아치', heart:'하트', star:'별', cloud:'구름', scallop:'꽃잎', hex:'육각형', octagon:'팔각형', ticket:'티켓', torn:'찢긴 종이'};
+  function capDateLabel(){ const d = new Date(); return d.getFullYear() + '. ' + String(d.getMonth() + 1).padStart(2, '0') + '. ' + String(d.getDate()).padStart(2, '0'); }
+  function paintStyleChips(){
+    const bv = document.getElementById('chipBgVal');
+    if(bv) bv.textContent = BG_SHORT[cfg.bg] || BG_LABEL[cfg.bg] || '모눈';
+    const bd = document.getElementById('chipBgDot');
+    if(bd){ const on = document.querySelector('#bgGrid .bgbtn[aria-pressed="true"] .bgdot'); if(on) bd.setAttribute('style', on.getAttribute('style') || ''); }
+    const fv = document.getElementById('chipFrameVal');
+    if(fv){
+      const lt = LAY_SHORT[cfg.lay] || '자동', ft = FRAME_SHORT[cfg.style] || FRAME_LABEL[cfg.style] || '둥근 액자';
+      const ftext = lt + ((lt.length + ft.length >= 8) ? '·' : ' · ') + ft;   /* 길면 '매거진·폴라로이드'처럼 좁혀 칸에 보이게 */
+      fv.textContent = ftext;
+      fv.style.fontSize = (lt.length + ft.length >= 8) ? '11.5px' : '';
+    }
+    const cv = document.getElementById('chipCapVal');
+    if(cv){ const t = (cfg.cap || '').trim(); cv.textContent = !cfg.caption ? '꺼짐' : (t || capDateLabel()); }
+  }
   function paintControls(){
     document.querySelectorAll('[data-k]').forEach(b => {
       b.setAttribute('aria-pressed', String(cfg[b.dataset.k]) === b.dataset.v ? 'true' : 'false');
@@ -1679,6 +1786,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     document.querySelectorAll('.js-diminfo').forEach(el => { el.textContent = sz.rawW + ' × ' + sz.rawH + ' px'; });
     gapEl.value = cfg.gap; gapVal.textContent = cfg.autoGap ? '자동' : cfg.gap;
     capVal.textContent = cfg.caption ? '켜짐' : '꺼짐';
+    paintStyleChips();
     document.querySelectorAll('.js-perinfo').forEach(el => { el.textContent = cfg.per === MERGE ? '전체 1판' : cfg.per + '장씩'; });
     const oi = $('#outInfo'); if(oi) oi.textContent = cfg.outType === 'jpeg' ? ('JPG · 화질 ' + Math.round(cfg.quality * 100)) : 'PNG · 무손실';
     const qw = $('#qWrap'); if(qw) qw.hidden = cfg.outType !== 'jpeg';
@@ -1715,7 +1823,12 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
                           : '다이나믹 배치 꺼짐 — 한 가지 틀로 고정됩니다', true);
   }
   function shuffleDynamic(){
-    if(!cfg.dynamic){ showToast('다이나믹 배치를 켜면 배치를 새로 섞습니다'); return; }
+    if(!cfg.dynamic){
+      showToast('판마다 틀 바꾸기가 꺼져 있어요 — 켜면 배치를 새로 섞습니다');
+      setStyleDrawer('frame');
+      revealStyleDrawer('frame');
+      return;
+    }
     reshuffle();
     requestRender();
     showToast('배치를 새로 섞었어요', true);
@@ -1740,9 +1853,19 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       }
     }
   }
-  /* 사진 90도 회전: 원본 비트맵을 회전한 캔버스를 돌려준다 (너무 큰 원본은 1800px로 줄여 속도 확보) */
-  async function bitmap(item){
-    const b = await bitmapRaw(item);
+  /* 사진 90도 회전: 원본 비트맵을 회전한 캔버스를 돌려준다 (너무 큰 원본은 1800px로 줄여 속도 확보)
+     target을 주면 디코드할 때 출력에 필요한 크기로 미리 줄인다(저장 속도 — 화질은 그대로). */
+  async function bitmap(item, target){
+    let b = null;
+    if(target && target.w > 0 && target.h > 0){
+      const rq = target.q || 'low';
+      try{ b = await createImageBitmap(item.file, {imageOrientation:'from-image', resizeWidth: target.w, resizeHeight: target.h, resizeQuality: rq}); }
+      catch(e){
+        try{ b = await createImageBitmap(item.file, {resizeWidth: target.w, resizeHeight: target.h, resizeQuality: rq}); }
+        catch(e2){ b = null; }
+      }
+    }
+    if(!b) b = await bitmapRaw(item);
     const rot = item.rot || 0;
     if(!rot) return b;
     const cw0 = b.width, ch0 = b.height, swap = rot === 90 || rot === 270;
@@ -2831,6 +2954,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
 
   /* 조작 중에는 그림자(무거운 shadowBlur)를 생략한다 */
   let LITE = false;
+  let SAVE_FX = false;   /* 저장용 판 그리기(고해상도) — 그림자를 반해상도 층으로 그려 빠르게 */
 
   /* 조작 프레임 계측 — debug.perf()로 확인 */
   const perfLog = [];
@@ -2899,10 +3023,32 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   }
   /* 카드를 2번(넓은 그림자 → 좁은 그림자) 칠해 종이처럼 도톰한 깊이를 준다.
      조작 중(LITE)에는 그림자 없이 한 번만 칠해 프레임을 살린다. */
+  let _shadowTmp = null;
   function cardWithShadow(x2, box, path, tone){
     const w = Math.min(box.w, box.h);
     const col = tone || (isDarkBg() ? '#23211c' : '#fffefb');
     if(LITE){ x2.save(); x2.fillStyle = col; path(x2); x2.fill(); x2.restore(); return; }
+    if(SAVE_FX){
+      /* 저장용 고해상도 판: 그림자 블러는 면적×반지름에 비례해 무겁다.
+         그림자 층만 반해상도 임시 캔버스에 같은 비율로 그린 뒤 확대해 얹으면
+         흐린 그림자는 눈에 똑같고(모양·크기 동일) 비용은 1/8 수준이다. 카드 자체는 원래 해상도로 또렷하게 다시 칠한다. */
+      const bSoft = Math.max(14, w * 0.055), oSoft = Math.max(5, w * 0.018);
+      const bTight = Math.max(5, w * 0.018), oTight = Math.max(2, w * 0.005);
+      const pad = Math.ceil(bSoft * 2.2 + oSoft);
+      const bx = box.x - pad, by = box.y - pad, bw = box.w + pad * 2, bh = box.h + pad * 2;
+      const ss = 0.5;
+      const tw = Math.max(2, Math.ceil(bw * ss)), th = Math.max(2, Math.ceil(bh * ss));
+      if(!_shadowTmp) _shadowTmp = document.createElement('canvas');
+      const tmp = _shadowTmp;
+      if(tmp.width !== tw) tmp.width = tw; if(tmp.height !== th) tmp.height = th;
+      const tg = tmp.getContext('2d');
+      tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, tw, th);
+      tg.setTransform(ss, 0, 0, ss, -bx * ss, -by * ss);
+      tg.save(); tg.shadowColor = 'rgba(46,38,28,.20)'; tg.shadowBlur = bSoft * ss; tg.shadowOffsetY = oSoft * ss; tg.fillStyle = col; path(tg); tg.fill(); tg.restore();
+      tg.save(); tg.shadowColor = 'rgba(46,38,28,.15)'; tg.shadowBlur = bTight * ss; tg.shadowOffsetY = oTight * ss; tg.fillStyle = col; path(tg); tg.fill(); tg.restore();
+      x2.save(); x2.drawImage(tmp, bx, by, bw, bh); x2.fillStyle = col; path(x2); x2.fill(); x2.restore();
+      return;
+    }
     x2.save(); shadowSoft(x2, w); x2.fillStyle = col; path(x2); x2.fill(); x2.restore();
     x2.save(); shadowTight(x2, w); x2.fillStyle = col; path(x2); x2.fill(); x2.restore();
   }
@@ -3158,6 +3304,9 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     const x2 = c.getContext('2d');
     LITE = !!o.lite;
     mosFrameBegin(o, k);
+    const _bench = !o.live && !o.peek;
+    SAVE_FX = _bench && !LITE && SAVE_FX_ON;
+    const _t0 = _bench ? performance.now() : 0;
     if(o.live || o.peek){
       /* 배경 + 종이 그레인은 캐시한 판을 통째로 붙인다 */
       x2.setTransform(1, 0, 0, 1, 0, 0);
@@ -3169,6 +3318,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       drawBackground(x2, W, H);
       drawGrain(x2, W, H);
     }
+    const _tBg = _bench ? performance.now() : 0;
     x2.setTransform(k, 0, 0, k, 0, 0);
     x2.globalAlpha = 1;
 
@@ -3193,7 +3343,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         if(item && item.ok === false) drawBrokenCell(x2, box, item.name, i);
         continue;
       }
-      if(!o.live && !o.peek){ item._iw = bmp.width; item._ih = bmp.height; }
+      /* 저장용 비트맵은 칸 크기에 맞춰 줄인 것일 수 있으므로, 원본 크기는 덮어쓰지 않는다 */
+      if(!o.live && !o.peek && !item._iw && !item._ih){ item._iw = bmp.width; item._ih = bmp.height; }
 
       const cxp = box.x + box.w / 2, cyp = box.y + box.h / 2;
       const rotR = dyn ? rng.f(-1, 1) : ((i * 37) % 7 - 3) / 3;
@@ -3339,6 +3490,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       x2.restore();
       if(!o.live && !o.peek && bmp.close) bmp.close();
     }
+    const _tCards = _bench ? performance.now() : 0;
     if(!o.peek){
       /* 미리보기에서만: 지금 조정 중인 칸에 초록 점선 테두리 (저장 이미지에는 들어가지 않는다) */
       if(o.ui && typeof sel === 'number'){
@@ -3360,9 +3512,78 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       drawEditorialType(x2, W, H, plan.extra && plan.extra.type);
       drawCaption(x2, W, H, capH);
     }
+    if(_bench) perfMark('draw-parts', performance.now() - _t0, {bg: Math.round(_tBg - _t0), cards: Math.round(_tCards - _tBg), tail: Math.round(performance.now() - _tCards)});
     LITE = false;
+    SAVE_FX = false;
     return {index, boxes, g, W, H, CH, capH, count: slice.length,
             tplId: plan.tpl.id, tplName: plan.tpl.name, fam: plan.tpl.fam, valid: true};
+  }
+
+  /* ── 저장 속도 개선(2026-12-19) ────────────────────────────────────────────
+     · 원본(예: 3000×4000)을 2000px 판 캔버스에 그대로 줄여 그리면 모바일에서 그리기만 수백 ms가 걸린다.
+       칸에 그려질 크기(dw×dh)보다 큰 원본 해상도는 결과 픽셀에 쓰이지 않으므로,
+       그 필요 크기만큼만 디코드할 때 줄여서 받는다 → 결과 화질은 그대로, 그리기가 훨씬 빠르다.
+     · 다음 판 사진은 지금 판을 그리는/인코딩·저장하는 동안 미리 디코드해 둔다(파이프라인). */
+  let SAVE_RESIZE = true;   /* 칸 크기에 맞춰 줄여 디코드(화질 동일·그리기 빠름) — debug.setSaveResize로 A/B */
+  let SAVE_PREFETCH = true; /* 다음 판 미리 디코드 — debug.setSavePrefetch로 A/B */
+  let SAVE_FX_ON = true;    /* 저장용 그림자 반해상도 층 — debug.setSaveFx로 A/B */
+  function saveBitmapTarget(item, box, o){
+    if(!SAVE_RESIZE || !item || !box || !item.file) return null;
+    const iw0 = item._iw || (item.metrics && item.metrics.w) || 0;
+    const ih0 = item._ih || (item.metrics && item.metrics.h) || 0;
+    if(!(iw0 > 0 && ih0 > 0)) return null;              /* 크기를 모르면 원본 그대로 디코드 */
+    const rot = ((Number(item.rot) || 0) % 180 + 180) % 180;
+    const swap = rot === 90;
+    const ew = swap ? ih0 : iw0, eh = swap ? iw0 : ih0;  /* 화면에 놓이는 방향의 원본 크기 */
+    const zoom = Math.max(1, Math.min(3, Number(item.zoom) || 1));
+    const sc = Math.max(box.w / ew, box.h / eh) * zoom * 1.07 * ((o && o.targetBoost) || 1);   /* 프레임 안쪽 패딩·기울임 여유 */
+    if(!(sc > 0) || sc >= 0.96) return null;            /* 확대해서 그리는 경우는 원본 그대로 */
+    let rw = Math.max(64, Math.round(ew * sc)), rh = Math.max(64, Math.round(eh * sc));
+    const mx = Math.max(rw, rh);
+    if(mx > 2600){ const f = 2600 / mx; rw = Math.round(rw * f); rh = Math.round(rh * f); }
+    if(rw >= ew - 8 || rh >= eh - 8) return null;
+    return {w: rw, h: rh, q: (o && o.targetQ) || 'low'};
+  }
+  async function saveBitmap(item, box, o){
+    return await bitmap(item, saveBitmapTarget(item, box, o));
+  }
+  /* 저장용 판 로더 — 필요 크기로 줄여 디코드 + 다음 판 미리 디코드 */
+  function makeSaveLoader(){
+    let curIndex = -1, curP = null;
+    function load(index){
+      if(index === curIndex && curP) return curP;
+      curIndex = index;
+      const p = (async () => {
+        const t0 = performance.now();
+        const plan = planFor(index);
+        const slice = pageSlice(index);
+        /* 한 판의 사진들은 서로 독립이므로 병렬로 디코드한다(직렬 대기 제거) */
+        const bmps = await Promise.all(slice.map(async function(it, i){
+          if(!it) return null;
+          try{ return await saveBitmap(it, plan.boxes[i]); }
+          catch(e){ it.ok = false; it.err = 'open'; return null; }
+        }));
+        return {index, plan, slice, bmps, loadMs: performance.now() - t0};
+      })();
+      p.catch(function(){});
+      curP = p;
+      return p;
+    }
+    return {
+      prefetch(index){ if(SAVE_PREFETCH && index !== null && index !== undefined && index >= 0) load(index); },
+      async draw(c, index, opt){
+        const loaded = await load(index);
+        if(curIndex === index){ curIndex = -1; curP = null; }
+        const o = opt || {};
+        const t0 = performance.now();
+        const info = drawPlan(c, loaded.plan, loaded.bmps, o);
+        const t1 = performance.now();
+        for(const b of loaded.bmps){ if(b && typeof b.close === 'function'){ try{ b.close(); }catch(e){} } }
+        loaded.bmps = [];
+        perfMark('page-save', t1 - t0, {w: c.width, load: Math.round(loaded.loadMs), draw: Math.round(t1 - t0), n: loaded.slice.length, pipe: 1});
+        return info;
+      }
+    };
   }
 
   /* 판 하나를 그린다. opt.live/peek = 화면 미리보기(캐시 사진 + 캐시 배경) · 없음 = 저장용 풀해상도 */
@@ -3371,24 +3592,31 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     const t0 = performance.now();
     const plan = planFor(index);
     const slice = pageSlice(index);
-    const bmps = [];
-    for(let i = 0; i < slice.length; i++){
-      const item = slice[i];
-      if(!item){ bmps[i] = null; continue; }
-      if(o.live || o.peek){
+    let bmps = [];
+    if(o.live || o.peek){
+      for(let i = 0; i < slice.length; i++){
+        const item = slice[i];
+        if(!item){ bmps[i] = null; continue; }
         bmps[i] = previewOf(item);
         if(!bmps[i]) bmps[i] = await ensurePreview(item);
-      } else {
-        try{ bmps[i] = await bitmap(item); }
-        catch(e){ item.ok = false; item.err = 'open'; bmps[i] = null; }
       }
+    } else {
+      /* 저장용: 판의 사진들을 병렬로 디코드 */
+      bmps = await Promise.all(slice.map(async function(item, i){
+        if(!item) return null;
+        try{ return await saveBitmap(item, plan.boxes[i], o); }
+        catch(e){ item.ok = false; item.err = 'open'; return null; }
+      }));
     }
+    const tLoad = performance.now();
     const info = drawPlan(c, plan, bmps, o);
+    const tDraw = performance.now();
     if(!o.live && !o.peek){
       /* 저장용으로 원본에서 새로 만든 ImageBitmap은 그린 뒤 바로 해제한다 (대량 저장 메모리 누수 방지) */
       for(const b of bmps){ if(b && typeof b.close === 'function'){ try{ b.close(); }catch(e){} } }
     }
-    perfMark(o.peek ? 'peek' : o.live ? 'page-live' : 'page-save', performance.now() - t0, {w: c.width});
+    perfMark(o.peek ? 'peek' : o.live ? 'page-live' : 'page-save', tDraw - t0,
+      {w: c.width, load: Math.round(tLoad - t0), draw: Math.round(tDraw - tLoad), n: slice.length});
     return info;
   }
 
@@ -5421,6 +5649,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   let capTimer = 0;
   capText.addEventListener('input', () => {
     cfg.cap = capText.value; cfg.preset = null; persist();
+    paintStyleChips();
     clearTimeout(capTimer);
     capTimer = setTimeout(requestRender, 220);
   });
@@ -5575,19 +5804,34 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     stopFlag = false;
     showBusy('갤러리에 저장하는 중…');
     setProgress(0, total, '갤러리 저장');
+    const loader = makeSaveLoader();
+    /* 앞 판의 네이티브 저장(FileReader base64 + 브리지 + MediaStore)이 끝나기를 기다리지 않고
+       다음 판을 그리는/인코딩하는 동안 겹쳐서 진행한다(한 번에 한 판만 저장 중). */
+    let pendingSave = null, pendingIdx = -1;
+    const flushSave = async () => {
+      if(!pendingSave) return;
+      const p = pendingSave, pi = pendingIdx; pendingSave = null; pendingIdx = -1;
+      try{ await p; ok++; }
+      catch(err){ fail.push(pi); console.warn('native gallery save failed', pi, err); }
+    };
     try{
+      if(total) loader.prefetch(indices ? indices[0] : 0);
       for(let k = 0; k < total; k++){
         if(stopFlag) break;
         const i = indices ? indices[k] : k;
         try{
-          await drawPage(c, i);
+          await loader.draw(c, i);
+          if(k + 1 < total) loader.prefetch(indices ? indices[k + 1] : k + 1);
           const b = await toBlob(c); if(!b) throw new Error('blob');
-          await N.saveToGallery(b, outName(i));
           if(!thumb) thumb = previewDataUrl(c);
-          ok++;
+          if(pendingSave) await flushSave();
+          const ps = N.saveToGallery(b, outName(i));
+          ps.catch(function(){});
+          pendingSave = ps; pendingIdx = i;
         }catch(err){ fail.push(i); console.warn('native gallery save failed', i, err); }
         setProgress(k + 1, total, '갤러리 저장');
       }
+      await flushSave();
     }catch(err){ console.warn('native gallery save failed', err); }
     finally{ hideBusy(); try{ c.width = 0; c.height = 0; }catch(e){} }
     lastSaveFailures = fail; renderCleanup();
@@ -5614,18 +5858,31 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     stopFlag = false;
     showBusy('사진 파일로 저장하는 중…');
     setProgress(0, total, '저장 중');
+    const loader = makeSaveLoader();
+    let pendingWrite = null, pendingIdx = -1;
+    const flushWrite = async () => {
+      if(!pendingWrite) return;
+      const p = pendingWrite, pi = pendingIdx; pendingWrite = null; pendingIdx = -1;
+      try{ const w = await p; made.push(w.uri); }
+      catch(err){ fail.push(pi); console.warn('native save failed', pi, err); }
+    };
     try{
+      if(total) loader.prefetch(indices ? indices[0] : 0);
       for(let k = 0; k < total; k++){
         if(stopFlag) break;
         const i = indices ? indices[k] : k;
         try{
-          await drawPage(c, i);
+          await loader.draw(c, i);
+          if(k + 1 < total) loader.prefetch(indices ? indices[k + 1] : k + 1);
           const b = await toBlob(c); if(!b) throw new Error('blob');
-          const w = await N.writeImage(b, nativeOutName(i));
-          made.push(w.uri);
+          if(pendingWrite) await flushWrite();
+          const pw = N.writeImage(b, nativeOutName(i));
+          pw.catch(function(){});
+          pendingWrite = pw; pendingIdx = i;
         }catch(err){ fail.push(i); console.warn('native save failed', i, err); }
         setProgress(k + 1, total, '저장 중');
       }
+      await flushWrite();
     }catch(err){ console.warn('native save failed', err); }
     finally{ hideBusy(); try{ c.width = 0; c.height = 0; }catch(e){} }
     lastSaveFailures = fail; renderCleanup();
@@ -5656,7 +5913,11 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
 
   function toBlob(c){
     const jpeg = cfg.outType === 'jpeg';
-    return new Promise(res => c.toBlob(res, jpeg ? 'image/jpeg' : 'image/png',
+    const tb0 = performance.now();
+    return new Promise(res => c.toBlob(function(b){
+      perfMark('blob', performance.now() - tb0, {bytes: b ? b.size : 0, w: c.width});
+      res(b);
+    }, jpeg ? 'image/jpeg' : 'image/png',
       jpeg ? Math.max(0.92, Math.min(1, Number(cfg.quality) || 0.94)) : undefined));
   }
   /* blob: 다운로드 — a 엘리먼트를 문서에 붙인 뒤 눌러야 삼성 인터넷 등 일부 모바일 브라우저가 처리한다.
@@ -5827,6 +6088,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         hideBusy(); return;
       }
       showBusy('저장 준비 중…');
+      const loader = makeSaveLoader();
+      if(P) loader.prefetch(all[0]);
       for(let k=0;k<P;k++){
         if(stopFlag) break;
         const i=all[k];
@@ -5834,7 +6097,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         const lbl=(parts>1?'저장 준비 중 · 묶음 '+part+'/'+parts:'저장 준비 중');
         setProgress(k,P,lbl);
         try{
-          await drawPage(c,i);
+          await loader.draw(c,i);
+          if(k+1<P) loader.prefetch(all[k+1]);
           const b=await toBlob(c); if(!b) throw new Error('blob');
           const u8=new Uint8Array(await b.arrayBuffer());
           buf.push({name:outName(i),data:u8});
@@ -6029,11 +6293,14 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     const type = cfg.outType === 'jpeg' ? 'image/jpeg' : 'image/png';
     const c = document.createElement('canvas'), files = [];
     showBusy('공유할 사진 만드는 중…'); setProgress(0, list.length, '공유 준비');
+    const loader = makeSaveLoader();
+    if(list.length) loader.prefetch(list[0]);
     try{
       for(let k = 0; k < list.length; k++){
         if(stopFlag) break;
         try{
-          await drawPage(c, list[k]);
+          await loader.draw(c, list[k]);
+          if(k + 1 < list.length) loader.prefetch(list[k + 1]);
           const b = await toBlob(c);
           if(b) files.push(new File([b], outName(list[k]), {type: type}));
         }catch(err){ console.warn('inapp build failed', list[k], err); }
@@ -6291,11 +6558,14 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     let made = 0; const fail = []; let thumb = '';
     showBusy(dir ? '고른 폴더에 저장하는 중…' : '사진으로 저장하는 중…');
     setProgress(0, P, '저장 중');
+    const loader = makeSaveLoader();
+    if(P) loader.prefetch(0);
     try{
       for(let i = 0; i < P; i++){
         if(stopFlag) break;
         try{
-          await drawPage(c, i);
+          await loader.draw(c, i);
+          if(i + 1 < P) loader.prefetch(i + 1);
           const b = await toBlob(c); if(!b) throw new Error('blob');
           if(!thumb) thumb = previewDataUrl(c);
           const name = outName(i);
@@ -6308,7 +6578,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
           made++;
         }catch(err){ fail.push(i); console.warn('image save failed', i, err); }
         setProgress(i + 1, P, '저장 중');
-        if(!dir && i < P - 1) await new Promise(r => setTimeout(r, 500));  /* 연속 다운로드가 막히지 않게 간격 */
+        if(!dir && i < P - 1) await new Promise(r => setTimeout(r, 300));  /* 연속 다운로드가 막히지 않게 간격(다음 판 디코드도 이 사이에 끝난다) */
       }
     }catch(err){
       console.warn('sequential save failed', err);
@@ -6330,10 +6600,13 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     stopFlag = false;
     showBusy('공유할 사진 만드는 중…'); setProgress(start, P, '공유 준비');
     let end = start, bytes = 0;
+    const loader = makeSaveLoader();
+    if(start < P) loader.prefetch(start);
     try{
       for(let i = start; i < P && files.length < SHARE_CHUNK; i++){
         if(stopFlag) break;
-        await drawPage(c, i);
+        await loader.draw(c, i);
+        if(i + 1 < P) loader.prefetch(i + 1);
         const b = await toBlob(c); if(!b) throw new Error('blob');
         if(files.length && bytes + b.size > SHARE_MAX_BYTES) break;
         /* 앱은 한글 파일명이면 공유 시트 MIME 이 * / * 가 되어 갤러리가 빠진다 — ASCII 이름을 쓴다 */
@@ -6897,6 +7170,43 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(rv) rv.hidden = !(dup || parked.length || removedIds.size);
   }
 
+  /* ── 메인 스타일 인라인 서랍 — 한 번에 하나만 열리고, 같은 칩을 다시 누르면 닫힌다 ── */
+  let styleDrawer = '';
+  const STYLE_DRAWERS = {bg:['chipBg', 'drawerBg'], frame:['chipFrame', 'drawerFrame'], cap:['chipCap', 'drawerCap']};
+  function paintStyleDrawer(){
+    Object.keys(STYLE_DRAWERS).forEach(function(k){
+      const pair = STYLE_DRAWERS[k], chip = document.getElementById(pair[0]), dr = document.getElementById(pair[1]);
+      const on = (k === styleDrawer);
+      if(dr) dr.hidden = !on;
+      if(chip) chip.setAttribute('aria-expanded', String(on));
+    });
+  }
+  function setStyleDrawer(name){ styleDrawer = name || ''; paintStyleDrawer(); }
+  function toggleStyleDrawer(name){
+    const was = styleDrawer;
+    styleDrawer = (styleDrawer === name) ? '' : name;
+    paintStyleDrawer();
+    if(styleDrawer && styleDrawer !== was) revealStyleDrawer(styleDrawer);
+  }
+  /* 서랍을 열면 모바일 고정 스테이지 아래 · 하단 저장 버튼 위에 바로 보이게 스크롤을 맞춘다 */
+  function revealStyleDrawer(name){
+    const pair = STYLE_DRAWERS[name]; if(!pair) return;
+    const dr = document.getElementById(pair[1]); if(!dr || dr.hidden) return;
+    const mobile = window.matchMedia('(max-width:899px)').matches;
+    if(!mobile) return;
+    const hdr = document.querySelector('.top'), st = document.querySelector('.stage-card'), acts = document.querySelector('.actions');
+    if(!hdr || !st) return;
+    const sb = hdr.getBoundingClientRect().bottom + st.getBoundingClientRect().height;   /* 고정 스테이지 아래 */
+    const actsFixed = acts && getComputedStyle(acts).position === 'fixed';
+    const ab = actsFixed ? acts.getBoundingClientRect().top : window.innerHeight;
+    const r = dr.getBoundingClientRect();
+    let delta = 0;
+    if(r.height <= (ab - sb - 10)) delta = r.bottom - (ab - 8);              /* 서랍 전체가 들어오면 아래를 하단 바 위에 맞춘다 */
+    else delta = r.top - sb - 4;                                             /* 길면 서랍 첫 줄을 스테이지 바로 아래에 */
+    if(delta > 1) window.scrollTo(0, Math.max(0, window.scrollY + delta));
+  }
+  function closeStyleDrawersForSheet(){ if(styleDrawer) setStyleDrawer(''); }
+
   /* ── 시트 열고 닫기 ── */
   function openSheet(id){
     const el = document.getElementById(id);
@@ -6912,10 +7222,22 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   }
   function wireSimpleUI(){
     const on = (id, ev, fn) => { const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); };
-    on('openPhotoSheet', 'click', () => { closeReplaceSheet(); openSheet('photoSheet'); renderStrip(); renderPlist(); paintAdjust(); });
+    on('openPhotoSheet', 'click', () => { closeStyleDrawersForSheet(); closeReplaceSheet(); openSheet('photoSheet'); renderStrip(); renderPlist(); paintAdjust(); });
     on('photoSheetClose', 'click', function(){ closeSheet('photoSheet'); });
-    on('openAdvSheet', 'click', function(){ openSheet('advSheet'); });
+    on('openAdvSheet', 'click', function(){ closeStyleDrawersForSheet(); openSheet('advSheet'); });
     on('advSheetClose', 'click', function(){ closeSheet('advSheet'); });
+    /* 메인 스타일 칩 — 누르면 바로 아래 인라인 서랍이 열리고, 한 번 더 누르면 닫힌다 */
+    on('chipBg', 'click', function(){ toggleStyleDrawer('bg'); });
+    on('chipFrame', 'click', function(){ toggleStyleDrawer('frame'); });
+    on('chipCap', 'click', function(){ toggleStyleDrawer('cap'); });
+    on('chipShuffle', 'click', function(){ shuffleDynamic(); });
+    /* 서랍·칩 바깥을 누르면 열려 있던 서랍을 닫는다 */
+    document.addEventListener('click', function(e){
+      if(!styleDrawer || !e.target || !e.target.closest) return;
+      if(e.target.closest('#styleChips') || e.target.closest('.sdrawer')) return;
+      setStyleDrawer('');
+    });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && styleDrawer) setStyleDrawer(''); });
     on('clearAll3', 'click', clearAllPhotos);
     on('faceMosToggle', 'click', function(){ toggleFaceMosaic(); });
     on('mosModeBtn', 'click', function(){ toggleMosMode(); });
@@ -7050,6 +7372,12 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
                 minGap: Number.isFinite(minGap) ? +minGap.toFixed(2) : null,
                 tpl: p.tpl && p.tpl.id};
       },
+      perfLog(){ return perfLog.slice(); },
+      setSaveResize(v){ SAVE_RESIZE = !!v; },
+      setSavePrefetch(v){ SAVE_PREFETCH = !!v; },
+      setSaveFx(v){ SAVE_FX_ON = !!v; },
+      drawPageBench(c, i, opt){ return drawPage(c, i, opt || {}); },
+      saveTargets(index, opt){ const plan = planFor(index); return pageSlice(index).map(function(it, i){ return saveBitmapTarget(it, plan.boxes[i], opt || {}); }); },
       /* 조작 프레임 계측: kind별 페이지 수·평균·p50·최대(ms) */
       perf(reset){
         const g = {};
