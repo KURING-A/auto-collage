@@ -503,6 +503,44 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   #photoMgrSlot .photobar.swap-on{box-shadow:none}
   #photoMgrSlot .photobar.swap-on .pbhead{background:rgba(231,111,81,.10);border-radius:11px;padding:5px 6px;margin:-5px -6px}
 
+  /* ══ 2026-12-18 자리 바꾸기 — 요약 줄 항상 보이는 진입 · 판 아래 상태 바 · 판 위 선택 표시 ══ */
+  .sumline{flex-wrap:wrap;row-gap:6px}
+  .sumline .linkbtn.swapentry{margin-left:auto;color:#b24a2e;background:rgba(231,111,81,.12);border:1.5px solid rgba(231,111,81,.5);
+    border-radius:999px;padding:5px 11px;white-space:nowrap;text-decoration:none}
+  .sumline .linkbtn.swapentry[aria-pressed="true"]{background:#e76f51;border-color:#e76f51;color:#fff}
+  .sumline .linkbtn.swapentry + .linkbtn{margin-left:0}
+  .swapbar{flex:0 0 auto;padding:8px 10px 9px;border-top:1px solid rgba(231,111,81,.35);background:rgba(231,111,81,.09);display:flex;flex-direction:column;gap:6px}
+  .swapbar[hidden]{display:none}
+  .swapbar-main,.swapbar-move{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .swapbar-move[hidden]{display:none}
+  .swapbadge{flex:0 0 auto;font-size:11px;font-weight:800;color:#fff;background:#e76f51;border-radius:999px;padding:3px 8px;white-space:nowrap;line-height:1.35}
+  .swapmsg{flex:1 1 96px;min-width:0;font-size:11.5px;font-weight:800;color:#8a4226;line-height:1.3;word-break:keep-all}
+  .swapmsg b{color:#b33a1c;font-size:12.5px}
+  .swapbtn-list,.swapmovebtn{flex:0 0 auto;min-height:32px;padding:6px 11px;border-radius:999px;border:1.5px solid rgba(231,111,81,.55);background:#fff;color:#b24a2e;
+    font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;line-height:1.2}
+  .swapmovebtn{background:#e76f51;border-color:#e76f51;color:#fff}
+  .swapexit{flex:0 0 auto;min-height:32px;padding:6px 10px;border-radius:999px;border:1.5px solid rgba(25,23,19,.14);background:var(--card);color:var(--muted);
+    font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;line-height:1.2}
+  .swapbar-move label{font-size:11.5px;font-weight:800;color:#8a4226;white-space:nowrap}
+  #swapNum{width:66px;min-height:34px;border:1.5px solid rgba(231,111,81,.6);border-radius:10px;background:#fff;color:var(--ink);
+    font-family:inherit;font-size:13px;font-weight:800;text-align:center;padding:4px 6px;font-variant-numeric:tabular-nums;box-sizing:border-box}
+  .swaphint{flex:1 1 100%;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.35;word-break:keep-all}
+  body.swapmode #cv{cursor:pointer}
+  body.swapmode .stage-card{box-shadow:0 0 0 3px rgba(231,111,81,.42),var(--shadow)}
+  .swapmark{position:absolute;z-index:7;pointer-events:none;border:3px solid #e76f51;border-radius:10px;
+    box-shadow:0 0 0 3px rgba(231,111,81,.22),inset 0 0 0 9999px rgba(231,111,81,.10);box-sizing:border-box}
+  .swapmark[hidden]{display:none}
+  .swapmark span{position:absolute;left:-3px;top:-22px;background:#e76f51;color:#fff;font-size:10.5px;font-weight:800;
+    border-radius:7px 7px 7px 0;padding:2px 7px;white-space:nowrap;line-height:1.4}
+  @media (max-width:899px){
+    .swapbar{padding:8px 9px 9px}
+    .swapbadge{font-size:11.5px}
+    .swapmsg{font-size:12px}
+    .swapbtn-list,.swapmovebtn,.swapexit{min-height:38px;font-size:12px}
+    #swapNum{width:72px;min-height:40px;font-size:14px}
+    .swaphint{display:none}
+  }
+
   @media (max-width:899px){
     :root{--hdr-h:calc(46px + env(safe-area-inset-top,0px));--stage-h:min(44dvh,400px);--bar-h:calc(64px + env(safe-area-inset-bottom,0px));}
     html{height:auto}
@@ -937,12 +975,27 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         </div>
         <canvas id="cv" hidden></canvas>
         <button class="zoombtn" id="zoomBtn" aria-label="미리보기 크게 보기">⤢ 크게</button>
+        <div class="swapmark" id="swapMark" hidden aria-hidden="true"><span id="swapMarkLbl">1번</span></div>
         <div class="moshud" id="mosHud" hidden></div>
       </div>
       <div class="pager" id="pager">
         <button id="prev" aria-label="이전 판">‹</button>
         <span class="pos" id="pos">1 / 1 판</span>
         <button id="next" aria-label="다음 판">›</button>
+      </div>
+      <div class="swapbar" id="swapBar" hidden role="region" aria-label="자리 바꾸기">
+        <div class="swapbar-main">
+          <b class="swapbadge" id="swapBadge">🔁 자리 바꾸기</b>
+          <span class="swapmsg" id="swapMsg">바꿀 사진을 판에서 누르세요</span>
+          <button class="swapbtn-list" id="swapListBtn" type="button" title="사진 목록을 열어 전체 썸네일에서 골라 바꾸기">전체 목록</button>
+          <button class="swapexit" id="swapExit" type="button" aria-label="자리 바꾸기 끝내기" title="자리 바꾸기 끝내기">✕</button>
+        </div>
+        <div class="swapbar-move" id="swapMoveRow" hidden>
+          <label for="swapNum">옮길 자리</label>
+          <input id="swapNum" type="number" inputmode="numeric" min="1" step="1" placeholder="번호" aria-label="옮길 번호">
+          <button class="swapmovebtn" id="swapMoveBtn" type="button">번 자리로 이동</button>
+          <span class="swaphint" id="swapHint">다른 판 사진과 바꾸려면 판을 넘겨(‹ ›) 사진을 누르세요</span>
+        </div>
       </div>
     </div>
     </div>
@@ -989,6 +1042,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       </div>
       <div class="sumline">
         <span id="sumShort">사진 0장</span>
+        <button class="linkbtn swapentry" id="swapEntry" type="button" aria-pressed="false" title="두 사진의 자리만 맞바꾸거나 번호를 넣어 바로 그 자리로 옮깁니다">🔁 자리 바꾸기</button>
         <button class="linkbtn" id="sumReview" type="button" hidden>검토 ›</button>
       </div>
     </div>
@@ -1073,7 +1127,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     <div class="pbhead">
       <span>사진을 누른 뒤 ◀ ▶ · ↻ · ✕</span>
       <button class="chip" id="stripToggle" type="button" hidden>전체 보기</button>
-      <button class="chip" id="swapBtn" type="button" aria-pressed="false" title="켜 두고 사진 두 장을 차례로 누르면 두 칸의 자리만 맞바뀝니다">🔁 교체 모드</button>
+      <button class="chip" id="swapBtn" type="button" aria-pressed="false" title="켜 두고 판이나 목록에서 사진 두 장을 차례로 누르면 두 칸의 자리만 맞바뀝니다">🔁 자리 바꾸기</button>
       <button class="chip" id="undoBtn" type="button" hidden title="방금 바꾼 사진을 한 번에 되돌립니다">↩ 되돌리기</button>
       <div class="ptacts">
         <button data-act="left" title="앞으로 이동" aria-label="앞으로 이동">◀</button>
@@ -1107,8 +1161,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     <div class="plist" id="plist"></div>
   </div>
   <div class="row swaprow">
-    <div class="lbl"><span>자리 맞바꾸기</span><b id="swapInfo">꺼짐</b></div>
-    <button class="dynbtn" id="swapBtn2" type="button">🔁 교체 모드 켜기</button>
+    <div class="lbl"><span>자리 바꾸기</span><b id="swapInfo">꺼짐</b></div>
+    <button class="dynbtn" id="swapBtn2" type="button">🔁 자리 바꾸기 켜기</button>
   </div>
   <div class="mgr-slot" id="photoMgrSlot"></div>
   <button class="clear-btn" id="clearAll" type="button">🗑 사진 전체 삭제 (작업 끝났으면 누르세요)</button>
@@ -1379,6 +1433,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   const stripToggle = $('#stripToggle'), plist = $('#plist'), gPhotoInfo = $('#gPhotoInfo'), toast = $('#toast');
   const dropmask = $('#dropmask'), zoomBtn = $('#zoomBtn');
   const swapBtn = $('#swapBtn'), swapBtn2 = $('#swapBtn2'), swapInfo = $('#swapInfo');
+  const swapEntry = $('#swapEntry'), swapBar = $('#swapBar'), swapMsg = $('#swapMsg'), swapListBtn = $('#swapListBtn'), swapExit = $('#swapExit');
+  const swapMoveRow = $('#swapMoveRow'), swapNum = $('#swapNum'), swapMoveBtn = $('#swapMoveBtn'), swapMark = $('#swapMark'), swapMarkLbl = $('#swapMarkLbl');
 
   const RATIO = {'1:1':1, '4:5':0.8, '3:4':0.75, '9:16':0.5625, '16:9':1.7778, 'a4':0.7071};
   const RATIO_LABEL = {'1:1':'1:1', '4:5':'4:5', '3:4':'3:4', '9:16':'9:16', '16:9':'16:9', 'a4':'A4 인쇄', custom:'직접'};
@@ -1414,7 +1470,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
 
   let photos = [];
   let sel = -1, page = 0, stopFlag = false, stripAll = false, tab = 'frame';
-  let swapMode = false, swapFrom = -1;   /* 교체 모드: 두 사진을 차례로 눌러 자리만 바꾸기 */
+  let swapMode = false, swapFrom = -1;   /* 자리 바꾸기: 판·목록에서 사진 두 장을 차례로 눌러 자리만 바꾸기 · 번호로 바로 이동 */
   let cfg = {per:4, ratio:'1:1', cw:1440, ch:1440, lay:'auto', tilt:50, gap:10, autoGap:1, bg:'grid',
              style:'round', deco:'soft', font:'sans', caption:1, cap:'', preset:'dynamic', dynamic:1,
              faceCrop:1, outType:'jpeg', quality:0.92, smartCount:1,
@@ -1480,6 +1536,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   const pages = () => pageRanges().length;
   const pageStart = i => { const r = pageRanges()[Math.max(0, Math.min(pageRanges().length - 1, i | 0))]; return r ? r.s : 0; };
   const pageEnd = i => { const r = pageRanges()[Math.max(0, Math.min(pageRanges().length - 1, i | 0))]; return r ? r.e : 0; };
+  const pageOfIndex = i => { const rs = pageRanges(); for(let p = 0; p < rs.length; p++){ if(i >= rs[p].s && i < rs[p].e) return p; } return Math.max(0, rs.length - 1); };
   const pageSlice = i => { const a = pageStart(i), b = pageEnd(i); return photos.slice(a, b); };
   const curSlice = () => { const a = pageStart(page), b = pageEnd(page); return [a, b]; };
 
@@ -3378,6 +3435,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     const info = await drawPage(cv, page, {ui: true, live: true, k: liveScale(planFor(page))});
     if(my !== renderToken) return;
     curPageInfo = info;
+    paintSwapMark();
     const sub = document.getElementById('posSub');
     if(sub) sub.textContent = '사진 ' + (a + 1) + '–' + b + '번 · ' + (info.tplName || '자동');
     paintAdjust();
@@ -3439,6 +3497,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       if(bmps.length && bmps.some(b => !b)){ scheduleRender(); return; }
       const t0 = performance.now();
       curPageInfo = drawPlan(cv, plan, bmps, {ui: true, live: true, lite: true, k: liveScale(plan)});
+      paintSwapMark();
       perfMark('live', performance.now() - t0, {w: cv.width});
     });
   }
@@ -3604,8 +3663,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     const p = photos[i];
     if(swapMode){
       ptname.textContent = swapFrom >= 0
-        ? (swapFrom + 1) + '번 선택됨 · 바꿀 다른 사진을 누르세요'
-        : '교체 모드 · 바꿀 두 사진을 차례로 누르세요';
+        ? (swapFrom + 1) + '번 선택됨 · 바꿀 다른 사진을 누르거나 번호로 옮기세요'
+        : '자리 바꾸기 · 바꿀 두 사진을 차례로 누르세요';
     } else {
       ptname.textContent = p ? ((i + 1) + '번 사진 선택됨 · ◀ ▶ 순서 변경 · ↻ 회전') :
         (photos.length > 60 && !stripAll ? '이 판 사진만 표시 중' : '사진을 누른 뒤 ◀ ▶ 로 순서 변경 · ↻ 회전');
@@ -3672,27 +3731,96 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     markOrderManual();
     const t = photos[a]; photos[a] = photos[b]; photos[b] = t;
     sel = b; swapFrom = -1;
-    renderStrip(); renderPlist(); requestRender(); renderCleanup();
+    renderStrip(); renderPlist(); syncSwapBar(); requestRender(); renderCleanup();
     showToast((a + 1) + '번 ↔ ' + (b + 1) + '번 자리를 바꿨어요', true);
   }
-  /* 교체 모드: 첫 번째 탭 = 기준, 두 번째 탭 = 맞바꿀 자리 */
+  /* 자리 바꾸기: 첫 번째 탭 = 기준, 두 번째 탭 = 맞바꿀 자리 */
   function tapSwap(i){
-    if(swapFrom < 0){ swapFrom = i; sel = i; renderStrip(); renderPlist(); showToast((i + 1) + '번 사진 선택 · 바꿀 다른 사진을 누르세요'); return; }
-    if(swapFrom === i){ swapFrom = -1; sel = -1; renderStrip(); renderPlist(); return; }
+    if(i < 0 || i >= photos.length) return;
+    if(swapFrom < 0){
+      swapFrom = i; sel = i;
+      renderStrip(); renderPlist(); syncSwapBar();
+      showToast((i + 1) + '번 사진 선택 · 바꿀 다른 사진을 누르거나 번호를 넣으세요');
+      return;
+    }
+    if(swapFrom === i){ swapFrom = -1; sel = -1; renderStrip(); renderPlist(); syncSwapBar(); return; }
     const a = swapFrom; swapFrom = -1;
     swapPhotos(a, i);
   }
+  /* 판 위에 선택한 사진 칸을 주황 테두리로 표시한다 */
+  function paintSwapMark(){
+    if(!swapMark) return;
+    if(!swapMode || swapFrom < 0 || !curPageInfo || cv.hidden){ swapMark.hidden = true; return; }
+    const cell = swapFrom - pageStart(page);
+    const b = (cell >= 0 && cell < curPageInfo.count) ? curPageInfo.boxes[cell] : null;
+    if(!b){ swapMark.hidden = true; return; }
+    const r = cv.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    if(!r.width || !r.height){ swapMark.hidden = true; return; }
+    swapMark.hidden = false;
+    swapMark.style.left = (r.left - sr.left + (b.x / curPageInfo.W) * r.width) + 'px';
+    swapMark.style.top = (r.top - sr.top + (b.y / curPageInfo.H) * r.height) + 'px';
+    swapMark.style.width = ((b.w / curPageInfo.W) * r.width) + 'px';
+    swapMark.style.height = ((b.h / curPageInfo.H) * r.height) + 'px';
+    if(swapMarkLbl) swapMarkLbl.textContent = (swapFrom + 1) + '번';
+  }
+  /* 자리 바꾸기 상태 바 — 지금 무엇이 선택됐는지, 번호로 옮길 입력칸을 보여 준다 */
+  function syncSwapBar(){
+    if(swapBar) swapBar.hidden = !swapMode;
+    document.body.classList.toggle('swapmode', swapMode);
+    if(swapEntry){
+      swapEntry.setAttribute('aria-pressed', String(swapMode));
+      swapEntry.textContent = swapMode ? '🔁 자리 바꾸기 켬' : '🔁 자리 바꾸기';
+    }
+    const n = photos.length;
+    const chosen = swapMode && swapFrom >= 0 && swapFrom < n;
+    if(chosen){
+      if(swapMsg) swapMsg.innerHTML = '<b>' + (swapFrom + 1) + '번</b> 선택됨 · 바꿀 사진을 누르거나 번호로 옮기세요';
+      if(swapNum){ swapNum.max = String(n); swapNum.placeholder = '번호'; swapNum.title = (swapFrom + 1) + '번 사진을 옮길 자리 번호 (1~' + n + ')'; }
+      if(swapMoveRow) swapMoveRow.hidden = false;
+    } else {
+      if(swapMsg) swapMsg.textContent = '바꿀 사진을 판에서 누르세요';
+      if(swapMoveRow) swapMoveRow.hidden = true;
+    }
+    paintSwapMark();
+  }
   function setSwapMode(on){
     swapMode = !!on; swapFrom = -1;
-    if(swapMode) sel = -1;
+    if(swapMode){
+      sel = -1;
+      /* 100장처럼 많으면 자리 바꾸기할 땐 전체 썸네일을 바로 펼쳐 둔다 */
+      if(photos.length > 60) stripAll = true;
+    }
     swapBtn.setAttribute('aria-pressed', String(swapMode));
-    swapBtn.textContent = swapMode ? '🔁 교체 모드 켬' : '🔁 교체 모드';
+    swapBtn.textContent = swapMode ? '🔁 자리 바꾸기 켬' : '🔁 자리 바꾸기';
     swapBtn2.setAttribute('aria-pressed', String(swapMode));
-    swapBtn2.textContent = swapMode ? '🔁 교체 모드 끄기' : '🔁 교체 모드 켜기';
-    swapInfo.textContent = swapMode ? '켜짐 · 두 장을 차례로' : '꺼짐';
+    swapBtn2.textContent = swapMode ? '🔁 자리 바꾸기 끄기' : '🔁 자리 바꾸기 켜기';
+    swapInfo.textContent = swapMode ? '켜짐 · 판에서 두 사진을 차례로' : '꺼짐';
     const pb = document.getElementById('photobar'); if(pb) pb.classList.toggle('swap-on', swapMode);
-    renderStrip(); renderPlist();
-    if(swapMode) showToast('교체 모드 — 사진 두 장을 차례로 누르세요', true);
+    syncStripToggle();
+    renderStrip(); renderPlist(); syncSwapBar();
+    if(swapMode) showToast('자리 바꾸기 — 판이나 목록에서 바꿀 사진을 누르세요', true);
+  }
+  /* 번호만 넣어 바로 그 자리로 옮기기 (사이 사진은 한 칸씩 밀린다) */
+  function swapJumpTo(v){
+    const total = photos.length;
+    if(swapFrom < 0){ showToast('먼저 바꿀 사진을 눌러 주세요'); return; }
+    const num = Math.floor(Number(v));
+    if(!isFinite(num) || num < 1 || num > total){
+      showToast('1~' + total + '번 사이 번호를 넣어 주세요');
+      if(swapNum) swapNum.focus();
+      return;
+    }
+    const from = swapFrom, to = num - 1;
+    if(from === to){ if(swapNum) swapNum.value = ''; return; }
+    swapFrom = -1;
+    markOrderManual();
+    const [it] = photos.splice(from, 1);
+    photos.splice(to, 0, it);
+    sel = to;
+    page = pageOfIndex(to);
+    if(swapNum) swapNum.value = '';
+    renderStrip(); renderPlist(); syncSwapBar(); requestRender(); renderCleanup();
+    showToast((from + 1) + '번 사진을 ' + (to + 1) + '번 자리로 옮겼어요 · ' + (page + 1) + '/' + pages() + '판', true);
   }
   function movePhoto(from, to){
     if(to < 0 || to >= photos.length || from === to) return;
@@ -3700,7 +3828,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     const [it] = photos.splice(from, 1);
     photos.splice(to, 0, it);
     sel = to; swapFrom = -1;
-    renderStrip(); renderPlist(); requestRender(); renderCleanup();
+    renderStrip(); renderPlist(); if(swapMode) syncSwapBar(); requestRender(); renderCleanup();
   }
   function deletePhoto(i){
     const p = photos[i]; if(!p) return;
@@ -3711,7 +3839,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(sel >= photos.length) sel = -1;
     swapFrom = -1;
     const P = pages(); if(page > P - 1) page = P - 1;
-    renderStrip(); renderPlist(); requestRender(); renderCleanup();
+    renderStrip(); renderPlist(); syncSwapBar(); requestRender(); renderCleanup();
     showToast((i + 1) + '번 사진을 뺐어요 · 사진 정리에서 복구 안 됨(직접 뺌)');
   }
 
@@ -4079,7 +4207,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     p._cand=null; p._excl={kind,label,group:group||''};
     if(!parked.includes(p)) parked.push(p);
     if(sel===p) sel=-1; else if(i>=0 && sel>i) sel--;
-    if(swapFrom===i) swapFrom=-1;
+    if(swapFrom===i) { swapFrom=-1; if(swapMode) syncSwapBar(); }
     if(page>pages()-1) page=Math.max(0,pages()-1);
     analysisSchedule();
   }
@@ -4477,7 +4605,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       if(isHeicFile(p.file)){ p.heic = true; p.heicPending = true; heicPending++; heicState.queue.push(p); }
     });
     sel=-1; swapFrom=-1;
-    renderStrip(); renderPlist(); requestRender(); renderCleanup();
+    renderStrip(); renderPlist(); if(swapMode) syncSwapBar(); requestRender(); renderCleanup();
     const notes = [];
     if(skipped.length) notes.push('사진 파일 아님 '+skipped.length+'장 건너뜀');
     if(unsupported.length) notes.push('지원 안 하는 형식 '+unsupported.length+'장 건너뜀 ('+unsupported.slice(0,1).join(',')+')');
@@ -5104,7 +5232,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
                    sx: e.clientX, sy: e.clientY, lastX: e.clientX, lastY: e.clientY, moved: false,
                    rect: cv.getBoundingClientRect()};
       pinchState = null;
-    } else if(activePts.size === 2){
+    } else if(activePts.size === 2 && !swapMode){
       const arr = Array.from(activePts.values());
       const d = Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
       let cell = hitCellAt(arr[0].pt); if(cell < 0) cell = hitCellAt(arr[1].pt);
@@ -5130,7 +5258,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       applyZoom(pinchState.z0 * d / pinchState.d0);
       e.preventDefault();
       return;
-    }    if(dragState && dragState.id === e.pointerId){
+    }    if(dragState && dragState.id === e.pointerId && !swapMode){
       const dx = e.clientX - dragState.sx, dy = e.clientY - dragState.sy;
       if(!dragState.moved && Math.hypot(dx, dy) > 6){
         dragState.moved = true;
@@ -5158,7 +5286,10 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         if(e.type === 'pointerup' && !ds.moved){
           const pt = cvPoint(e);
           const cell = hitCellAt(pt);
-          if(cell >= 0) openReplaceSheet(cell);
+          /* 자리 바꾸기 켜짐: 판 위 사진을 눌러 첫 번째 선택 → 다른 판(‹ ›)을 넘겨 누르면 자리 맞바꾸기 */
+          if(swapMode){
+            if(cell >= 0) tapSwap(pageStart(page) + cell);
+          } else if(cell >= 0) openReplaceSheet(cell);
           else closeReplaceSheet();
         }
       }
@@ -5345,6 +5476,12 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   });
   swapBtn.addEventListener('click', () => setSwapMode(!swapMode));
   swapBtn2.addEventListener('click', () => setSwapMode(!swapMode));
+  if(swapEntry) swapEntry.addEventListener('click', () => setSwapMode(!swapMode));
+  if(swapExit) swapExit.addEventListener('click', () => { setSwapMode(false); showToast('자리 바꾸기를 끝냈어요'); });
+  if(swapListBtn) swapListBtn.addEventListener('click', () => { closeReplaceSheet(); openSheet('photoSheet'); renderStrip(); renderPlist(); paintAdjust(); });
+  if(swapMoveBtn) swapMoveBtn.addEventListener('click', () => swapJumpTo(swapNum.value));
+  if(swapNum) swapNum.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); swapJumpTo(swapNum.value); } });
+  window.addEventListener('resize', () => paintSwapMark());
   /* 작업 완료 후 전체 삭제 — 목록·캐시·ObjectURL·미리보기 캔버스까지 메모리에서 모두 해제한다 */
   function clearAllPhotos(){
     const totalNow = photos.length + parked.length;
@@ -5357,6 +5494,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     sel = -1; page = 0; analysis.total=0; analysis.done=0; analysis.pending=0; analysis._finishedFlag=true; analysis.paused=false;
     orderLocked=false; lastSaveFailures=[]; saveResumeAt=-1; saveResumeMeta=''; stripAll=false;
     thumbRunning=0;
+    if(swapMode) setSwapMode(false);
     renderStrip(); renderPlist(); requestRender(); renderCleanup(); syncCleanSheet();
     showToast('사진을 모두 메모리에서 지웠어요 · 설정만 남습니다');
     acTrack('clear_all', {count: totalNow});
@@ -6840,6 +6978,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     restoreAllParked, reapplyRecommendations, buildVerification,
     get analysis(){ return {total:analysis.total, done:analysis.done, pending:analysis.pending, paused:analysis.paused, workers:anWorkers.length, concurrency:AN_WORKERS, failed:failedFileCount()}; },
     get orderLocked(){ return orderLocked; },
+    get swap(){ return {mode: swapMode, from: swapFrom, page: page, stripAll: stripAll}; },
+    get names(){ return photos.map(p => p.name || ''); },
     debug: {
       canvasSize,
       setConfig(c){
