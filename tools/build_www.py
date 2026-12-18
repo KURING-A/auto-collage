@@ -34,20 +34,28 @@ REQUIRED = [
 
 
 ADSENSE_RE = re.compile(r'\n?\s*<script[^>]*pagead2\.googlesyndication\.com[^>]*>\s*</script>', re.I)
+# 웹 전용 GA4 방문 통계 태그(주석 + gtag.js 로더 + 설정 스크립트) — 앱 사본에서는 걷어 낸다.
+GA4_RE = re.compile(
+    r'\n?[ \t]*<!--\s*GA4:[^\n]*-->\s*'
+    r'<script[^>]*googletagmanager\.com/gtag/js[^>]*>\s*</script>\s*'
+    r'<script>\s*.*?gtag\(\s*[\'"]config[\'"]\s*,\s*[\'"]G-[A-Z0-9]+[\'"]\s*\);\s*</script>',
+    re.S | re.I,
+)
 
 
-def strip_adsense(path):
-    """복사해 온 앱용 HTML(모든 페이지)에서 애드센스 로더 스크립트만 걷어 낸다."""
+def strip_web_only(path):
+    """복사해 온 앱용 HTML(모든 페이지)에서 애드센스 로더·GA4 태그만 걷어 낸다."""
     try:
         with open(path, encoding='utf-8') as f:
             html = f.read()
     except OSError:
         return
     new, n = ADSENSE_RE.subn('', html)
-    if n:
+    new, n2 = GA4_RE.subn('', new)
+    if n or n2:
         with open(path, 'w', encoding='utf-8') as f:
             f.write(new)
-        print('앱용 사본에서 애드센스 로더 %d개 제거: %s' % (n, os.path.relpath(path, ROOT)))
+        print('앱용 사본에서 웹 전용 스크립트 제거: %s (AdSense %d, GA4 %d)' % (os.path.relpath(path, ROOT), n, n2))
 
 
 def main():
@@ -69,14 +77,15 @@ def main():
         else:
             missing.append(name + '/')
 
-    # 앱(.aab) 안에는 AdSense 로더를 넣지 않는다.
+    # 앱(.aab) 안에는 AdSense 로더·GA4 태그를 넣지 않는다.
     #  · AdSense 광고는 웹 페이지에 붙이는 것이고, WebView 앱에 그대로 싣는 것은 애드센스 정책에 어긋난다.
     #  · 앱에는 광고가 없다고 Play 스토어에 신고하므로(광고 포함 = 아니오) 실제로도 없어야 한다.
-    #  · 웹(GitHub Pages·사진합치기콜라주.kr)에 나가는 index.html 은 그대로 둔다 — 여기서 복사본만 손본다.
+    #  · GA4 웹 방문 통계 태그도 웹(사진합치기콜라주.kr) 전용이다. 앱은 Play 데이터 보안에서 수집·공유 없음으로 신고했고, 앱의 외부 통신을 늘리지 않기 위해 앱 사본에서는 걷어 낸다.
+    #  · 웹(GitHub Pages·사진합치기콜라주.kr)에 나가는 HTML 은 그대로 둔다 — 여기서 복사본만 손본다.
     for base, _dirs, files in os.walk(WWW):
         for name in files:
             if name.endswith('.html'):
-                strip_adsense(os.path.join(base, name))
+                strip_web_only(os.path.join(base, name))
 
     bad = [p for p in REQUIRED if not os.path.isfile(os.path.join(WWW, p))]
     total = 0
