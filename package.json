@@ -1,6 +1,6 @@
 {
   "name": "auto-collage",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "자동 콜라주 — 사진 모자이크·콜라주 웹앱(정적)과 안드로이드(Capacitor) 껍데기",
   "scripts": {

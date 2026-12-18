@@ -3,8 +3,11 @@
  *  · 브라우저에서는 아무 것도 바뀌지 않는다. CollageNative.isNative() 가 false 면
  *    앱(index.html)은 기존 a.download / navigator.share / showDirectoryPicker 경로를 그대로 탄다.
  *  · 앱(Capacitor) 안에서는 다운로드 매니저도 Web Share API 도 없어서 a.download·navigator.share 가
- *    조용히 실패한다. 그래서 이 파일이 @capacitor/filesystem 으로 파일을 쓰고
- *    @capacitor/share 로 안드로이드 공유 시트를 띄운다.
+ *    조용히 실패한다. 그래서 이 파일이
+ *      - 갤러리 직접 저장: @CapacitorPlugin SaveToGallery(안드로이드 네이티브, MediaStore) 로
+ *        Pictures/자동 콜라주 앨범에 바로 insert (공유 시트 없음) — 주 저장 경로.
+ *      - 공유: @capacitor/filesystem 으로 캐시에 쓴 뒤 @capacitor/share 로 안드로이드 공유 시트
+ *        (더보기 → 공유하기 같은 보조 경로).
  *  · 플러그인 JS 래퍼를 쓰지 않고 window.Capacitor 의 브리지(nativePromise/nativeCallback)를
  *    직접 부른다 — 이 앱은 번들러 없이 정적 파일로 배포되기 때문이다.
  *  · 파일 이름은 공유용(캐시)과 보관용(문서)을 나눈다.
@@ -17,10 +20,12 @@
 (function (win) {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var CACHE_FOLDER = 'auto-collage';       /* 캐시 안 하위 폴더 — 공유용 */
   var DOC_FOLDER = '자동 콜라주';           /* 문서 안 하위 폴더 — 보관용 사본 */
+  var GALLERY_ALBUM = '자동 콜라주';        /* 안드로이드 갤러리 앨범 — Pictures/자동 콜라주 */
   var WRITE_TIMEOUT = 90000;                /* 큰 판(수 MB)도 base64 로 넘어간다 */
+  var GALLERY_TIMEOUT = 120000;             /* MediaStore insert + 파일 쓰기 */
   var SHARE_TIMEOUT = 240000;               /* 사용자가 공유 화면에서 고를 때까지 기다린다 */
   var TRACE_MAX = 40;
 
@@ -169,10 +174,68 @@
     return /cancel/i.test(m);
   }
 
+  /* ── 갤러리 직접 저장 (SaveToGallery 플러그인) ─────────────────────────
+   *  안드로이드 앱에는 MediaStore.Images 에 바로 insert 하는 커스텀 플러그인(SaveToGallery)이
+   *  들어 있다. 공유 시트·카톡을 거치지 않고 Pictures/자동 콜라주 앨범에 저장한다.
+   *  플러그인이 없는 옛 빌드에서는 hasGallery() 가 false(또는 호출이 실패) → 호출한 쪽이 공유로 물러난다. */
+  function hasGallery() {
+    if (!isNative() || platform() !== 'android') return false;
+    var c = cap();
+    try {
+      if (c && typeof c.isPluginAvailable === 'function') return !!c.isPluginAvailable('SaveToGallery');
+    } catch (e) {}
+    try {
+      if (c && c.Plugins && c.Plugins.SaveToGallery) return true;
+    } catch (e) {}
+    try {
+      if (c && c.PluginHeaders && c.PluginHeaders.length) {
+        for (var i = 0; i < c.PluginHeaders.length; i++) {
+          if (c.PluginHeaders[i] && c.PluginHeaders[i].name === 'SaveToGallery') return true;
+        }
+        return false;
+      }
+    } catch (e) {}
+    return true;   /* 판별할 수 없으면 시도해 보고, 실패하면 호출한 쪽이 공유로 물러난다 */
+  }
+
+  function mimeOf(name) {
+    var s = String(name || '').toLowerCase();
+    if (/\.png$/.test(s)) return 'image/png';
+    if (/\.webp$/.test(s)) return 'image/webp';
+    return 'image/jpeg';
+  }
+
+  /* 결과 이미지 한 장을 갤러리(Pictures/자동 콜라주)에 바로 저장한다.
+   *  name 은 갤러리·파일 관리자에 보이는 파일 이름(한글 가능). */
+  function saveToGallery(blob, name) {
+    if (!isNative()) return Promise.reject(capError('not-native', 'NOT-NATIVE'));
+    if (!blob) return Promise.reject(capError('empty-blob', 'BLOCK'));
+    var safe = String(name || 'collage.jpg').replace(/[\\/:*?"<>|]/g, '_');
+    var mime = blob.type || mimeOf(safe);
+    return toBase64(blob).then(function (b64) {
+      return withTimeout(call('SaveToGallery', 'saveImage', {
+        data: b64,
+        name: safe,
+        mime: mime,
+        album: GALLERY_ALBUM
+      }), GALLERY_TIMEOUT, 'SaveToGallery.saveImage');
+    }).then(function (r) {
+      var o = r || {};
+      return {
+        uri: o.uri || '',
+        name: o.name || safe,
+        album: o.album || ('Pictures/' + GALLERY_ALBUM)
+      };
+    });
+  }
+
   win.CollageNative = {
     version: VERSION,
+    galleryAlbum: 'Pictures/' + GALLERY_ALBUM,
     isNative: isNative,
     platform: platform,
+    hasGallery: hasGallery,
+    saveToGallery: saveToGallery,
     writeImage: writeImage,
     persistImage: persistImage,
     shareFiles: shareFiles,

@@ -2,6 +2,14 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
+<!-- GA4: 웹 방문 통계 (Google 애널리틱스 4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-90Q9HGF3Q8"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-90Q9HGF3Q8');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>자동 콜라주 — 사진 300장, 한 번에 75장으로 (4컷 기준 · 무료) | auto-collage</title>
 <meta name="description" content="사진 300장을 한 번에 넣으면 4컷 기준 75장 콜라주로 자동으로 정리합니다. 2·3·4·6·9장 콜라주와 올린 사진을 모두 한 판에 담는 합치기, 1:1·4:5·9:16 비율, 얼굴 자동 모자이크와 직접 모자이크, JPG·PNG 저장·공유까지. 무료 · 회원가입 없음 · 워터마크 없음 · 사진은 내 기기에서만 처리됩니다.">
@@ -10,8 +18,8 @@
 <meta name="author" content="auto-collage">
 <!-- GSC-VERIFY : Google Search Console 소유 확인 메타 태그를 이 자리에 붙여넣으세요.
      예) <meta name="google-site-verification" content="발급받은_문자열"> -->
-<!-- NAVER-VERIFY : 네이버 서치어드바이저 소유 확인 메타 태그를 이 자리에 붙여넣으세요.
-     예) <meta name="naver-site-verification" content="발급받은_문자열"> -->
+<!-- NAVER: 네이버 서치어드바이저 소유 확인 (2026-12-18) -->
+<meta name="naver-site-verification" content="7ba821c32834bc18516b922ea235a56c2cf799d0" />
 <link rel="canonical" href="./">
 <link rel="alternate" hreflang="ko" href="./">
 <link rel="alternate" hreflang="en" href="en/">
@@ -681,6 +689,11 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   .save-note[hidden]{display:none}
   .save-opt .so-tx small.share-warn{color:#a5302a}
   .toast .toast-sm{font-size:10.5px}
+  /* 2026-12-18 — 저장 완료 토스트에 결과 미리보기 한 칸(작은 썸네일) */
+  .toast .tthumb{display:inline-block;width:30px;height:30px;border-radius:7px;object-fit:cover;vertical-align:middle;
+    margin-right:8px;border:1.5px solid rgba(255,255,255,.65);background:#fff}
+  .toast .ttext{vertical-align:middle}
+  .toast.has-thumb{padding:7px 14px 7px 8px;border-radius:999px}
   @media (min-width:900px){
     body.is-empty .side, body.is-empty .actions{display:none}
     body.is-empty .app{grid-template-columns:minmax(0,1fr)}
@@ -756,6 +769,17 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   /* 합치기(전체 1판) — 장수 줄 끝에 붙는 세 번째 축 */
   .mchip.mergechip{flex:0 0 auto;min-height:38px;padding:8px 10px;font-size:12px;gap:4px;white-space:nowrap}
   .mchip.mergechip[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--mint-ink);box-shadow:0 3px 10px rgba(55,197,164,.24)}
+  /* 2026-12-18 — 만들기 방식(콜라주 / 합치기)을 맨 윗줄에 나란히 두어 한눈에 구분한다 */
+  .ctlrow.moderow{gap:7px}
+  .ctrlbar .seg.segmode{flex:1 1 auto;gap:5px}
+  .ctrlbar .seg.segmode button{min-width:0;min-height:40px;padding:9px 8px;font-size:12.5px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+  .ctrlbar .seg.segmode button small{font-size:10px;font-weight:700;opacity:.78;margin-left:1px}
+  .ctrlbar #perRowC[hidden]{display:none}
+  .ctrlbar #perRowC .ctllbl{width:44px}
+  @media (max-width:899px){
+    .ctrlbar .seg.segmode button{min-height:42px;font-size:12.5px;padding:8px 6px}
+  }
   .sumline{display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px dashed var(--line);
     font-size:11.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.35}
   .sumline #sumShort b{color:var(--ink)}
@@ -925,17 +949,24 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
 
     <div class="side-col">
     <div class="ctrlbar" id="ctrlbar" aria-label="빠른 설정">
-      <div class="ctlrow">
-        <span class="ctllbl">장수</span>
-        <div class="seg" id="segPerC" role="group" aria-label="한 판에 몇 장">
-          <button data-k="per" data-v="2" aria-pressed="false">2</button>
-          <button data-k="per" data-v="3" aria-pressed="false">3</button>
-          <button data-k="per" data-v="4" aria-pressed="true">4</button>
-          <button data-k="per" data-v="6" aria-pressed="false">6</button>
-          <button data-k="per" data-v="9" aria-pressed="false">9</button>
+      <div class="ctlrow moderow">
+        <span class="ctllbl">만들기</span>
+        <div class="seg segmode" id="segModeC" role="group" aria-label="만들기 방식 — 콜라주 또는 합치기">
+          <button id="modeCollage" type="button" aria-pressed="true"
+                  title="콜라주 — 한 판에 2·3·4·6·9컷으로 나눠 여러 판으로 만듭니다"><span aria-hidden="true">🖼</span> 콜라주</button>
+          <button id="mergeBtn" type="button" aria-pressed="false"
+                  title="합치기 — 올린 사진 전부를 한 판에 (전체 1판) · 콜라주·모자이크 그대로"><span aria-hidden="true">🧩</span> 합치기<small>전체 1판</small></button>
         </div>
-        <button class="mchip mergechip" id="mergeBtn" type="button" data-k="per" data-v="all" aria-pressed="false"
-                title="올린 사진 전부를 한 판에 (전체 1판) — 콜라주·모자이크 그대로"><span aria-hidden="true">🧩</span> 합치기</button>
+      </div>
+      <div class="ctlrow" id="perRowC">
+        <span class="ctllbl">한 판에</span>
+        <div class="seg" id="segPerC" role="group" aria-label="콜라주 한 판에 몇 컷">
+          <button data-k="per" data-v="2" aria-pressed="false">2컷</button>
+          <button data-k="per" data-v="3" aria-pressed="false">3컷</button>
+          <button data-k="per" data-v="4" aria-pressed="true">4컷</button>
+          <button data-k="per" data-v="6" aria-pressed="false">6컷</button>
+          <button data-k="per" data-v="9" aria-pressed="false">9컷</button>
+        </div>
       </div>
       <div class="ctlrow">
         <span class="ctllbl">비율</span>
@@ -988,8 +1019,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   <h3>이렇게 씁니다</h3>
   <ol>
     <li><b>사진 넣기</b> — <b>📷 사진 한 번에 선택하기</b>로 여러 장을 고르면 판이 자동으로 나뉩니다.</li>
-    <li><b>맞추기</b> — 장수(2·3·4·6·9)와 비율(1:1·4:5·9:16)을 고르고, 얼굴은 <b>😶 얼굴 자동 모자이크</b>로 한 번에 가립니다. 단체사진은 작은 얼굴까지 찾고, 가리는 모양(픽셀·부드럽게·스마일·별)을 고를 수 있습니다. 더 가릴 곳은 <b>🖌 직접 모자이크</b>로 칠하면 됩니다.</li>
-    <li><b>저장하기</b> — 휴대폰에서는 <b>저장</b> 버튼 한 번이면 판 전체가 바로 저장됩니다(안드로이드는 다운로드 폴더 → 갤러리의 ‘다운로드’, 아이폰은 공유 화면에서 ‘이미지 저장’). <b>더보기</b>에서 전체 ZIP·카톡·밴드 공유·이 판만 저장을 고를 수 있고, PC는 전체 ZIP으로 받아 정리하기 좋습니다.</li>
+    <li><b>맞추기</b> — 맨 윗줄 <b>만들기</b>에서 <b>🖼 콜라주</b>(한 판에 2컷·3컷·4컷·6컷·9컷) 또는 <b>🧩 합치기</b>(올린 사진 전체를 한 판에)를 고르고, 비율(1:1·4:5·9:16)을 정합니다. 얼굴은 <b>😶 얼굴 자동 모자이크</b>로 한 번에 가립니다. 단체사진은 작은 얼굴까지 찾고, 가리는 모양(픽셀·부드럽게·스마일·별)을 고를 수 있습니다. 더 가릴 곳은 <b>🖌 직접 모자이크</b>로 칠하면 됩니다.</li>
+    <li><b>저장하기</b> — 앱에서는 <b>갤러리에 저장</b> 버튼 한 번이면 공유 화면 없이 사진 앱의 ‘자동 콜라주’ 앨범(Pictures/자동 콜라주)에 바로 저장됩니다. 웹 휴대폰에서는 판 전체가 JPG로 내려받아져 갤러리의 ‘다운로드’에 보이고(안드로이드 크롬), 아이폰은 공유 화면에서 ‘이미지 저장’을 누릅니다. <b>더보기</b>에서 카톡·밴드 공유·전체 ZIP·이 판만 저장을 고를 수 있고, PC는 전체 ZIP으로 받아 정리하기 좋습니다.</li>
   </ol>
 
   <h3>이런 때 씁니다</h3>
@@ -1285,11 +1316,11 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   <div class="save-opts" id="saveOpts">
     <button class="save-opt primary" id="optImages" data-opt="photos">
       <span class="so-ic" aria-hidden="true">🖼️</span>
-      <span class="so-tx"><b>사진으로 저장</b><small id="optPhotosSub">판마다 차례로 저장합니다 · 브라우저가 여러 파일 저장을 물으면 ‘허용’을 누르세요</small></span>
+      <span class="so-tx"><b id="optPhotosTitle">사진으로 저장</b><small id="optPhotosSub">판마다 차례로 저장합니다 · 브라우저가 여러 파일 저장을 물으면 ‘허용’을 누르세요</small></span>
     </button>
     <button class="save-opt" id="optShare" data-opt="share">
       <span class="so-ic" aria-hidden="true">📤</span>
-      <span class="so-tx"><b>여러 장 바로 공유</b><small id="optShareSub">카톡·밴드·에어드롭으로 한 번에 · 10판 또는 60MB가 넘으면 나눠 보냅니다</small></span>
+      <span class="so-tx"><b id="optShareTitle">여러 장 바로 공유</b><small id="optShareSub">카톡·밴드·에어드롭으로 한 번에 · 10판 또는 60MB가 넘으면 나눠 보냅니다</small></span>
     </button>
     <button class="save-opt" id="optZip" data-opt="zip">
       <span class="so-ic" aria-hidden="true">🗂️</span>
@@ -1297,7 +1328,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     </button>
     <button class="save-opt" id="optOne" data-opt="one">
       <span class="so-ic" aria-hidden="true">📄</span>
-      <span class="so-tx"><b>개별 사진 저장 (이 판만)</b><small id="optOneSub">지금 보고 있는 판 한 장만 저장합니다</small></span>
+      <span class="so-tx"><b id="optOneTitle">개별 사진 저장 (이 판만)</b><small id="optOneSub">지금 보고 있는 판 한 장만 저장합니다</small></span>
     </button>
   </div>
   <div class="save-note" id="saveNotice" hidden></div>
@@ -1453,12 +1484,30 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   const curSlice = () => { const a = pageStart(page), b = pageEnd(page); return [a, b]; };
 
   let toastTimer = 0;
+  let toastThumbUrl = '';
   function hideToast(){ clearTimeout(toastTimer); toast.className = 'toast'; }
-  function showToast(msg, ok, ms){
-    toast.textContent = msg;
-    toast.className = 'toast on' + (ok ? ' ok' : '');
+  function showToast(msg, ok, ms, thumb){
+    if(toastThumbUrl){ try{ URL.revokeObjectURL(toastThumbUrl); }catch(e){} toastThumbUrl = ''; }
+    if(thumb){
+      toast.innerHTML = '';
+      const im = document.createElement('img'); im.className = 'tthumb'; im.alt = ''; im.src = thumb;
+      const sp = document.createElement('span'); sp.className = 'ttext'; sp.textContent = msg;
+      toast.appendChild(im); toast.appendChild(sp);
+      if(/^blob:/.test(thumb)) toastThumbUrl = thumb;
+    } else toast.textContent = msg;
+    toast.className = 'toast on' + (ok ? ' ok' : '') + (thumb ? ' has-thumb' : '');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { toast.className = 'toast'; }, ms || 2200);
+  }
+  /* 판 미리보기 썸네일(작은 JPEG data URL) — 저장 완료 토스트에 살짝 보여 준다 */
+  function previewDataUrl(src){
+    try{
+      const p = document.createElement('canvas'); p.width = 64; p.height = 64;
+      const g = p.getContext('2d');
+      const s = Math.min(src.width, src.height);
+      g.drawImage(src, (src.width - s) / 2, (src.height - s) / 2, s, s, 0, 0, 64, 64);
+      return p.toDataURL('image/jpeg', 0.72);
+    }catch(e){ return ''; }
   }
   /* 탭하면 즉시 닫힘 — 캔버스 뒤에 누적되지 않는다 */
   toast.addEventListener('click', hideToast);
@@ -1554,6 +1603,11 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     document.querySelectorAll('[data-k]').forEach(b => {
       b.setAttribute('aria-pressed', String(cfg[b.dataset.k]) === b.dataset.v ? 'true' : 'false');
     });
+    /* 만들기 방식 두 버튼(콜라주 / 합치기) — 콜라주일 때만 컷수 줄을 보인다 */
+    const _mc = document.getElementById('modeCollage'), _mb = document.getElementById('mergeBtn'), _pr = document.getElementById('perRowC');
+    if(_mc) _mc.setAttribute('aria-pressed', String(cfg.per !== MERGE));
+    if(_mb) _mb.setAttribute('aria-pressed', String(cfg.per === MERGE));
+    if(_pr) _pr.hidden = cfg.per === MERGE;
     document.querySelectorAll('#presetGrid .preset').forEach(b => {
       b.setAttribute('aria-pressed', String(b.dataset.p === cfg.preset));
     });
@@ -5158,10 +5212,12 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   }
 
   /* ── 설정 조작 ─────────────────────────────────────────── */
+  let lastPer = 4;   /* 합치기 ↔ 콜라주 왕복 시 돌아올 컷수 */
   function onControl(k, v){
     cfg.preset = null;
     if(k === 'per'){
       const oldStart = pageStart(page);
+      if(v !== MERGE && Number(v) >= 1) lastPer = Number(v);
       cfg.per = (v === MERGE) ? MERGE : Number(v);
       _rangesKey = '';
       const rs = pageRanges();
@@ -5335,8 +5391,28 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
      한글 이름은 확장자를 못 읽어 * / * 가 되고 공유 시트에서 갤러리·사진 앱이 빠진다. 그래서 ASCII 로 쓴다.
      (문서 폴더에 남기는 보관용 사본은 한글 이름 그대로다) */
   function nativeOutName(i){ return dateBase() + '_collage_' + pad3((i|0) + 1) + '.' + outExt(); }
-  /* 앱: 한 판 — 캐시에 파일로 쓰고 공유 시트를 띄운다. 문서 폴더 사본은 best-effort(기다리지 않음) */
+  const NATIVE_ALBUM_TEXT = 'Pictures/자동 콜라주';
+  function canNativeGallery(N){ return !!(N && N.hasGallery && N.hasGallery()); }
+  /* 앱: 한 판 — 갤러리(Pictures/자동 콜라주)에 바로 저장한다(공유 시트 없음).
+     플러그인이 없거나 저장이 실패하면 false → 아래 옛 공유 경로로 물러난다. */
+  async function nativeSaveOneGallery(N, blob, index){
+    if(!canNativeGallery(N)) return false;
+    try{
+      await N.saveToGallery(blob, outName(index));
+      let thumb = '';
+      try{ thumb = URL.createObjectURL(blob); }catch(e){}
+      showToast('갤러리(' + NATIVE_ALBUM_TEXT + ')에 저장 완료 · ' + (index + 1) + '번 판이에요. 사진 앱 ‘자동 콜라주’ 앨범에서 확인해 보세요',
+        true, 4200, thumb);
+      acTrack('save', {pages: 1, format: outExt() === 'jpg' ? 1 : 2, native: 1, gallery: 1});
+      return true;
+    }catch(err){
+      console.warn('native gallery save failed — 공유로 물러납니다', err);
+      return false;
+    }
+  }
+  /* 옛 앱 빌드(갤러리 플러그인 없음): 캐시에 파일로 쓰고 공유 시트를 띄운다. 문서 폴더 사본은 best-effort */
   async function nativeSaveOne(N, blob, index){
+    if(await nativeSaveOneGallery(N, blob, index)) return;
     let w;
     try{ w = await N.writeImage(blob, nativeOutName(index)); }
     catch(err){ console.warn('native save failed', err); showToast('저장에 실패했습니다 · 다시 시도해 주세요'); return; }
@@ -5350,8 +5426,50 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       else { console.warn('native share failed', err); showToast('사진은 만들었지만 공유 화면을 열지 못했어요 · [여러 장 바로 공유]로 다시 시도해 주세요'); }
     }
   }
-  /* 앱: 여러 판 — 판마다 캐시에 쓴 뒤 10판씩 공유 시트로 내보낸다(웹의 ZIP·연속 다운로드 자리) */
+  /* 앱: 여러 판 — 판마다 MediaStore 로 갤러리(Pictures/자동 콜라주)에 바로 저장한다.
+     공유 시트를 띄우지 않는다. 하나도 저장하지 못했으면 false → 옛 공유 경로로 물러난다. */
+  async function nativeSavePagesGallery(N, indices){
+    if(!canNativeGallery(N)) return false;
+    const total = indices ? indices.length : pages();
+    const c = document.createElement('canvas');
+    const fail = [];
+    let ok = 0, thumb = '';
+    stopFlag = false;
+    showBusy('갤러리에 저장하는 중…');
+    setProgress(0, total, '갤러리 저장');
+    try{
+      for(let k = 0; k < total; k++){
+        if(stopFlag) break;
+        const i = indices ? indices[k] : k;
+        try{
+          await drawPage(c, i);
+          const b = await toBlob(c); if(!b) throw new Error('blob');
+          await N.saveToGallery(b, outName(i));
+          if(!thumb) thumb = previewDataUrl(c);
+          ok++;
+        }catch(err){ fail.push(i); console.warn('native gallery save failed', i, err); }
+        setProgress(k + 1, total, '갤러리 저장');
+      }
+    }catch(err){ console.warn('native gallery save failed', err); }
+    finally{ hideBusy(); try{ c.width = 0; c.height = 0; }catch(e){} }
+    lastSaveFailures = fail; renderCleanup();
+    if(!ok){
+      if(stopFlag){ showToast('저장을 멈췄어요'); return true; }
+      return false;
+    }
+    acTrack('save', {pages: ok, format: outExt() === 'jpg' ? 1 : 2, native: 1, gallery: 1});
+    if(fail.length){
+      setTab('photo');
+      setTimeout(()=>{ const b=document.getElementById('retryFailed'); if(b && b.scrollIntoView) b.scrollIntoView({block:'nearest'}); }, 60);
+      showToast(ok + '판을 갤러리(' + NATIVE_ALBUM_TEXT + ')에 저장 완료 · ' + fail.length + '판은 ‘실패 판 다시 저장’으로 다시 시도해 주세요', true, 5000, thumb);
+    } else {
+      showToast(total + '판을 갤러리(' + NATIVE_ALBUM_TEXT + ')에 저장 완료 · 사진 앱 ‘자동 콜라주’ 앨범에서 확인해 보세요', true, 4200, thumb);
+    }
+    return true;
+  }
+  /* 앱: 여러 판 — 갤러리 플러그인이 없는 옛 빌드에서는 판마다 캐시에 쓴 뒤 10판씩 공유 시트로 내보낸다 */
   async function nativeSavePages(N, indices){
+    if(await nativeSavePagesGallery(N, indices)) return;
     const total = indices ? indices.length : pages();
     const c = document.createElement('canvas');
     const made = [], fail = [];
@@ -5867,11 +5985,15 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     [optImages, optShare, optZip, optOne].forEach(el => { if(el) el.classList.remove('primary'); });
     const first = nat ? optImages : (inApp ? (canShare ? optShare : optImages) : (ios ? optShare : (mob ? optImages : optZip)));
     if(first) first.classList.add('primary');
+    const pt = document.getElementById('optPhotosTitle'), st = document.getElementById('optShareTitle'), ot = document.getElementById('optOneTitle');
+    if(pt) pt.textContent = nat ? '갤러리에 저장' : '사진으로 저장';
+    if(st) st.textContent = nat ? '공유하기 (카톡·밴드 등)' : '여러 장 바로 공유';
+    if(ot) ot.textContent = nat ? '이 판만 갤러리에 저장' : '개별 사진 저장 (이 판만)';
     const psub = document.getElementById('optPhotosSub');
     if(psub) psub.textContent = inApp
       ? '앱 안의 브라우저에서는 파일 저장이 막혀요 · 공유 시트로 저장하거나 위 안내로 브라우저를 열어 주세요'
       : (nat
-      ? '판마다 사진으로 만든 뒤 공유 화면에서 저장할 앱(갤러리·드라이브·카톡)을 고릅니다'
+      ? '판 전체를 사진 앱 ‘자동 콜라주’ 앨범(Pictures/자동 콜라주)에 차곡차곡 넣어 드려요'
       : (ios
         ? '아이폰은 파일 앱의 ‘다운로드’에 저장됩니다 · 사진 앱에 넣으려면 [공유]에서 ‘이미지 저장’'
         : (mob
@@ -5893,8 +6015,15 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   function paintSaveShareLabel(){
     if(!saveShareBtn) return;
     const ic = '<span aria-hidden="true">📥</span> ';
+    const nat = !!acNative();
     const oneTap = oneTapSaveView();
     const inApp = !!inAppBrowser();
+    /* 앱(안드로이드): 주 버튼은 MediaStore 로 갤러리(Pictures/자동 콜라주)에 바로 저장한다 — 공유 시트 없음 */
+    if(nat){
+      saveShareBtn.innerHTML = ic + '갤러리에 저장';
+      saveShareBtn.title = '한 번 누르면 판 전체를 갤러리(Pictures/자동 콜라주)에 바로 저장합니다 · 카톡·밴드로 보내려면 [더보기]';
+      return;
+    }
     /* 인앱 브라우저에서는 '갤러리에 저장'이 사실이 아니다 — 공유/크롬 안내로 가므로 중립 라벨을 쓴다 */
     saveShareBtn.innerHTML = ic + (oneTap && !isIOSDevice() && !inApp ? '갤러리에 저장' : '저장·공유');
     saveShareBtn.title = inApp
@@ -5971,7 +6100,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         optShareSub.classList.toggle('share-warn', !can);
         optShareSub.textContent = can
           ? (nat
-            ? (P > SHARE_CHUNK ? '압축 없이 사진 그대로 · 최대 ' + SHARE_CHUNK + '판씩 나눠 공유 화면으로 보냅니다' : '압축 없이 사진 그대로 · 공유 화면으로 바로 보냅니다')
+            ? (P > SHARE_CHUNK ? '카톡·밴드 등으로 보내기 · 최대 ' + SHARE_CHUNK + '판씩 나눠 공유 화면으로 보냅니다' : '카톡·밴드 등으로 보내기 · 공유 화면으로 바로 보냅니다')
             : (ios
               ? (P > SHARE_CHUNK ? '공유 화면에서 ‘이미지 저장’을 누르면 사진 앱에 · 최대 ' + SHARE_CHUNK + '판씩 나눠 보냅니다' : '공유 화면에서 ‘이미지 저장’을 누르면 사진 앱에 바로 저장됩니다')
               : (P > SHARE_CHUNK ? '압축 없이 사진 그대로 · 최대 ' + SHARE_CHUNK + '판/60MB씩 나눠 보냅니다' : '압축 없이 사진 그대로 · 카톡·밴드·에어드롭')))
@@ -5979,7 +6108,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       }
     }
     if(optOneSub) optOneSub.textContent = acNative()
-      ? (page + 1) + '번 판 한 장을 ' + EXT + '로 만들어 공유 화면으로 보냅니다'
+      ? (page + 1) + '번 판 한 장만 사진 앱 ‘자동 콜라주’ 앨범(Pictures/자동 콜라주)에 넣어 드려요'
       : (isIOSSafari()
         ? (page + 1) + '번 판 한 장을 공유 화면으로 보냅니다 — ‘이미지 저장’으로 사진 앱에'
         : (page + 1) + '번 판 한 장만 ' + EXT + '로 저장합니다');
@@ -6021,7 +6150,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     const P = pages(), c = document.createElement('canvas');
     const dir = await pickSaveFolder();
     stopFlag = false;
-    let made = 0; const fail = [];
+    let made = 0; const fail = []; let thumb = '';
     showBusy(dir ? '고른 폴더에 저장하는 중…' : '사진으로 저장하는 중…');
     setProgress(0, P, '저장 중');
     try{
@@ -6030,6 +6159,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         try{
           await drawPage(c, i);
           const b = await toBlob(c); if(!b) throw new Error('blob');
+          if(!thumb) thumb = previewDataUrl(c);
           const name = outName(i);
           if(dir){
             const fh = await dir.getFileHandle(name, {create: true});
@@ -6050,7 +6180,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     else { acTrack('save', {pages: made, format: outExt() === 'jpg' ? 1 : 2});
       showToast(made + '판 저장 완료' + (dir ? ' · 골라 둔 폴더에 넣었어요'
         : (isIOSDevice() ? ' · 파일 앱 > 다운로드에 저장했어요 (사진 앱에 넣으려면 [공유] → 이미지 저장)'
-          : (phoneView() ? ' · 다운로드 폴더에 저장했어요 — 갤러리 앱의 다운로드에서 확인하세요' : ' · 브라우저가 여러 파일 저장을 물으면 허용을 눌러 주세요'))), true); }
+          : (phoneView() ? ' · 다운로드 폴더에 차곡차곡 넣어 두었어요. 갤러리 앱의 ‘다운로드’ 앨범에서 확인해 보세요' : ' · 브라우저가 여러 파일 저장을 물으면 허용을 눌러 주세요'))), true, 4200, thumb); }
   }
 
   /* ② 여러 장 바로 공유 — 준비가 끝난 뒤 누를 때마다 최대 10판/60MB씩 보낸다(사용자 동작 필요) */
@@ -6619,7 +6749,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     }catch(e){}
     const n = photos.length, mos = mosaicCount();
     let t = '사진 <b>' + n + '</b>장';
-    if(cfg.per === MERGE && n) t += ' · <b>전체 1판</b>';
+    if(cfg.per === MERGE && n) t += ' · <b>합치기 · 전체 1판</b>';
+    else if(n) t += ' · <b>콜라주 ' + (Number(cfg.per) || 4) + '컷 · ' + pages() + '판</b>';
     t += dup ? ' · 중복·흐림 <b>' + dup + '</b>장' : ' · 중복·흐림 없음';
     if(mos) t += ' · 모자이크 <b>' + mos + '</b>곳';
     if(analysis.pending > 0) t = '정리 중 ' + analysis.done + '/' + analysis.total + ' · ' + t;
@@ -6655,10 +6786,15 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     });
     on('tinyFaceToggle', 'click', function(){ toggleTinyFaces(); });
     faceTileProgress = paintFaceProgress;
-    /* 합치기 — 올린 사진 전부를 한 판에. 다시 누르면 콜라주(4장)로 돌아간다 */
+    /* 합치기 — 올린 사진 전부를 한 판에. 다시 누르면 콜라주(직전 컷수)로 돌아간다.
+       콜라주 버튼은 합치기 상태에서 눌렀을 때 콜라주로 돌아온다. */
     on('mergeBtn', 'click', function(){
-      if(cfg.per === MERGE){ onControl('per', 4); showToast('콜라주 — 한 판에 4장씩 나뉩니다', true); }
+      if(cfg.per === MERGE){ onControl('per', lastPer || 4); showToast('콜라주 — 한 판에 ' + (lastPer || 4) + '컷씩 나뉩니다', true); }
       else { onControl('per', MERGE); showToast('합치기 — 올린 사진 ' + photos.length + '장을 한 판에 모두 담았어요', true); }
+    });
+    on('modeCollage', 'click', function(){
+      if(cfg.per === MERGE){ onControl('per', lastPer || 4); showToast('콜라주 — 한 판에 ' + (lastPer || 4) + '컷씩 나뉩니다', true); }
+      else showToast('콜라주 — 한 판에 ' + (Number(cfg.per) || 4) + '컷씩 ' + pages() + '판으로 나뉩니다', true);
     });
     on('sumReview', 'click', function(){
       if(!parked.length && !candidateCounts().total && !removedIds.size){ showToast('검토할 제외 사진이 없어요'); return; }

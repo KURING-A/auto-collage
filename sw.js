@@ -2,7 +2,7 @@
    · 사진 원본·썸네일·사용자 작업 데이터는 절대 캐시하지 않는다 (앱은 사진을 네트워크로 보내지 않고, blob:/data: 요청도 다루지 않는다).
    · 외부 출처 요청은 가로채지 않는다.
    · 캐시 버전은 VERSION 하나로 관리하고 활성화할 때 이전 ac-shell-* 캐시를 지운다. */
-const VERSION = 'ac-shell-v1.4.7';  // 2026-12-17: 인앱 브라우저(카톡·네이버·인스타·앱 웹뷰) 감지 → 상단 [크롬으로 열기] 안내 · 저장은 공유 시트→안내로 안전 처리(빈 blob: 다운로드 금지) · 다운로드 a 엘리먼트 DOM 부착
+const VERSION = 'ac-shell-v1.5.0';  // 2026-12-18: 앱 갤러리 직접 저장(MediaStore)·콜라주/합치기 UI 명확화 · 셸 캐시 갱신
 const SHELL = [
   './', './index.html', './native-bridge.js', './about.html', './guide.html', './privacy.html', './terms.html',
   './manifest.json', './og-image.png', './icons/icon-192.png', './icons/icon-512.png',
