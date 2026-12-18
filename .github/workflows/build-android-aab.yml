@@ -18,9 +18,9 @@ on:
   workflow_dispatch:
     inputs:
       version_name:
-        description: 'versionName (예: 1.1.0)'
+        description: 'versionName (예: 1.2.0)'
         required: false
-        default: '1.1.0'
+        default: '1.2.0'
   push:
     paths:
       - 'index.html'
@@ -31,6 +31,8 @@ on:
       - 'icons/**'
       - 'tools/build_www.py'
       - 'tools/make_android_icons.py'
+      - 'tools/patch_android.py'
+      - 'native/**'
       - '.github/workflows/build-android-aab.yml'
 
 concurrency:
@@ -46,7 +48,7 @@ jobs:
     timeout-minutes: 40
     env:
       APP_ID: io.github.kuring_a.collage
-      VERSION_NAME: ${{ github.event.inputs.version_name || '1.1.0' }}
+      VERSION_NAME: ${{ github.event.inputs.version_name || '1.2.0' }}
     steps:
       - name: 저장소 가져오기
         uses: actions/checkout@v4
@@ -115,6 +117,19 @@ jobs:
           python3 -c "import PIL; print('Pillow', PIL.__version__)"
           python3 tools/make_android_icons.py android/app/src/main/res
           npx cap sync android
+
+      # 갤러리 직접 저장(MediaStore → Pictures/자동 콜라주) — 커스텀 Capacitor 플러그인을
+      # npx cap add android 가 새로 만든 프로젝트에 결합한다(MainActivity.registerPlugin + 매니페스트 권한).
+      - name: 갤러리 저장 플러그인 결합 (SaveToGallery — MediaStore)
+        run: |
+          python3 tools/patch_android.py
+          MA=$(find android/app/src/main/java -name MainActivity.java | head -1)
+          echo "MainActivity: $MA"
+          grep -q 'registerPlugin(SaveToGalleryPlugin.class)' "$MA"
+          test -f "$(dirname "$MA")/SaveToGalleryPlugin.java"
+          grep -q 'name = "SaveToGallery"' "$(dirname "$MA")/SaveToGalleryPlugin.java"
+          grep -q 'WRITE_EXTERNAL_STORAGE' android/app/src/main/AndroidManifest.xml
+          echo "갤러리 저장 플러그인 결합 OK"
 
       - name: 저장·공유 플러그인이 네이티브에 등록됐는지 확인
         run: |
