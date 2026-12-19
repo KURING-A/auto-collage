@@ -2,7 +2,7 @@
    · 사진 원본·썸네일·사용자 작업 데이터는 절대 캐시하지 않는다 (앱은 사진을 네트워크로 보내지 않고, blob:/data: 요청도 다루지 않는다).
    · 외부 출처 요청은 가로채지 않는다.
    · 캐시 버전은 VERSION 하나로 관리하고 활성화할 때 이전 ac-shell-* 캐시를 지운다. */
-const VERSION = 'ac-shell-v1.5.3';  // 2026-12-19: 저장 속도 — Worker 인코딩(OffscreenCanvas.convertToBlob)·판 파이프라인·고정 300ms 제거·배경 캐시층 · 확대/축소 0.5~3배+시트 −/＋ · 인물 중심 크롭 개선(정수리 여유~어깨) · 칸 바꾸기=자리 맞바꾸기 · v1.2.3
+const VERSION = 'ac-shell-v1.5.4';  // 2026-12-19: 인물 크롭 '입만 나오는' 문제 — 인물 프레임(이마 위 0.60h~어깨 1.20h)·최소 프레임 보장(칸이 좁으면 확대를 줄임)·얼굴 프레임 기준 배치 게이트 · v1.2.4
 const SHELL = [
   './', './index.html', './native-bridge.js', './about.html', './guide.html', './privacy.html', './terms.html',
   './manifest.json', './og-image.png', './icons/icon-192.png', './icons/icon-512.png',

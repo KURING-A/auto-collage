@@ -2697,23 +2697,26 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   const MIN_GAP_PX = W => Math.max(8, Math.min(16, Math.round(W * 0.007)));   /* 2000px 판 → 14px */
   function faceFitReq(item){
     if(!item || !item.face || !cfg.faceCrop || item.adjUser) return null;
-    const iw = item._iw || 0, ih = item._ih || 0;
+    const iw = item._iw || item._ow || 0, ih = item._ih || item._oh || 0;
     if(!iw || !ih) return null;
-    const ar = iw / ih, f = item.face;
-    /* zoom=1 꽉 채우기에서 보이는 가로/세로 비율이 얼굴(또는 인물 영역)보다 작으면 잘린다.
-       · 단체사진: 모든 인물이 들어오도록 가로 여유를 조금 더 요구
-       · 전신(발차기 등): 세로 영역을 크게 잡아 너무 납작한(가로로 긴) 칸을 피한다 */
-    let fw = f.w, fh = f.h;
-    if(f.body) fh = Math.min(1, f.h + 0.35);
-    if(f.group) fw = Math.min(1, f.w * 1.08);
-    return {minAR: fw * ar, maxAR: ar / fh};
+    const ar = iw / ih;
+    const fr = faceFrame(item.face);
+    if(!fr) return null;
+    /* zoom=1 꽉 채우기에서 칸이 넓으면 보이는 세로가 짧아져 얼굴만 남는다.
+       2026-12-19(2차): 얼굴 상자(f.h)가 아니라 **인물 최소 프레임**(이마 위 여유~어깨 일부)이
+       들어가는 칸 비율만 통과시킨다 → 넓은 칸이 인물 클로즈업 사진을 받지 않는다.
+       FACE_FIT_TOL: 이 비율까지는 칸이 좁을 때 그리기 직전 확대를 줄여(zoom<1) 맞춘다(사진이 살짝 작아짐). */
+    const FACE_FIT_TOL = 0.86;
+    return {minAR: fr.minW * ar * FACE_FIT_TOL, maxAR: ar / Math.max(0.05, fr.minH * FACE_FIT_TOL)};
   }
-  /* 인물 중심 — 얼굴 상자 중앙이 아니라 ‘머리 위 여유~상반신’ 밴드의 중심.
-     여러 명이면 모든 얼굴을 감싸는 밴드 중심. (2026-12-19 인물 중심 크롭 개선) */
+  /* 인물 중심 — 얼굴 상자 중앙이 아니라 ‘인물 프레임(정수리 위 여유~어깨)’의 중심.
+     여러 명이면 모든 얼굴을 감싸는 프레임의 중심. */
   function faceCenter(p){
     const f = p && p.face; if(!f) return {x: 0.5, y: 0.5};
-    const x = Math.max(0, Math.min(1, Number.isFinite(f.x) ? f.x : 0.5));
-    const y = Math.max(0, Math.min(1, Number.isFinite(f.targetY) ? f.targetY : (Number.isFinite(f.y) ? f.y : 0.5)));
+    const fr = faceFrame(f);
+    const fx = fr ? fr.cx : f.x, fy = fr ? fr.cy : (Number.isFinite(f.targetY) ? f.targetY : f.y);
+    const x = Math.max(0, Math.min(1, Number.isFinite(fx) ? fx : 0.5));
+    const y = Math.max(0, Math.min(1, Number.isFinite(fy) ? fy : 0.5));
     return {x: x, y: y};
   }
   /* 겹칠 때 가운데(얼굴 자리)는 절대 가리지 않는다 — 가운데 46% 보호 상자와 교차하는지 */
@@ -2870,8 +2873,29 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         }
       }
     }
-    /* 최후 폴백: 칸 비율이 가장 고른 균등 격자 */
-    const gb = fillGrid(g, g, W - 2*g, CH - 2*g, g, count, rngOf(seedBase ^ 977));
+    /* 최후 폴백: 칸 비율이 가장 고른 균등 격자.
+       2026-12-19(2차): 얼굴 프레임(reqs)을 만족하는 난수가 나올 때까지 몇 번 더 시도하고,
+       그래도 없으면 조건 위반이 가장 적은(필요한 축소가 가장 적은) 격자를 고른다.
+       인물 사진이 없으면 첫 시도가 그대로 쓰여 예전과 같은 배치다. */
+    const gridFitScore = bx => {
+      let worst = 1;
+      for(let i = 0; i < bx.length && i < reqs.length; i++){
+        const rq = reqs[i]; if(!rq) continue;
+        const a = bx[i].w / bx[i].h;
+        const f = a > rq.maxAR ? rq.maxAR / a : (a < rq.minAR ? a / rq.minAR : 1);
+        if(f < worst) worst = f;
+      }
+      return worst;
+    };
+    let gb = null, gscore = -1;
+    for(let k = 0; k < 24; k++){
+      const cand = fillGrid(g, g, W - 2*g, CH - 2*g, g, count, k === 0 ? rngOf(seedBase ^ 977) : rngOf((seedBase ^ 977 ^ Math.imul(k, 2654435761)) >>> 0));
+      if(!cand || cand.length !== count) continue;
+      const sc = gridFitScore(cand);
+      if(sc > gscore){ gb = cand; gscore = sc; }
+      if(sc >= 1) break;
+    }
+    if(!gb) gb = fillGrid(g, g, W - 2*g, CH - 2*g, g, count, rngOf(seedBase ^ 977));
     return {boxes: gb, tpl: {id:'fallbackGrid', fam:'grid', name:'균등 격자'}, g, W, H, CH, capH,
             allowOverlap: false, mode: 'none', extra: null, count, index};
   }
@@ -2999,49 +3023,81 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     oy = Math.max(minOy, Math.min(maxOy, oy));
     return {zoom, sc, ox, oy, minOx, maxOx, minOy, maxOy};
   }
-  /* 인물 크롭 보정: 머리 위 여유~상반신이 보이도록 잡은 영역(band) */
-  function faceBand(f){
+  /* ── 인물 프레임 (2026-12-19 2차): 목표 = '얼굴 + 이마 위 여유 + 어깨 일부' ─────────
+     여유는 모두 검출된 얼굴 상자 높이(h) 기준의 명시적 비율이다.
+       · 목표(tar): 위 0.60h(정수리·머리카락) · 아래 1.20h(턱~어깨·윗가슴) · 좌우 0.45h
+       · 최소(min): 위 0.30h(이마) · 아래 0.55h(어깨 일부) · 좌우 0.16h
+     칸이 좁아 목표가 안 들어가면 '최소'까지는 확대를 줄여(zoom<1) 반드시 담고(입·턱만 잘리는 일 없음),
+     목표가 들어가면 목표 전체를 담는다. 인물이 여럿이면 모든 얼굴을 감싸는 프레임에 같은 규칙. */
+  const FACE_PAD = {top: 0.60, bottom: 1.20, side: 0.45};
+  const FACE_MIN = {top: 0.30, bottom: 0.55, side: 0.16};
+  function faceFrame(f){
     if(!f) return null;
-    if(f.group){
-      return {x0: f.x - f.w / 2, x1: f.x + f.w / 2, y0: f.y - f.h / 2, y1: f.y + f.h / 2};
+    let x0, x1, y0, y1, h;
+    if(f.bx0 != null && f.by0 != null && f.bw != null && f.bh != null){
+      x0 = f.bx0; x1 = f.bx0 + f.bw; y0 = f.by0; y1 = f.by0 + f.bh;
+      h = Math.max(0.02, Number(f.fh) || Number(f.h) || f.bh);
+    } else {
+      h = Math.max(0.02, Number(f.h) || 0.1);
+      const w = Math.max(0.02, Number(f.w) || h), cx = Number.isFinite(f.x) ? f.x : 0.5, cy = Number.isFinite(f.y) ? f.y : 0.5;
+      x0 = cx - w / 2; x1 = cx + w / 2; y0 = cy - h / 2; y1 = cy + h / 2;
     }
-    const h = Math.max(0.02, Number(f.h) || 0.1), w = Math.max(0.02, Number(f.w) || 0.08);
-    return {x0: f.x - w * 0.62, x1: f.x + w * 0.62,
-            y0: f.y - h * 0.88, y1: f.y + h * 1.05};   /* 상자 위 0.38h(정수리) · 아래 0.55h(어꺼) */
+    const c01 = v => Math.max(0, Math.min(1, v));
+    x0 = c01(x0); x1 = c01(x1); y0 = c01(y0); y1 = c01(y1);
+    if(x1 <= x0 + 0.01) x1 = Math.min(1, x0 + 0.02);
+    if(y1 <= y0 + 0.01) y1 = Math.min(1, y0 + 0.02);
+    const tar = {x0: c01(x0 - FACE_PAD.side * h), x1: c01(x1 + FACE_PAD.side * h),
+                 y0: c01(y0 - FACE_PAD.top * h),  y1: c01(y1 + FACE_PAD.bottom * h)};
+    const min = {x0: c01(x0 - FACE_MIN.side * h), x1: c01(x1 + FACE_MIN.side * h),
+                 y0: c01(y0 - FACE_MIN.top * h),  y1: c01(y1 + FACE_MIN.bottom * h)};
+    return {tar: tar, min: min, h: h, group: !!f.group,
+            tarW: Math.max(0.02, tar.x1 - tar.x0), tarH: Math.max(0.02, tar.y1 - tar.y0),
+            minW: Math.max(0.02, min.x1 - min.x0), minH: Math.max(0.02, min.y1 - min.y0),
+            cx: (tar.x0 + tar.x1) / 2, cy: (tar.y0 + tar.y1) / 2};
   }
-  /* 자동 인물 크롭(사용자가 직접 맞추지 않은 사진)만, 얼굴밴드가 잘리지 않도록 중심을 안전하게 보정 */
+  /* 자동 인물 크롭(사용자가 직접 맞추지 않은 사진)만 — 인물 프레임에 맞춰 창을 잡는다.
+     ① 창이 최소 프레임보다 작으면 확대를 줄인다(zoom<1, 사진 전체가 들어올 때까지) → 입만 크게 나오는 크롭 금지
+     ② 가로는 프레임 중심, 최소 프레임이 잘리지 않게 보정
+     ③ 세로는 목표 전체가 들어가면 그 중심, 아니면 정수리(위)를 먼저 담고 남는 만큼 어깨를 보여 준다 */
   function faceSafeCrop(c, item, iw, ih, w, h){
     if(!cfg.faceCrop || !item || !item.face || item.adjUser || c.zoom < 1) return c;
-    const halfW = (w / 2) / (c.sc * iw), halfH = (h / 2) / (c.sc * ih);
-    const f = item.face;
-    const band = faceBand(f); if(!band) return c;
-    const fit = function(lo, hi, half, val){
-      lo = Math.max(0, lo); hi = Math.min(1, hi);
-      const span = hi - lo, center = (lo + hi) / 2;
-      if(span <= 2 * half){
-        const low = center + span / 2 - half, high = center - span / 2 + half;
-        return Math.max(low, Math.min(high, val));
-      }
-      return center;
-    };
-    let ox = fit(band.x0, band.x1, halfW, c.ox);
+    const fr = faceFrame(item.face); if(!fr) return c;
+    let sc = c.sc;
+    const maxSc = Math.min(h / (ih * fr.minH), w / (iw * fr.minW));
+    if(!(maxSc > 0)) return c;
+    if(sc > maxSc) sc = maxSc;
+    const halfW = (w / 2) / (sc * iw), halfH = (h / 2) / (sc * ih);
+    let ox = fr.cx;
+    if(fr.min.x0 < ox - halfW) ox = fr.min.x0 + halfW;
+    if(fr.min.x1 > ox + halfW) ox = fr.min.x1 - halfW;
+    ox = Math.max(halfW, Math.min(1 - halfW, ox));
     let oy;
-    const by0 = Math.max(0, band.y0), by1 = Math.min(1, band.y1);
-    if(f.group || (by1 - by0) <= 2 * halfH){
-      oy = fit(band.y0, band.y1, halfH, c.oy);
-    } else {
-      /* 얼굴이 큰 클로즈업: 머리 위~어깨를 다 담을 수 없으면 정수리를 우선해 자른다(정수리 잘림 방지) */
-      oy = by0 - (Number(f.h) || 0) * 0.06 + halfH;
-    }
-    ox = Math.max(c.minOx, Math.min(c.maxOx, ox));
-    oy = Math.max(c.minOy, Math.min(c.maxOy, oy));
-    if(Math.abs(ox - c.ox) > 1e-4 || Math.abs(oy - c.oy) > 1e-4) return Object.assign({}, c, {ox: ox, oy: oy});
-    return c;
+    if(fr.tarH <= 2 * halfH) oy = fr.cy;
+    else oy = fr.tar.y0 + halfH;                       /* 정수리 우선 */
+    if(fr.min.y0 < oy - halfH) oy = fr.min.y0 + halfH;
+    if(fr.min.y1 > oy + halfH) oy = fr.min.y1 - halfH;
+    oy = Math.max(halfH, Math.min(1 - halfH, oy));
+    if(Math.abs(sc - c.sc) <= 1e-9 && Math.abs(ox - c.ox) <= 1e-4 && Math.abs(oy - c.oy) <= 1e-4) return c;
+    const zoom = c.sc > 0 ? c.zoom * (sc / c.sc) : c.zoom;
+    return Object.assign({}, c, {sc: sc, zoom: zoom, ox: ox, oy: oy,
+      minOx: Math.min(0.5, halfW), maxOx: Math.max(0.5, 1 - halfW),
+      minOy: Math.min(0.5, halfH), maxOy: Math.max(0.5, 1 - halfH)});
+  }
+  function cropFor(item, iw, ih, w, h){
+    return faceSafeCrop(clampCrop(item, iw, ih, w, h), item, iw, ih, w, h);
   }
   function drawImageInRect(x2, item, bmp, x, y, w, h){
     const iw = bmp.width, ih = bmp.height;
     if(!iw || !ih) return;
-    const c = faceSafeCrop(clampCrop(item, iw, ih, w, h), item, iw, ih, w, h);
+    const c = cropFor(item, iw, ih, w, h);
+    if(typeof window !== 'undefined' && window.__AC_CROP_LOG__){
+      /* 검증용: 실제로 그려진 사진 칸의 창(0~1)과 프레임 — 테스트가 켰을 때만 기록된다 */
+      const fr = item.face ? faceFrame(item.face) : null;
+      const halfW = (w / 2) / (c.sc * iw), halfH = (h / 2) / (c.sc * ih);
+      try{ window.__AC_CROP_LOG__.push({id: item._id, name: item.name, w: w, h: h, zoom: +c.zoom.toFixed(4),
+        win: {x0: c.ox - halfW, x1: c.ox + halfW, y0: c.oy - halfH, y1: c.oy + halfH},
+        min: fr ? fr.min : null, tar: fr ? fr.tar : null, adj: !!item.adjUser}); }catch(e){}
+    }
     const dw = iw * c.sc, dh = ih * c.sc;
     const left = x + w / 2 - c.ox * dw, top = y + h / 2 - c.oy * dh;
     x2.drawImage(bmp, left, top, dw, dh);
@@ -5028,9 +5084,20 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       out.push({x: (ox + b.x / cv.width * sw) / W,
                 y: (oy + b.y / cv.height * sh) / H,
                 w: (b.width / cv.width * sw) / W,
-                h: (b.height / cv.height * sh) / H});
+                h: (b.height / cv.height * sh) / H,
+                score: (typeof f.score === 'number' ? f.score : 1)});
     }
     return out;
+  }
+  /* 인물 크롭에 쓸 수 있는 얼굴들 — 확실한 얼굴(신뢰도 0.5 이상)이 하나도 없으면 크롭하지 않는다(가운데 맞춤).
+     단체사진에서 작게 잡힌 얼굴(0.35~0.5)은 같은 사람들이므로 그대로 프레임에 포함한다. */
+  const FACE_MIN_SCORE = 0.5;
+  function reliableFaces(boxes){
+    const list = (boxes || []).filter(b => b && b.w > 0.02 && b.h > 0.02);
+    if(!list.length) return [];
+    const best = list.reduce((m, b) => Math.max(m, b.score == null ? 1 : b.score), 0);
+    if(best < FACE_MIN_SCORE) return [];
+    return list;
   }
   /* 같은 얼굴이 여러 타일에서 두 번 잡히면 하나만 남긴다 (큰 상자부터, 겹치면 버림) */
   function mergeFaceBoxes(list){
@@ -5125,30 +5192,33 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(window.__TILED_STATS__.length > 50) window.__TILED_STATS__.shift();
     return boxes;
   }
-  /* 상자들 → 크롭 중심(p.face). 여러 명이면 전원이 들어오는 영역을 중심으로 */
+  /* 상자들 → 크롭 정보(p.face). 신뢰도 높은 얼굴만 크롭 목표로 쓴다.
+     · 한 명: 얼굴 상자 + 여유(위 0.60h·아래 1.20h·좌우 0.45h) 프레임의 중심
+     · 여러 명: 전원을 감싸는 프레임의 중심
+     원본 상자(bx0,by0,bw,bh)와 기준 높이(fh)를 함께 저장 — 그리기 직전 faceFrame이 같은 값으로 창을 잡는다. */
   function faceFromBoxes(boxes){
-    if(!boxes || !boxes.length) return null;
-    if(boxes.length >= 2){
-      let minX=1,maxX=0,minY=1,maxY=0,sumH=0,sumW=0;
-      for(const b of boxes){
-        minX=Math.min(minX,b.x); maxX=Math.max(maxX,b.x+b.w);
-        minY=Math.min(minY,b.y); maxY=Math.max(maxY,b.y+b.h); sumH+=b.h; sumW+=b.w;
+    const rel = reliableFaces(boxes);
+    if(!rel.length) return null;
+    let face;
+    if(rel.length >= 2){
+      let minX = 1, maxX = 0, minY = 1, maxY = 0, sumH = 0;
+      for(const b of rel){
+        minX = Math.min(minX, b.x); maxX = Math.max(maxX, b.x + b.w);
+        minY = Math.min(minY, b.y); maxY = Math.max(maxY, b.y + b.h); sumH += b.h;
       }
-      const n = boxes.length, avgH = sumH / n, avgW = sumW / n;
-      /* 여러 명: 양 끝 얼굴을 감싸고 정수리 위 여유(0.36h)·어캘/상반신 여유(0.55h)까지 포함한 밴드 */
-      const x0 = Math.max(0, minX - avgW * 0.30), x1 = Math.min(1, maxX + avgW * 0.30);
-      const y0 = Math.max(0, minY - avgH * 0.36), y1 = Math.min(1, maxY + avgH * 0.55);
-      const fw = Math.min(1, Math.max(0.05, x1 - x0)), fh = Math.min(1, Math.max(0.05, y1 - y0));
-      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-      return {x: cx, y: cy, w: fw, h: fh, n: n, group: true, targetY: cy};
+      const n = rel.length, avgH = sumH / n;
+      face = {x: (minX + maxX) / 2, y: (minY + maxY) / 2, w: maxX - minX, h: maxY - minY,
+              n: n, group: true, bx0: minX, by0: minY, bw: maxX - minX, bh: maxY - minY, fh: avgH};
+    } else {
+      const b = rel[0];
+      const fx = b.x + b.w / 2, fy = b.y + b.h / 2;
+      const body = (b.h < 0.22 && fy < 0.62);
+      face = {x: fx, y: fy, w: b.w, h: b.h, n: 1, body: body,
+              bx0: b.x, by0: b.y, bw: b.w, bh: b.h, fh: b.h};
     }
-    const b = boxes[0];
-    const fx = b.x + b.w / 2, fy = b.y + b.h / 2;
-    /* 한 명: 얼굴 상자 위 0.38h(정수리·머리카락)·아래 0.55h(턱~어꺼)을 포함한 밴드 중심.
-       → 얼굴 중심보다 0.085h 만 아래. 예전처럼 전신 사진에서 아래로 크게 내리지 않아 정수리가 잘리지 않는다. */
-    const body = (b.h < 0.22 && fy < 0.62);
-    const ty = Math.max(0, Math.min(1, fy + b.h * 0.085));
-    return {x: fx, y: fy, w: b.w, h: b.h, n: 1, body: body, targetY: ty};
+    const fr = faceFrame(face);
+    face.targetY = fr ? fr.cy : face.y;
+    return face;
   }
   /* 모자이크를 켰을 때만 '작은 얼굴까지' 타일 검출을 한 번 더 한다.
      · 인물 한 명짜리 사진(큰 얼굴 1개)은 이미 충분하므로 건너뛴다 → 일반 사진은 느려지지 않는다
@@ -5219,8 +5289,9 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
             p.faceDeep = true;
           }
           const wasChecked = !!p.faceChecked;
+          const prevFace = p.face;
           p.faces = boxes.length ? boxes : null;
-          p.face = faceFromBoxes(boxes);
+          p.face = wasChecked && prevFace ? prevFace : faceFromBoxes(boxes);
           p.faceChecked = true;
           let changed = false;
           /* 인물 중심 크롭은 ‘처음 검출됐을 때’ 한 번만 적용한다 — 모자이크를 켜서 작은 얼굴까지
@@ -5265,10 +5336,29 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     const p = photos[i]; if(!p) return;
     const nw = ((p.rot || 0) + 90) % 360;
     if(p.face){
-      const old = p.face, oldT = (old.targetY != null ? old.targetY : old.y);
-      const [nx, ny] = rotatePoint90(old.x, old.y, 90);
-      const [tx, ty] = rotatePoint90(old.x, oldT, 90);
-      p.face = {x: nx, y: ny, w: old.h, h: old.w, n: old.n, group: old.group, body: old.body, targetY: ty};
+      const old = p.face;
+      if(old.bx0 != null){
+        /* 원본 상자(bx0,by0,bw,bh)를 90° 돌린다 — 0~1 좌표라 w↔h 교체 */
+        const cx = old.bx0 + old.bw / 2, cy = old.by0 + old.bh / 2;
+        const [ncx, ncy] = rotatePoint90(cx, cy, 90);
+        const nbw = old.bh, nbh = old.bw;
+        p.face = {x: ncx, y: ncy, w: nbw, h: nbh, n: old.n, group: old.group, body: old.body,
+                  bx0: ncx - nbw / 2, by0: ncy - nbh / 2, bw: nbw, bh: nbh, fh: old.fh};
+      } else {
+        const oldT = (old.targetY != null ? old.targetY : old.y);
+        const [nx, ny] = rotatePoint90(old.x, old.y, 90);
+        const [tx, ty] = rotatePoint90(old.x, oldT, 90);
+        p.face = {x: nx, y: ny, w: old.h, h: old.w, n: old.n, group: old.group, body: old.body, targetY: ty};
+      }
+      const frR = faceFrame(p.face);
+      if(frR) p.face.targetY = frR.cy;
+      if(p.faces && p.faces.length){
+        p.faces = p.faces.map(b => {
+          const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+          const [ncx, ncy] = rotatePoint90(cx, cy, 90);
+          return Object.assign({}, b, {x: ncx - b.h / 2, y: ncy - b.w / 2, w: b.h, h: b.w});
+        });
+      }
     }
     {
       const [nx, ny] = rotatePoint90(Number.isFinite(p.ox) ? p.ox : 0.5, Number.isFinite(p.oy) ? p.oy : 0.5, 90);
@@ -7544,6 +7634,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     get orderLocked(){ return orderLocked; },
     get swap(){ return {mode: swapMode, from: swapFrom, page: page, stripAll: stripAll}; },
     get names(){ return photos.map(p => p.name || ''); },
+    rotatePhoto(i){ rotatePhoto(i); },
     debug: {
       canvasSize,
       setConfig(c){
@@ -7585,6 +7676,50 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
                  parked:parked.map(p=>({name:p.name, kind:p._excl&&p._excl.kind, label:p._excl&&p._excl.label, id:p._id})),
                  candidateList:photos.filter(p=>p._cand).map(p=>({name:p.name, kind:p._cand.kind, label:p._cand.label, id:p._id}))}; },
       faceCenter(p){ return faceCenter(p); },
+      /* 인물 프레임·실제 그리기 크롭 계측 — 테스트가 앱과 같은 계산을 쓰도록 노출 */
+      faceFrameOf(p){ return faceFrame(p && p.face); },
+      faceFromBoxes(boxes){ return faceFromBoxes(boxes); },
+      cropAt(pi, cell){
+        const slice = pageSlice(pi); const p = slice[cell]; const plan = planFor(pi);
+        if(!p || !plan || !plan.boxes[cell]) return null;
+        const b = plan.boxes[cell];
+        const iw = p._iw || p._ow || 1, ih = p._ih || p._oh || 1;
+        const c = cropFor(p, iw, ih, b.w, b.h);
+        const halfW = (b.w / 2) / (c.sc * iw), halfH = (b.h / 2) / (c.sc * ih);
+        return {zoom: +c.zoom.toFixed(4), ox: c.ox, oy: c.oy, cellAR: +(b.w / b.h).toFixed(3),
+                win: {x0: c.ox - halfW, x1: c.ox + halfW, y0: c.oy - halfH, y1: c.oy + halfH}};
+      },
+      /* 모든 판·모든 칸의 크롭을 한 번에 — 대량 검증용(페이지를 넘길 필요 없음) */
+      scanAll(){
+        const out = []; const PR = pageRanges();
+        for(let pi = 0; pi < PR.length; pi++){
+          const plan = planFor(pi); const slice = pageSlice(pi);
+          for(let ci = 0; ci < slice.length; ci++){
+            const p = slice[ci]; const b = plan.boxes[ci]; if(!p || !b) continue;
+            const iw = p._iw || p._ow || 1, ih = p._ih || p._oh || 1;
+            const c = cropFor(p, iw, ih, b.w, b.h);
+            const halfW = (b.w / 2) / (c.sc * iw), halfH = (b.h / 2) / (c.sc * ih);
+            const fr = p.face ? faceFrame(p.face) : null;
+            out.push({pi: pi, ci: ci, name: p.name, zoom: +c.zoom.toFixed(4), cellAR: +(b.w / b.h).toFixed(3),
+                      win: {x0: c.ox - halfW, x1: c.ox + halfW, y0: c.oy - halfH, y1: c.oy + halfH},
+                      fr: fr ? {tar: fr.tar, min: fr.min, h: fr.h, cx: fr.cx, cy: fr.cy, group: fr.group} : null,
+                      adj: !!p.adjUser, tpl: (plan.tpl && plan.tpl.name) || ''});
+          }
+        }
+        return out;
+      },
+      cropFor(gi){
+        if(!curPageInfo) return null;
+        const cell = gi - pageStart(page);
+        if(cell < 0 || cell >= curPageInfo.count) return null;
+        const p = photos[gi], b = curPageInfo.boxes[cell];
+        if(!p || !b) return null;
+        const iw = p._iw || p._ow || 1, ih = p._ih || p._oh || 1;
+        const c = faceSafeCrop(clampCrop(p, iw, ih, b.w, b.h), p, iw, ih, b.w, b.h);
+        const halfW = (b.w / 2) / (c.sc * iw), halfH = (b.h / 2) / (c.sc * ih);
+        return {zoom: +c.zoom.toFixed(4), sc: c.sc, ox: c.ox, oy: c.oy, cellAR: +(b.w / b.h).toFixed(3),
+                win: {x0: c.ox - halfW, x1: c.ox + halfW, y0: c.oy - halfH, y1: c.oy + halfH}};
+      },
       pageRanges(){ return pageRanges(); },
       /* 합치기 격자 계측 — 판 크기·줄 수·줄별 장수·칸 수·겹침/이탈/누락 검사 */
       mergeInfo(){
