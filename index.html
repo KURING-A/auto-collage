@@ -20,17 +20,17 @@ gtag('config', 'G-90Q9HGF3Q8');
      예) <meta name="google-site-verification" content="발급받은_문자열"> -->
 <!-- NAVER: 네이버 서치어드바이저 소유 확인 (2026-12-18) -->
 <meta name="naver-site-verification" content="7ba821c32834bc18516b922ea235a56c2cf799d0" />
-<link rel="canonical" href="./">
-<link rel="alternate" hreflang="ko" href="./">
-<link rel="alternate" hreflang="en" href="en/">
-<link rel="alternate" hreflang="x-default" href="./">
+<link rel="canonical" href="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/">
+<link rel="alternate" hreflang="ko" href="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/">
+<link rel="alternate" hreflang="en" href="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/en/">
+<link rel="alternate" hreflang="x-default" href="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="자동 콜라주 (auto-collage)">
 <meta property="og:title" content="자동 콜라주 — 사진 300장, 한 번에 75장으로">
 <meta property="og:description" content="수백 장의 사진을 2·3·4·6·9장 콜라주로 자동 정리하고, 올린 사진을 전부 한 판에 담는 합치기도 됩니다. 얼굴은 자동·직접 모자이크로 가려 JPG·PNG로 저장합니다. 무료 · 회원가입 없음 · 워터마크 없음 · 사진은 내 기기에서만 처리됩니다.">
-<meta property="og:url" content="./">
+<meta property="og:url" content="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="og-image.png">
+<meta property="og:image" content="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="자동 콜라주 — 사진 300장, 한 번에 75장으로">
 <meta name="twitter:description" content="수백 장의 사진을 자동으로 정리하고 밴드에 올리기 좋은 콜라주로 만들어 드려요. 사진은 내 기기에서만 처리됩니다.">
@@ -72,12 +72,13 @@ window.__AC_STATS__ = window.__AC_STATS__ || {
 function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data); }catch(e){ return false; } }
 </script>
 <script>
-/* 도메인 이전 대비: 루트(/)·하위 경로(/auto-collage/) 어디에 놓여도 canonical·OG·JSON-LD 주소를 현재 주소 기준 절대 URL로 맞춘다 */
+/* canonical 고정: www/비www·미리보기 주소 어디로 열려도 canonical·OG·JSON-LD 주소를 대표 도메인(비www) 절대 URL 로 맞춘다 */
 (function(){
   try{
     var p = location.pathname.replace(/index\.html$/, '');
     if(!/\/$/.test(p)) p += '/';
-    var dir = location.origin + p;
+    var CANON = 'https://xn--ok0b99otthjtir2a69pbzb8xw.kr';
+    var dir = CANON + p;
     var abs = function(u){ if(!u) return u; try{ return new URL(u, dir).href; }catch(e){ return u; } };
     var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute('href', dir);
     var ogu = document.querySelector('meta[property="og:url"]'); if(ogu) ogu.setAttribute('content', dir);
@@ -93,7 +94,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         sc.textContent = JSON.stringify(j);
       }catch(e){}
     });
-    window.__AC_BASE__ = dir;
+    window.__AC_BASE__ = location.origin + p;
   }catch(e){}
 })();
 </script>
@@ -103,7 +104,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   "@context": "https://schema.org",
   "@type": ["WebApplication", "SoftwareApplication"],
   "name": "자동 콜라주 (auto-collage)",
-  "url": "./",
+  "url": "https://xn--ok0b99otthjtir2a69pbzb8xw.kr/",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "웹 브라우저 (PC·모바일)",
   "inLanguage": "ko",
@@ -971,10 +972,11 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
 
 </style>
 <script>
-/* __AC_SEO_DYNAMIC__ 도메인 이전 대비: 현재 페이지 주소 기준으로 canonical·hreflang·OG·JSON-LD를 절대 URL로 맞춘다 */
+/* __AC_SEO_DYNAMIC__ canonical 고정: www/비www 어느 주소로 열려도 canonical·hreflang·OG·JSON-LD 는 대표 도메인(비www) 절대 URL 로 맞춘다 */
 (function(){
   try{
-    var here = location.origin + location.pathname.replace(/index\.html$/, '');
+    var CANON = 'https://xn--ok0b99otthjtir2a69pbzb8xw.kr';
+    var here = CANON + location.pathname.replace(/index\.html$/, '');
     var abs = function(u){ if(!u) return u; try{ return new URL(u, here).href; }catch(e){ return u; } };
     var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute('href', here);
     var ogu = document.querySelector('meta[property="og:url"]'); if(ogu) ogu.setAttribute('content', here);
@@ -993,7 +995,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         var j = JSON.parse(sc.textContent); fix(j); sc.textContent = JSON.stringify(j);
       }catch(e){}
     });
-    window.__AC_BASE__ = new URL('./', here).href;
+    window.__AC_BASE__ = new URL('./', location.origin + location.pathname.replace(/index\.html$/, '')).href;
   }catch(e){}
 })();
 </script>

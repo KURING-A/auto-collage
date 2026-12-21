@@ -16,10 +16,10 @@ gtag('config', 'G-90Q9HGF3Q8');
 <meta name="keywords" content="사진 인쇄,콜라주 인쇄,A4 사진 인쇄,3x4 사진,증명사진 3x4,4x6 인화,사진 300dpi,인쇄용 사진 만들기,사진 출력">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="auto-collage">
-<link rel="canonical" href="print">
-  <link rel="alternate" hreflang="ko" href="print">
-  <link rel="alternate" hreflang="en" href="../en/guide/print-ready">
-  <link rel="alternate" hreflang="x-default" href="print">
+<link rel="canonical" href="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/guide/print">
+  <link rel="alternate" hreflang="ko" href="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/guide/print">
+  <link rel="alternate" hreflang="en" href="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/en/guide/print-ready">
+  <link rel="alternate" hreflang="x-default" href="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/guide/print">
 <!-- GSC-VERIFY : Google Search Console 소유 확인 메타 태그를 아래에 붙여넣으세요.
      예) <meta name="google-site-verification" content="발급받은_문자열">
      지금은 주석 상태입니다. 태그를 넣은 뒤 이 주석 표시는 남겨 두세요. -->
@@ -29,9 +29,9 @@ gtag('config', 'G-90Q9HGF3Q8');
 <meta property="og:site_name" content="자동 콜라주 · Auto Collage">
 <meta property="og:title" content="사진 인쇄용 콜라주 — A4·3:4 비율 해상도와 여백 | 자동 콜라주">
 <meta property="og:description" content="사진 콜라주를 인쇄할 때 필요한 A4 300dpi 픽셀값, 3:4 비율(증명사진·4×6 인화) 맞추는 법, 프린터 여백과 잘림 대비, 3000px 상한에서 최대 화질 뽑는 방법을 정리했습니다.">
-<meta property="og:url" content="print">
+<meta property="og:url" content="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/guide/print">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="../og-image.png">
+<meta property="og:image" content="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="사진 인쇄용 콜라주 — A4·3:4 비율 해상도와 여백 | 자동 콜라주">
 <meta name="twitter:description" content="사진 콜라주를 인쇄할 때 필요한 A4 300dpi 픽셀값, 3:4 비율(증명사진·4×6 인화) 맞추는 법, 프린터 여백과 잘림 대비, 3000px 상한에서 최대 화질 뽑는 방법을 정리했습니다.">
@@ -94,19 +94,19 @@ gtag('config', 'G-90Q9HGF3Q8');
       "@type": "ListItem",
       "position": 1,
       "name": "자동 콜라주",
-      "item": ".."
+      "item": "https://xn--ok0b99otthjtir2a69pbzb8xw.kr/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "가이드",
-      "item": "./"
+      "item": "https://xn--ok0b99otthjtir2a69pbzb8xw.kr/guide/"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "인쇄·출력용 (A4·3:4)",
-      "item": "print"
+      "item": "https://xn--ok0b99otthjtir2a69pbzb8xw.kr/guide/print"
     }
   ]
 }
@@ -199,10 +199,11 @@ gtag('config', 'G-90Q9HGF3Q8');
   }
 </style>
 <script>
-/* __AC_SEO_DYNAMIC__ 도메인 이전 대비: 현재 페이지 주소 기준으로 canonical·hreflang·OG·JSON-LD를 절대 URL로 맞춘다 */
+/* __AC_SEO_DYNAMIC__ canonical 고정: www/비www 어느 주소로 열려도 canonical·hreflang·OG·JSON-LD 는 대표 도메인(비www) 절대 URL 로 맞춘다 */
 (function(){
   try{
-    var here = location.origin + location.pathname.replace(/index\.html$/, '');
+    var CANON = 'https://xn--ok0b99otthjtir2a69pbzb8xw.kr';
+    var here = CANON + location.pathname.replace(/index\.html$/, '');
     var abs = function(u){ if(!u) return u; try{ return new URL(u, here).href; }catch(e){ return u; } };
     var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute('href', here);
     var ogu = document.querySelector('meta[property="og:url"]'); if(ogu) ogu.setAttribute('content', here);
@@ -221,7 +222,7 @@ gtag('config', 'G-90Q9HGF3Q8');
         var j = JSON.parse(sc.textContent); fix(j); sc.textContent = JSON.stringify(j);
       }catch(e){}
     });
-    window.__AC_BASE__ = new URL('./', here).href;
+    window.__AC_BASE__ = new URL('./', location.origin + location.pathname.replace(/index\.html$/, '')).href;
   }catch(e){}
 })();
 </script>

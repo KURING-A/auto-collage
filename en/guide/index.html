@@ -8,10 +8,10 @@
 <meta name="keywords" content="photo collage guides,merge photos into one,3 photo collage,4 photo collage,print photo collage A4,free collage maker">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="auto-collage">
-<link rel="canonical" href="./">
-  <link rel="alternate" hreflang="ko" href="../../guide/">
-  <link rel="alternate" hreflang="en" href="./">
-  <link rel="alternate" hreflang="x-default" href="../../guide/">
+<link rel="canonical" href="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/en/guide/">
+  <link rel="alternate" hreflang="ko" href="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/guide/">
+  <link rel="alternate" hreflang="en" href="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/en/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/guide/">
 <!-- GSC-VERIFY : Google Search Console 소유 확인 메타 태그를 아래에 붙여넣으세요.
      예) <meta name="google-site-verification" content="발급받은_문자열">
      지금은 주석 상태입니다. 태그를 넣은 뒤 이 주석 표시는 남겨 두세요. -->
@@ -21,9 +21,9 @@
 <meta property="og:site_name" content="자동 콜라주 · Auto Collage">
 <meta property="og:title" content="Photo Collage Guides — Merge, 3-Up, 4-Up and Print | Auto Collage">
 <meta property="og:description" content="Guides for free browser photo collages: merge photos into one, 3- and 4-photo layouts, print-ready A4 and 3:4 sizes. No uploads, no sign-up.">
-<meta property="og:url" content="./">
+<meta property="og:url" content="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/en/guide/">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="../../og-image.png">
+<meta property="og:image" content="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Photo Collage Guides — Merge, 3-Up, 4-Up and Print | Auto Collage">
 <meta name="twitter:description" content="Guides for free browser photo collages: merge photos into one, 3- and 4-photo layouts, print-ready A4 and 3:4 sizes. No uploads, no sign-up.">
@@ -38,13 +38,13 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Auto Collage",
-      "item": ".."
+      "item": "https://xn--ok0b99otthjtir2a69pbzb8xw.kr/en/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Guides",
-      "item": "./"
+      "item": "https://xn--ok0b99otthjtir2a69pbzb8xw.kr/en/guide/"
     }
   ]
 }
@@ -54,7 +54,7 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Auto Collage guides",
-  "url": "./",
+  "url": "https://xn--ok0b99otthjtir2a69pbzb8xw.kr/en/guide/",
   "inLanguage": "en"
 }
 </script>
@@ -186,10 +186,11 @@
   }
 </style>
 <script>
-/* __AC_SEO_DYNAMIC__ 도메인 이전 대비: 현재 페이지 주소 기준으로 canonical·hreflang·OG·JSON-LD를 절대 URL로 맞춘다 */
+/* __AC_SEO_DYNAMIC__ canonical 고정: www/비www 어느 주소로 열려도 canonical·hreflang·OG·JSON-LD 는 대표 도메인(비www) 절대 URL 로 맞춘다 */
 (function(){
   try{
-    var here = location.origin + location.pathname.replace(/index\.html$/, '');
+    var CANON = 'https://xn--ok0b99otthjtir2a69pbzb8xw.kr';
+    var here = CANON + location.pathname.replace(/index\.html$/, '');
     var abs = function(u){ if(!u) return u; try{ return new URL(u, here).href; }catch(e){ return u; } };
     var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute('href', here);
     var ogu = document.querySelector('meta[property="og:url"]'); if(ogu) ogu.setAttribute('content', here);
@@ -208,7 +209,7 @@
         var j = JSON.parse(sc.textContent); fix(j); sc.textContent = JSON.stringify(j);
       }catch(e){}
     });
-    window.__AC_BASE__ = new URL('./', here).href;
+    window.__AC_BASE__ = new URL('./', location.origin + location.pathname.replace(/index\.html$/, '')).href;
   }catch(e){}
 })();
 </script>

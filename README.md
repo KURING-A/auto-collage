@@ -128,7 +128,7 @@
 ## 도메인 이전 대응
 
 - 모든 HTML 내부 링크·스크립트·스타일·아이콘·매니페스트 경로가 **상대경로**입니다. 저장소를 루트 도메인(`/`)에 두든 하위 경로(`/auto-collage/`)에 두든 그대로 동작합니다.
-- `canonical`·`hreflang`·`og:url`·`og:image`·JSON-LD 주소는 페이지 로드 시 **현재 주소 기준 절대 URL**로 맞춰집니다(HTML 초기값도 상대경로).
+- `canonical`·`hreflang`·`og:url`·`og:image`·JSON-LD 주소는 **대표 도메인(비www) 절대 URL**(`https://xn--ok0b99otthjtir2a69pbzb8xw.kr/...`)로 고정입니다. HTML 초기값도 절대 URL이고, 페이지 안 스크립트도 `www.`·미리보기 주소로 열려도 canonical·`og:url` 을 대표 도메인으로 다시 맞춥니다(www/비www 중복 색인 방지 · 서비스 워커 등록 경로만 현재 호스트 기준).
 - `sitemap.xml`·`robots.txt`는 절대 주소가 필요하므로 도메인을 옮길 때 `python3 tools/set_domain.py https://새도메인 /경로/` 로 다시 쓰세요(Cloudflare Pages 루트면 경로를 `/`). `--dry-run`으로 바뀔 내용만 확인할 수 있고, `--restore`로 GitHub Pages 주소로 되돌립니다.
 - `tools/check_links.py`로 모든 HTML의 상대경로·앵커·자산이 실제 파일로 이어지는지 검사합니다. 상대경로만 쓰므로 루트(`/`)·하위 경로(`/auto-collage/`) 어디에 올려도 같은 결과가 나옵니다.
 

@@ -6,12 +6,12 @@
 <title>개인정보처리방침 — 사진은 기기 안에서만 처리됩니다 | 자동 콜라주 (auto-collage)</title>
 <meta name="description" content="자동 콜라주(auto-collage)의 개인정보처리방침. 선택한 사진은 외부 서버로 전송·저장되지 않고 사용자의 브라우저(기기) 안에서만 100% 처리됩니다. 쿠키·광고(AdSense·AdFit) 사용 고지와 이용자 권리 안내.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="privacy">
+<link rel="canonical" href="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/privacy">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="자동 콜라주 (auto-collage)">
 <meta property="og:title" content="개인정보처리방침 — 사진은 기기 안에서만 처리됩니다">
 <meta property="og:description" content="선택한 사진은 서버로 전송·저장되지 않고 브라우저 안에서만 처리됩니다. 쿠키·광고 사용 고지 포함.">
-<meta property="og:url" content="privacy">
+<meta property="og:url" content="https://xn--ok0b99otthjtir2a69pbzb8xw.kr/privacy">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#37c5a4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2337c5a4'/%3E%3Crect x='10' y='10' width='20' height='20' rx='5' fill='%23fff'/%3E%3Crect x='34' y='10' width='20' height='20' rx='5' fill='%23fff' opacity='.72'/%3E%3Crect x='10' y='34' width='20' height='20' rx='5' fill='%23fff' opacity='.72'/%3E%3Crect x='34' y='34' width='20' height='20' rx='5' fill='%23fff'/%3E%3C/svg%3E">
@@ -61,10 +61,11 @@
   footer a{color:var(--muted)}
 </style>
 <script>
-/* __AC_SEO_DYNAMIC__ 도메인 이전 대비: 현재 페이지 주소 기준으로 canonical·hreflang·OG·JSON-LD를 절대 URL로 맞춘다 */
+/* __AC_SEO_DYNAMIC__ canonical 고정: www/비www 어느 주소로 열려도 canonical·hreflang·OG·JSON-LD 는 대표 도메인(비www) 절대 URL 로 맞춘다 */
 (function(){
   try{
-    var here = location.origin + location.pathname.replace(/index\.html$/, '');
+    var CANON = 'https://xn--ok0b99otthjtir2a69pbzb8xw.kr';
+    var here = CANON + location.pathname.replace(/index\.html$/, '');
     var abs = function(u){ if(!u) return u; try{ return new URL(u, here).href; }catch(e){ return u; } };
     var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute('href', here);
     var ogu = document.querySelector('meta[property="og:url"]'); if(ogu) ogu.setAttribute('content', here);
@@ -83,7 +84,7 @@
         var j = JSON.parse(sc.textContent); fix(j); sc.textContent = JSON.stringify(j);
       }catch(e){}
     });
-    window.__AC_BASE__ = new URL('./', here).href;
+    window.__AC_BASE__ = new URL('./', location.origin + location.pathname.replace(/index\.html$/, '')).href;
   }catch(e){}
 })();
 </script>
