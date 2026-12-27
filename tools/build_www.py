@@ -21,14 +21,14 @@ FILES = [
     'index.html',          # 앱 화면
     'native-bridge.js',    # 저장·공유 브리지 (없으면 앱 저장이 동작하지 않는다)
     'about.html', 'guide.html', 'privacy.html', 'terms.html',
-    'manifest.json', 'sw.js', 'robots.txt', 'sitemap.xml', 'og-image.png', '.nojekyll',
+    'manifest.json', 'sw.js', 'version.json', 'robots.txt', 'sitemap.xml', 'og-image.png', '.nojekyll',
     'aec315a39b67b089b8c8998520063fd5.txt',
 ]
 DIRS = ['icons', 'vendor', 'en', 'guide', 'testers']
 
 # 앱이 실제로 부르는 것 — 빠지면 빌드를 실패시킨다
 REQUIRED = [
-    'index.html', 'native-bridge.js', 'sw.js', 'manifest.json',
+    'index.html', 'native-bridge.js', 'sw.js', 'manifest.json', 'version.json',
     'icons/icon-512.png', 'vendor/face-api/face-api.min.js', 'vendor/fonts.css',
 ]
 
@@ -88,6 +88,19 @@ def main():
                 strip_web_only(os.path.join(base, name))
 
     bad = [p for p in REQUIRED if not os.path.isfile(os.path.join(WWW, p))]
+    # version.json 은 최신 버전 안내(앱·웹 공통)의 원본 — JSON 이 깨졌으면 빌드를 실패시킨다
+    vj = os.path.join(WWW, 'version.json')
+    if os.path.isfile(vj) and 'version.json' not in bad:
+        import json
+        try:
+            data = json.load(open(vj, encoding='utf-8'))
+            for key in ('webVersion', 'nativeVersion', 'minNativeVersion', 'playUrl'):
+                if not data.get(key):
+                    print('version.json 필수 항목 누락: ' + key, file=sys.stderr)
+                    bad.append('version.json:' + key)
+        except Exception as e:
+            print('version.json 을 읽지 못했습니다: %s' % e, file=sys.stderr)
+            bad.append('version.json')
     total = 0
     for base, _dirs, files in os.walk(WWW):
         total += sum(os.path.getsize(os.path.join(base, f)) for f in files)
