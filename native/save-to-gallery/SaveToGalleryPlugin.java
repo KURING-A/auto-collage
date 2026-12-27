@@ -11,6 +11,7 @@ import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
+import android.util.Log;
 
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
@@ -49,6 +50,7 @@ public class SaveToGalleryPlugin extends Plugin {
     private static final String DEFAULT_ALBUM = "자동 콜라주";
     private static final String DEFAULT_NAME = "collage.jpg";
     private static final String DEFAULT_MIME = "image/jpeg";
+    private static final String TAG = "SaveToGallery";
 
     @PluginMethod
     public void saveImage(PluginCall call) {
@@ -109,8 +111,9 @@ public class SaveToGalleryPlugin extends Plugin {
         }
 
         Context ctx = getContext();
+        Uri uri = null;
+        boolean pending = false;
         try {
-            Uri uri;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 ContentResolver resolver = ctx.getContentResolver();
                 ContentValues values = new ContentValues();
@@ -123,14 +126,18 @@ public class SaveToGalleryPlugin extends Plugin {
                     call.reject("갤러리에 저장할 위치를 만들지 못했습니다", "INSERT_FAILED");
                     return;
                 }
+                pending = true;
                 try (OutputStream os = resolver.openOutputStream(uri)) {
                     if (os == null) throw new IllegalStateException("openOutputStream returned null");
                     os.write(bytes);
                     os.flush();
                 }
+                /* IS_PENDING 을 0 으로 돌려야 갤러리·다른 앱에 보인다. update 가 0건이면 그 상태로 남지 않게 지운다. */
                 ContentValues done = new ContentValues();
                 done.put(MediaStore.Images.Media.IS_PENDING, 0);
-                resolver.update(uri, done, null, null);
+                int updated = resolver.update(uri, done, null, null);
+                if (updated <= 0) throw new IllegalStateException("IS_PENDING update returned " + updated);
+                pending = false;
             } else {
                 File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), album);
                 if (!dir.exists() && !dir.mkdirs()) throw new IllegalStateException("mkdirs failed: " + dir);
@@ -158,6 +165,11 @@ public class SaveToGalleryPlugin extends Plugin {
             ret.put("album", Environment.DIRECTORY_PICTURES + "/" + album);
             call.resolve(ret);
         } catch (Exception e) {
+            Log.e(TAG, "gallery save failed: " + e.getMessage(), e);
+            /* 쓰다가 실패한 반쪽(IS_PENDING=1) 항목이 갤러리에 남지 않게 정리한다 */
+            if (pending && uri != null) {
+                try { ctx.getContentResolver().delete(uri, null, null); } catch (Exception ignored) { }
+            }
             call.reject("갤러리 저장 실패: " + e.getMessage(), "SAVE_FAILED", e);
         }
     }
