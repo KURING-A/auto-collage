@@ -2,7 +2,7 @@
    · 사진 원본·썸네일·사용자 작업 데이터는 절대 캐시하지 않는다 (앱은 사진을 네트워크로 보내지 않고, blob:/data: 요청도 다루지 않는다).
    · 외부 출처 요청은 가로채지 않는다.
    · 캐시 버전은 VERSION 하나로 관리하고 활성화할 때 이전 ac-shell-* 캐시를 지운다. */
-const VERSION = 'ac-shell-v1.5.5';  // 2026-12-21: canonical·hreflang·og:url·og:image·JSON-LD URL 을 비www 절대 URL 로 고정(www/비www 중복 색인 수정)
+const VERSION = 'ac-shell-v1.5.9';  // 2026-12-24: 새 버전 안내(version.json) · 서비스워커 자동 갱신 배너 · 앱 인앱 업데이트(AppUpdate)
 const SHELL = [
   './', './index.html', './native-bridge.js', './about.html', './guide.html', './privacy.html', './terms.html',
   './manifest.json', './og-image.png', './icons/icon-192.png', './icons/icon-512.png',
@@ -13,6 +13,16 @@ const SHELL = [
 const SHELL_SET = new Set(SHELL.map(u => new URL(u, self.location.href).href));
 const VENDOR_FONT_PREFIX = new URL('./vendor/fonts/', self.location.href).href;
 const VENDOR_HEIC_PREFIX = new URL('./vendor/heic/', self.location.href).href;
+/* 최신 버전 안내용 version.json — 절대 캐시하지 않고 항상 네트워크에서 받는다 */
+const VERSION_JSON_PATH = new URL('./version.json', self.location.href);
+
+/* 페이지(index.html)에서 새 버전 배너의 '바로 적용'을 누르면 SKIP_WAITING 메시지를 보낸다 → 새 워커가 바로 활성화 */
+self.addEventListener('message', event => {
+  const data = event && event.data;
+  if (data && (data.type === 'SKIP_WAITING' || data.type === 'skipWaiting')) {
+    self.skipWaiting();
+  }
+});
 
 /* 리다이렉트를 거친 응답은 브라우저가 페이지 이동(navigation)에 그대로 쓸 수 없다(ERR_FAILED).
    본문을 다시 읽어 '리다이렉트됨' 표시가 없는 새 응답으로 바꿔 준다. */
@@ -65,6 +75,11 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
+  /* 0) version.json — 최신 버전 안내 원본. 캐시에 넣지 않고 항상 네트워크(no-store)에서 받는다 */
+  if (url.origin === VERSION_JSON_PATH.origin && url.pathname === VERSION_JSON_PATH.pathname) {
+    event.respondWith(fetch(req, {cache: 'no-store'}));
+    return;
+  }
   /* 1) 사전 캐시한 앱 셸: 캐시 우선, 없으면 네트워크 (리다이렉트 응답은 재구성해서 돌려준다) */
   if (SHELL_SET.has(url.href)) {
     const netFetch = () => (req.mode === 'navigate'

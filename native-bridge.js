@@ -20,7 +20,7 @@
 (function (win) {
   'use strict';
 
-  var VERSION = '1.1.0';
+  var VERSION = '1.2.8';
   var CACHE_FOLDER = 'auto-collage';       /* 캐시 안 하위 폴더 — 공유용 */
   var DOC_FOLDER = '자동 콜라주';           /* 문서 안 하위 폴더 — 보관용 사본 */
   var GALLERY_ALBUM = '자동 콜라주';        /* 안드로이드 갤러리 앨범 — Pictures/자동 콜라주 */
@@ -181,21 +181,53 @@
   function hasGallery() {
     if (!isNative() || platform() !== 'android') return false;
     var c = cap();
+    var sawAvail = false, avail = false, sawPlugins = false, hasPlug = false, sawHeaders = false, hasHead = false;
     try {
-      if (c && typeof c.isPluginAvailable === 'function') return !!c.isPluginAvailable('SaveToGallery');
+      if (c && typeof c.isPluginAvailable === 'function') {
+        sawAvail = true;
+        avail = !!c.isPluginAvailable('SaveToGallery');
+        if (avail) return true;
+      }
     } catch (e) {}
     try {
-      if (c && c.Plugins && c.Plugins.SaveToGallery) return true;
+      if (c && c.Plugins) { sawPlugins = true; hasPlug = !!c.Plugins.SaveToGallery; if (hasPlug) return true; }
     } catch (e) {}
     try {
       if (c && c.PluginHeaders && c.PluginHeaders.length) {
+        sawHeaders = true;
         for (var i = 0; i < c.PluginHeaders.length; i++) {
-          if (c.PluginHeaders[i] && c.PluginHeaders[i].name === 'SaveToGallery') return true;
+          if (c.PluginHeaders[i] && c.PluginHeaders[i].name === 'SaveToGallery') { hasHead = true; break; }
         }
-        return false;
+        if (hasHead) return true;
       }
     } catch (e) {}
-    return true;   /* 판별할 수 없으면 시도해 보고, 실패하면 호출한 쪽이 공유로 물러난다 */
+    /* 어느 한 가지라도 '플러그인 목록을 실제로 봤는데 없다'고 말할 수 있으면 없다고 판정한다.
+       (Capacitor 8 안드로이드 브리지는 isPluginAvailable 이 window.Capacitor.Plugins 에 키가 있는지로 판단하고,
+        커스텀 등록 플러그인도 주입 JS(JSExport.getPluginJS)의 Plugins·PluginHeaders 에 들어간다.)
+       판별 자체를 못 했으면(목록이 아직 없음) 시도해 보고, 실패하면 호출한 쪽이 공유로 물러난다. */
+    if (sawHeaders || sawPlugins || sawAvail) return false;
+    return true;
+  }
+
+  /* 갤러리 저장 경로 진단값 — 사용자에게 '이 앱 버전에는 기능이 없다'를 안내하는 판단 근거(2026-12-24). */
+  function galleryDiag() {
+    var c = cap();
+    var names = [];
+    try {
+      if (c && c.PluginHeaders && c.PluginHeaders.length) {
+        for (var i = 0; i < c.PluginHeaders.length; i++) if (c.PluginHeaders[i]) names.push(c.PluginHeaders[i].name);
+      }
+    } catch (e) {}
+    var plugNames = [];
+    try { if (c && c.Plugins) plugNames = Object.keys(c.Plugins); } catch (e) {}
+    return {
+      native: isNative(), platform: platform(),
+      hasGallery: hasGallery(),
+      isPluginAvailable: (function () { try { return c && typeof c.isPluginAvailable === 'function' ? !!c.isPluginAvailable('SaveToGallery') : null; } catch (e) { return null; } })(),
+      inPlugins: plugNames.indexOf('SaveToGallery') >= 0,
+      inHeaders: names.indexOf('SaveToGallery') >= 0,
+      headers: names, plugins: plugNames
+    };
   }
 
   function mimeOf(name) {
@@ -210,6 +242,7 @@
   function saveToGallery(blob, name) {
     if (!isNative()) return Promise.reject(capError('not-native', 'NOT-NATIVE'));
     if (!blob) return Promise.reject(capError('empty-blob', 'BLOCK'));
+    if (!hasGallery()) return Promise.reject(capError('갤러리 저장 플러그인(SaveToGallery)이 없는 앱 버전입니다 — Play 스토어에서 업데이트해 주세요', 'NO-PLUGIN'));
     var safe = String(name || 'collage.jpg').replace(/[\\/:*?"<>|]/g, '_');
     var mime = blob.type || mimeOf(safe);
     return toBase64(blob).then(function (b64) {
@@ -229,17 +262,81 @@
     });
   }
 
+  /* ── 앱 버전·Google Play 인앱 업데이트 (AppUpdate 플러그인) ────────────────
+   *  안드로이드 앱(v1.2.8+)에는 Google Play In-App Updates 로 새 버전을 확인하는
+   *  AppUpdate 플러그인이 들어 있고, 앱 시작·onResume 때 네이티브가 먼저 IMMEDIATE 업데이트
+   *  화면을 띄운다. 옛 빌드에는 플러그인이 없으므로 hasAppUpdate() 로 걸러 쓴다. */
+  function hasAppUpdate() {
+    if (!isNative() || platform() !== 'android') return false;
+    var c = cap();
+    try { if (c && typeof c.isPluginAvailable === 'function' && c.isPluginAvailable('AppUpdate')) return true; } catch (e) {}
+    try { if (c && c.Plugins && c.Plugins.AppUpdate) return true; } catch (e) {}
+    try {
+      if (c && c.PluginHeaders && c.PluginHeaders.length) {
+        for (var i = 0; i < c.PluginHeaders.length; i++) {
+          if (c.PluginHeaders[i] && c.PluginHeaders[i].name === 'AppUpdate') return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  var appVersionCache = null;
+  /* 현재 앱 버전 → { versionName, versionCode, packageName } | null
+   *  AppUpdate.getVersion(앱 1.2.8+) → 없으면 @capacitor/app 의 App.getInfo 로도 시도한다. */
+  function getAppVersion(force) {
+    if (!isNative()) return Promise.resolve(null);
+    if (appVersionCache && !force) return Promise.resolve(appVersionCache);
+    var fromUpdate = hasAppUpdate()
+      ? call('AppUpdate', 'getVersion', {}).then(function (r) {
+          if (r && r.versionName) return { versionName: String(r.versionName), versionCode: r.versionCode || 0, packageName: r.packageName || '' };
+          return null;
+        }).catch(function () { return null; })
+      : Promise.resolve(null);
+    return fromUpdate.then(function (v) {
+      if (v) { appVersionCache = v; return v; }
+      return call('App', 'getInfo', {}).then(function (r) {
+        if (r && r.version) {
+          var info = { versionName: String(r.version), versionCode: 0, packageName: String(r.id || '') };
+          appVersionCache = info;
+          return info;
+        }
+        return null;
+      }).catch(function () { return null; });
+    });
+  }
+
+  function checkAppUpdate() {
+    if (!hasAppUpdate()) return Promise.resolve(null);
+    return withTimeout(call('AppUpdate', 'checkForUpdate', {}), 15000, 'AppUpdate.checkForUpdate')
+      .catch(function () { return null; });
+  }
+
+  /* IMMEDIATE 업데이트 플로우 시작 → { started: true|false, reason, ... } */
+  function startAppUpdate() {
+    if (!hasAppUpdate()) return Promise.resolve({ started: false, reason: 'NO_PLUGIN' });
+    return withTimeout(call('AppUpdate', 'startUpdate', {}), 15000, 'AppUpdate.startUpdate')
+      .catch(function (e) { return { started: false, reason: 'ERROR', message: (e && e.message) || String(e) }; });
+  }
+
   win.CollageNative = {
     version: VERSION,
     galleryAlbum: 'Pictures/' + GALLERY_ALBUM,
+    appId: 'io.github.kuring_a.collage',
+    playUrl: 'https://play.google.com/store/apps/details?id=io.github.kuring_a.collage',
     isNative: isNative,
     platform: platform,
     hasGallery: hasGallery,
+    galleryDiag: galleryDiag,
     saveToGallery: saveToGallery,
     writeImage: writeImage,
     persistImage: persistImage,
     shareFiles: shareFiles,
     isShareCancel: isShareCancel,
+    hasAppUpdate: hasAppUpdate,
+    getAppVersion: getAppVersion,
+    checkAppUpdate: checkAppUpdate,
+    startAppUpdate: startAppUpdate,
     trace: function () { return trace.slice(); }
   };
 })(window);

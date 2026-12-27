@@ -807,6 +807,39 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     font-family:inherit;font-size:13px;font-weight:800;line-height:1;cursor:pointer;padding:0}
   .apptip.pulse .box{animation:apptipPulse 1.1s ease 2}
   @keyframes apptipPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,143,18,0)}50%{box-shadow:0 0 0 5px rgba(224,143,18,.30)}}
+  /* 새 버전 안내 — 상단 배너(웹 서비스워커 갱신·앱의 선택 업데이트). version.json·sw.js 갱신 감지 시 표시 (2026-12-24) */
+  .updtip{display:none;max-width:900px;margin:0 auto 8px;padding:0 14px}
+  .updtip.on{display:block}
+  .updtip .box{display:flex;align-items:center;gap:7px;background:rgba(55,197,164,.13);border:1px solid rgba(55,197,164,.50);
+    border-radius:12px;padding:7px 9px;font-size:11.5px;font-weight:800;color:#0d6b55;line-height:1.3;word-break:keep-all}
+  html[data-theme="dark"] .updtip .box{background:rgba(55,197,164,.16);color:#8ff0dc;border-color:rgba(55,197,164,.55)}
+  .updtip .box .tx{flex:1 1 auto;min-width:0}
+  .updtip b{color:var(--ink)}
+  html[data-theme="dark"] .updtip b{color:#f2fff9}
+  .updtip .go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:32px;border:0;border-radius:999px;
+    padding:7px 12px;background:var(--mint);color:var(--mint-ink);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1.1;
+    white-space:nowrap;cursor:pointer}
+  .updtip .x{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:#0d6b55;
+    font-family:inherit;font-size:13px;font-weight:800;line-height:1;cursor:pointer;padding:0}
+  html[data-theme="dark"] .updtip .x{background:rgba(255,255,255,.12);color:#d9fff6}
+  /* 최신 버전 업데이트 모달 — 앱 버전이 minNativeVersion 보다 낮을 때. 닫기 버튼이 없다 */
+  .updmodal{position:fixed;inset:0;z-index:80;background:rgba(12,12,10,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;padding:22px}
+  .updmodal:focus{outline:none}
+  .updmodal[hidden]{display:none}
+  .updmodal .card{width:min(100%,360px);background:var(--card);color:var(--ink);border-radius:22px;padding:26px 22px 20px;
+    text-align:center;box-shadow:0 22px 60px rgba(0,0,0,.28);word-break:keep-all}
+  .updmodal .ico{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:rgba(55,197,164,.16);
+    display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1}
+  .updmodal h2{font-size:19px;font-weight:900;margin:0 0 8px;letter-spacing:-.01em}
+  .updmodal .msg{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 6px}
+  .updmodal .ver{font-size:11.5px;font-weight:800;color:var(--muted);margin:0 0 16px;font-variant-numeric:tabular-nums}
+  .updmodal .btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;background:var(--mint);
+    color:var(--mint-ink)!important;font-size:14.5px;font-weight:900;text-decoration:none!important;cursor:pointer;
+    box-shadow:0 6px 18px rgba(55,197,164,.32)}
+  .updmodal .hint{font-size:11px;color:var(--muted);margin:12px 0 0;line-height:1.5}
+  .updmodal .hint a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+  body.updmodal-on{overflow:hidden}
   .mchip{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:10px 6px;
     border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;
     font-size:12px;font-weight:800;cursor:pointer;line-height:1.15;word-break:keep-all}
@@ -876,6 +909,9 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     .apptip{margin-bottom:6px}
     .apptip .box{font-size:11px;padding:6px 7px;gap:5px}
     .apptip .go{padding:7px 10px;font-size:11px;min-height:30px}
+    .updtip{margin-bottom:6px}
+    .updtip .box{font-size:11px;padding:6px 7px;gap:5px}
+    .updtip .go{padding:7px 10px;font-size:11px;min-height:30px}
     .ctrlbar{padding:9px 10px 10px;gap:7px}
     body.simple .links{gap:2px}
     .sheet.wide{width:calc(100vw - 12px);max-height:88vh}
@@ -911,6 +947,47 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   .site-foot a:hover{color:var(--ink)}
   .site-foot .biz{flex:1 0 100%;font-size:11px;line-height:1.6;color:var(--muted);font-weight:700}
 
+  /* ══ 2026-12-22 분위기 프리셋 6종 — 고급 3종(종이 액자·폴라로이드·필름 스트립) + 귀여움 3종(파스텔 메모·핑크 하트·체크 피크닉) · 메인 1탭 적용 ══ */
+  .presetrow{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 1px 3px;margin:0 -1px}
+  .presetrow::-webkit-scrollbar{display:none}
+  .presetrow .pgroup{flex:0 0 auto;font-size:10px;font-weight:900;color:var(--muted);letter-spacing:.02em;white-space:nowrap;padding:0 1px 0 3px}
+  .presetrow .pgroup:first-child{padding-left:0}
+  .pchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 11px 4px 4px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:12px;font-weight:800;
+    cursor:pointer;white-space:nowrap;line-height:1.1;transition:border-color .12s,background .12s,box-shadow .12s}
+  .pchip:hover{border-color:#cfc7b8}
+  .pchip:active{transform:scale(.985)}
+  .pchip[aria-pressed="true"]{border-color:var(--mint);background:rgba(55,197,164,.10);box-shadow:inset 0 0 0 1px var(--mint)}
+  .pv{position:relative;flex:0 0 auto;width:34px;height:34px;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,.10);background:#f3eadc}
+  .pv i,.pv i::before,.pv i::after{position:absolute;display:block;content:''}
+  .pv-paper{background:#f4ecdf}
+  .pv-paper i{left:15px;top:5px;right:5px;bottom:5px;background:#fffefb;border:1px solid rgba(40,34,26,.30);border-radius:1px}
+  .pv-paper::before{content:'';position:absolute;display:block;left:5px;top:8px;width:7px;height:16px;border-radius:1px;
+    background:repeating-linear-gradient(#3b342a 0 2px,transparent 2px 5px);opacity:.55}
+  .pv-polaroid i{left:8px;top:4px;width:19px;height:25px;background:#fffefb;border-radius:2px;transform:rotate(-4deg);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+  .pv-polaroid i::before{left:2px;top:2px;right:2px;height:15px;border-radius:1px;background:linear-gradient(135deg,#b9cfe6,#efc7b3)}
+  .pv-film{background:#17150f}
+  .pv-film::before{content:'';position:absolute;display:block;left:4px;top:3px;width:26px;height:3px;border-radius:1px;
+    background:repeating-linear-gradient(90deg,#f5efe3 0 3px,transparent 3px 6.4px)}
+  .pv-film::after{content:'';position:absolute;display:block;left:4px;bottom:3px;width:26px;height:3px;border-radius:1px;
+    background:repeating-linear-gradient(90deg,#f5efe3 0 3px,transparent 3px 6.4px)}
+  .pv-film i{left:6px;top:8px;right:6px;bottom:8px;border-radius:1px;background:linear-gradient(135deg,#9fb7cf,#e8b9a0)}
+  .pv-pastel{background:linear-gradient(135deg,#cce7ff,#d7f7ee)}
+  .pv-pastel i{left:7px;top:5px;width:20px;height:17px;border-radius:6px;background:#fffefb;box-shadow:0 1px 2px rgba(0,0,0,.10)}
+  .pv-pastel i::before{left:2px;top:2px;right:2px;bottom:2px;border-radius:4px;background:linear-gradient(135deg,#f6b8c8,#c8a8e8)}
+  .pv-pastel::after{content:'';position:absolute;display:block;left:10px;bottom:5px;width:14px;height:2px;border-radius:1px;background:#5a4a63;opacity:.45}
+  .pv-pinkheart{background:#f7d7e0}
+  .pv-pinkheart i{left:50%;top:50%;width:11px;height:11px;background:#fff;border-radius:2px;transform:translate(-50%,-58%) rotate(45deg);box-shadow:0 1px 2px rgba(0,0,0,.10)}
+  .pv-pinkheart i::before,.pv-pinkheart i::after{width:11px;height:11px;border-radius:50%;background:#fff}
+  .pv-pinkheart i::before{left:-6px;top:0}
+  .pv-pinkheart i::after{left:0;top:-6px}
+  .pv-picnic{background:repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 4px,transparent 4px 8px),repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 4px,transparent 4px 8px),#f2c4bf}
+  .pv-picnic i{left:8px;top:8px;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#bfe0d8,#f7e3b8);border:2px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+  /* 메인 화면 인물 보정 진행 알약 — 스테이지 아래쪽에 작고 부드럽게 */
+  .facehud{position:absolute;left:50%;bottom:8px;transform:translateX(-50%) translateY(4px);z-index:7;max-width:calc(100% - 24px);
+    background:rgba(24,22,19,.72);color:#fff;padding:4px 11px;border-radius:999px;font-size:10.5px;font-weight:700;line-height:1.35;
+    white-space:nowrap;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s ease,transform .25s ease;letter-spacing:-.01em}
+  .facehud.on{opacity:1;transform:translateX(-50%) translateY(0)}
   /* ══ 2026-12-19 메인 직관화: 자주 쓰는 스타일(배경·틀·문구·배치 섞기)을 메인 칩으로 · 탭하면 그 자리에서 고르는 인라인 서랍 ══ */
   .stylechips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .stylechip{display:flex;align-items:center;gap:7px;min-width:0;min-height:48px;padding:7px 9px 7px 10px;
@@ -957,6 +1034,9 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     .stylechip .sc-v{font-size:13px}
     .stylechip .sc-dot{width:20px;height:20px;margin:0 2px}
     .stylechip .sc-ico{width:26px;height:26px;font-size:13px}
+    .presetrow{gap:5px}
+    .pchip{min-height:44px;font-size:12.5px;padding:4px 12px 4px 4px}
+    .pv{width:34px;height:34px}
     .sdrawer{padding:9px 9px 10px;gap:8px}
     .sdrawer .lbl{margin-bottom:5px}
     .sdrawer .bgbtn{min-height:58px}
@@ -964,6 +1044,14 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     .sdrawer #segStyle button,.sdrawer #segLay button{min-height:42px;font-size:12.5px}
     .sdrawer .caprow .seg button{min-height:40px}
     .sdrawer .dynhint{display:none}
+  }
+  @media (min-width:900px){
+    /* PC 사이드 칼럼(344px)에서는 6종이 한눈에 보이게 줄바꿈 배치 — 모바일은 한 줄 가로 스크롤 유지 */
+    .presetrow{flex-wrap:wrap;overflow-x:visible;gap:5px;padding:1px 0 2px}
+    .presetrow .pgroup{flex:0 0 100%;padding:3px 0 0;line-height:1.1}
+    .presetrow .pgroup:first-child{padding-top:0}
+    .pchip{min-height:38px;padding:4px 10px 4px 4px;font-size:12px}
+    .pv{width:30px;height:30px}
   }
   @media (min-width:900px){
     .sdrawer .bgdot{width:24px;height:24px}
@@ -1028,6 +1116,27 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   </div>
 </div>
 
+<!-- 새 버전 안내 — 상단 배너(웹 서비스워커 갱신·앱의 선택 업데이트). 누르면 적용/Play 스토어로 간다 -->
+<div class="updtip" id="updateTip" role="note" aria-live="polite" hidden>
+  <div class="box">
+    <span class="tx" id="updateTipTx"><b id="updateTipTitle">새 버전이 준비됐어요</b><span id="updateTipSub"> · 바로 적용</span></span>
+    <button class="go" id="updateTipGo" type="button">지금 적용</button>
+    <button class="x" id="updateTipClose" type="button" aria-label="안내 닫기">✕</button>
+  </div>
+</div>
+
+<!-- 최신 버전 업데이트 안내 모달 — 앱 버전이 minNativeVersion 보다 낮을 때(닫기 버튼 없음) -->
+<div class="updmodal" id="updateModal" role="dialog" aria-modal="true" aria-labelledby="updateModalTitle" tabindex="-1" hidden>
+  <div class="card">
+    <div class="ico" aria-hidden="true">⬆️</div>
+    <h2 id="updateModalTitle">최신 버전이 나왔어요</h2>
+    <p class="msg" id="updateModalMsg">새 버전이 나왔어요. 최신 기능과 갤러리 저장을 쓰려면 업데이트해 주세요.</p>
+    <p class="ver" id="updateModalVer"></p>
+    <a class="btn" id="updateModalGo" href="https://play.google.com/store/apps/details?id=io.github.kuring_a.collage" target="_blank" rel="noopener">Play 스토어에서 업데이트</a>
+    <p class="hint">버튼이 안 열리면 <a id="updateModalLink" href="https://play.google.com/store/apps/details?id=io.github.kuring_a.collage" target="_blank" rel="noopener">Play 스토어 주소</a>로 이동</p>
+  </div>
+</div>
+
 <main class="app">
   <section class="work" aria-label="콜라주 작업">
     <div class="stage-col">
@@ -1045,6 +1154,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         <button class="zoombtn" id="zoomBtn" aria-label="미리보기 크게 보기">⤢ 크게</button>
         <div class="swapmark" id="swapMark" hidden aria-hidden="true"><span id="swapMarkLbl">1번</span></div>
         <div class="moshud" id="mosHud" hidden></div>
+        <div class="facehud" id="faceHud" role="status" aria-live="polite"></div>
       </div>
       <div class="pager" id="pager">
         <button id="prev" aria-label="이전 판">‹</button>
@@ -1107,6 +1217,17 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         <button class="mchip sm" type="button" data-mos="smile" aria-pressed="false"><span class="ico" aria-hidden="true">🙂</span>스마일</button>
         <button class="mchip sm" type="button" data-mos="star" aria-pressed="false"><span class="ico" aria-hidden="true">★</span>별</button>
         <button class="mchip tiny" id="tinyFaceToggle" type="button" aria-pressed="true" title="단체사진에서 작은 얼굴까지 찾습니다 (사진이 많으면 느려질 수 있음)"><span class="ico" aria-hidden="true">🔍</span> 작은 얼굴까지</button>
+      </div>
+      <!-- 2026-12-22 — 분위기 프리셋 6종: 고급 3종(종이 액자·폴라로이드·필름 스트립) + 귀여움 3종(파스텔 메모·핑크 하트·체크 피크닉) · 한 번 누르면 바로 적용 -->
+      <div class="presetrow" id="presetRow" role="group" aria-label="분위기 프리셋 — 고급 3종과 귀여움 3종, 누르면 바로 적용됩니다">
+        <span class="pgroup" aria-hidden="true">고급</span>
+        <button class="pchip" type="button" data-p="paper" aria-pressed="false" title="종이 액자 — 크림 종이 위 인쇄 프레임 · 명조 제목과 날짜 · 에디토리얼"><span class="pv pv-paper" aria-hidden="true"><i></i></span><span class="pn">종이 액자</span></button>
+        <button class="pchip" type="button" data-p="polaroid" aria-pressed="false" title="폴라로이드 — 크림 배경 · 폴라로이드 액자와 마스킹 테이프 · 살짝 기울임 · 손글씨 문구"><span class="pv pv-polaroid" aria-hidden="true"><i></i></span><span class="pn">폴라로이드</span></button>
+        <button class="pchip" type="button" data-p="filmroll" aria-pressed="false" title="필름 스트립 — 35mm 필름 줄 · 필름 액자 · 크림 배경 · 명조 문구"><span class="pv pv-film" aria-hidden="true"><i></i></span><span class="pn">필름 스트립</span></button>
+        <span class="pgroup" aria-hidden="true">귀여움</span>
+        <button class="pchip" type="button" data-p="pastel" aria-pressed="false" title="파스텔 메모 — 하늘 파스텔 배경 · 둥근 액자 · 은은한 스티커 · 손글씨 문구"><span class="pv pv-pastel" aria-hidden="true"><i></i></span><span class="pn">파스텔 메모</span></button>
+        <button class="pchip" type="button" data-p="pinkheart" aria-pressed="false" title="핑크 하트 — 핑크 배경 · 하트 액자 · 귀여운 스티커 · 손글씨 문구"><span class="pv pv-pinkheart" aria-hidden="true"><i></i></span><span class="pn">핑크 하트</span></button>
+        <button class="pchip" type="button" data-p="picnic" aria-pressed="false" title="체크 피크닉 — 체크 배경 · 꽃잎 테두리 액자 · 귀여운 스티커 · 손글씨 문구"><span class="pv pv-picnic" aria-hidden="true"><i></i></span><span class="pn">체크 피크닉</span></button>
       </div>
       <!-- 2026-12-19 — 자주 쓰는 설정(배경·틀·액자·아래 문구·배치 다시 섞기)을 메인에: 현재 값이 보이는 칩, 누르면 바로 아래 인라인 서랍 -->
       <div class="stylechips" id="styleChips" role="group" aria-label="스타일 — 배경·틀·액자·아래 문구·배치 섞기">
@@ -1568,7 +1689,14 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     editorial:{name:'에디토리얼', per:4, lay:'editorial', style:'sharp', bg:'cream', deco:'none', font:'serif', tilt:0, autoGap:1, gap:10, ratio:'4:5', caption:0},
     filmstrip:{name:'필름 스트립', per:6, lay:'filmstrip', style:'film', bg:'cream', deco:'none', font:'serif', tilt:0, autoGap:1, gap:10, ratio:'4:5', caption:0},
     scrapbook:{name:'스크랩북',   per:4, lay:'scrapbook', style:'polaroid', bg:'cream', deco:'soft', font:'pen', tilt:60, autoGap:1, gap:10, ratio:'4:5', caption:0},
-    school:  {name:'교육기관 추천', per:4, lay:'grid', style:'sharp', bg:'white', deco:'none', font:'sans', tilt:0, autoGap:1, gap:10, ratio:'4:5', caption:0}
+    school:  {name:'교육기관 추천', per:4, lay:'grid', style:'sharp', bg:'white', deco:'none', font:'sans', tilt:0, autoGap:1, gap:10, ratio:'4:5', caption:0},
+    /* 2026-12-22 — 메인 분위기 프리셋 6종 (고급 3종 + 귀여움 3종, 1탭 적용). 기존 12개 키는 그대로 둔다. */
+    paper:    {name:'종이 액자',   group:'고급',   per:4, lay:'editorial', style:'sharp',    bg:'cream',   deco:'none', font:'serif', tilt:0,  autoGap:1, gap:10, ratio:'4:5', caption:0, dynamic:0},
+    polaroid: {name:'폴라로이드',  group:'고급',   per:4, lay:'grid',      style:'polaroid', bg:'cream',   deco:'none', font:'pen',   tilt:28, autoGap:1, gap:10, ratio:'4:5', caption:1, dynamic:0},
+    filmroll: {name:'필름 스트립', group:'고급',   per:4, lay:'filmstrip', style:'film',     bg:'cream',   deco:'none', font:'serif', tilt:0,  autoGap:1, gap:10, ratio:'4:5', caption:1, dynamic:0},
+    pastel:   {name:'파스텔 메모', group:'귀여움', per:4, lay:'grid',      style:'round',    bg:'sky',     deco:'soft', font:'pen',   tilt:24, autoGap:1, gap:10, ratio:'4:5', caption:1, dynamic:0},
+    pinkheart:{name:'핑크 하트',   group:'귀여움', per:4, lay:'grid',      style:'heart',    bg:'pink',    deco:'cute', font:'pen',   tilt:30, autoGap:1, gap:10, ratio:'4:5', caption:1, dynamic:0},
+    picnic:   {name:'체크 피크닉', group:'귀여움', per:4, lay:'grid',      style:'scallop',  bg:'gingham', deco:'cute', font:'pen',   tilt:30, autoGap:1, gap:10, ratio:'4:5', caption:1, dynamic:0}
   };
 
   let photos = [];
@@ -1762,7 +1890,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   /* ── 2026-12-19 메인 스타일 칩 — 배경·틀·액자·아래 문구의 지금 값을 한눈에 ── */
   const BG_SHORT = {grid:'모눈', gingham:'체크', dot:'도트', terrazzo:'테라조', sunset:'노을', sky:'하늘', lavender:'라벤더', night:'밤하늘', white:'흰색', cream:'크림', pink:'핑크', black:'블랙'};
   const LAY_SHORT = {auto:'자동', grid:'격자', magazine:'매거진', hero:'히어로', free:'자유', stagger:'지그재그', scatter:'흩뿌리기', mixed:'혼합', editorial:'에디토리얼', scrapbook:'스크랩북', filmstrip:'필름'};
-  const FRAME_SHORT = {sharp:'인쇄', round:'둥근 액자', polaroid:'폴라로이드', film:'필름', circle:'동그라미', stamp:'우표', arch:'아치', heart:'하트', star:'별', cloud:'구름', scallop:'꽃잎', hex:'육각형', octagon:'팔각형', ticket:'티켓', torn:'찢긴 종이'};
+  /* 2026-12-22 — 칩 칸에 잘리지 않게 짧은 라벨(둥근 액자→둥근, 꽃잎 테두리→꽃잎) */
+  const FRAME_SHORT = {sharp:'인쇄', round:'둥근', polaroid:'폴라로이드', film:'필름', circle:'동그라미', stamp:'우표', arch:'아치', heart:'하트', star:'별', cloud:'구름', scallop:'꽃잎', hex:'육각형', octagon:'팔각형', ticket:'티켓', torn:'찢긴 종이'};
   function capDateLabel(){ const d = new Date(); return d.getFullYear() + '. ' + String(d.getMonth() + 1).padStart(2, '0') + '. ' + String(d.getDate()).padStart(2, '0'); }
   function paintStyleChips(){
     const bv = document.getElementById('chipBgVal');
@@ -1771,10 +1900,14 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(bd){ const on = document.querySelector('#bgGrid .bgbtn[aria-pressed="true"] .bgdot'); if(on) bd.setAttribute('style', on.getAttribute('style') || ''); }
     const fv = document.getElementById('chipFrameVal');
     if(fv){
-      const lt = LAY_SHORT[cfg.lay] || '자동', ft = FRAME_SHORT[cfg.style] || FRAME_LABEL[cfg.style] || '둥근 액자';
-      const ftext = lt + ((lt.length + ft.length >= 8) ? '·' : ' · ') + ft;   /* 길면 '매거진·폴라로이드'처럼 좁혀 칸에 보이게 */
+      /* 2026-12-22 — 잘리지 않게: 자동은 빼고 액자만, 필름 스트립은 한 낱말로, 틀을 고르면 '틀·액자' */
+      const ft = FRAME_SHORT[cfg.style] || FRAME_LABEL[cfg.style] || '둥근';
+      let ftext;
+      if(cfg.lay === 'filmstrip' && cfg.style === 'film') ftext = '필름 스트립';
+      else if(!cfg.lay || cfg.lay === 'auto') ftext = ft;
+      else { const lt = LAY_SHORT[cfg.lay] || ''; ftext = (lt && lt !== ft) ? (lt + '·' + ft) : (lt || ft); }
       fv.textContent = ftext;
-      fv.style.fontSize = (lt.length + ft.length >= 8) ? '11.5px' : '';
+      fv.style.fontSize = (ftext.length >= 9) ? '11px' : (ftext.length >= 7 ? '11.5px' : '');
     }
     const cv = document.getElementById('chipCapVal');
     if(cv){ const t = (cfg.cap || '').trim(); cv.textContent = !cfg.caption ? '꺼짐' : (t || capDateLabel()); }
@@ -1788,7 +1921,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(_mc) _mc.setAttribute('aria-pressed', String(cfg.per !== MERGE));
     if(_mb) _mb.setAttribute('aria-pressed', String(cfg.per === MERGE));
     if(_pr) _pr.hidden = cfg.per === MERGE;
-    document.querySelectorAll('#presetGrid .preset').forEach(b => {
+    document.querySelectorAll('#presetGrid .preset, #presetRow .pchip').forEach(b => {
       b.setAttribute('aria-pressed', String(b.dataset.p === cfg.preset));
     });
     gapEl.disabled = !!cfg.autoGap;
@@ -2053,17 +2186,28 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     x2.closePath();
   }
 
-  /* pad: 사진이 들어가는 안쪽 여백(짧은 변 대비) / gap: 자동 여백 배율 / inner: 사진을 자를 모양(생략하면 카드와 같은 모양) */
+  /* pad: 사진이 들어가는 안쪽 여백(짧은 변 대비) / gap: 자동 여백 배율 / inner: 사진을 자를 모양(생략하면 카드와 같은 모양)
+     multi: 여러 원을 겹쳐 만든 모양(꽃잎·구름). 둘레 선을 사진 뒤에 그리면 개별 원의 선이 사진 안쪽까지 겹쳐 보이므로
+            사진을 그리기 전에 먼저 긋고 사진을 모양 안으로 클립해 덮는다(바깥 윤곽에만 선이 남는다). */
   const SHAPE_FRAMES = {
     heart:   {pad: 0.085, gap: 0.030, path: heartPath},
     star:    {pad: 0.075, gap: 0.030, path: starPath},
-    cloud:   {pad: 0.055, gap: 0.030, path: cloudPath},
-    scallop: {pad: 0.048, gap: 0.026, path: scallopPath},
+    cloud:   {pad: 0.055, gap: 0.030, path: cloudPath, multi: true},
+    scallop: {pad: 0.048, gap: 0.026, path: scallopPath, multi: true},
     hex:     {pad: 0.042, gap: 0.025, path: hexPath},
     octagon: {pad: 0.045, gap: 0.025, path: octPath},
     ticket:  {pad: 0.115, gap: 0.026, path: ticketPath,
               inner: (x2, x, y, w, h) => rr(x2, x, y, w, h, Math.min(w, h) * 0.04)},
     torn:    {pad: 0.060, gap: 0.026, path: tornPath}
+  };
+
+  /* 모양 액자에서 자동 인물 크롭이 머리를 담아야 하는 안전 구역(모양 좌표 0~1 비율) — 2026-12-22 v1.5.7
+     · x0,y0,x1,y1: 머리(얼굴 + 이마 위 여백) 프레임이 들어가야 하는 구역.
+       하트는 위쪽 V자 홈(가운데 y≈0.30) 아래에서 시작하고, 아래로 좁아지는 곳(0.78) 전에서 끝난다.
+     · cover [x0,y0,x1,y1]: 모양이 실제로 보이는 바깥 상자. 사진이 이 상자는 반드시 덮어야 액자 안에 빈 곳이 안 생긴다.
+       heartPath 베지어 실측: x 0.1304~0.8696 · y 0.2414~0.995 */
+  const SHAPE_ZONE = {
+    heart: {x0: 0.19, y0: 0.305, x1: 0.81, y1: 0.78, cover: [0.1304, 0.2414, 0.8696, 0.995]}
   };
 
   function drawBackground(x2, W, H){
@@ -2448,6 +2592,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     let best = null;
     for(const asp of [0.75, 1.0, 1.5]){
       for(let sc = 1; sc <= Math.min(n, 3); sc++){
+        if(n % sc) continue;                 /* 줄마다 같은 장수만 — 3+2처럼 한쪽 아래가 비는 필름 줄을 만들지 않는다 (2026-12-22) */
         const k = Math.ceil(n / sc);
         let fh = availH / k, fw = fh * asp, band = fw * 0.135, gap = gapBase;
         let sw = fw + band * 2, totalW = sc * sw + (sc - 1) * gap;
@@ -2636,10 +2781,21 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
 
   /* 고른 틀(배치 패밀리)에 맞는 틀 묶음 — auto면 모든 패밀리 */
   function poolFor(count, lay){
-    const all = templatesFor(count);
+    let all = templatesFor(count);
     lay = lay || cfg.lay;
+    /* 2026-12-22 — 필름 스트립 틀은 '필름 액자'를 고른 경우에만 쓴다.
+       다른 액자(폴라로이드·둥근 액자 등)를 고른 사용자의 선택을 필름 틀이 덮어쓰지 않게. */
+    if(cfg.style !== 'film') all = all.filter(t => t.fam !== 'filmstrip');
+    /* 5·7·11장처럼 필름 줄을 고르게 나눌 수 없는 장수에서도 필름 틀을 뺀다 — 고른 필름 프리셋이면 균형 잡힌 매거진 틀로 대신한다 */
+    if(count > 1 && (count % 2) && (count % 3)) all = all.filter(t => t.fam !== 'filmstrip');
+    if(lay === 'filmstrip'){
+      const p = all.filter(t => t.fam === 'filmstrip');
+      if(p.length) return p;
+      const m = all.filter(t => t.fam === 'magazine');
+      if(m.length) return m;
+    }
     if(lay === 'grid' || lay === 'magazine' || lay === 'hero' || lay === 'free' ||
-       lay === 'mixed' || lay === 'editorial' || lay === 'scrapbook' || lay === 'filmstrip'){
+       lay === 'mixed' || lay === 'editorial' || lay === 'scrapbook'){
       const p = all.filter(t => t.fam === lay);
       if(p.length) return p;
     }
@@ -2947,13 +3103,28 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       return c;
     }catch(e){ return null; }
   }
+  /* 미리보기 캐시용 디코드 목표 크기(2026-12-24) — 12MP 원본을 통째로 디코드하지 않고
+     긴 변 PREVIEW_EDGE(900)px 로 줄여서 디코드한다. 화면·인물검출·썸네일은 모두 이 미리보기만 쓰므로
+     품질 변화는 없고, 모바일에서 원본 디코드 시간·메모리(12MP = 48MB RGBA)를 크게 줄인다.
+     원본 치수는 분석 결과(_iw/_ih)에서 알고, 아직 모르면(치환 등) 예전처럼 원본을 디코드한다. */
+  function previewTarget(item){
+    if(!item) return null;
+    const iw = item._iw || item._ow, ih = item._ih || item._oh;
+    if(!(iw > 0 && ih > 0)) return null;
+    const mx = Math.max(iw, ih);
+    if(mx <= PREVIEW_EDGE + 16) return null;            /* 원본이 이미 작으면 그대로 디코드 */
+    const s = PREVIEW_EDGE / mx;
+    const rot = ((Number(item.rot) || 0) % 180 + 180) % 180, swap = rot === 90;
+    const ew = swap ? ih : iw, eh = swap ? iw : ih;
+    return {w: Math.max(1, Math.round(ew * s)), h: Math.max(1, Math.round(eh * s)), q: 'high'};
+  }
   function ensurePreview(item){
     if(!item) return Promise.resolve(null);
     if(item._prev){ previewTouch(item); return Promise.resolve(item._prev); }
     if(item._prevP) return item._prevP;
     item._prevP = (async () => {
       try{
-        const full = await bitmap(item);
+        const full = await bitmap(item, previewTarget(item));
         setPreviewFrom(item, full);
         if(full && full.close) full.close();
         return item._prev || null;
@@ -3033,6 +3204,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
      목표가 들어가면 목표 전체를 담는다. 인물이 여럿이면 모든 얼굴을 감싸는 프레임에 같은 규칙. */
   const FACE_PAD = {top: 0.60, bottom: 1.20, side: 0.45};
   const FACE_MIN = {top: 0.30, bottom: 0.55, side: 0.16};
+  const FACE_HEAD_BOTTOM = 0.08;   /* 머리 프레임(하트 등 모양 액자): 얼굴 상자 아래 턱 밑 여유 */
   function faceFrame(f){
     if(!f) return null;
     let x0, x1, y0, y1, h;
@@ -3052,53 +3224,86 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
                  y0: c01(y0 - FACE_PAD.top * h),  y1: c01(y1 + FACE_PAD.bottom * h)};
     const min = {x0: c01(x0 - FACE_MIN.side * h), x1: c01(x1 + FACE_MIN.side * h),
                  y0: c01(y0 - FACE_MIN.top * h),  y1: c01(y1 + FACE_MIN.bottom * h)};
-    return {tar: tar, min: min, h: h, group: !!f.group,
+    /* 머리 프레임(하트 액자용, 2026-12-22): 이마 위 여백 ~ 턱 아래까지만 — 어깨(0.55h 아래)는 모양이 좁아지는 쪽이라 뺀다 */
+    const head = {x0: c01(x0 - FACE_MIN.side * h), x1: c01(x1 + FACE_MIN.side * h),
+                  y0: c01(y0 - FACE_MIN.top * h),  y1: c01(y1 + FACE_HEAD_BOTTOM * h)};
+    return {tar: tar, min: min, head: head, h: h, group: !!f.group,
             tarW: Math.max(0.02, tar.x1 - tar.x0), tarH: Math.max(0.02, tar.y1 - tar.y0),
             minW: Math.max(0.02, min.x1 - min.x0), minH: Math.max(0.02, min.y1 - min.y0),
+            headW: Math.max(0.02, head.x1 - head.x0), headH: Math.max(0.02, head.y1 - head.y0),
             cx: (tar.x0 + tar.x1) / 2, cy: (tar.y0 + tar.y1) / 2};
   }
   /* 자동 인물 크롭(사용자가 직접 맞추지 않은 사진)만 — 인물 프레임에 맞춰 창을 잡는다.
      ① 창이 최소 프레임보다 작으면 확대를 줄인다(zoom<1, 사진 전체가 들어올 때까지) → 입만 크게 나오는 크롭 금지
      ② 가로는 프레임 중심, 최소 프레임이 잘리지 않게 보정
      ③ 세로는 목표 전체가 들어가면 그 중심, 아니면 정수리(위)를 먼저 담고 남는 만큼 어깨를 보여 준다 */
-  function faceSafeCrop(c, item, iw, ih, w, h){
+  function faceSafeCrop(c, item, iw, ih, w, h, zone){
     if(!cfg.faceCrop || !item || !item.face || item.adjUser || c.zoom < 1) return c;
     const fr = faceFrame(item.face); if(!fr) return c;
+    /* zone(모양 액자, 2026-12-22 v1.5.7): 모양 안의 안전 구역(x0,y0,x1,y1)과 보이는 상자(cover) 기준으로 창을 잡는다.
+       · 담을 프레임은 '머리 프레임'(이마 위 ~ 턱 아래) — 하트는 아래쪽이 좁아져 어깨는 모양이 자연스럽게 자르지만
+         머리는 절대 잘리지 않게. zone 이 없으면 칸 전체가 안전 구역이고 최소 프레임(이마~어깨)을 쓴다 = 기존 동작 그대로. */
+    const zx0 = zone ? zone.x0 : 0, zy0 = zone ? zone.y0 : 0, zx1 = zone ? zone.x1 : 1, zy1 = zone ? zone.y1 : 1;
+    const cv = (zone && zone.cover) || [0, 0, 1, 1];
+    const ref = zone ? fr.head : fr.min, refW = zone ? fr.headW : fr.minW, refH = zone ? fr.headH : fr.minH;
+    const zw = (zx1 - zx0) * w, zh = (zy1 - zy0) * h;
+    const zcx = (zx0 + zx1) / 2, zcy = (zy0 + zy1) / 2;
     let sc = c.sc;
-    const maxSc = Math.min(h / (ih * fr.minH), w / (iw * fr.minW));
+    const maxSc = Math.min(zh / (ih * refH), zw / (iw * refW));
     if(!(maxSc > 0)) return c;
     if(sc > maxSc) sc = maxSc;
-    const halfW = (w / 2) / (sc * iw), halfH = (h / 2) / (sc * ih);
-    let ox = fr.cx;
-    if(fr.min.x0 < ox - halfW) ox = fr.min.x0 + halfW;
-    if(fr.min.x1 > ox + halfW) ox = fr.min.x1 - halfW;
-    ox = Math.max(halfW, Math.min(1 - halfW, ox));
+    /* 모양이 실제로 보이는 상자(cover)는 반드시 덮어야 액자 안이 안 빈다 — 그 선 아래로는 줄이지 않는다 */
+    const scCover = Math.max((cv[2] - cv[0]) * w / iw, (cv[3] - cv[1]) * h / ih);
+    if(sc < scCover && scCover < c.sc) sc = scCover;
+    const halfW = (zw / 2) / (sc * iw), halfH = (zh / 2) / (sc * ih);
+    /* 위치는 먼저 '안전 구역 중심' 기준(ox·oy = 안전 구역 중심에 오는 사진 좌표)으로 잡고, 아래에서 칸 중심 기준으로 옮긴다 */
+    let ox = zone ? (ref.x0 + ref.x1) / 2 : fr.cx;
+    if(ref.x0 < ox - halfW) ox = ref.x0 + halfW;
+    if(ref.x1 > ox + halfW) ox = ref.x1 - halfW;
+    const fits = refH * sc * ih <= zh + 1e-6;          /* 담을 프레임이 안전 구역에 다 들어가는가 */
     let oy;
-    if(fr.tarH <= 2 * halfH) oy = fr.cy;
-    else oy = fr.tar.y0 + halfH;                       /* 정수리 우선 */
-    if(fr.min.y0 < oy - halfH) oy = fr.min.y0 + halfH;
-    if(fr.min.y1 > oy + halfH) oy = fr.min.y1 - halfH;
-    oy = Math.max(halfH, Math.min(1 - halfH, oy));
+    if(zone){
+      if(fits){
+        oy = (ref.y0 + ref.y1) / 2;                    /* 머리가 안전 구역에 다 들어가면 가운데 */
+        if(ref.y0 < oy - halfH) oy = ref.y0 + halfH;
+        if(ref.y1 > oy + halfH) oy = ref.y1 - halfH;
+      } else {
+        oy = ref.y0 + halfH;                           /* 정수리 우선: 머리 윗변을 안전 구역 윗변(하트 홈 아래)에 */
+      }
+    } else {
+      if(fr.tarH <= 2 * halfH) oy = fr.cy;
+      else oy = fr.tar.y0 + halfH;                     /* 정수리 우선 */
+      if(fr.min.y0 < oy - halfH) oy = fr.min.y0 + halfH;
+      if(fr.min.y1 > oy + halfH) oy = fr.min.y1 - halfH;
+    }
+    ox += (0.5 - zcx) * w / (sc * iw);                 /* 안전 구역 중심 → 칸 중심 */
+    oy += (0.5 - zcy) * h / (sc * ih);
+    /* 사진이 보이는 상자(cover)를 덮도록 위치를 묶는다(보이는 상자 밖으로 비어도 안 보이는 곳은 그대로) */
+    const oxLo = (0.5 - cv[0]) * w / (sc * iw), oxHi = 1 - (cv[2] - 0.5) * w / (sc * iw);
+    const oyLo = (0.5 - cv[1]) * h / (sc * ih), oyHi = 1 - (cv[3] - 0.5) * h / (sc * ih);
+    ox = Math.max(oxLo, Math.min(oxHi, ox));
+    oy = Math.max(oyLo, Math.min(oyHi, oy));
     if(Math.abs(sc - c.sc) <= 1e-9 && Math.abs(ox - c.ox) <= 1e-4 && Math.abs(oy - c.oy) <= 1e-4) return c;
     const zoom = c.sc > 0 ? c.zoom * (sc / c.sc) : c.zoom;
     return Object.assign({}, c, {sc: sc, zoom: zoom, ox: ox, oy: oy,
-      minOx: Math.min(0.5, halfW), maxOx: Math.max(0.5, 1 - halfW),
-      minOy: Math.min(0.5, halfH), maxOy: Math.max(0.5, 1 - halfH)});
+      minOx: Math.min(0.5, oxLo), maxOx: Math.max(0.5, oxHi),
+      minOy: Math.min(0.5, oyLo), maxOy: Math.max(0.5, oyHi)});
   }
-  function cropFor(item, iw, ih, w, h){
-    return faceSafeCrop(clampCrop(item, iw, ih, w, h), item, iw, ih, w, h);
+  function cropFor(item, iw, ih, w, h, zone){
+    return faceSafeCrop(clampCrop(item, iw, ih, w, h), item, iw, ih, w, h, zone);
   }
-  function drawImageInRect(x2, item, bmp, x, y, w, h){
+  function drawImageInRect(x2, item, bmp, x, y, w, h, zone){
     const iw = bmp.width, ih = bmp.height;
     if(!iw || !ih) return;
-    const c = cropFor(item, iw, ih, w, h);
+    const c = cropFor(item, iw, ih, w, h, zone);
     if(typeof window !== 'undefined' && window.__AC_CROP_LOG__){
       /* 검증용: 실제로 그려진 사진 칸의 창(0~1)과 프레임 — 테스트가 켰을 때만 기록된다 */
       const fr = item.face ? faceFrame(item.face) : null;
       const halfW = (w / 2) / (c.sc * iw), halfH = (h / 2) / (c.sc * ih);
       try{ window.__AC_CROP_LOG__.push({id: item._id, name: item.name, w: w, h: h, zoom: +c.zoom.toFixed(4),
         win: {x0: c.ox - halfW, x1: c.ox + halfW, y0: c.oy - halfH, y1: c.oy + halfH},
-        min: fr ? fr.min : null, tar: fr ? fr.tar : null, adj: !!item.adjUser}); }catch(e){}
+        min: fr ? fr.min : null, head: fr ? fr.head : null, tar: fr ? fr.tar : null,
+        zone: zone || null, adj: !!item.adjUser}); }catch(e){}
     }
     const dw = iw * c.sc, dh = ih * c.sc;
     const left = x + w / 2 - c.ox * dw, top = y + h / 2 - c.oy * dh;
@@ -3377,7 +3582,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     }
   }
 
-  function drawCaption(x2, W, H, capH){
+  function drawCaption(x2, W, H, capH, dateShown){
     if(!capH) return;
     const text = (cfg.cap || '').trim();
     const y0 = H - capH;
@@ -3396,11 +3601,13 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       x2.font = '700 ' + Math.round(fs * fScale) + 'px ' + fFam;
       x2.textAlign = 'left';
       x2.fillText(text, W * 0.05, y0 + capH * 0.5);
-      x2.globalAlpha = 0.55;
-      x2.font = '500 ' + Math.round(fs * 0.66) + 'px "Noto Sans KR", Pretendard, system-ui, sans-serif';
-      x2.textAlign = 'right';
-      x2.fillText(date, W * 0.95, y0 + capH * 0.54);
-    } else {
+      if(!dateShown){                         /* 에디토리얼·포토 다이어리 블록이 날짜를 이미 보여 주면 아래 날짜는 생략 (2026-12-22) */
+        x2.globalAlpha = 0.55;
+        x2.font = '500 ' + Math.round(fs * 0.66) + 'px "Noto Sans KR", Pretendard, system-ui, sans-serif';
+        x2.textAlign = 'right';
+        x2.fillText(date, W * 0.95, y0 + capH * 0.54);
+      }
+    } else if(!dateShown){
       x2.globalAlpha = 0.45;
       x2.font = '600 ' + Math.round(fs * 0.68) + 'px ' + fFam;
       x2.textAlign = 'center';
@@ -3578,14 +3785,24 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         const seed = index * 11 + i * 5 + 3;
         cardWithShadow(x2, box, p => S.path(p, box.x, box.y, box.w, box.h, seed));
         const px = box.x + pad, py = box.y + pad, pw = box.w - pad * 2, ph = box.h - pad * 2;
+        if(S.multi){
+          /* 여러 원을 겹친 모양(꽃잎·구름): 사진 위에 둘레 선을 그으면 사진 안쪽까지 원형 선이 겹쳐 보인다(2026-12-22 결함).
+             사진을 그리기 전에 가는 선을 먼저 긋고, 그 위에 사진을 모양 안으로 클립해 덮으면 바깥 윤곽에만 선이 남는다. */
+          x2.save();
+          (S.inner || S.path)(x2, px, py, pw, ph, seed);
+          x2.strokeStyle = 'rgba(255,255,255,.18)'; x2.lineWidth = 1.2; x2.stroke();
+          x2.restore();
+        }
         x2.save();
         (S.inner || S.path)(x2, px, py, pw, ph, seed); x2.clip();
-        drawImageInRect(x2, item, bmp, px, py, pw, ph);
+        drawImageInRect(x2, item, bmp, px, py, pw, ph, SHAPE_ZONE[style] || null);   /* 하트: 모양 안전 구역 기준 인물 크롭(v1.5.7) */
         x2.restore();
-        x2.save();
-        (S.inner || S.path)(x2, px, py, pw, ph, seed);
-        x2.strokeStyle = 'rgba(255,255,255,.18)'; x2.lineWidth = 1.2; x2.stroke();
-        x2.restore();
+        if(!S.multi){
+          x2.save();
+          (S.inner || S.path)(x2, px, py, pw, ph, seed);
+          x2.strokeStyle = 'rgba(255,255,255,.18)'; x2.lineWidth = 1.2; x2.stroke();
+          x2.restore();
+        }
 
       } else { // polaroid + masking tape
         const pad = Math.min(box.w, box.h) * 0.052 * wob(0.85, 1.15);
@@ -3634,7 +3851,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
         }
       }
       drawEditorialType(x2, W, H, plan.extra && plan.extra.type);
-      drawCaption(x2, W, H, capH);
+      drawCaption(x2, W, H, capH, !!(plan.extra && plan.extra.type));
     }
     if(_bench) perfMark('draw-parts', performance.now() - _t0, {bg: Math.round(_tBg - _t0), cards: Math.round(_tCards - _tBg), tail: Math.round(performance.now() - _tCards)});
     LITE = false;
@@ -5029,7 +5246,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   let selectedCell = -1;
 
   /* ── 얼굴 검출 (face-api.js TinyFaceDetector, 무료·브라우저 안에서만) ── */
-  const faceState = {lib: 'idle', loading: null, running: false};
+  const faceState = {lib: 'idle', loading: null, running: false, tile: {done: 0, total: 0}};
   const faceQueue = [];
   function loadFaceLib(){
     if(faceState.lib === 'ready') return Promise.resolve(true);
@@ -5064,6 +5281,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     const el = document.getElementById('faceStatus');
     const tgl = document.getElementById('faceState');
     if(tgl) tgl.textContent = cfg.faceCrop ? '켜짐' : '꺼짐';
+    paintFaceHud();
     if(!el) return;
     const all = photos.filter(p => p.ok !== false);
     const checked = all.filter(p => p.faceChecked).length;
@@ -5075,6 +5293,36 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(checked < all.length){ el.textContent = '인물 찾는 중… ' + checked + '/' + all.length; return; }
     el.textContent = '확인 ' + all.length + '장 · 얼굴 찾음 ' + found + '장' +
       (found ? ' · 인물 중심 자동 크롭' : ' · 얼굴이 없어 가운데 크롭');
+  }
+  /* 메인 화면 인물 보정 진행 알약 — 첫 미리보기 뒤 얼굴을 찾는 동안 작게 보인다 (2026-12-22)
+     · 아주 짧게 끝나는 사진(2~4장)에서는 깜빡이지 않게 0.45초 뒤에 올린다
+     · 진행률은 '사진 관리' 시트 안(#faceStatus)에도 그대로 있고, 여기엔 메인 스테이지 위 작은 알약으로 */
+  let faceHudTimer = 0;
+  function faceHudCount(){
+    const all = photos.filter(p => p.ok !== false);
+    return {all: all.length, checked: all.filter(p => p.faceChecked).length};
+  }
+  function paintFaceHud(){
+    const el = document.getElementById('faceHud'); if(!el) return;
+    const c = faceHudCount();
+    const busyNow = !!cfg.faceCrop && faceState.lib === 'ready' && (faceState.running || faceQueue.length) && c.all > c.checked;
+    if(!busyNow){
+      clearTimeout(faceHudTimer); faceHudTimer = 0;
+      el.classList.remove('on');
+      return;
+    }
+    el.textContent = faceHudText(c);
+    if(el.classList.contains('on')) return;
+    if(!faceHudTimer){
+      faceHudTimer = setTimeout(function(){
+        faceHudTimer = 0;
+        const c2 = faceHudCount();
+        if(cfg.faceCrop && faceState.lib === 'ready' && (faceState.running || faceQueue.length) && c2.all > c2.checked){
+          el.textContent = faceHudText(c2);
+          el.classList.add('on');
+        }
+      }, 450);
+    }
   }
   /* ── 검출 결과(픽셀 상자)를 사진 기준 0~1 좌표로 옮긴다 ── */
   function faceBoxesFrom(res, cv, ox, oy, sw, sh, W, H){
@@ -5127,13 +5375,36 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
      작은 얼굴(단체·도장·어린이집)은 640 한 판에서 20~30px 로 줄어 놓치기 때문이다.
      preview: 미리보기 캔버스(긴 변 900) · 돌려주는 값: 사진 기준 0~1 상자 배열 */
   let faceTileProgress = null;
-  async function detectTiled(preview){
+  /* 타일 진행률 문구 — 사진 1장(타일 18~24개)이 끝날 때까지 화면이 멈춘 것처럼 보이지 않게
+     '인물 찾는 중 0/3…' 에 더해 지금 사진의 타일 진행(%)을 함께 보여 준다 (2026-12-24). */
+  function facePctText(){
+    const t = faceState.tile;
+    if(!t || !(t.total > 0)) return '';
+    return Math.min(99, Math.round(t.done / t.total * 100)) + '%';
+  }
+  function faceHudText(c){
+    const pct = facePctText();
+    return '인물 위치 다듬는 중 ' + c.checked + '/' + c.all + (pct ? ' · ' + pct : '') + '…';
+  }
+  async function detectTiled(preview, onPartial){
     if(!preview || !preview.width) return [];
     const PW = preview.width, PH = preview.height;
     const cols = Math.max(2, Math.min(6, Math.round(PW / 160)));
     const rows = Math.max(1, Math.min(4, Math.round(PH / 160)));
     const tw = PW / cols, th = PH / rows, ov = 0.12;
     const boxes = [];
+    /* 타일 목록을 먼저 만들어 전체 개수를 안다 — 진행률 표시용 */
+    const cells = [];
+    for(let ry = 0; ry < rows; ry++){
+      for(let rx = 0; rx < cols; rx++){
+        const x0 = Math.max(0, rx * tw - tw * ov), y0 = Math.max(0, ry * th - th * ov);
+        const x1 = Math.min(PW, (rx + 1) * tw + tw * ov), y1 = Math.min(PH, (ry + 1) * th + th * ov);
+        const sw = x1 - x0, sh = y1 - y0;
+        if(sw < 32 || sh < 32) continue;
+        cells.push({x0: x0, y0: y0, sw: sw, sh: sh});
+      }
+    }
+    faceState.tile = {done: 0, total: cells.length};
     const tile = document.createElement('canvas');
     const probe = document.createElement('canvas');
     probe.width = probe.height = 64;
@@ -5158,34 +5429,34 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     let done = 0;
     const stats = {tiles: 0, skipped: 0, ms: 0, boxes: 0};
     const t0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
-    for(let ry = 0; ry < rows; ry++){
-      for(let rx = 0; rx < cols; rx++){
-        const x0 = Math.max(0, rx * tw - tw * ov), y0 = Math.max(0, ry * th - th * ov);
-        const x1 = Math.min(PW, (rx + 1) * tw + tw * ov), y1 = Math.min(PH, (ry + 1) * th + th * ov);
-        const sw = x1 - x0, sh = y1 - y0;
-        if(sw < 32 || sh < 32) continue;
-        const k = Math.min(2.6, Math.max(1, 320 / Math.max(sw, sh)));
-        tile.width = Math.max(1, Math.round(sw * k));
-        tile.height = Math.max(1, Math.round(sh * k));
-        const g = tile.getContext('2d');
-        g.clearRect(0, 0, tile.width, tile.height);
-        g.imageSmoothingEnabled = true;
-        g.imageSmoothingQuality = 'high';
-        try{ g.drawImage(preview, x0, y0, sw, sh, 0, 0, tile.width, tile.height); }catch(e){ continue; }
-        stats.tiles++;
-        if(!busyTile(tile)){ stats.skipped++; done++; await new Promise(r => setTimeout(r, 0)); continue; }
-        let res = null;
-        try{ res = await faceapi.detectAllFaces(tile, opts); }catch(e){ res = null; }
-        /* 한 조각에서 너무 큰 상자는 얼굴이 아니라 바닥·벽 같은 무늬다 — 단체사진에서 걸러 낸다 */
-        faceBoxesFrom(res, tile, x0, y0, sw, sh, PW, PH).forEach(b => {
-          if(b.w > 0.30 || b.h > 0.32 || b.w * b.h > 0.055) return;
-          boxes.push(b);
-        });
-        done++;
-        if(faceTileProgress && done % 2 === 0) faceTileProgress();
-        await new Promise(r => setTimeout(r, 0));      /* 타일 사이사이 화면이 멈추지 않게 */
-      }
+    for(const cell of cells){
+      const x0 = cell.x0, y0 = cell.y0, sw = cell.sw, sh = cell.sh;
+      const k = Math.min(2.6, Math.max(1, 320 / Math.max(sw, sh)));
+      tile.width = Math.max(1, Math.round(sw * k));
+      tile.height = Math.max(1, Math.round(sh * k));
+      const g = tile.getContext('2d');
+      g.clearRect(0, 0, tile.width, tile.height);
+      g.imageSmoothingEnabled = true;
+      g.imageSmoothingQuality = 'high';
+      try{ g.drawImage(preview, x0, y0, sw, sh, 0, 0, tile.width, tile.height); }catch(e){ continue; }
+      stats.tiles++;
+      if(!busyTile(tile)){ stats.skipped++; done++; faceState.tile.done = done; await new Promise(r => setTimeout(r, 0)); continue; }
+      let res = null;
+      try{ res = await faceapi.detectAllFaces(tile, opts); }catch(e){ res = null; }
+      /* 한 조각에서 너무 큰 상자는 얼굴이 아니라 바닥·벽 같은 무늬다 — 단체사진에서 걸러 낸다 */
+      const added = [];
+      faceBoxesFrom(res, tile, x0, y0, sw, sh, PW, PH).forEach(b => {
+        if(b.w > 0.30 || b.h > 0.32 || b.w * b.h > 0.055) return;
+        boxes.push(b); added.push(b);
+      });
+      done++;
+      faceState.tile.done = done;
+      /* 타일에서 얼굴이 나오는 대로 알려 준다 — 다 끝나기를 기다리지 않고 모자이크를 먼저 칠한다 */
+      if(added.length && typeof onPartial === 'function'){ try{ onPartial(added, done, cells.length); }catch(e){} }
+      if(faceTileProgress && done % 2 === 0) faceTileProgress();
+      await new Promise(r => setTimeout(r, 0));      /* 타일 사이사이 화면이 멈추지 않게 */
     }
+    faceState.tile = {done: 0, total: 0};
     tile.width = tile.height = 1;
     stats.ms = Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0);
     stats.boxes = boxes.length;
@@ -5271,8 +5542,22 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
           }
           /* ② 모자이크를 켰고, 큰 얼굴 한 개짜리 인물사진이 아니면 타일로 작은 얼굴까지 찾는다 */
           const singleBig = (boxes.length === 1 && boxes[0].h >= 0.14);
-          if(prev && !p.faceDeep && cfg.faceMosaic && cfg.faceTiny !== 0 && photos.length <= 40 && !singleBig){
-            const tiles = await detectTiled(prev);
+          /* 큰 얼굴이 하나라도 확실하게(score≥0.5) 잡혔으면 인물 사진(클로즈업)으로 보고 딥 패스를 건너뛴다.
+             실측(2026-12-24, 얼굴 코퍼스 14장): 큰 얼굴(h≥0.14)이 잡힌 사진에서는 딥 패스가 새 얼굴을 하나도 더 찾지 못했다.
+             반면 단체·원거리 사진(coarse 0개 또는 h<0.14, 예: 3인 단체 h=0.098)은 그대로 딥 패스를 돈다. */
+          const bigFace = boxes.some(b => b.h >= 0.14 && (b.score == null || b.score >= 0.5));
+          let deepDone = false;
+          if(prev && !p.faceDeep && cfg.faceMosaic && cfg.faceTiny !== 0 && photos.length <= 40 && !singleBig && !bigFace){
+            /* 타일 검출이 도는 동안(사진당 3~8초, 폰에서는 더 김) 찾은 얼굴을 바로 모자이크로 칠해 준다.
+               최종 결과는 아래에서 지금까지와 똑같이 타일 전체 + 640 확인 상자로 다시 맞춘다. */
+            let liveTiles = [];
+            const tiles = await detectTiled(prev, function(added){
+              if(!added || !added.length) return;
+              liveTiles = mergeFaceBoxes(liveTiles.concat(added));
+              p.faces = boxes.length ? mergeFaceBoxes(boxes.concat(liveTiles)) : liveTiles;
+              const giLive = photos.indexOf(p);
+              if(giLive >= pageStart(page) && giLive < pageEnd(page)) scheduleRender();
+            });
             /* 640 한 판에서만 잡힌 작은 상자(물결·돌무늬 오검출)는 타일에서도 확인된 것만 남긴다.
                큰 얼굴(h≥0.14)은 타일에서 놓칠 수 있으므로 그대로 둔다. */
             const confirmed = boxes.filter(b => {
@@ -5289,6 +5574,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
             });
             boxes = mergeFaceBoxes(confirmed.concat(tiles));
             p.faceDeep = true;
+            deepDone = true;
           }
           const wasChecked = !!p.faceChecked;
           const prevFace = p.face;
@@ -5309,7 +5595,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
           paintFaceStatus();
           /* 지금 보고 있는 판에 속한 사진이 바뀌었을 때만 다시 그린다 (다른 판은 넘길 때 반영) */
           const gi = photos.indexOf(p);
-          if(changed && gi >= pageStart(page) && gi < pageEnd(page)) scheduleRender();
+          if((changed || deepDone) && gi >= pageStart(page) && gi < pageEnd(page)) scheduleRender();
         }catch(e){ p.faceChecked = true; paintFaceStatus(); }
         if(typeof paintMosaicUI === 'function') paintMosaicUI();
         await new Promise(r => setTimeout(r, 0));
@@ -5746,9 +6032,18 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     }
   }, {passive: false});
 
+  function faceMosaicBusy(){
+    return !!(cfg.faceMosaic && (faceState.running || faceQueue.length));
+  }
   function guardSave(){
     const okList = photos.filter(p => p.ok !== false);
     if(!okList.length){ showToast('저장할 수 있는 사진이 없어요. HEIC는 JPG로 바꿔 주세요'); return false; }
+    /* 얼굴 모자이크를 찾는 중에 저장하면 아직 못 올린 얼굴이 모자이크 없이 굡는 수 있다 → 끝날 때까지 기다린다 */
+    if(faceMosaicBusy()){
+      const pct = facePctText();
+      showToast('얼굴 모자이크를 찾는 중이에요' + (pct ? ' (' + pct + ')' : '') + ' — 다 찾은 뒤 저장해 주세요', true, 3200);
+      return false;
+    }
     if(okList.length < photos.length){
       const n = photos.length - okList.length;
       if(!confirm(n + '장은 열 수 없어 빈 칸(점선)으로 나갑니다. 그대로 저장할까요?')) return false;
@@ -5825,16 +6120,21 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     onControl(b.dataset.k, b.dataset.v);
   });
 
-  document.querySelectorAll('#presetGrid .preset').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const p = PRESETS[btn.dataset.p]; if(!p) return;
-      Object.keys(p).forEach(k => { if(k !== 'name') cfg[k] = p[k]; });
-      cfg.preset = btn.dataset.p;
-      page = 0;
-      paintControls(); persist();
-      renderStrip(); renderPlist(); requestRender();
-      showToast(p.name + ' 스타일 적용', true);
-    });
+  /* 분위기 프리셋 적용 — 1탭으로 배경·틀·액자·문구·비율·컷수를 한 번에 (2026-12-22) */
+  function applyPreset(key){
+    const p = PRESETS[key]; if(!p) return;
+    Object.keys(p).forEach(k => { if(k !== 'name' && k !== 'group') cfg[k] = p[k]; });
+    cfg.preset = key;
+    if(cfg.per !== MERGE) lastPer = cfg.per;
+    _rangesKey = '';
+    page = 0;
+    if(styleDrawer) setStyleDrawer('');
+    paintControls(); persist();
+    renderStrip(); renderPlist(); requestRender();
+    showToast(p.name + ' 분위기로 맞췄어요', true);
+  }
+  document.querySelectorAll('#presetGrid .preset, #presetRow .pchip').forEach(btn => {
+    btn.addEventListener('click', () => applyPreset(btn.dataset.p));
   });
 
   tiltEl.addEventListener('input', () => {
@@ -5937,6 +6237,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     renderStrip(); renderPlist(); requestRender(); renderCleanup(); syncCleanSheet();
     showToast('사진을 모두 메모리에서 지웠어요 · 설정만 남습니다');
     acTrack('clear_all', {count: totalNow});
+    /* 미뤄 둔 새 버전 안내 배너가 있으면 지금 보여 준다(편집 중인 사진이 없어졌으므로) */
+    try{ window.__ACUpdate && window.__ACUpdate.refresh && window.__ACUpdate.refresh(); }catch(e){}
   }
   $('#clearAll').addEventListener('click', clearAllPhotos);
 
@@ -5969,10 +6271,28 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
      (문서 폴더에 남기는 보관용 사본은 한글 이름 그대로다) */
   function nativeOutName(i){ return dateBase() + '_collage_' + pad3((i|0) + 1) + '.' + outExt(); }
   const NATIVE_ALBUM_TEXT = 'Pictures/자동 콜라주';
-  function canNativeGallery(N){ return !!(N && N.hasGallery && N.hasGallery()); }
+  /* 갤러리 직접 저장이 안 된 이유 — 조용히 공유 시트로 넘어가면 사용자는 이유를 모른다(2026-12-24).
+     앱 버전이 오래돼 플러그인이 없거나, MediaStore 저장이 거절된 경우 그 사유를 토스트로 알린다. */
+  let lastGalleryErr = '';
+  let galleryFallbackNote = '';   /* 공유로 물러날 때 안내 문구에 붙일 사유 */
+  function galleryErrText(err){
+    try{
+      if(!err) return '';
+      const m = err.message || err.error || err;
+      return String(m).slice(0, 120);
+    }catch(e){ return ''; }
+  }
+  function canNativeGallery(N){
+    if(!N) return false;
+    if(!N.hasGallery) return false;
+    const ok = !!N.hasGallery();
+    if(!ok) lastGalleryErr = '이 앱 버전에는 갤러리 저장 기능이 없어요 — Play 스토어에서 앱을 업데이트해 주세요';
+    return ok;
+  }
   /* 앱: 한 판 — 갤러리(Pictures/자동 콜라주)에 바로 저장한다(공유 시트 없음).
      플러그인이 없거나 저장이 실패하면 false → 아래 옛 공유 경로로 물러난다. */
   async function nativeSaveOneGallery(N, blob, index){
+    lastGalleryErr = '';
     if(!canNativeGallery(N)) return false;
     try{
       await N.saveToGallery(blob, outName(index));
@@ -5983,6 +6303,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       acTrack('save', {pages: 1, format: outExt() === 'jpg' ? 1 : 2, native: 1, gallery: 1});
       return true;
     }catch(err){
+      lastGalleryErr = galleryErrText(err) || '갤러리 저장 오류';
       console.warn('native gallery save failed — 공유로 물러납니다', err);
       return false;
     }
@@ -5990,11 +6311,13 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   /* 옛 앱 빌드(갤러리 플러그인 없음): 캐시에 파일로 쓰고 공유 시트를 띄운다. 문서 폴더 사본은 best-effort */
   async function nativeSaveOne(N, blob, index){
     if(await nativeSaveOneGallery(N, blob, index)) return;
+    /* 갤러리로 바로 저장하지 못한 이유(lastGalleryErr)를 아래 안내 문구에 붙인다 → 옛 공유 경로로 물러난다 */
+    const why = lastGalleryErr ? (' · ' + lastGalleryErr) : '';
     let w;
     try{ w = await N.writeImage(blob, nativeOutName(index)); }
     catch(err){ console.warn('native save failed', err); showToast('저장에 실패했습니다 · 다시 시도해 주세요'); return; }
     N.persistImage(blob, outName(index));
-    showToast((index + 1) + '번 판을 사진으로 만들었어요 · 공유 화면에서 저장할 앱을 고르세요', true);
+    showToast((index + 1) + '번 판을 사진으로 만들었어요 · 공유 화면에서 저장할 앱을 고르세요' + why, true, why ? 5200 : 2200);
     try{
       await N.shareFiles([w.uri], { text: '자동 콜라주 ' + (index + 1) + '번 판' });
       acTrack('save', {pages: 1, format: outExt() === 'jpg' ? 1 : 2, native: 1});
@@ -6006,6 +6329,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   /* 앱: 여러 판 — 판마다 MediaStore 로 갤러리(Pictures/자동 콜라주)에 바로 저장한다.
      공유 시트를 띄우지 않는다. 하나도 저장하지 못했으면 false → 옛 공유 경로로 물러난다. */
   async function nativeSavePagesGallery(N, indices){
+    lastGalleryErr = '';
+    galleryFallbackNote = '';
     if(!canNativeGallery(N)) return false;
     const total = indices ? indices.length : pages();
     const fail = [];
@@ -6021,7 +6346,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       if(!pendingSave) return;
       const p = pendingSave, pi = pendingIdx; pendingSave = null; pendingIdx = -1;
       try{ await p; ok++; }
-      catch(err){ fail.push(pi); console.warn('native gallery save failed', pi, err); }
+      catch(err){ fail.push(pi); lastGalleryErr = galleryErrText(err) || lastGalleryErr; console.warn('native gallery save failed', pi, err); }
     };
     try{
       const idxAt = k => indices ? indices[k] : k;
@@ -6059,7 +6384,14 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
   }
   /* 앱: 여러 판 — 갤러리 플러그인이 없는 옛 빌드에서는 판마다 캐시에 쓴 뒤 10판씩 공유 시트로 내보낸다 */
   async function nativeSavePages(N, indices){
+    if(faceMosaicBusy()){
+      const pct = facePctText();
+      showToast('얼굴 모자이크를 찾는 중이에요' + (pct ? ' (' + pct + ')' : '') + ' — 다 찾은 뒤 저장해 주세요', true, 3200);
+      return;
+    }
     if(await nativeSavePagesGallery(N, indices)) return;
+
+    galleryFallbackNote = lastGalleryErr ? (' · ' + lastGalleryErr) : '';
     const total = indices ? indices.length : pages();
     const c = document.createElement('canvas');
     const made = [], fail = [];
@@ -6106,8 +6438,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     const chunks = Math.ceil(uris.length / SHARE_CHUNK);
     for(let ci = 0; ci < chunks; ci++){
       const part = uris.slice(ci * SHARE_CHUNK, (ci + 1) * SHARE_CHUNK);
-      showToast(uris.length + '판을 사진으로 만들었어요 · 공유 화면에서 저장할 앱을 고르세요' +
-        (chunks > 1 ? ' (' + (ci + 1) + '/' + chunks + '묶음 · ' + part.length + '판)' : ''), true);
+      showToast(uris.length + '판을 사진으로 만들었어요 · 공유 화면에서 저장할 앱을 고르세요' + (galleryFallbackNote || '') +
+        (chunks > 1 ? ' (' + (ci + 1) + '/' + chunks + '묶음 · ' + part.length + '판)' : ''), true, galleryFallbackNote ? 5200 : 2200);
       try{ await N.shareFiles(part, { text: '자동 콜라주 ' + part.length + '판' }); }
       catch(err){
         if(isShareCancel(err)) showToast('공유를 취소했어요 · 사진은 만들어 두었으니 다시 저장을 누르면 공유 화면이 다시 열립니다');
@@ -6720,6 +7052,13 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     [optImages, optShare, optZip, optOne].forEach(el => { if(el) el.classList.remove('primary'); });
     const first = nat ? optImages : (inApp ? (canShare ? optShare : optImages) : (ios ? optShare : (mob ? optImages : optZip)));
     if(first) first.classList.add('primary');
+    /* 1판이면 '전체 ZIP'이 아니라 사진 파일 하나가 내려온다 — 버튼 문구를 실제 동작에 맞춘다 (2026-12-22) */
+    if(optZip){
+      const zt = optZip.querySelector('b'), zs = optZip.querySelector('small');
+      const one = pages() === 1;
+      if(zt) zt.textContent = one ? ('사진 저장 (' + outExt().toUpperCase() + ')') : '전체 ZIP 다운로드';
+      if(zs) zs.textContent = one ? '지금 판 한 장을 사진 파일 하나로 내려받아요' : 'PC에서 한 번에 받아 정리할 때 · 150판마다 자동 분할';
+    }
     const pt = document.getElementById('optPhotosTitle'), st = document.getElementById('optShareTitle'), ot = document.getElementById('optOneTitle');
     if(pt) pt.textContent = nat ? '갤러리에 저장' : '사진으로 저장';
     if(st) st.textContent = nat ? '공유하기 (카톡·밴드 등)' : '여러 장 바로 공유';
@@ -7444,7 +7783,8 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     const all = photos.filter(p => p.ok !== false).length;
     if(!all) return '';
     const done = photos.filter(p => p.ok !== false && p.faceDeep).length;
-    return done + '/' + all;
+    const pct = facePctText();
+    return done + '/' + all + (pct ? ' · ' + pct : '');
   }
   function paintFaceProgress(){
     if(!cfg.faceMosaic) return;
@@ -7452,6 +7792,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
     if(!fm || !(faceState.running || faceQueue.length)) return;
     const t = faceProgressText();
     if(t) fm.innerHTML = '<span aria-hidden="true">😶</span> 얼굴 찾는 중 ' + t;
+    if(typeof paintFaceHud === 'function') paintFaceHud();
   }
   function paintMosaicUI(){
     const fm = document.getElementById('faceMosToggle');
@@ -7579,7 +7920,7 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
       btn.addEventListener('click', function(){ setMosStyle(btn.getAttribute('data-mos')); });
     });
     on('tinyFaceToggle', 'click', function(){ toggleTinyFaces(); });
-    faceTileProgress = paintFaceProgress;
+    faceTileProgress = paintFaceProgress;   /* 타일 2개마다 진행률(%)·모자이크 미리보기 갱신 */
     /* 합치기 — 올린 사진 전부를 한 판에. 다시 누르면 콜라주(직전 컷수)로 돌아간다.
        콜라주 버튼은 합치기 상태에서 눌렀을 때 콜라주로 돌아온다. */
     on('mergeBtn', 'click', function(){
@@ -7846,16 +8187,283 @@ function acTrack(name, data){ try{ return window.__AC_STATS__.track(name, data);
 })();
 </script>
 <script>
-/* PWA — 서비스 워커는 https(또는 localhost)에서만 등록한다. 핵심 앱 파일만 캐시하고 사진·작업 데이터는 절대 캐시하지 않는다. */
+/* 새 버전 안내 — version.json 확인(앱·웹 공통) + 앱 필수 업데이트 모달 + 웹 갱신 배너 (2026-12-24)
+   · 앱 시작·visibilitychange 복귀 때만 확인한다(최소 10분 쿨다운, 폴링 없음).
+   · 오프라인·네트워크 오류는 조용히 넘어간다 — 기존 사용을 절대 막지 않는다.
+   · 앱(Capacitor): 현재 앱 버전이 minNativeVersion 보다 낮으면 닫을 수 없는 모달 + Play 스토어 이동,
+     nativeVersion 보다 낮으면 상단 배너 + Play 스토어 이동.
+   · 웹: webVersion 이 이 페이지 버전보다 새로우면 갱신 배너(작업 중인 사진이 있으면 다음으로 미룬다).
+   · 서비스워커 갱신(sw.js)은 이 파일 맨 아래 PWA 스크립트가 감지해 window.__ACUpdate.swReady() 로 알려 준다. */
+(function(){
+  'use strict';
+  var PROD_ORIGIN = 'https://xn--ok0b99otthjtir2a69pbzb8xw.kr/';
+  var PLAY_URL = 'https://play.google.com/store/apps/details?id=io.github.kuring_a.collage';
+  var APP_ID = 'io.github.kuring_a.collage';
+  var WEB_VERSION = '1.5.9';                 /* sw.js VERSION(ac-shell-v1.5.9)과 함께 올린다 */
+  var COOLDOWN_MS = 10 * 60 * 1000;          /* 확인은 최소 10분에 한 번 */
+  var FETCH_TIMEOUT_MS = 6000;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var tip = $('updateTip'), tipTitle = $('updateTipTitle'), tipSub = $('updateTipSub'), tipGo = $('updateTipGo'), tipClose = $('updateTipClose');
+  var modal = $('updateModal'), modalMsg = $('updateModalMsg'), modalVer = $('updateModalVer'), modalGo = $('updateModalGo'), modalLink = $('updateModalLink');
+
+  var st = {
+    lastCheckAt: 0, checking: false, info: null,
+    dismissed: false, shown: null,          /* 지금 뜬 배너 종류: 'sw' | 'web' | 'native' */
+    bannerAction: null,
+    pendingSw: false, pendingWeb: false,
+    modalShown: false,
+    nativeVersion: null, reqCount: 0, lastResult: ''
+  };
+
+  function photoCount(){ try{ var c = window.__collage; return (c && c.photos) ? c.photos.length : 0; }catch(e){ return 0; } }
+  function isWorking(){ return photoCount() > 0; }     /* 작업 중인 사진 — 자동 갱신·리로드 보호 */
+  function nativeBridge(){ try{ var N = window.CollageNative; return (N && N.isNative && N.isNative()) ? N : null; }catch(e){ return null; } }
+
+  function parseVer(v){
+    var m = String(v == null ? '' : v).trim().replace(/^v/i, '').split('.');
+    var out = [];
+    for(var i = 0; i < 3; i++){ var n = parseInt(m[i], 10); out.push(isNaN(n) ? 0 : n); }
+    return out;
+  }
+  function cmpVer(a, b){
+    var x = parseVer(a), y = parseVer(b);
+    for(var i = 0; i < 3; i++){ if(x[i] !== y[i]) return x[i] > y[i] ? 1 : -1; }
+    return 0;
+  }
+
+  /* version.json 주소 — 운영(사진합치기콜라주.kr)·앱(Capacitor https://localhost)은 대표 도메인 절대 주소로,
+     로컬 개발·테스트(127.0.0.1)는 같은 출처의 version.json 을 본다(외부 요청을 만들지 않는다). */
+  function versionUrl(){
+    var host = location.hostname || '';
+    var localTest = (host === '127.0.0.1' || host === '[::1]' || (host === 'localhost' && !nativeBridge()));
+    var url = localTest ? new URL('version.json', location.href).href : (PROD_ORIGIN + 'version.json');
+    return url + '?t=' + Date.now();
+  }
+
+  function fetchVersion(){
+    st.reqCount++;
+    var ctl = null, timer = 0;
+    var opts = {cache: 'no-store', credentials: 'omit'};
+    try{
+      if(typeof AbortController !== 'undefined'){
+        ctl = new AbortController(); opts.signal = ctl.signal;
+        timer = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, FETCH_TIMEOUT_MS);
+      }
+    }catch(e){}
+    return fetch(versionUrl(), opts).then(function(res){
+      if(timer) clearTimeout(timer);
+      if(!res || !res.ok) throw new Error('version.json ' + (res ? res.status : 'no-response'));
+      return res.json();
+    }).then(function(j){
+      if(!j || typeof j !== 'object') throw new Error('version.json 형식 오류');
+      return j;
+    }).catch(function(e){
+      if(timer) clearTimeout(timer);
+      try{ st.lastResult = 'error:' + ((e && e.message) || e); }catch(_){}
+      return null;          /* 오프라인·오류 → 조용히 패스 */
+    });
+  }
+
+  /* ── 상단 갱신 배너 ─────────────────────────────────────────────── */
+  function hideTip(){ try{ if(tip){ tip.classList.remove('on'); tip.hidden = true; } }catch(e){} st.shown = null; st.bannerAction = null; }
+  function showTip(kind, title, sub, btn, action){
+    if(!tip || st.dismissed) return;
+    st.shown = kind; st.bannerAction = action;
+    if(tipTitle) tipTitle.textContent = title;
+    if(tipSub) tipSub.textContent = sub ? (' · ' + sub) : '';
+    if(tipGo) tipGo.textContent = btn;
+    tip.hidden = false; tip.classList.add('on');
+  }
+
+  var reloaded = false;
+  function reloadPage(){ if(reloaded) return; reloaded = true; try{ location.reload(); }catch(e){} }
+
+  function applyWebUpdate(kind){
+    if(kind === 'sw' && window.__ACSW && window.__ACSW.applyUpdate){ window.__ACSW.applyUpdate(); return; }
+    reloadPage();
+  }
+
+  function queueWebBanner(kind){
+    if(kind === 'sw') st.pendingSw = true; else st.pendingWeb = true;
+    if(st.modalShown || st.dismissed) return;
+    if(isWorking()) return;                 /* 편집 중인 사진 보호 — 배너를 미루고 다음 기회에 보여 준다 */
+    if(st.shown) return;
+    showTip(kind, '새 버전이 준비됐어요', '바로 적용', '지금 적용', function(){ applyWebUpdate(kind); });
+  }
+
+  /* ── Play 스토어 이동 ────────────────────────────────────────────
+     앱이면 먼저 Play 인앱 업데이트(IMMEDIATE) 화면을 시도하고, 시작되지 않으면 market:// → https 순으로 보낸다. */
+  function goStoreUrl(){
+    var url = (st.info && st.info.playUrl) || PLAY_URL;
+    if(nativeBridge()){
+      var moved = false;
+      try{ window.addEventListener('pagehide', function(){ moved = true; }, {once: true}); }catch(e){}
+      try{ location.href = 'market://details?id=' + APP_ID; }catch(e){}
+      setTimeout(function(){ if(!moved && !document.hidden){ try{ location.href = url; }catch(e){} } }, 1200);
+    } else {
+      try{ window.open(url, '_blank', 'noopener'); }catch(e){ try{ location.href = url; }catch(e2){} }
+    }
+  }
+  function openPlayStore(){
+    var N = nativeBridge();
+    if(N && N.startAppUpdate){
+      N.startAppUpdate().then(function(r){
+        if(r && r.started) return;          /* Play 업데이트 화면이 떴다 */
+        goStoreUrl();
+      }).catch(function(){ goStoreUrl(); });
+      return;
+    }
+    goStoreUrl();
+  }
+
+  /* ── 앱 필수 업데이트 모달 (minNativeVersion 미달 — 닫기 버튼 없음) ── */
+  function showUpdateModal(info, cur){
+    if(!modal) return;
+    st.modalShown = true; st.info = info;
+    var url = info.playUrl || PLAY_URL;
+    if(modalMsg) modalMsg.textContent = (info.message && String(info.message)) || '새 버전이 나왔어요. 최신 기능을 쓰려면 업데이트해 주세요.';
+    if(modalVer) modalVer.textContent = cur ? ('지금 버전 ' + cur + ' · 최신 버전 ' + (info.nativeVersion || '')) : '';
+    if(modalGo) modalGo.setAttribute('href', url);
+    if(modalLink) modalLink.setAttribute('href', url);
+    modal.hidden = false;
+    try{ document.body.classList.add('updmodal-on'); }catch(e){}
+    hideTip();
+    try{ modal.focus({preventScroll: true}); }catch(e){}
+  }
+
+  /* ── version.json 적용 ─────────────────────────────────────────── */
+  function applyNative(info){
+    var N = nativeBridge();
+    if(!N || !N.getAppVersion) return Promise.resolve();
+    return N.getAppVersion().then(function(v){
+      var cur = v && v.versionName ? String(v.versionName) : '';
+      if(!cur) return;                         /* 버전을 모르면(옛 빌드·오류) 아무것도 하지 않는다 */
+      st.nativeVersion = cur;
+      var minV = info.minNativeVersion || '';
+      var lat = info.nativeVersion || '';
+      if(minV && cmpVer(cur, minV) < 0){ showUpdateModal(info, cur); return; }
+      if(lat && cmpVer(cur, lat) < 0){
+        if(!st.modalShown && !st.dismissed){
+          showTip('native', '새 버전이 나왔어요', 'Play 스토어에서 업데이트', 'Play 스토어', openPlayStore);
+        }
+      }
+    }).catch(function(){});
+  }
+  function applyWeb(info){
+    var wv = info.webVersion || '';
+    if(wv && cmpVer(wv, WEB_VERSION) > 0) queueWebBanner('web');
+  }
+
+  function runCheck(force){
+    var now = Date.now();
+    if(st.checking) return Promise.resolve();
+    if(!force && st.lastCheckAt && (now - st.lastCheckAt) < COOLDOWN_MS) return Promise.resolve();
+    st.lastCheckAt = now;                      /* 실패해도 이 시각부터 쿨다운 — 오프라인에서 요청을 되풀이하지 않는다 */
+    st.checking = true;
+    return fetchVersion().then(function(info){
+      if(!info){ st.checking = false; return; }
+      st.lastResult = 'ok'; st.info = info;
+      var p = nativeBridge() ? applyNative(info) : (applyWeb(info), Promise.resolve());
+      return Promise.resolve(p).then(function(){ st.checking = false; }, function(){ st.checking = false; });
+    }).catch(function(){ st.checking = false; });
+  }
+
+  /* 서비스워커 갱신 감지(아래 PWA 스크립트) → 작업 중 사진이 없을 때만 배너 */
+  function swReady(){
+    if(nativeBridge()) return;                 /* 앱은 Play 인앱 업데이트·version.json 안내를 쓴다 */
+    queueWebBanner('sw');
+  }
+  /* 사진을 비운 뒤 미뤄 둔 배너를 다시 보여 준다 */
+  function refresh(){
+    if(st.modalShown || st.dismissed || isWorking() || st.shown) return;
+    if(st.pendingSw) queueWebBanner('sw');
+    else if(st.pendingWeb) queueWebBanner('web');
+  }
+
+  if(tipGo) tipGo.addEventListener('click', function(){ try{ if(st.bannerAction) st.bannerAction(); }catch(e){} });
+  if(tipClose) tipClose.addEventListener('click', function(){ st.dismissed = true; hideTip(); });
+  if(modalGo) modalGo.addEventListener('click', function(ev){ ev.preventDefault(); openPlayStore(); });
+
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState !== 'visible') return;
+    if((Date.now() - st.lastCheckAt) >= COOLDOWN_MS){
+      runCheck(false);
+      try{ if(window.__ACSW && window.__ACSW.update) window.__ACSW.update(); }catch(e){}
+    }
+    refresh();
+  });
+
+  window.__ACUpdate = {
+    check: runCheck,
+    refresh: refresh,
+    swReady: swReady,
+    openPlayStore: openPlayStore,
+    state: function(){
+      return { webVersion: WEB_VERSION, lastCheckAt: st.lastCheckAt, checking: st.checking, reqCount: st.reqCount,
+        lastResult: st.lastResult, shown: st.shown, dismissed: st.dismissed, modalShown: st.modalShown,
+        nativeVersion: st.nativeVersion, pendingSw: st.pendingSw, pendingWeb: st.pendingWeb,
+        photoCount: photoCount(), info: st.info };
+    },
+    storeUrls: function(){ return { market: 'market://details?id=' + APP_ID, play: (st.info && st.info.playUrl) || PLAY_URL }; }
+  };
+
+  /* 앱 시작 — 잠깐 뒤(첫 화면 그린 뒤) 한 번 확인 */
+  setTimeout(function(){ runCheck(false); }, 300);
+})();
+</script>
+<script>
+/* PWA — 서비스 워커는 https(또는 localhost)에서만 등록한다. 핵심 앱 파일만 캐시하고 사진·작업 데이터는 절대 캐시하지 않는다.
+   새 sw.js 가 설치되면(updatefound→installed, controllerchange) 작업 중인 사진이 없을 때만
+   상단에 "새 버전이 준비됐어요 · 바로 적용" 배너를 띄우고, 누르면 SKIP_WAITING → 새로고침한다 (2026-12-24). */
 (function(){
   try{
     if(!('serviceWorker' in navigator)) return;
     if(!(location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) return;
+    var reg = null;
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloadForUpdate = false, reloaded = false;
+
+    function reloadForNewVersion(){
+      if(reloaded) return; reloaded = true;
+      try{ location.reload(); }catch(e){}
+    }
+    function swUpdateReady(){
+      if(!hadController) return;               /* 첫 설치(이전 컨트롤러 없음)는 새 버전이 아니다 */
+      try{ if(window.__ACUpdate && window.__ACUpdate.swReady) window.__ACUpdate.swReady(); }catch(e){}
+    }
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if(!hadController){ hadController = true; return; }
+      if(reloadForUpdate){ reloadForNewVersion(); return; }
+      swUpdateReady();
+    });
+    /* 배너의 '바로 적용' → 새 워커에 SKIP_WAITING 을 보내고 새로고침한다 */
+    window.__ACSW = {
+      update: function(){ try{ if(reg) reg.update(); }catch(e){} },
+      applyUpdate: function(){
+        reloadForUpdate = true;
+        try{
+          var w = reg && (reg.waiting || reg.installing || reg.active);
+          if(w && w.postMessage) w.postMessage({type: 'SKIP_WAITING'});
+        }catch(e){}
+        setTimeout(reloadForNewVersion, 800);  /* controllerchange 가 안 오면 시간이 지나 새로고침 */
+      }
+    };
     window.addEventListener('load', function(){
       try{
         var base = window.__AC_BASE__ || (location.origin + location.pathname.replace(/[^/]*$/, ''));
         if(!/\/$/.test(base)) base += '/';
-        navigator.serviceWorker.register(base + 'sw.js', {scope: base}).catch(function(){});
+        navigator.serviceWorker.register(base + 'sw.js', {scope: base}).then(function(r){
+          reg = r;
+          if(r.waiting) swUpdateReady();       /* 오래 열어 둔 탭에 이미 기다리는 새 워커가 있으면 안내 */
+          r.addEventListener('updatefound', function(){
+            var nw = r.installing;
+            if(!nw) return;
+            nw.addEventListener('statechange', function(){
+              if(nw.state === 'installed' && navigator.serviceWorker.controller) swUpdateReady();
+            });
+          });
+        }).catch(function(){});
       }catch(e){}
     });
   }catch(e){}
